@@ -26,6 +26,7 @@ public:
     IEditorDocument* openOrActivate(std::unique_ptr<IEditorDocument> document, bool* activatedExisting = nullptr);
     bool closeDocument(std::size_t index, std::string& message, bool discardDirty = false);
     std::size_t closeCleanDocuments(std::size_t& dirtyCount);
+    std::size_t closeCleanDocuments(const std::vector<std::size_t>& indices, std::size_t& dirtyCount);
     bool saveAll(std::string& message, std::size_t& savedCount);
     bool hasDirtyDocuments() const;
 

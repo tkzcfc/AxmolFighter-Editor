@@ -26,5 +26,6 @@ private:
     SceneContentEditor m_sceneContentEditor;
     std::size_t m_lastTabActiveIndex         = static_cast<std::size_t>(-1);
     std::size_t m_seenDocumentActiveRevision = 0;
+    bool m_preserveActiveTabSelection        = false;
 };
 }  // namespace editor

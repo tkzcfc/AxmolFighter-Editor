@@ -120,7 +120,6 @@ bool DocumentRegistry::closeDocument(std::size_t index, std::string& message, bo
     if (m_documents[index]->isDirty() && !discardDirty)
     {
         message = "Save or discard changes before closing.";
-        m_activeIndex = index;
         return false;
     }
 
@@ -145,17 +144,39 @@ bool DocumentRegistry::closeDocument(std::size_t index, std::string& message, bo
 
 std::size_t DocumentRegistry::closeCleanDocuments(std::size_t& dirtyCount)
 {
+    std::vector<std::size_t> indices;
+    indices.reserve(m_documents.size());
+    for (std::size_t index = 0; index < m_documents.size(); ++index)
+        indices.push_back(index);
+    return closeCleanDocuments(indices, dirtyCount);
+}
+
+std::size_t DocumentRegistry::closeCleanDocuments(const std::vector<std::size_t>& indices, std::size_t& dirtyCount)
+{
     dirtyCount = 0;
     std::size_t closedCount = 0;
-    for (std::size_t index = m_documents.size(); index > 0; --index)
+    const std::size_t previousActiveIndex = m_activeIndex;
+    bool activeDocumentClosed             = false;
+    std::size_t removedBeforeActive       = 0;
+    std::vector<std::size_t> sortedIndices = indices;
+    std::sort(sortedIndices.begin(), sortedIndices.end());
+    sortedIndices.erase(std::unique(sortedIndices.begin(), sortedIndices.end()), sortedIndices.end());
+
+    for (auto index = sortedIndices.rbegin(); index != sortedIndices.rend(); ++index)
     {
-        const std::size_t documentIndex = index - 1;
+        const std::size_t documentIndex = *index;
+        if (documentIndex >= m_documents.size())
+            continue;
         if (m_documents[documentIndex]->isDirty())
         {
             ++dirtyCount;
             continue;
         }
 
+        if (documentIndex == previousActiveIndex)
+            activeDocumentClosed = true;
+        else if (documentIndex < previousActiveIndex)
+            ++removedBeforeActive;
         m_documents.erase(m_documents.begin() + static_cast<std::ptrdiff_t>(documentIndex));
         ++closedCount;
     }
@@ -163,13 +184,18 @@ std::size_t DocumentRegistry::closeCleanDocuments(std::size_t& dirtyCount)
     if (m_documents.empty())
     {
         m_activeIndex = npos;
-        ++m_activeRevision;
     }
-    else if (m_activeIndex >= m_documents.size())
+    else if (activeDocumentClosed)
     {
-        m_activeIndex = m_documents.size() - 1;
-        ++m_activeRevision;
+        m_activeIndex = std::min(previousActiveIndex, m_documents.size() - 1);
     }
+    else if (previousActiveIndex != npos)
+    {
+        m_activeIndex = previousActiveIndex - removedBeforeActive;
+    }
+
+    if (activeDocumentClosed || m_activeIndex != previousActiveIndex)
+        ++m_activeRevision;
     return closedCount;
 }
 
