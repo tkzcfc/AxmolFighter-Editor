@@ -255,6 +255,34 @@ TEST_SUITE("DocumentGenMeta")
         CHECK(sameJson(reopened.genMeta().value(), expected));
     }
 
+    TEST_CASE("box property edits group repeated changes into one undo step")
+    {
+        TempDir dir;
+        const fs::path path = dir.file("test.box");
+        writeText(path, kBoxJson);
+
+        editor::BoxDocument document;
+        REQUIRE_MESSAGE(document.open(path), document.lastError());
+        REQUIRE(document.beginEditTransaction());
+        editor::CombatBox box{{1, 2, 3}, {40, 10, 80}};
+        document.data().tracks.front().keys.front().box = box;
+        document.markDirty();
+        document.data().tracks.front().keys.front().box->size.x = 41;
+        document.markDirty();
+        document.data().tracks.front().keys.front().box->size.x = 42;
+        document.markDirty();
+        document.commitEditTransaction();
+
+        CHECK(document.canUndo());
+        REQUIRE(document.undo());
+        CHECK_FALSE(document.data().tracks.front().keys.front().box.has_value());
+        CHECK_FALSE(document.canUndo());
+        CHECK(document.canRedo());
+        REQUIRE(document.redo());
+        REQUIRE(document.data().tracks.front().keys.front().box.has_value());
+        CHECK(document.data().tracks.front().keys.front().box->size.x == 42);
+    }
+
     TEST_CASE_TEMPLATE("non-object meta values are kept as-is", T, MotionCase, BoxCase, AniCase, LayerCase)
     {
         const char* values[] = {R"("sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709")", "null", "false", "-12",

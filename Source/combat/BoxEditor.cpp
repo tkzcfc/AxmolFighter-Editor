@@ -136,11 +136,41 @@ void BoxEditor::reset()
 {
     m_documentPath.clear();
     m_viewState = {};
+    m_activePropertyEdit.clear();
     m_dragging = false;
     m_dragTrack = -1;
     m_dragKey = -1;
     m_resizingXNegative = false;
     m_resizingZNegative = false;
+}
+
+bool BoxEditor::beginPropertyEdit(BoxDocument& document, const char* key)
+{
+    if (!m_activePropertyEdit.empty() && m_activePropertyEdit != key)
+        return false;
+    return document.beginEditTransaction();
+}
+
+void BoxEditor::finishPropertyEdit(BoxDocument& document, const char* key, bool prepared, bool changed)
+{
+    if (changed)
+        document.markDirty();
+
+    if ((ImGui::IsItemActivated() || changed) && m_activePropertyEdit.empty())
+        m_activePropertyEdit = key;
+
+    const bool ownsEdit = m_activePropertyEdit == key;
+    if (ownsEdit && (ImGui::IsItemDeactivated() || (changed && !ImGui::IsItemActive())))
+    {
+        document.commitEditTransaction();
+        m_activePropertyEdit.clear();
+        return;
+    }
+
+    if (prepared && m_activePropertyEdit.empty())
+    {
+        document.cancelEditTransaction();
+    }
 }
 
 void BoxEditor::drawContent(EditorContext& context, BoxDocument& document)
@@ -651,17 +681,18 @@ void BoxEditor::drawInspector(EditorContext& context, BoxDocument& document)
                     session->setKeyClipboard(key);
                 CombatBox& box = *key.box;
                 int values[3] = {box.pos.x, box.pos.y, box.pos.z};
-                if (ImGui::DragInt3("Position", values))
-                {
+                const bool positionPrepared = beginPropertyEdit(document, "Position");
+                const bool positionChanged = ImGui::DragInt3("Position", values);
+                if (positionChanged)
                     box.pos = {values[0], values[1], values[2]};
-                    document.markDirty();
-                }
+                finishPropertyEdit(document, "Position", positionPrepared, positionChanged);
+
                 int sizes[3] = {box.size.x, box.size.y, box.size.z};
-                if (ImGui::DragInt3("Size", sizes))
-                {
+                const bool sizePrepared = beginPropertyEdit(document, "Size");
+                const bool sizeChanged = ImGui::DragInt3("Size", sizes);
+                if (sizeChanged)
                     box.size = {std::max(1, sizes[0]), std::max(1, sizes[1]), std::max(1, sizes[2])};
-                    document.markDirty();
-                }
+                finishPropertyEdit(document, "Size", sizePrepared, sizeChanged);
             }
             else
             {

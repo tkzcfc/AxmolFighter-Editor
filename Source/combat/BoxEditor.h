@@ -22,9 +22,12 @@ public:
 private:
     void drawCanvas(EditorContext& context, BoxDocument& document, float height);
     void drawPreviewControls(EditorContext& context, BoxDocument& document);
+    bool beginPropertyEdit(BoxDocument& document, const char* key);
+    void finishPropertyEdit(BoxDocument& document, const char* key, bool prepared, bool changed);
 
     SceneCanvasViewState m_viewState;
     std::string m_documentPath;
+    std::string m_activePropertyEdit;
     bool m_dragging = false;
     bool m_resizingX = false;
     bool m_resizingZ = false;
