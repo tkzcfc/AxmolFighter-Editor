@@ -6,6 +6,7 @@
 #include "rapidjson/stringbuffer.h"
 
 #include <algorithm>
+#include <cctype>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -220,16 +221,6 @@ bool publish(const fs::path& file, const std::string& bytes, bool replace, std::
 }
 }  // namespace
 
-bool BehaviorTreeDocument::recognizes(const fs::path& path)
-{
-    if (path.extension() != ".json")
-        return false;
-    if (path.lexically_normal().parent_path().filename() == "ai_trees")
-        return true;
-    rapidjson::Document root;
-    return readObject(path, root) && root.HasMember("rootId") && root.HasMember("nodes");
-}
-
 bool BehaviorTreeDocument::open(const fs::path& path)
 {
     m_lastError.clear();
@@ -297,7 +288,10 @@ bool BehaviorTreeDocument::createDefaultFile(const fs::path& path, std::string& 
     const auto directory = path.has_parent_path() ? path.parent_path() : fs::path(".");
     for (fs::directory_iterator it(directory, ec), end; !ec && it != end; it.increment(ec))
     {
-        if (it->path().extension() != ".json")
+        auto extension = it->path().extension().generic_string();
+        std::transform(extension.begin(), extension.end(), extension.begin(),
+                       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        if (extension != ".btree")
             continue;
         const bool regular = it->is_regular_file(ec);
         if (ec)
@@ -337,7 +331,7 @@ bool BehaviorTreeDocument::createDefaultFile(const fs::path& path, std::string& 
 bool BehaviorTreeDocument::isDirty() const { return m_data != m_savedData; }
 std::string BehaviorTreeDocument::getDisplayName() const
 {
-    return m_path.empty() ? "Untitled.json" : m_path.filename().generic_string();
+    return m_path.empty() ? "Untitled.btree" : m_path.filename().generic_string();
 }
 const fs::path& BehaviorTreeDocument::path() const { return m_path; }
 std::string BehaviorTreeDocument::lastError() const { return m_lastError; }

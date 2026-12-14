@@ -31,8 +31,6 @@ struct AssetFileTypeDescriptor
     std::function<std::unique_ptr<Asset>()> assetFactory;
     std::function<std::unique_ptr<IEditorDocument>()> documentFactory;
     std::optional<AssetFileCreationDescriptor> creation;
-    // When extensions overlap, try content-specific entries before the generic file type.
-    std::function<bool(const std::filesystem::path&)> recognizes;
 };
 
 class AssetFileTypeRegistry

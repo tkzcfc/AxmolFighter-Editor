@@ -593,10 +593,7 @@ bool AssetBrowserModule::deleteLayerFile(EditorContext& context)
 
 void AssetBrowserModule::openAsset(EditorContext& context, const Asset& asset)
 {
-    // Content may have changed on disk since the last asset scan.
-    const auto& registry = AssetFileTypeRegistry::instance();
-    const auto* type = registry.findByExtension(asset.absolutePath);
-    auto document = registry.createDocument(type ? type->kind : asset.kind);
+    auto document = AssetFileTypeRegistry::instance().createDocument(asset.kind);
     if (!document)
     {
         m_statusMessage = "No editor registered for " + asset.displayName;
@@ -606,7 +603,7 @@ void AssetBrowserModule::openAsset(EditorContext& context, const Asset& asset)
     if (!document->open(asset.absolutePath))
     {
         m_statusMessage = document->lastError();
-        if (type && type->recognizes)
+        if (asset.kind == AssetKind::BehaviorTree)
         {
             auto modal = context.services().get<ModalDialogService>();
             modal->open("asset.open-error", "Cannot Open Document",

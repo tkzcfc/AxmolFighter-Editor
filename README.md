@@ -3,7 +3,7 @@
 ## 怪物行为树
 
 1. 启动独立 Editor，在设置的 `Workspace` 中把 `Working Directory` 设为 `AxmolFighter-Config` 的绝对路径，点击 `Apply and Restart`。
-2. 打开 `ai_trees/monster.json`，或在 `ai_trees/` 下直接新建 Behavior Tree。保存的是 JSON v1 源文件。其他目录中同时带有 `rootId` 和 `nodes` 的 `.json` 也能打开为行为树，但只有 `ai_trees/` 直属目录下的树会打包。
+2. 打开 `ai_trees/monster.btree`，或在 `ai_trees/` 下直接新建 Behavior Tree。编辑器只按 `.btree` 扩展名识别行为树，匹配时不区分大小写。新建文件使用小写 `.btree`，内容仍为 JSON v1。`.json` 文件按文本打开。打包只读取 `ai_trees/` 直属的 `.btree` 文件。
 3. 在 `table/ai.lua` 用 `treeId` 选择树，重新打包 `config.bin`。分支限制和 `SubTree` 示例见 [AI 配置指南](../AxmolFighter-Config/AI.md#编辑怪物行为树)。
 
 拖动节点可调整位置，从父节点右侧圆点拖到子节点可更换父节点。中键平移，滚轮缩放，按 `F` 定位选中节点。画布上的位置只影响显示。要改优先级，请选中父节点，在属性面板的「执行顺序」中用上下箭头调整顺序。

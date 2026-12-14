@@ -21,10 +21,7 @@
 #include "documents/LayerDocument.h"
 #include "documents/MotionDocument.h"
 #include "documents/TextDocument.h"
-#include "rapidjson/document.h"
-#include "rapidjson/istreamwrapper.h"
 
-#include <fstream>
 #include <functional>
 #include <memory>
 #include <stdexcept>
@@ -39,25 +36,6 @@ public:
     BehaviorTreeAsset() : Asset(AssetKind::BehaviorTree) {}
     bool canOpenDocument() const override { return true; }
 };
-
-bool recognizesTreeAsset(const std::filesystem::path& path)
-{
-    if (!BehaviorTreeDocument::recognizes(path))
-        return false;
-    if (path.lexically_normal().parent_path().filename() != "ai_trees")
-        return true;
-
-    // 文档层将配置目录视作树源文件目录。明显是普通 JSON 的文件仍交给文本编辑器，
-    // 无法解析的文件和缺少必填字段的树则交给树校验器，避免以文本方式覆盖坏树。
-    std::ifstream file(path, std::ios::binary);
-    rapidjson::IStreamWrapper input(file);
-    rapidjson::Document root;
-    root.ParseStream<rapidjson::kParseIterativeFlag | rapidjson::kParseValidateEncodingFlag>(input);
-    if (root.HasParseError())
-        return true;
-    return root.IsObject() && (root.HasMember("rootId") ||
-           (root.HasMember("nodes") && root.HasMember("version") && root.HasMember("id")));
-}
 
 struct BuiltinDocumentFeature
 {
@@ -101,12 +79,11 @@ const std::vector<BuiltinDocumentFeature>& builtinDocumentFeatures()
         {{AssetKind::BitmapFont, {".fnt"}, [] { return std::make_unique<BitmapFontAsset>(); }}},
         {{AssetKind::TrueTypeFont, {".ttf", ".otf"}, [] { return std::make_unique<TrueTypeFontAsset>(); }}},
         {{AssetKind::BehaviorTree,
-          {".json"},
+          {".btree"},
           [] { return std::make_unique<BehaviorTreeAsset>(); },
           [] { return std::make_unique<BehaviorTreeDocument>(); },
           AssetFileCreationDescriptor{"Behavior Tree", "asset.create-behavior-tree", "Create Behavior Tree",
-                                      "NewBehaviorTree.json", true, BehaviorTreeDocument::createDefaultFile},
-          recognizesTreeAsset},
+                                      "NewBehaviorTree.btree", true, BehaviorTreeDocument::createDefaultFile}},
          [] { return std::make_unique<BehaviorTreeDocumentEditor>(); }},
         {{AssetKind::Text,
           {".txt", ".json", ".md", ".ini", ".cfg", ".lua", ".glsl", ".vert", ".frag", ".plist", ".atlas"},

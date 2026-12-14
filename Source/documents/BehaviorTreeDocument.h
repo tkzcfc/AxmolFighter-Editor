@@ -50,7 +50,6 @@ public:
     bool canRedo() const override;
     bool redo() override;
 
-    static bool recognizes(const std::filesystem::path& path);
     static bool createDefaultFile(const std::filesystem::path& path, std::string& message);
 
     BehaviorTreeData& data();

@@ -59,6 +59,9 @@ TEST_CASE("Built-in assets match the final extension case-insensitively")
     CHECK(types.createAssetForPath("test.ANI")->kind == AssetKind::FrameAnimation);
     CHECK(types.createAssetForPath("test.BoX")->kind == AssetKind::Box);
     CHECK(types.createAssetForPath("test.MOTION")->kind == AssetKind::Motion);
+    CHECK(types.createAssetForPath("test.BtReE")->kind == AssetKind::BehaviorTree);
+    CHECK(types.createAssetForPath("ai_trees/test.btree.json")->kind == AssetKind::Text);
+    CHECK(types.createAssetForPath("test.btree.bak")->kind == AssetKind::Unknown);
     CHECK(types.createAssetForPath("test.PNG")->kind == AssetKind::Texture);
     CHECK(types.createAssetForPath("test.FNT")->kind == AssetKind::BitmapFont);
     CHECK(types.createAssetForPath("test.TTF")->kind == AssetKind::TrueTypeFont);
@@ -91,7 +94,7 @@ TEST_CASE("Built-in creation menu preserves order, modal ids and opening policy"
     checkCreation(1, AssetKind::FrameAnimation, "asset.create-animation", "NewAnimation.ani", true);
     checkCreation(2, AssetKind::Box, "asset.create-box", "NewBox.box", true);
     checkCreation(3, AssetKind::Motion, "asset.create-motion", "NewMotion.motion", true);
-    checkCreation(4, AssetKind::BehaviorTree, "asset.create-behavior-tree", "NewBehaviorTree.json", true);
+    checkCreation(4, AssetKind::BehaviorTree, "asset.create-behavior-tree", "NewBehaviorTree.btree", true);
 
     std::filesystem::path name;
     std::string message;
@@ -100,20 +103,20 @@ TEST_CASE("Built-in creation menu preserves order, modal ids and opening policy"
     REQUIRE(types.resolveCreateFileName(*creatable[2], "sample", name, message));
     CHECK(name == "sample.box");
     REQUIRE(types.resolveCreateFileName(*creatable[4], "sample", name, message));
-    CHECK(name == "sample.json");
-    REQUIRE(types.resolveCreateFileName(*creatable[4], "Patrol.V2.JSON", name, message));
-    CHECK(name == "Patrol.V2.json");
-    REQUIRE(types.resolveCreateFileName(*creatable[4], "Patrol.JsOn", name, message));
-    CHECK(name == "Patrol.json");
+    CHECK(name == "sample.btree");
+    REQUIRE(types.resolveCreateFileName(*creatable[4], "Patrol.V2.BTREE", name, message));
+    CHECK(name == "Patrol.V2.btree");
+    REQUIRE(types.resolveCreateFileName(*creatable[4], "Patrol.BtReE", name, message));
+    CHECK(name == "Patrol.btree");
 }
 
-TEST_CASE("JSON document dispatch follows content in an external workspace")
+TEST_CASE("Behavior tree and JSON dispatch depends only on the extension")
 {
     const auto& types = AssetFileTypeRegistry::instance();
     const auto directory = std::filesystem::temp_directory_path() /
                            ("editor-tree-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
     REQUIRE(std::filesystem::create_directory(directory));
-    const auto path = directory / "sample.json";
+    const auto path = directory / "sample.btree";
     std::string message;
     REQUIRE(types.createDefaultFile(AssetKind::BehaviorTree, path, message));
     const auto asset = types.createAssetForPath(path);
@@ -123,19 +126,23 @@ TEST_CASE("JSON document dispatch follows content in an external workspace")
     REQUIRE(tree->open(path));
     CHECK_FALSE(tree->isDirty());
 
-    std::ofstream(path) << R"({"version":1,"id":1,"rootId":1,"nodes":[{"id":1,"kind":"UnknownNode"}]})";
-    CHECK(types.createAssetForPath(path)->kind == AssetKind::BehaviorTree);
-    std::ofstream(path) << R"({"version":1,"nodes":[{"name":"scene"}]})";
-    const auto plain = types.createAssetForPath(path);
+    const auto json = directory / "sample.json";
+    REQUIRE(std::filesystem::copy_file(path, json));
+    const auto plain = types.createAssetForPath(json);
     REQUIRE(plain->kind == AssetKind::Text);
-    CHECK(types.createDocument(plain->kind)->open(path));
+    CHECK(types.createDocument(plain->kind)->open(json));
+    std::ofstream(path) << "{}";
+    CHECK(types.createAssetForPath(path)->kind == AssetKind::BehaviorTree);
+    CHECK_FALSE(tree->open(path));
+    CHECK_FALSE(tree->lastError().empty());
     const auto mixed = directory / "ai_trees";
     REQUIRE(std::filesystem::create_directory(mixed));
     const auto other = mixed / "notes.json";
     std::ofstream(other) << R"({"notes":["one","two"]})";
     CHECK(types.createAssetForPath(other)->kind == AssetKind::Text);
     std::ofstream(other) << R"({"rootId":4,"nodes":[)";
-    CHECK(types.createAssetForPath(other)->kind == AssetKind::BehaviorTree);
+    CHECK(types.createAssetForPath(other)->kind == AssetKind::Text);
+    std::filesystem::remove(json);
     std::filesystem::remove(other);
     std::filesystem::remove(mixed);
     std::filesystem::remove(path);

@@ -58,7 +58,7 @@ constexpr auto kSource = R"({"version":1,"id":7,"rootId":30,"name":"巡逻","nod
 
 TEST_SUITE("BehaviorTreeDocument")
 {
-    TEST_CASE("AX_AI_TREE_ROUNDTRIP edits a supplied monster.json copy" * doctest::skip(roundTripPath().empty()))
+    TEST_CASE("AX_AI_TREE_ROUNDTRIP edits a supplied monster.btree copy" * doctest::skip(roundTripPath().empty()))
     {
         const auto supplied = roundTripPath();
         if (supplied.empty())
@@ -66,7 +66,7 @@ TEST_SUITE("BehaviorTreeDocument")
 
         const auto path = fs::canonical(supplied);
         const auto workspace = fs::absolute(__FILE__).parent_path().parent_path().parent_path();
-        const auto original = workspace / "AxmolFighter-Config" / "ai_trees" / "monster.json";
+        const auto original = workspace / "AxmolFighter-Config" / "ai_trees" / "monster.btree";
         REQUIRE(fs::is_regular_file(original));
         REQUIRE_FALSE(fs::equivalent(path, original));
 
@@ -89,9 +89,8 @@ TEST_SUITE("BehaviorTreeDocument")
     TEST_CASE("Round trip keeps source order, stable IDs, parameters and editor metadata")
     {
         TreeFiles files;
-        const auto path = files.path() / "tree.json";
+        const auto path = files.path() / "tree.btree";
         std::ofstream(path) << kSource;
-        CHECK(BehaviorTreeDocument::recognizes(path));
         BehaviorTreeDocument doc;
         REQUIRE(doc.open(path));
         const auto original = doc.data();
@@ -116,11 +115,9 @@ TEST_SUITE("BehaviorTreeDocument")
     TEST_CASE("Malformed and lossy sources leave the current document and history intact")
     {
         TreeFiles files;
-        const auto path = files.path() / "tree.json";
-        const auto other = files.path() / "other.json";
+        const auto path = files.path() / "tree.btree";
+        const auto other = files.path() / "other.btree";
         std::ofstream(path) << kSource;
-        std::ofstream(other) << "{}";
-        CHECK_FALSE(BehaviorTreeDocument::recognizes(other));
         BehaviorTreeDocument doc;
         REQUIRE(doc.open(path));
         doc.data().name = "edited";
@@ -145,7 +142,7 @@ TEST_SUITE("BehaviorTreeDocument")
     TEST_CASE("Invalid edits cannot overwrite a file and transactions roll back or undo as one edit")
     {
         TreeFiles files;
-        const auto path = files.path() / "tree.json";
+        const auto path = files.path() / "tree.btree";
         std::string message;
         REQUIRE(BehaviorTreeDocument::createDefaultFile(path, message));
         const auto bytes = readTreeFile(path);
@@ -184,16 +181,17 @@ TEST_SUITE("BehaviorTreeDocument")
         TreeFiles files;
         const auto dir = files.path() / "ai_trees";
         REQUIRE(fs::create_directory(dir));
-        const auto path = dir / "parent.json";
-        const auto child = dir / "child.json";
-        CHECK(BehaviorTreeDocument::recognizes(path));
+        const auto path = dir / "parent.btree";
+        const auto child = dir / "child.BtReE";
+        std::ofstream(dir / "notes.json") << R"({"id":1})";
         std::string message;
         REQUIRE(BehaviorTreeDocument::createDefaultFile(child, message));
         REQUIRE(BehaviorTreeDocument::createDefaultFile(path, message));
         BehaviorTreeDocument doc, sibling;
         REQUIRE(sibling.open(child));
         REQUIRE(doc.open(path));
-        CHECK(doc.data().id != sibling.data().id);
+        CHECK(sibling.data().id == 1);
+        CHECK(doc.data().id == 2);
         doc.data().rootId = 10;
         doc.data().nodes = {{10, "Selector", {20}}, {20, "SubTree"}};
         doc.data().nodes.back().treeId = sibling.data().id;

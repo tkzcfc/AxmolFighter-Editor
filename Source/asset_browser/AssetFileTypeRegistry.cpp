@@ -44,8 +44,7 @@ const AssetFileTypeDescriptor* AssetFileTypeRegistry::findByExtension(const std:
     const std::string extension = lowerString(path.extension().generic_string());
     for (const AssetFileTypeDescriptor& type : m_types)
     {
-        if (std::find(type.extensions.begin(), type.extensions.end(), extension) != type.extensions.end() &&
-            (!type.recognizes || type.recognizes(path)))
+        if (std::find(type.extensions.begin(), type.extensions.end(), extension) != type.extensions.end())
             return &type;
     }
     return nullptr;

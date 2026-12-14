@@ -22,7 +22,7 @@ public:
     SiblingTreeFile()
     {
         const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
-        m_path = fs::temp_directory_path() / ("tree-view-" + std::to_string(stamp)) / "second.json";
+        m_path = fs::temp_directory_path() / ("tree-view-" + std::to_string(stamp)) / "second.btree";
         REQUIRE(fs::create_directory(m_path.parent_path()));
     }
     ~SiblingTreeFile()
@@ -134,7 +134,7 @@ TEST_CASE("Render monster, undo layout and close a sibling tab" * doctest::test_
     registerBuiltinDocumentEditors(registry);
     auto& documents = context.documents();
     const auto workspace = fs::absolute(__FILE__).parent_path().parent_path().parent_path();
-    const auto source = workspace / "AxmolFighter-Config" / "ai_trees" / "monster.json";
+    const auto source = workspace / "AxmolFighter-Config" / "ai_trees" / "monster.btree";
     auto monster = std::make_unique<BehaviorTreeDocument>();
     REQUIRE_MESSAGE(monster->open(source), monster->lastError());
     auto& first = *monster;
