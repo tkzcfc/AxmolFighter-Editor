@@ -7,6 +7,7 @@
 #include "animation/FrameGeometry.h"
 #include "asset_browser/AssetDragPayload.h"
 #include "core/EditorContext.h"
+#include "core/ShortcutRouting.h"
 #include "documents/AniDocument.h"
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
@@ -276,6 +277,12 @@ void FrameAnimationEditor::prepare(EditorContext& context, AniDocument& document
         switchSession(id);
         pruneClosedSessions(context);
     }
+    if (m_dragOwnerId && ImGui::GetCurrentContext())
+    {
+        const ImGuiIO& io = ImGui::GetIO();
+        if (io.AppFocusLost || (!io.MouseDown[ImGuiMouseButton_Left] && !io.MouseReleased[ImGuiMouseButton_Left]))
+            cancelActiveDrag(context);
+    }
     if (m_session.loadGeneration != document.loadGeneration())
     {
         m_dragOwnerId = {};
@@ -309,7 +316,12 @@ void FrameAnimationEditor::drawContent(EditorContext& context, AniDocument& docu
     }
     DocumentImGuiIdScope documentIdScope(document);
 
-    if (ImGui::IsWindowFocused(ImGuiFocusedFlags_ChildWindows) && !ImGui::GetIO().WantTextInput)
+    const ImGuiIO& io = ImGui::GetIO();
+    // A new press can be the first input seen after the canvas missed a release.
+    if (m_dragOwnerId && io.MouseClicked[ImGuiMouseButton_Left])
+        cancelActiveDrag(context);
+    if (canRouteFocusedPanelShortcut(ImGuiFocusedFlags_ChildWindows) && !m_dragOwnerId &&
+        !io.KeyCtrl && !io.KeyShift && !io.KeyAlt && !io.KeySuper)
     {
         if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow) && m_session.selectedFrame > 0)
             setSelectedFrame(document, m_session.selectedFrame - 1);
@@ -519,18 +531,28 @@ void FrameAnimationEditor::drawAnimationCanvas(AniDocument& document, float heig
     canvasSize.y           = std::max(1.0f, canvasSize.y);
     const ImVec2 canvasPos = ImGui::GetCursorScreenPos();
     ImGui::InvisibleButton("AnimationCanvasHit", canvasSize,
-                           ImGuiButtonFlags_MouseButtonLeft | ImGuiButtonFlags_MouseButtonRight);
+                           ImGuiButtonFlags_MouseButtonLeft | ImGuiButtonFlags_MouseButtonRight |
+                               ImGuiButtonFlags_MouseButtonMiddle);
+    ImGui::SetItemKeyOwner(ImGuiKey_MouseWheelY);
     const bool hovered = ImGui::IsItemHovered();
+    const bool canvasActive = ImGui::IsItemActive();
     SceneCanvasFrame canvas{canvasPos,       {canvasPos.x + canvasSize.x, canvasPos.y + canvasSize.y},
                             canvasSize,      {canvasPos.x + canvasSize.x * 0.5f, canvasPos.y + canvasSize.y * 0.5f},
                             m_session.viewState.pan, m_session.viewState.zoom};
 
-    ImGuiIO& io             = ImGui::GetIO();
-    const bool temporaryPan = hovered && ImGui::IsKeyDown(ImGuiKey_Space);
+    ImGuiIO& io = ImGui::GetIO();
+    const bool temporaryPan = hovered && ImGui::IsWindowFocused() && !io.AppFocusLost && !io.WantTextInput &&
+                              (!ImGui::IsAnyItemActive() || canvasActive) &&
+                              !ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel) &&
+                              !io.KeyCtrl && !io.KeyShift && !io.KeyAlt && !io.KeySuper &&
+                              ImGui::IsKeyDown(ImGuiKey_Space);
     const bool leftPan =
-        (m_session.activeToolId == kPanToolId || temporaryPan) && ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f);
+        canvasActive && (m_session.activeToolId == kPanToolId || temporaryPan) &&
+        ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f);
     handleSceneCanvasNavigation(io.MousePos, io.MouseWheel, io.MouseDelta, hovered,
-                                ImGui::IsMouseDragging(ImGuiMouseButton_Middle, 0.0f) || leftPan, m_session.viewState, canvas);
+                                !m_dragOwnerId &&
+                                    ((canvasActive && ImGui::IsMouseDragging(ImGuiMouseButton_Middle, 0.0f)) || leftPan),
+                                m_session.viewState, canvas);
 
     ImDrawList* drawList = ImGui::GetWindowDrawList();
     drawList->PushClipRect(canvas.canvasPos, canvas.canvasEnd, true);
@@ -568,7 +590,7 @@ void FrameAnimationEditor::drawAnimationCanvas(AniDocument& document, float heig
         if (m_dragOwnerId == document.documentId() && ImGui::IsMouseReleased(ImGuiMouseButton_Left))
             finishFrameDrag(document);
 
-        if (hovered && m_session.activeToolId == kFrameToolId && !temporaryPan &&
+        if (!io.AppFocusLost && hovered && m_session.activeToolId == kFrameToolId && !temporaryPan &&
             ImGui::IsMouseClicked(ImGuiMouseButton_Left) && pointInQuad(screenCorners, io.MousePos) &&
             beginFrameDrag(document, mouseWorld, frame.offset))
         {

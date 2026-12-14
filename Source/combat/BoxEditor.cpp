@@ -8,6 +8,7 @@
 #include "combat/CombatBoxProjection.h"
 #include "combat/CombatBoxTypes.h"
 #include "core/EditorContext.h"
+#include "core/ShortcutRouting.h"
 #include "documents/BoxDocument.h"
 #include "documents/DocumentRegistry.h"
 #include "imgui.h"
@@ -268,7 +269,9 @@ void BoxEditor::drawCanvas(DocumentRegistry& registry, BoxEditorSessionService& 
     const ImVec2 canvasPos = ImGui::GetCursorScreenPos();
     ImGui::InvisibleButton("BoxCanvasHit", canvasSize,
                            ImGuiButtonFlags_MouseButtonLeft | ImGuiButtonFlags_MouseButtonMiddle);
+    ImGui::SetItemKeyOwner(ImGuiKey_MouseWheelY);
     const bool hovered = ImGui::IsItemHovered();
+    const bool canvasActive = ImGui::IsItemActive();
     SceneCanvasFrame canvas{canvasPos,
                             {canvasPos.x + canvasSize.x, canvasPos.y + canvasSize.y},
                             canvasSize,
@@ -276,7 +279,7 @@ void BoxEditor::drawCanvas(DocumentRegistry& registry, BoxEditorSessionService& 
                             m_viewState.pan,
                             m_viewState.zoom};
     const ImGuiIO& io = ImGui::GetIO();
-    const bool middleDragging = hovered && ImGui::IsMouseDragging(ImGuiMouseButton_Middle, 0.0f);
+    const bool middleDragging = canvasActive && ImGui::IsMouseDragging(ImGuiMouseButton_Middle, 0.0f);
     handleSceneCanvasNavigation(io.MousePos, io.MouseWheel, io.MouseDelta, hovered, middleDragging,
                                 m_viewState, canvas);
 
@@ -313,7 +316,7 @@ void BoxEditor::handleCanvasDrag(const BoxEditorSessionService& session,
     if (!m_drag.active())
         return;
     if ((!ImGui::IsMouseDown(ImGuiMouseButton_Left) && !ImGui::IsMouseReleased(ImGuiMouseButton_Left)) ||
-        ImGui::IsKeyPressed(ImGuiKey_Escape) || !ImGui::IsMousePosValid())
+        canRouteGestureCancel() || !ImGui::IsMousePosValid())
     {
         m_drag.cancel(registry);
         return;

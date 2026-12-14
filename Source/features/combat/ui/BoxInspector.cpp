@@ -3,6 +3,7 @@
 #include "ui/widgets/AssetDrop.h"
 #include "combat/BoxEditorSessionService.h"
 #include "core/EditorContext.h"
+#include "core/ShortcutRouting.h"
 #include "documents/BoxDocument.h"
 #include "documents/DocumentRegistry.h"
 #include "features/combat/session/BoxEditActions.h"
@@ -386,7 +387,7 @@ void BoxInspector::drawBoxProperties(BoxDocument& document, int trackIndex, int 
 void BoxInspector::draw(EditorContext& context, BoxDocument& document)
 {
     if (m_activePropertyEditDocumentId && (m_activePropertyEditDocumentId != document.documentId() ||
-        m_transactionGeneration != document.transactionGeneration() || ImGui::IsKeyPressed(ImGuiKey_Escape)))
+        m_transactionGeneration != document.transactionGeneration() || canRouteGestureCancel()))
     {
         cancelActiveEdit(context.documents());
         return;

@@ -1,6 +1,7 @@
 #include "modules/ContentModule.h"
 
 #include "core/EditorContext.h"
+#include "core/ShortcutRouting.h"
 #include "document_editors/DocumentEditorRegistry.h"
 #include "documents/DocumentCloseService.h"
 #include "documents/IEditorDocument.h"
@@ -83,6 +84,7 @@ void ContentModule::drawDocumentTabs(EditorContext& context)
             ImGui::PushID(label.c_str());
             if (ImGui::BeginPopupContextItem("DocumentContextMenu"))
             {
+                ShortcutRoutingFrame::capture();
                 commandTarget = index;
                 if (ImGui::MenuItem("Close"))
                     pendingCommand = TabCommand::Close;

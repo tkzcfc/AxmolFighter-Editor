@@ -2,6 +2,7 @@
 
 #include "core/EditorContext.h"
 #include "core/ModalDialogService.h"
+#include "core/ShortcutRouting.h"
 #include "imgui.h"
 
 #include <cstddef>
@@ -27,6 +28,7 @@ void ModalDialogModule::onImGuiRender(EditorContext& context)
     if (!ImGui::BeginPopupModal(title.c_str(), nullptr, ImGuiWindowFlags_AlwaysAutoResize))
         return;
 
+    ShortcutRoutingFrame::capture();
     modal->renderBody(context);
 
     const auto buttons = modal->buttons();

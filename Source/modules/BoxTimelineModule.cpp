@@ -2,6 +2,7 @@
 
 #include "combat/BoxEditorSessionService.h"
 #include "core/EditorContext.h"
+#include "core/ShortcutRouting.h"
 #include "documents/BoxDocument.h"
 #include "documents/DocumentRegistry.h"
 #include "features/combat/session/BoxEditActions.h"
@@ -224,7 +225,7 @@ TimelineArea drawRuler(const BoxData& data, BoxEditorSessionService& session, Bo
     const PlayheadBadge badge = layoutPlayhead(ruler, session.playheadMs());
     drawRulerTicks(ruler, badge);
     drawRulerMarkers(ruler, session, data);
-    if (ImGui::IsItemHovered() && ImGui::IsMouseDown(ImGuiMouseButton_Left))
+    if (ImGui::IsItemActive() && ImGui::IsMouseDown(ImGuiMouseButton_Left))
     {
         session.setPlayheadMs(ruler.seekTime());
         actions.selectTrack(-1);
@@ -302,7 +303,7 @@ struct BoxTimelineEditor::TrackRow
 void BoxTimelineEditor::draw(EditorContext& context, BoxDocument& document)
 {
     onDocumentChanged(document.documentId(), context.documents());
-    if (m_dragDocumentId && (ImGui::IsKeyPressed(ImGuiKey_Escape) || !ImGui::IsMousePosValid() ||
+    if (m_dragDocumentId && (canRouteGestureCancel() || !ImGui::IsMousePosValid() ||
         (!ImGui::IsMouseDown(ImGuiMouseButton_Left) && !ImGui::IsMouseReleased(ImGuiMouseButton_Left))))
         cancelDrag(context.documents());
     auto session = context.services().get<BoxEditorSessionService>();
@@ -389,15 +390,17 @@ void BoxTimelineEditor::drawToolbar(Frame& frame)
 
 void BoxTimelineEditor::handleShortcuts(Frame& frame, bool canAddKey)
 {
-    if (!ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) || ImGui::GetIO().WantTextInput ||
-        m_dragMode != DragMode::None || ImGui::IsAnyItemActive())
+    const ImGuiIO& io = ImGui::GetIO();
+    if (!canRouteFocusedPanelShortcut(ImGuiFocusedFlags_ChildWindows) ||
+        io.KeyCtrl || io.KeyShift || io.KeyAlt || io.KeySuper ||
+        m_dragMode != DragMode::None)
         return;
 
     if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow))
         frame.session.stepFrame(-1);
     if (ImGui::IsKeyPressed(ImGuiKey_RightArrow))
         frame.session.stepFrame(1);
-    if (ImGui::IsKeyPressed(ImGuiKey_K) && canAddKey)
+    if (ImGui::IsKeyPressed(ImGuiKey_K, false) && canAddKey)
         frame.actions.addKey();
 }
 

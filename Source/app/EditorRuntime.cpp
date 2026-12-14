@@ -11,6 +11,7 @@
 #include "core/EditorPreferencesService.h"
 #include "core/LayoutService.h"
 #include "core/ModalDialogService.h"
+#include "core/ShortcutRouting.h"
 #include "document_editors/DocumentEditorRegistry.h"
 #include "documents/DocumentCloseService.h"
 #include "framework/panels/PanelCatalog.h"
@@ -74,6 +75,7 @@ void EditorRuntime::update(float deltaTime)
 
 void EditorRuntime::renderImGui()
 {
+    ShortcutRoutingFrame shortcutRoutingFrame;
     m_context.modules().renderAll(m_context);
     m_context.tools().renderActive(m_context);
     m_context.modules().afterRenderAll(m_context);

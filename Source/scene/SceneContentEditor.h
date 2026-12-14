@@ -19,6 +19,8 @@ namespace editor
 {
 class EditorContext;
 
+bool consumeSceneDeletePress();
+
 struct SceneContentExtensionHooks
 {
     std::function<void(EditorContext&, SceneDocument&, SceneCanvasToolbarContext&)> drawToolbar;
@@ -39,6 +41,9 @@ struct SceneContentSessionState
     bool keyboardMoveTransactionActive = false;
     std::uint64_t keyboardMoveTransactionGeneration = 0;
     bool blockHeldKeys = true;
+    // A gesture invalidated by focus or history must wait for a new mouse press.
+    bool blockHeldCanvasGesture = true;
+    std::uint64_t canvasGestureTransactionGeneration = 0;
     std::uint64_t loadRevision = 0;
     SceneNodeInspectorState inspector;
     bool leftPan = false;
@@ -54,6 +59,8 @@ struct SceneContentSessionState
         inspector = {};
         leftPan = middlePan = false;
         blockHeldKeys = true;
+        blockHeldCanvasGesture = true;
+        canvasGestureTransactionGeneration = 0;
     }
 };
 
@@ -83,6 +90,11 @@ public:
                              SceneDocument& document,
                              DocumentId documentId,
                              const SceneContentExtensionHooks& extensionHooks);
+    SceneCanvasContext handleCanvasInput(EditorContext& context,
+                                         SceneDocument& document,
+                                         DocumentId documentId,
+                                         SceneCanvasFrame& frame,
+                                         const SceneContentExtensionHooks& extensionHooks);
     void draw(EditorContext& context,
               SceneDocument& document,
               DocumentId documentId,

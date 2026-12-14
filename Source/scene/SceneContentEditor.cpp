@@ -2,10 +2,12 @@
 
 #include "core/EditorContext.h"
 #include "core/EditorPreferencesService.h"
+#include "core/ShortcutRouting.h"
 #include "2d/RenderTexture.h"
 #include "2d/Sprite.h"
 #include "ImGui/ImGuiPresenter.h"
 #include "imgui.h"
+#include "imgui_internal.h"
 #include "renderer/Texture2D.h"
 #include "scene/SceneNodeClipboardService.h"
 
@@ -251,6 +253,8 @@ void SceneContentEditor::deactivate(DocumentId documentId,
     session.inspector.finishEdit(document);
     session.leftPan = session.middlePan = false;
     session.blockHeldKeys = true;
+    session.blockHeldCanvasGesture = true;
+    session.canvasGestureTransactionGeneration = 0;
 }
 
 void SceneContentEditor::onDocumentClosed(DocumentId documentId)
@@ -262,6 +266,123 @@ void SceneContentEditor::onDocumentClosed(DocumentId documentId)
 std::vector<DocumentId> SceneContentEditor::documentIds() const
 {
     return m_sessions.documentIds();
+}
+
+bool consumeSceneDeletePress()
+{
+    if (!ImGui::IsKeyPressed(ImGuiKey_Delete, false))
+        return false;
+    // Focus can move to another scene panel before this frame finishes.
+    ImGui::SetKeyOwner(ImGuiKey_Delete, ImGui::GetID("##SceneDelete"), ImGuiInputFlags_LockThisFrame);
+    return true;
+}
+
+SceneCanvasContext SceneContentEditor::handleCanvasInput(EditorContext& context,
+                                                        SceneDocument& document,
+                                                        DocumentId documentId,
+                                                        SceneCanvasFrame& frame,
+                                                        const SceneContentExtensionHooks& extensionHooks)
+{
+    auto& session = sessionFor(documentId);
+    ImGui::PushID(std::to_string(documentId.value).c_str());
+    ImGui::InvisibleButton("##SceneCanvas", frame.canvasSize,
+                           ImGuiButtonFlags_MouseButtonLeft | ImGuiButtonFlags_MouseButtonMiddle);
+    ImGui::PopID();
+    const bool hovered = ImGui::IsItemHovered();
+    const ImGuiIO& io = ImGui::GetIO();
+    const bool captured = ImGui::IsItemActive() && !io.AppFocusLost && !io.WantTextInput &&
+                          !ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel) &&
+                          ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows);
+    const bool leftMouseDown = ImGui::IsMouseDown(ImGuiMouseButton_Left);
+    const bool canvasOwnsInput = captured || (!leftMouseDown && !ImGui::IsMouseDown(ImGuiMouseButton_Middle) &&
+                                              canRouteFocusedPanelShortcut());
+    const bool gestureInvalidated = session.canvasGestureTransactionGeneration != 0 &&
+                                    !document.ownsUndoTransaction(session.canvasGestureTransactionGeneration);
+    if (!canvasOwnsInput || gestureInvalidated)
+    {
+        session.nodeSelectTool.cancel(document);
+        if (extensionHooks.cancelActiveInteraction)
+            extensionHooks.cancelActiveInteraction(document);
+        session.canvasGestureTransactionGeneration = 0;
+        session.blockHeldCanvasGesture = true;
+        session.leftPan = session.middlePan = false;
+    }
+    if (!leftMouseDown || (canvasOwnsInput && ImGui::IsMouseClicked(ImGuiMouseButton_Left) && !gestureInvalidated))
+        session.blockHeldCanvasGesture = false;
+    const bool canvasInteractionAllowed = canvasOwnsInput && !session.blockHeldCanvasGesture;
+    SceneCanvasViewState viewState{session.zoom, session.pan};
+    const bool panToolActive = session.activeToolId == kPanToolId;
+    const bool unmodifiedInput = !io.KeyCtrl && !io.KeyShift && !io.KeyAlt && !io.KeySuper;
+    const bool navigationStartAllowed = canvasOwnsInput && unmodifiedInput && hovered && !gestureInvalidated;
+    const bool temporaryPanActive = navigationStartAllowed && ImGui::IsKeyDown(ImGuiKey_Space);
+    if (ImGui::IsMouseClicked(ImGuiMouseButton_Left))
+        session.leftPan = navigationStartAllowed && (panToolActive || temporaryPanActive);
+    if (!ImGui::IsMouseDown(ImGuiMouseButton_Left))
+        session.leftPan = false;
+    if (ImGui::IsMouseClicked(ImGuiMouseButton_Middle))
+        session.middlePan = navigationStartAllowed;
+    if (!ImGui::IsMouseDown(ImGuiMouseButton_Middle))
+        session.middlePan = false;
+    // A pan belongs to its original press until release, even outside the canvas rectangle.
+    const bool panning = (session.leftPan && ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f)) ||
+                         (session.middlePan && ImGui::IsMouseDragging(ImGuiMouseButton_Middle, 0.0f));
+    const bool wheelAllowed = hovered && canRouteGlobalShortcut() && !gestureInvalidated &&
+                              !document.hasActiveUndoTransaction() && !session.leftPan && !session.middlePan;
+    handleSceneCanvasNavigation(io.MousePos,
+                                wheelAllowed ? io.MouseWheel : 0.0f,
+                                io.MouseDelta,
+                                wheelAllowed || panning,
+                                panning,
+                                viewState,
+                                frame);
+    session.zoom = viewState.zoom;
+    session.pan = viewState.pan;
+
+    SceneCanvasContext canvasContext{frame.canvasPos,
+                                     frame.canvasEnd,
+                                     frame.canvasSize,
+                                     hovered && !temporaryPanActive && !session.leftPan && !session.middlePan &&
+                                         canvasInteractionAllowed,
+                                     session.zoom,
+                                     std::string_view(session.activeToolId),
+                                     ImGui::GetWindowDrawList(),
+                                     [frame](const ImVec2& world) {
+                                         return worldToScreen(frame, world);
+                                     },
+                                     [frame](const ImVec2& screen) {
+                                         return screenToWorld(frame, screen);
+                                     }};
+
+    if (!ImGui::IsMouseDown(ImGuiMouseButton_Left) || ImGui::IsMouseClicked(ImGuiMouseButton_Left))
+    {
+        session.nodeSelectTool.cancel(document);
+        if (extensionHooks.cancelActiveInteraction)
+            extensionHooks.cancelActiveInteraction(document);
+    }
+    handleKeyboardInput(context, document, documentId, extensionHooks);
+
+    if (!canvasInteractionAllowed)
+    {
+        session.nodeSelectTool.reset();
+    }
+    else if (session.activeToolId == NodeSelectCanvasTool::kId)
+    {
+        session.nodeSelectTool.handleInput(context, document, canvasContext);
+    }
+    else if (panToolActive)
+    {
+        session.nodeSelectTool.reset();
+    }
+    else
+    {
+        session.nodeSelectTool.reset();
+        if (extensionHooks.handleCanvasInteraction)
+            extensionHooks.handleCanvasInteraction(context, document, canvasContext);
+    }
+    session.canvasGestureTransactionGeneration =
+        canvasInteractionAllowed && leftMouseDown && document.hasActiveUndoTransaction() ? document.transactionGeneration() : 0;
+
+    return canvasContext;
 }
 
 void SceneContentEditor::draw(EditorContext& context,
@@ -303,78 +424,9 @@ void SceneContentEditor::draw(EditorContext& context,
     const ImVec2 baseCenter(canvasPos.x + canvasSize.x * 0.5f, canvasPos.y + canvasSize.y * 0.5f);
     SceneCanvasFrame frame{canvasPos, canvasEnd, canvasSize, baseCenter, session.pan, session.zoom};
 
-    const bool hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows) &&
-                         ImGui::IsMouseHoveringRect(canvasPos, canvasEnd, true);
-    ImGuiIO& io = ImGui::GetIO();
-    SceneCanvasViewState viewState{session.zoom, session.pan};
-    const bool panToolActive = session.activeToolId == kPanToolId;
-    const bool temporaryPanActive = hovered && ImGui::IsKeyDown(ImGuiKey_Space);
-    if (ImGui::IsMouseClicked(ImGuiMouseButton_Left))
-        session.leftPan = hovered && (panToolActive || temporaryPanActive);
-    if (!ImGui::IsMouseDown(ImGuiMouseButton_Left))
-        session.leftPan = false;
-    if (ImGui::IsMouseClicked(ImGuiMouseButton_Middle))
-        session.middlePan = hovered;
-    if (!ImGui::IsMouseDown(ImGuiMouseButton_Middle))
-        session.middlePan = false;
-    const bool leftButtonPanning = session.leftPan && (panToolActive || temporaryPanActive) &&
-                                   ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f);
-    handleSceneCanvasNavigation(io.MousePos,
-                                io.MouseWheel,
-                                io.MouseDelta,
-                                hovered,
-                                (session.middlePan && ImGui::IsMouseDragging(ImGuiMouseButton_Middle, 0.0f)) || leftButtonPanning,
-                                viewState,
-                                frame);
-    session.zoom = viewState.zoom;
-    session.pan = viewState.pan;
-
-    SceneCanvasContext canvasContext{canvasPos,
-                                     canvasEnd,
-                                     canvasSize,
-                                     hovered && !temporaryPanActive,
-                                      session.zoom,
-                                      std::string_view(session.activeToolId),
-                                     ImGui::GetWindowDrawList(),
-                                     [frame](const ImVec2& world) {
-                                         return worldToScreen(frame, world);
-                                     },
-                                     [frame](const ImVec2& screen) {
-                                         return screenToWorld(frame, screen);
-                                     }};
-
-    if (!ImGui::IsMouseDown(ImGuiMouseButton_Left) || ImGui::IsMouseClicked(ImGuiMouseButton_Left))
-    {
-        session.nodeSelectTool.cancel(document);
-        if (extensionHooks.cancelActiveInteraction)
-            extensionHooks.cancelActiveInteraction(document);
-    }
-    if (hovered && ImGui::IsKeyPressed(ImGuiKey_Delete, false) && !ImGui::IsAnyItemActive() && !document.hasActiveUndoTransaction())
-    {
-        bool handled = false;
-        if (session.activeToolId != NodeSelectCanvasTool::kId && extensionHooks.deleteSelection)
-            handled = extensionHooks.deleteSelection(document);
-        if (!handled && session.activeToolId == NodeSelectCanvasTool::kId)
-            document.deleteNode(document.selectedNodeId());
-        session.nodeSelectTool.reset();
-    }
-
-    handleKeyboardInput(context, document, documentId, extensionHooks);
-
-    if (session.activeToolId == NodeSelectCanvasTool::kId)
-    {
-        session.nodeSelectTool.handleInput(context, document, canvasContext);
-    }
-    else if (panToolActive)
-    {
-        session.nodeSelectTool.reset();
-    }
-    else
-    {
-        session.nodeSelectTool.reset();
-        if (extensionHooks.handleCanvasInteraction)
-            extensionHooks.handleCanvasInteraction(context, document, canvasContext);
-    }
+    const SceneCanvasContext canvasContext = handleCanvasInput(context, document, documentId, frame, extensionHooks);
+    const bool hovered = ImGui::IsItemHovered();
+    const ImGuiIO& io = ImGui::GetIO();
 
     session.previewRuntime.sync(document.root(), documentId, previewRevision, frame, session.pan, session.zoom);
 #if AXMOL_FIGHTER_EDITOR_LAYER_PREVIEW_RENDER_TEXTURE
@@ -486,6 +538,8 @@ void SceneContentEditor::drawLeftToolbar(EditorContext& context,
     if (session.activeToolId != previousToolId)
     {
         commitKeyboardMoveTransaction(document, session);
+        session.blockHeldKeys = true;
+        session.blockHeldCanvasGesture = true;
         session.nodeSelectTool.cancel(document);
         if (extensionHooks.cancelActiveInteraction)
             extensionHooks.cancelActiveInteraction(document);
@@ -562,19 +616,32 @@ void SceneContentEditor::handleKeyboardInput(EditorContext& context,
                                              const SceneContentExtensionHooks& extensionHooks)
 {
     auto& session = sessionFor(documentId);
-    const bool keyboardFocused = ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows);
+    const bool keyboardFocused = canRouteFocusedPanelShortcut();
     const bool held = isKeyboardMoveKeyDown();
     if (session.keyboardMoveTransactionActive &&
         (!ownsKeyboardMoveTransaction(document, session) || !held || !keyboardFocused || ImGui::IsMouseClicked(ImGuiMouseButton_Left)))
         commitKeyboardMoveTransaction(document, session);
     if (!held)
         session.blockHeldKeys = false;
-    else if (!keyboardFocused)
+    else if (!keyboardFocused || ImGui::IsMouseDown(ImGuiMouseButton_Left))
         session.blockHeldKeys = true;
 
     const bool blockedByOtherTransaction = document.hasActiveUndoTransaction() && !session.keyboardMoveTransactionActive;
-    if (keyboardFocused && !ImGui::IsAnyItemActive() && !blockedByOtherTransaction)
+    if (blockedByOtherTransaction && held)
+        session.blockHeldKeys = true;
+    if (keyboardFocused && !blockedByOtherTransaction)
     {
+        if (!document.hasActiveUndoTransaction() && consumeSceneDeletePress())
+        {
+            bool handled = false;
+            if (session.activeToolId != NodeSelectCanvasTool::kId && extensionHooks.deleteSelection)
+                handled = extensionHooks.deleteSelection(document);
+            if (!handled && session.activeToolId == NodeSelectCanvasTool::kId)
+                document.deleteNode(document.selectedNodeId());
+            session.nodeSelectTool.reset();
+            session.blockHeldKeys = held;
+            return;
+        }
         handleNodeClipboardShortcuts(context, document, documentId, session);
 
         const SceneVec2 delta = session.blockHeldKeys || ImGui::IsMouseDown(ImGuiMouseButton_Left) ? SceneVec2{} : selectedKeyboardMoveDelta();
@@ -617,8 +684,7 @@ void SceneContentEditor::commitKeyboardMoveTransaction(SceneDocument& document, 
 
     if (ownsKeyboardMoveTransaction(document, session))
         document.commitUndoTransaction();
-    else
-        session.blockHeldKeys = true;
+    session.blockHeldKeys = true;
     session.keyboardMoveTransactionActive = false;
     session.keyboardMoveTransactionGeneration = 0;
 }

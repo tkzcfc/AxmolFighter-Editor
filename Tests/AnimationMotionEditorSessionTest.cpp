@@ -6,6 +6,7 @@
 #include "documents/AniDocument.h"
 #include "documents/MotionDocument.h"
 #include "doctest/doctest.h"
+#include "imgui.h"
 #include "motion/MotionEditor.h"
 
 namespace editor
@@ -248,6 +249,41 @@ TEST_CASE("ANI frame drag ownership expires on undo, redo, and cancellation")
     auto& document = static_cast<AniDocument&>(*context.documents().openOrActivate(std::move(source)));
     FrameAnimationEditor editor;
     editor.update(context, document, 0.0f);
+
+    SUBCASE("a fresh press cannot resume an interrupted frame drag")
+    {
+        const auto restoreContext = [previous = ImGui::GetCurrentContext()](ImGuiContext* current) {
+            ImGui::DestroyContext(current);
+            ImGui::SetCurrentContext(previous);
+        };
+        const std::unique_ptr<ImGuiContext, decltype(restoreContext)> input(ImGui::CreateContext(), restoreContext);
+        ImGui::SetCurrentContext(input.get());
+        auto& io = ImGui::GetIO();
+        io.MouseDown[ImGuiMouseButton_Left] = true;
+        REQUIRE(FrameAnimationEditorSessionTest::beginDrag(editor, document, {0.0f, 0.0f},
+                                                           document.animation().frames.front().offset));
+        FrameAnimationEditorSessionTest::moveDrag(editor, document, {5.0f, 0.0f});
+        REQUIRE(document.animation().frames.front().offset.x == doctest::Approx(5.0f));
+
+        SUBCASE("focus lost with the button still down") { io.AppFocusLost = true; }
+        SUBCASE("button up without a release event") { io.MouseDown[ImGuiMouseButton_Left] = false; }
+        editor.update(context, document, 0.0f);
+        CHECK_FALSE(FrameAnimationEditorSessionTest::dragging(editor));
+        CHECK(document.animation().frames.front().offset.x == doctest::Approx(0.0f));
+
+        io.AppFocusLost = false;
+        io.MouseDown[ImGuiMouseButton_Left] = true;
+        io.MouseClicked[ImGuiMouseButton_Left] = true;
+        editor.update(context, document, 0.0f);
+        FrameAnimationEditorSessionTest::moveDrag(editor, document, {50.0f, 0.0f});
+        CHECK(document.animation().frames.front().offset.x == doctest::Approx(0.0f));
+        CHECK_FALSE(document.canUndo());
+        REQUIRE(FrameAnimationEditorSessionTest::beginDrag(editor, document, {50.0f, 0.0f},
+                                                           document.animation().frames.front().offset));
+        FrameAnimationEditorSessionTest::moveDrag(editor, document, {52.0f, 0.0f});
+        FrameAnimationEditorSessionTest::releaseDrag(editor, document);
+        CHECK(document.animation().frames.front().offset.x == doctest::Approx(2.0f));
+    }
 
     SUBCASE("undo during a drag blocks later movement and release")
     {

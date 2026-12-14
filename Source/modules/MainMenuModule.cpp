@@ -4,6 +4,7 @@
 #include "core/EditorContext.h"
 #include "core/EditorPreferencesService.h"
 #include "core/LayoutService.h"
+#include "core/ShortcutRouting.h"
 #include "documents/DocumentCloseService.h"
 #include "documents/IEditorDocument.h"
 #include "framework/panels/PanelCatalog.h"
@@ -41,25 +42,33 @@ void MainMenuModule::onAttach(EditorContext&) {}
 
 void MainMenuModule::onDetach(EditorContext&) {}
 
-void MainMenuModule::onUpdate(EditorContext& context, float)
+void MainMenuModule::onUpdate(EditorContext&, float) {}
+
+void MainMenuModule::onAfterImGuiRender(EditorContext& context)
 {
+    if (!canRouteGlobalShortcut())
+        return;
+
     ImGuiIO& io = ImGui::GetIO();
-    if (io.KeyCtrl && io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_S))
+    if (!io.KeyCtrl || io.KeyAlt || io.KeySuper)
+        return;
+
+    if (io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_S, false))
     {
         saveAllDocuments(context);
     }
-    else if (io.KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_Z))
+    else if (ImGui::IsKeyPressed(ImGuiKey_Z, false))
     {
         if (io.KeyShift)
             redoActiveDocument(context);
         else
             undoActiveDocument(context);
     }
-    else if (io.KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_Y))
+    else if (!io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_Y, false))
     {
         redoActiveDocument(context);
     }
-    else if (io.KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_S))
+    else if (ImGui::IsKeyPressed(ImGuiKey_S, false))
     {
         saveActiveDocument(context);
     }
@@ -72,6 +81,7 @@ void MainMenuModule::onImGuiRender(EditorContext& context)
 
     if (ImGui::BeginMenu("File"))
     {
+        ShortcutRoutingFrame::capture();
         if (ImGui::MenuItem("Save", "Ctrl+S"))
             saveActiveDocument(context);
         if (ImGui::MenuItem("Save All", "Ctrl+Shift+S"))
@@ -98,6 +108,7 @@ void MainMenuModule::onImGuiRender(EditorContext& context)
 
     if (ImGui::BeginMenu("Edit"))
     {
+        ShortcutRoutingFrame::capture();
         IEditorDocument* document = context.documents().activeDocument();
         if (ImGui::MenuItem("Undo", "Ctrl+Z", false, document && document->canUndo()))
             undoActiveDocument(context);
@@ -114,6 +125,7 @@ void MainMenuModule::onImGuiRender(EditorContext& context)
 
     if (ImGui::BeginMenu("Window"))
     {
+        ShortcutRoutingFrame::capture();
         if (ImGui::MenuItem("Reset Layout"))
         {
             if (auto layoutService = context.services().get<LayoutService>())
@@ -126,12 +138,14 @@ void MainMenuModule::onImGuiRender(EditorContext& context)
 
     if (ImGui::BeginMenu("Tools"))
     {
+        ShortcutRoutingFrame::capture();
         drawPanelMenuItems(context, PanelMenu::Tools);
         ImGui::EndMenu();
     }
 
     if (ImGui::BeginMenu("Help"))
     {
+        ShortcutRoutingFrame::capture();
         ImGui::TextDisabled("Axmol Editor");
         ImGui::EndMenu();
     }

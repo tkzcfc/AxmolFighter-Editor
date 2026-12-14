@@ -15,6 +15,7 @@ public:
     SceneHierarchyModule();
 
 private:
+    void handleKeyboardInput(EditorContext& context, SceneDocument& document, DocumentId documentId);
     void drawContent(EditorContext& context) override;
     void drawSceneDocument(EditorContext& context, SceneDocument& document, DocumentId documentId);
     void drawSceneNode(EditorContext& context,

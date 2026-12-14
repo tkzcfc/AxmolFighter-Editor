@@ -1,6 +1,7 @@
 #include "document_editors/BehaviorTreeDocumentEditor.h"
 
 #include "core/EditorContext.h"
+#include "core/ShortcutRouting.h"
 #include "documents/BehaviorTreeDocument.h"
 #include "misc/cpp/imgui_stdlib.h"
 #include "mugen/conf/battle/AiTreeDef.h"
@@ -698,7 +699,7 @@ void drawCanvas(BehaviorTreeDocument& doc, View& view)
             view.grabOffset = {mouse.x - p.x, mouse.y - p.y};
         }
     }
-    if ((view.linkFrom || view.dragging) && ImGui::IsKeyPressed(ImGuiKey_Escape))
+    if ((view.linkFrom || view.dragging) && canRouteGestureCancel())
     {
         if (view.dragging)
             doc.cancelEditTransaction();
@@ -725,13 +726,14 @@ void drawCanvas(BehaviorTreeDocument& doc, View& view)
         finishEdit(doc, view);
     }
     drawGraph(tree, view, positions, frame, hit);
-    if (hovered && !io.WantTextInput && !ImGui::IsAnyItemActive() && view.selected)
+    if (hovered && canRouteFocusedPanelShortcut() &&
+        !view.linkFrom && !view.dragging && !io.KeyShift && !io.KeyAlt && !io.KeySuper && view.selected)
     {
-        if (ImGui::IsKeyPressed(ImGuiKey_F, false))
+        if (!io.KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_F, false))
             view.focus = true;
         if (view.selected != tree.rootId)
         {
-            if (ImGui::IsKeyPressed(ImGuiKey_Delete, false))
+            if (!io.KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_Delete, false))
                 removeSelection(doc, view);
             else if (io.KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_D, false))
                 duplicateSelection(doc, view);

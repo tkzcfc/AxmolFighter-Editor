@@ -31,6 +31,17 @@ macOS arm64、Xcode Debug、Axmol `0046cb4e7`。编辑器基线 `a0dd1a3` 通过
 | 面板菜单与默认布局 | `PanelCatalogTest.cpp` | 使用默认布局启动，分别核对菜单顺序、停靠顺序和初始可见性。切换文档，检查底栏是否重复，并用菜单隐藏和重新显示面板。 |
 | 注册与标签 | `BuiltinDocumentFeaturesTest.cpp`、`DocumentEditorLifecycleTest.cpp`、`DocumentRegistryTest.cpp` | 同一份 JSON 内容分别存为 `.btree` 和 `.json`，用有效树确认 Behavior Tree 与 Text 分流。切换两个同类标签再切到异类，检查选区、预览和底部面板。 |
 
+## 停靠窗口与输入归属
+
+[EditorInputRoutingTest.cpp](../Tests/EditorInputRoutingTest.cpp) 覆盖文本撤销、保存拦截、全局撤销单次分派和弹窗拦截。[EditorSceneInputRoutingTest.cpp](../Tests/EditorSceneInputRoutingTest.cpp) 覆盖场景删除键的焦点归属、文本与模态框拦截，以及撤销后按住方向键的行为。
+
+用文件副本并排停靠画布、层级和属性窗口，手动检查以下操作。
+
+1. 聚焦层级窗口，将鼠标移到画布上滚轮缩放，再平移画布。检查相邻窗口没有跟随滚动，画布外滚轮不改变缩放。仅悬停画布时按 `Delete`，检查只有焦点窗口处理一次。
+2. 在属性文本框输入后按 `Ctrl+Z`、`Ctrl+S`，检查只撤销文本、文档未保存。退出输入后再撤销，检查文档只回退一步。
+3. 从其他窗口拖动控件经过画布，检查画布不会接管拖动、平移视图或移动节点。
+4. 在两个有独立修改的标签间切换，立即撤销或保存，检查只影响当前标签，后台文档和历史不变。
+
 ## 多标签与重载
 
 用两份同类文件副本 A、B 手动检查。分派顺序和后台关闭通知见 [DocumentEditorLifecycleTest.cpp](../Tests/DocumentEditorLifecycleTest.cpp)，待确认期间同路径重开的用例见 [DocumentCloseServiceTest.cpp](../Tests/DocumentCloseServiceTest.cpp)。

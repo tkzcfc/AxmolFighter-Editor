@@ -1,10 +1,12 @@
 #include "modules/SceneHierarchyModule.h"
 
 #include "core/EditorContext.h"
+#include "core/ShortcutRouting.h"
 #include "documents/IEditorDocument.h"
 #include "framework/panels/PanelCatalog.h"
 #include "scene/node_editors/SceneNodeEditor.h"
 #include "imgui.h"
+#include "scene/SceneContentEditor.h"
 #include "scene/SceneHierarchyDragPayload.h"
 #include "scene/SceneNodeClipboardService.h"
 #include "ui/EditorIcons.h"
@@ -20,6 +22,28 @@ constexpr ImVec4 kHierarchyNoteColor = ImVec4(0.98f, 0.78f, 0.35f, 1.0f);
 }  // namespace
 
 SceneHierarchyModule::SceneHierarchyModule() : PanelModule(panel_id::SceneHierarchy) {}
+
+void SceneHierarchyModule::handleKeyboardInput(EditorContext& context, SceneDocument& document, DocumentId documentId)
+{
+    if (!canRouteFocusedPanelShortcut())
+        return;
+
+    if (!document.hasActiveUndoTransaction() && consumeSceneDeletePress())
+    {
+        document.deleteNode(document.selectedNodeId());
+        return;
+    }
+    if (ImGui::GetIO().KeyCtrl)
+    {
+        if (auto clipboard = context.services().get<SceneNodeClipboardService>())
+        {
+            if (ImGui::IsKeyPressed(ImGuiKey_C, false))
+                clipboard->copySelectedNode(document, documentId);
+            else if (ImGui::IsKeyPressed(ImGuiKey_V, false) && !document.hasActiveUndoTransaction())
+                clipboard->pasteNode(document, documentId);
+        }
+    }
+}
 
 void SceneHierarchyModule::drawContent(EditorContext& context)
 {
@@ -58,26 +82,7 @@ void SceneHierarchyModule::drawSceneDocument(EditorContext& context,
     std::string pendingMoveNodeId;
     std::string pendingPasteParentId;
     SceneNodeSiblingMove pendingMove = SceneNodeSiblingMove::Up;
-    const bool windowActive          = ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) ||
-                              ImGui::IsWindowHovered(ImGuiHoveredFlags_RootAndChildWindows);
-    if (windowActive && ImGui::IsKeyPressed(ImGuiKey_Delete) && !ImGui::IsAnyItemActive())
-    {
-        pendingDeleteNodeId = document.selectedNodeId();
-    }
-    if (windowActive && ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) && !ImGui::IsAnyItemActive())
-    {
-        ImGuiIO& io = ImGui::GetIO();
-        if (io.KeyCtrl)
-        {
-            if (auto clipboard = context.services().get<SceneNodeClipboardService>())
-            {
-                if (ImGui::IsKeyPressed(ImGuiKey_C, false))
-                    clipboard->copySelectedNode(document, documentId);
-                else if (ImGui::IsKeyPressed(ImGuiKey_V, false) && !document.hasActiveUndoTransaction())
-                    clipboard->pasteNode(document, documentId);
-            }
-        }
-    }
+    handleKeyboardInput(context, document, documentId);
     drawSceneNode(context, document, documentId, document.root(), true, pendingDeleteNodeId, pendingReparentNodeId,
                   pendingReparentParentId, pendingMoveNodeId, pendingMove, pendingPasteParentId);
     if (!pendingReparentNodeId.empty())

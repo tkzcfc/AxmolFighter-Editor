@@ -42,6 +42,13 @@ Ani、Box、Motion、Layer、BehaviorTree、Text 六类文档通过 [AtomicFile.
 | ANI、Motion、行为树 | 分别按文档保存帧选择与播放状态、动作选择与筛选条件、树视图状态。 |
 | Layer | 视图、工具和预览按文档隔离。[场景节点剪贴板](../Source/scene/SceneNodeClipboardService.cpp) 保存节点副本和来源 ID，关闭来源后仍可粘贴。默认粘贴到原文档时沿用原父节点并偏移 `(16, -16)`，跨文档或同路径重开后默认粘贴到根节点，不加偏移。 |
 
+## 阶段 6 的键盘输入归属
+
+通过 [core/ShortcutRouting](../Source/core/ShortcutRouting.h) 判断当前帧的键盘归属。应用失焦、文本输入、控件处于活动状态或弹窗打开时，暂停面板和全局快捷键。普通面板获得焦点时也可能设置 `WantCaptureKeyboard`，不能单凭它拦截快捷键。
+
+- 面板在 `Begin` 与 `End` 之间提交相关控件后调用 `canRouteFocusedPanelShortcut()`。默认包含子窗口，鼠标悬停不会转移键盘焦点。
+- [EditorRuntime](../Source/app/EditorRuntime.cpp) 在工具绘制完成后调用模块的 `onAfterImGuiRender()`。全局保存、撤销等命令在此阶段调用 `canRouteGlobalShortcut()`，按本帧的输入状态和活动文档分派一次。
+
 ## 跨功能复用
 
 | 共用实现 | 调用方与边界 |
