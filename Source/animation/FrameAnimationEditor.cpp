@@ -134,12 +134,7 @@ bool pointInQuad(const std::array<ImVec2, 4>& points, const ImVec2& point)
 
 }  // namespace
 
-FrameAnimationEditor::FrameAnimationEditor()
-{
-    m_sprite = ax::Sprite::create();
-    if (m_sprite)
-        m_sprite->retain();
-}
+FrameAnimationEditor::FrameAnimationEditor() = default;
 
 FrameAnimationEditor::~FrameAnimationEditor()
 {
@@ -193,6 +188,14 @@ void FrameAnimationEditor::reset()
 
 void FrameAnimationEditor::prepare(AniDocument& document)
 {
+    // Editor registration can run before a renderer is available.
+    if (!m_sprite)
+    {
+        m_sprite = ax::Sprite::create();
+        if (m_sprite)
+            m_sprite->retain();
+    }
+
     if (m_documentPath != document.path())
     {
         reset();
