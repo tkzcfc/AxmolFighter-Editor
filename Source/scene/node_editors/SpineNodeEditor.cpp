@@ -1,6 +1,6 @@
 #include "scene/node_editors/SpineNodeEditor.h"
 
-#include "core/SignatureUtils.h"
+#include "foundation/SignatureUtils.h"
 #include "imgui.h"
 #include "scene/model/SceneNodeDefinition.h"
 #include "scene/node_editors/SceneNodeEditorUtils.h"

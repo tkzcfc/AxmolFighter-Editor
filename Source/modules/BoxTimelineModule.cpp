@@ -1,10 +1,10 @@
 #include "modules/BoxTimelineModule.h"
 
-#include "combat/BoxEditorSessionService.h"
+#include "features/combat/session/BoxEditorSessionService.h"
 #include "core/EditorContext.h"
 #include "core/ShortcutRouting.h"
 #include "documents/BoxDocument.h"
-#include "documents/DocumentRegistry.h"
+#include "framework/documents/DocumentRegistry.h"
 #include "features/combat/session/BoxEditActions.h"
 #include "imgui.h"
 

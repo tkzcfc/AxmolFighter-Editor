@@ -1,7 +1,7 @@
 #pragma once
 
 #include "core/IService.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 #include "scene/SceneDocument.h"
 
 #include <optional>

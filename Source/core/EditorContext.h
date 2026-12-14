@@ -2,7 +2,7 @@
 
 #include "core/ProjectSettings.h"
 #include "core/ServiceRegistry.h"
-#include "documents/DocumentRegistry.h"
+#include "framework/documents/DocumentRegistry.h"
 #include "modules/ModuleHost.h"
 #include "tools/ToolRegistry.h"
 

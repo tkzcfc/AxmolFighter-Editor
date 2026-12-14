@@ -4,7 +4,7 @@
 #include "2d/SpriteFrameCache.h"
 #include "2d/SpriteFrame.h"
 #include "base/Director.h"
-#include "core/SignatureUtils.h"
+#include "foundation/SignatureUtils.h"
 #include "imgui.h"
 #include "scene/model/SceneNodeDefinition.h"
 #include "scene/model/SceneNodeRules.h"

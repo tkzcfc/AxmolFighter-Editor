@@ -1,7 +1,7 @@
 #pragma once
 
 #include "motion/MotionTypes.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include <cstddef>
 #include <functional>

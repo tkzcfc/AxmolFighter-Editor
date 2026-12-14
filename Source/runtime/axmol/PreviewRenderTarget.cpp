@@ -1,4 +1,4 @@
-#include "preview/PreviewRenderTarget.h"
+#include "runtime/axmol/PreviewRenderTarget.h"
 
 #include "2d/RenderTexture.h"
 #include "base/Director.h"

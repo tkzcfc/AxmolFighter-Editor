@@ -1,6 +1,6 @@
 #include "scene/runtime/ScenePreviewRuntime.h"
 
-#include "core/SignatureUtils.h"
+#include "foundation/SignatureUtils.h"
 #include "scene/node_editors/SceneNodeEditor.h"
 #include "2d/DrawNode.h"
 #include "2d/Label.h"

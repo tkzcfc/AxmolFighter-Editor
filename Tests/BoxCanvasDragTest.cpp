@@ -2,7 +2,7 @@
 
 #include "TestTempDirectory.h"
 #include "documents/BoxDocument.h"
-#include "documents/DocumentRegistry.h"
+#include "framework/documents/DocumentRegistry.h"
 #include "features/combat/session/BoxCanvasDrag.h"
 
 #include <memory>

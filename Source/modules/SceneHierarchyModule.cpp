@@ -2,7 +2,7 @@
 
 #include "core/EditorContext.h"
 #include "core/ShortcutRouting.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 #include "framework/panels/PanelCatalog.h"
 #include "imgui.h"
 #include "scene/model/SceneNodeDefinition.h"

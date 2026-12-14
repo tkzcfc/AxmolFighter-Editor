@@ -1,7 +1,7 @@
 #pragma once
 
 #include "core/IService.h"
-#include "documents/DocumentRegistry.h"
+#include "framework/documents/DocumentRegistry.h"
 
 #include <cstddef>
 #include <filesystem>

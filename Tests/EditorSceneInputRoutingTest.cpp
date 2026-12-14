@@ -1,5 +1,5 @@
 #include "core/EditorContext.h"
-#include "combat/BoxEditorSessionService.h"
+#include "features/combat/session/BoxEditorSessionService.h"
 #include "documents/BoxDocument.h"
 #include "documents/LayerDocument.h"
 #include "modules/BoxTimelineModule.h"

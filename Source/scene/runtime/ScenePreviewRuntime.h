@@ -1,7 +1,7 @@
 #pragma once
 
-#include "documents/IEditorDocument.h"
-#include "preview/PreviewRenderTarget.h"
+#include "framework/documents/IEditorDocument.h"
+#include "runtime/axmol/PreviewRenderTarget.h"
 #include "scene/SceneTypes.h"
 #include "scene/canvas/SceneCanvas.h"
 

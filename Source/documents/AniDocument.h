@@ -1,9 +1,9 @@
 #pragma once
 
 #include "animation/AnimationTypes.h"
-#include "documents/DocumentEditHistory.h"
-#include "documents/DocumentGenMeta.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/DocumentEditHistory.h"
+#include "framework/documents/DocumentGenMeta.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include <string>
 

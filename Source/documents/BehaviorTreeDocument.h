@@ -1,7 +1,7 @@
 #pragma once
 
-#include "documents/DocumentEditHistory.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/DocumentEditHistory.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include <optional>
 #include <vector>

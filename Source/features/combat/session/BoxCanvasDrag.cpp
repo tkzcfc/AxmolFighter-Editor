@@ -1,7 +1,7 @@
 #include "features/combat/session/BoxCanvasDrag.h"
 
 #include "documents/BoxDocument.h"
-#include "documents/DocumentRegistry.h"
+#include "framework/documents/DocumentRegistry.h"
 
 #include <algorithm>
 #include <cmath>

@@ -1,11 +1,11 @@
 #include "features/combat/ui/BoxInspector.h"
 
 #include "ui/widgets/AssetDrop.h"
-#include "combat/BoxEditorSessionService.h"
+#include "features/combat/session/BoxEditorSessionService.h"
 #include "core/EditorContext.h"
 #include "core/ShortcutRouting.h"
 #include "documents/BoxDocument.h"
-#include "documents/DocumentRegistry.h"
+#include "framework/documents/DocumentRegistry.h"
 #include "features/combat/session/BoxEditActions.h"
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"

@@ -1,10 +1,10 @@
 #include "TestTempDirectory.h"
-#include "combat/BoxEditorSessionService.h"
+#include "features/combat/session/BoxEditorSessionService.h"
 #include "core/EditorContext.h"
 #include "core/ProjectSettings.h"
 #include "document_editors/BoxDocumentEditor.h"
 #include "documents/BoxDocument.h"
-#include "documents/DocumentRegistry.h"
+#include "framework/documents/DocumentRegistry.h"
 #include "doctest/doctest.h"
 
 #include <filesystem>

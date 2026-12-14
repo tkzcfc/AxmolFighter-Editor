@@ -1,9 +1,9 @@
 #pragma once
 
-#include "combat/CombatBoxTypes.h"
-#include "documents/DocumentEditHistory.h"
-#include "documents/DocumentGenMeta.h"
-#include "documents/IEditorDocument.h"
+#include "features/combat/domain/CombatBoxTypes.h"
+#include "framework/documents/DocumentEditHistory.h"
+#include "framework/documents/DocumentGenMeta.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include <filesystem>
 #include <string>

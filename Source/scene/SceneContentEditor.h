@@ -1,6 +1,6 @@
 #pragma once
 
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 #include "scene/SceneDocument.h"
 #include "scene/canvas/NodeSelectCanvasTool.h"
 #include "scene/canvas/SceneCanvas.h"

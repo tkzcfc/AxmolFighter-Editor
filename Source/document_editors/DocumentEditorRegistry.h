@@ -2,7 +2,7 @@
 
 #include "core/IService.h"
 #include "document_editors/IDocumentEditor.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include <memory>
 #include <string>

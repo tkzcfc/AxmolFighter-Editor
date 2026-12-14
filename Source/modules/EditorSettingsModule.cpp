@@ -4,7 +4,7 @@
 #include "core/EditorContext.h"
 #include "core/EditorPreferencesService.h"
 #include "core/ProjectSettings.h"
-#include "documents/DocumentCloseService.h"
+#include "framework/documents/DocumentCloseService.h"
 #include "framework/panels/PanelCatalog.h"
 #include "modules/PanelVisibilityService.h"
 #include "imgui.h"

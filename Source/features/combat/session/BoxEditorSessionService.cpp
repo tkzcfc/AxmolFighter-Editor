@@ -1,7 +1,7 @@
-#include "combat/BoxEditorSessionService.h"
+#include "features/combat/session/BoxEditorSessionService.h"
 
 #include "documents/BoxDocument.h"
-#include "documents/DocumentRegistry.h"
+#include "framework/documents/DocumentRegistry.h"
 #include "core/ProjectSettings.h"
 
 #include <algorithm>

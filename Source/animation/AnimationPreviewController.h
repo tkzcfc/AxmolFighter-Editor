@@ -1,8 +1,8 @@
 #pragma once
 
-#include "combat/CombatBoxTypes.h"
-#include "preview/PreviewFrames.h"
-#include "preview/PreviewRenderTarget.h"
+#include "features/combat/domain/CombatBoxTypes.h"
+#include "runtime/axmol/PreviewFrames.h"
+#include "runtime/axmol/PreviewRenderTarget.h"
 #include "scene/canvas/SceneCanvas.h"
 
 #include <array>

@@ -1,16 +1,16 @@
-#include "combat/BoxEditor.h"
+#include "features/combat/ui/BoxEditor.h"
 
 #include "2d/Sprite.h"
 #include "2d/SpriteFrame.h"
 #include "animation/AnimationPreviewController.h"
 #include "animation/FrameGeometry.h"
-#include "combat/BoxEditorSessionService.h"
-#include "combat/CombatBoxProjection.h"
-#include "combat/CombatBoxTypes.h"
+#include "features/combat/session/BoxEditorSessionService.h"
+#include "features/combat/ui/CombatBoxProjection.h"
+#include "features/combat/domain/CombatBoxTypes.h"
 #include "core/EditorContext.h"
 #include "core/ShortcutRouting.h"
 #include "documents/BoxDocument.h"
-#include "documents/DocumentRegistry.h"
+#include "framework/documents/DocumentRegistry.h"
 #include "imgui.h"
 
 #include <algorithm>

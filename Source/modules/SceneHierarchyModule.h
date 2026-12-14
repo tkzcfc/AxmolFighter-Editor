@@ -1,7 +1,7 @@
 #pragma once
 
 #include "modules/PanelModule.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 #include "scene/SceneDocument.h"
 #include "scene/SceneTypes.h"
 

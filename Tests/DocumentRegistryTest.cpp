@@ -1,4 +1,4 @@
-#include "documents/DocumentRegistry.h"
+#include "framework/documents/DocumentRegistry.h"
 
 #include "doctest/doctest.h"
 

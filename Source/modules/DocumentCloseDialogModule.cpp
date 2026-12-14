@@ -2,7 +2,7 @@
 
 #include "core/EditorContext.h"
 #include "core/ModalDialogService.h"
-#include "documents/DocumentCloseService.h"
+#include "framework/documents/DocumentCloseService.h"
 #include "imgui.h"
 
 namespace editor

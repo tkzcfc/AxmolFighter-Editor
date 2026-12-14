@@ -1,7 +1,7 @@
 #pragma once
 
 #include "2d/Node.h"
-#include "preview/PreviewFrames.h"
+#include "runtime/axmol/PreviewFrames.h"
 
 #include <string>
 

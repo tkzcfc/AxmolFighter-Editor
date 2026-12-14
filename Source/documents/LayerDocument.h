@@ -1,7 +1,7 @@
 #pragma once
 
-#include "documents/DocumentGenMeta.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/DocumentGenMeta.h"
+#include "framework/documents/IEditorDocument.h"
 #include "layer/ShapePluginData.h"
 #include "scene/SceneDocument.h"
 

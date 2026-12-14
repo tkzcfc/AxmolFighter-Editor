@@ -4,7 +4,7 @@
 
 ## 当前实现
 
-`DocumentRegistry` 管理打开的文档。每份文档持有自己的数据和保存状态，同类型标签共享编辑器实例。编辑器按 `DocumentId` 区分各标签的交互状态。
+`framework/documents/DocumentRegistry` 管理打开的文档。每份文档持有自己的数据和保存状态，同类型标签共享编辑器实例。编辑器按 `DocumentId` 区分各标签的交互状态。文档注册、关闭/重载、编辑历史和生成元数据都归 `framework/documents/`。
 
 ## 阶段 2 的 Box 编辑边界
 
@@ -26,11 +26,11 @@
 
 Ani、Box、Motion、Layer、BehaviorTree、Text 六类文档通过 [AtomicFile.h](../Source/infrastructure/filesystem/AtomicFile.h) 的 `publishFile` 保存。先在目标目录写完临时文件，再用 `Replace` 原子替换目标，或用 `CreateNew` 新建并拒绝覆盖同名文件。失败时清理临时文件，保留原文件和文档的未保存状态。
 
-[DocumentCloseService](../Source/documents/DocumentCloseService.h) 在编辑器执行 `Close`、`Reload`、`Exit`、`Restart` 前检查未保存的修改。保存失败时中止请求，批量保存中已成功的文件不回滚。取消设置触发的重启时，新设置不写入磁盘。“关闭全部”仍跳过有未保存修改的文档。
+[DocumentCloseService](../Source/framework/documents/DocumentCloseService.h) 在编辑器执行 `Close`、`Reload`、`Exit`、`Restart` 前检查未保存的修改。保存失败时中止请求，批量保存中已成功的文件不回滚。取消设置触发的重启时，新设置不写入磁盘。“关闭全部”仍跳过有未保存修改的文档。
 
 ## 阶段 5 的文档身份与会话
 
-[DocumentRegistry](../Source/documents/DocumentRegistry.cpp) 为新登记的文档分配非零 [DocumentId](../Source/documents/IEditorDocument.h)，在该注册表内不重复使用。激活已有标签、标签移位和原地重载都保留 ID。关闭后重开同一路径会获得新 ID。待确认的关闭和重载请求按 ID 查找目标，重载另存请求时的路径用于读盘。目标已关闭时，请求失败并清除，不影响新标签。退出和重启没有单文档目标。
+[DocumentRegistry](../Source/framework/documents/DocumentRegistry.cpp) 为新登记的文档分配非零 [DocumentId](../Source/framework/documents/IEditorDocument.h)，在该注册表内不重复使用。激活已有标签、标签移位和原地重载都保留 ID。关闭后重开同一路径会获得新 ID。待确认的关闭和重载请求按 ID 查找目标，重载另存请求时的路径用于读盘。目标已关闭时，请求失败并清除，不影响新标签。退出和重启没有单文档目标。
 
 [DocumentEditorRegistry](../Source/document_editors/DocumentEditorRegistry.cpp) 在更新、绘制内容区、属性区和底栏前通过 `synchronizeActiveDocument()` 同步活动文档。若更新后又切换标签，同帧首次绘制前就会调用旧编辑器的 `onDeactivate()`，同类标签之间也一样。后续绘制不会重复停用或补调 `update()`。
 
@@ -38,7 +38,7 @@ Ani、Box、Motion、Layer、BehaviorTree、Text 六类文档通过 [AtomicFile.
 
 | 状态 | 切换标签时的处理 |
 | --- | --- |
-| Box | [BoxEditorSessionService](../Source/combat/BoxEditorSessionService.h) 按文档保存选区、播放头和播放状态，供画布、属性区和时间轴共用。轨道和关键帧剪贴板可跨标签使用。 |
+| Box | [BoxEditorSessionService](../Source/features/combat/session/BoxEditorSessionService.h) 按文档保存选区、播放头和播放状态，供画布、属性区和时间轴共用。轨道和关键帧剪贴板可跨标签使用。 |
 | ANI、Motion、行为树 | 分别按文档保存帧选择与播放状态、动作选择与筛选条件、树视图状态。 |
 | Layer | 视图、工具和预览按文档隔离。[场景节点剪贴板](../Source/scene/SceneNodeClipboardService.cpp) 保存节点副本和来源 ID，关闭来源后仍可粘贴。默认粘贴到原文档时沿用原父节点并偏移 `(16, -16)`，跨文档或同路径重开后默认粘贴到根节点，不加偏移。 |
 
@@ -66,8 +66,8 @@ Ani、Box、Motion、Layer、BehaviorTree、Text 六类文档通过 [AtomicFile.
 | --- | --- |
 | `scene/runtime/ScenePreviewRuntime` | 按场景文档同步节点树并渲染到场景专属 RenderTexture。场景节点的动画时钟随运行时更新，文档 ID 与内容版本用于同步。 |
 | `animation/FrameAnimationEditor` | ANI 会话按文档保存选帧、播放状态和帧时间；预览只显示当前会话，不把播放头写入 ANI 数据。 |
-| `combat/BoxEditorSessionService` | 按 Box 文档保存播放头与播放状态，并驱动动画预览。`AnimationPreviewController` 提供 ANI 帧或 Spine 画面。Box 时间轴按播放头选取轨道键。 |
-| `preview/PreviewFrames`、`preview/PreviewRenderTarget` | 前者持有已解析帧资源及帧数据，跨 tick 保持有效；后者按需扩容并管理 RenderTexture 生命周期。 |
+| `features/combat/session/BoxEditorSessionService` | 按 Box 文档保存播放头与播放状态，并驱动动画预览。`AnimationPreviewController` 提供 ANI 帧或 Spine 画面。Box 时间轴按播放头选取轨道键。 |
+| `runtime/axmol/PreviewFrames`、`runtime/axmol/PreviewRenderTarget` | 前者持有已解析帧资源及帧数据，跨 tick 保持有效；后者按需扩容并管理 RenderTexture 生命周期。 |
 
 ANI 与 Box 共用 [FrameGeometry](../Source/animation/FrameGeometry.h)：Box 画布按像素边界取 UV，帧动画预览遵循引擎半纹素设置。不要把画布框选、时间轴选帧和播放时钟混为同一状态。
 
@@ -81,10 +81,13 @@ RenderTexture 按轴扩容。容量不足时取请求尺寸与原容量 1.5 倍�
 | [FrameGeometry](../Source/animation/FrameGeometry.h) | ANI 与 Box 共用帧顶点变换和 UV 计算。ANI 遵循引擎半纹素开关，Box 使用像素边界。 |
 | `infrastructure/serialization/SceneJson.h` | `scene/codec/` 与 `documents/LayerDocument.cpp` 共用 JSON 字段读取及向量、尺寸、颜色读写。节点结构由前者处理，图层形状由后者处理。 |
 
-## 后续方向
+## 目录与构建边界
 
-按实际变更逐步拆分，沿用未迁移的入口。下列职责用于决定代码归属，按需建目录，避免空目录。
+当前主要分层如下；尚未迁移的功能继续由现有目录承载。
 
-- `app` 负责组装，`foundation` 放不依赖引擎和界面的纯基础代码，`framework` 承载跨功能的文档、操作、历史与选择机制。
-- `runtime/axmol` 封装引擎预览，`ui` 放通用界面组件，`infrastructure` 放共享读写等外部适配。
-- `features/<功能>/` 内按需分 `domain`（规则）、`document`（文档状态）、`serialization`（文件映射）、`session`（交互状态）、`preview`（功能预览）、`tools`（工具操作）、`ui`（面板）。领域规则可由多个入口调用，保持独立于 ImGui 和 Axmol 预览。
+- `foundation/` 放纯基础代码；`framework/documents/` 放文档身份、注册、关闭、历史与元数据。
+- `runtime/axmol/` 放依赖 Axmol 的预览资源，包括 `PreviewFrames` 与 `PreviewRenderTarget`。
+- `features/combat/domain/` 放 Box 类型与轨道规则；`features/combat/session/` 放 Box 编辑操作、画布拖动与按文档会话；`features/combat/ui/` 放编辑器界面与投影。
+- `app/` 负责组装，`infrastructure/` 放共享文件与序列化适配；其他尚未迁移的功能仍在现有 `animation/`、`documents/`、`scene/`、`ui/` 等目录。
+
+`cmake/modules/EditorSources.cmake` 按 foundation、framework、infrastructure、runtime、features 和剩余模块收集源文件，供应用与测试目标共用。CMake target `check_editor_architecture` 执行 `cmake/CheckArchitecture.cmake`，按已配置规则检查源代码中的直接字面 include：纯领域/文档/场景层的依赖边界，以及 Axmol runtime 不依赖界面层的边界。检查会优先把存在的 quoted include 解析为相对源文件目录的文件；其他 include 按 include 字面路径规范化后分类。它不检查传递依赖或宏生成的 include，也不完整模拟编译器的头文件搜索顺序。

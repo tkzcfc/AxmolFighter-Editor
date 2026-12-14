@@ -1,7 +1,7 @@
 #include "asset_browser/AssetFileTypeRegistry.h"
 
 #include "asset_browser/UnknownAsset.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include <algorithm>
 #include <cctype>

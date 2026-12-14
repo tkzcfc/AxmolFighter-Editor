@@ -2,7 +2,7 @@
 
 #include "features/combat/session/BoxCanvasDrag.h"
 #include "features/combat/ui/BoxInspector.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 #include "scene/canvas/SceneCanvas.h"
 
 #include <map>

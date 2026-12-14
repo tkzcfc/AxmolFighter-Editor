@@ -2,7 +2,7 @@
 
 #include "2d/SpriteFrameCache.h"
 #include "base/Director.h"
-#include "core/SignatureUtils.h"
+#include "foundation/SignatureUtils.h"
 #include "documents/AniDocument.h"
 #include "editor_properties/AssetReferenceEditorProperty.h"
 #include "editor_properties/BoolEditorProperty.h"

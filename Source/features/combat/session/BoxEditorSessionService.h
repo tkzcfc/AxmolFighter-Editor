@@ -1,9 +1,9 @@
 #pragma once
 
 #include "animation/AnimationPreviewController.h"
-#include "combat/CombatBoxTypes.h"
+#include "features/combat/domain/CombatBoxTypes.h"
 #include "core/IService.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include <cstdint>
 #include <map>

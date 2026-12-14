@@ -1,4 +1,4 @@
-#include "preview/PreviewFrames.h"
+#include "runtime/axmol/PreviewFrames.h"
 
 #include "2d/SpriteFrameCache.h"
 #include "base/Director.h"

@@ -9,7 +9,7 @@
 #include "core/FileRecycleBin.h"
 #include "core/ModalDialogService.h"
 #include "core/ProjectSettings.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 #include "framework/panels/PanelCatalog.h"
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"

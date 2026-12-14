@@ -1,6 +1,6 @@
 #include "document_editors/IDocumentEditor.h"
 
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 #include "imgui.h"
 
 namespace editor

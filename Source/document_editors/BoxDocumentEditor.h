@@ -1,6 +1,6 @@
 #pragma once
 
-#include "combat/BoxEditor.h"
+#include "features/combat/ui/BoxEditor.h"
 #include "document_editors/IDocumentEditor.h"
 #include "modules/BoxTimelineModule.h"
 

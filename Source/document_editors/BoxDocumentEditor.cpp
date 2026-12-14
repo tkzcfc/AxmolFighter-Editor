@@ -1,6 +1,6 @@
 #include "document_editors/BoxDocumentEditor.h"
 
-#include "combat/BoxEditorSessionService.h"
+#include "features/combat/session/BoxEditorSessionService.h"
 #include "core/EditorContext.h"
 #include "documents/BoxDocument.h"
 #include "imgui.h"

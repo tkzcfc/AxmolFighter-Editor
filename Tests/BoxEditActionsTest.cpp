@@ -1,8 +1,8 @@
 #include "TestTempDirectory.h"
-#include "combat/BoxEditorSessionService.h"
+#include "features/combat/session/BoxEditorSessionService.h"
 #include "core/ProjectSettings.h"
 #include "documents/BoxDocument.h"
-#include "documents/DocumentRegistry.h"
+#include "framework/documents/DocumentRegistry.h"
 #include "doctest/doctest.h"
 #include "features/combat/session/BoxEditActions.h"
 

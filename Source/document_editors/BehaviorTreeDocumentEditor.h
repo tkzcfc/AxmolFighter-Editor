@@ -2,7 +2,7 @@
 
 #include "behavior_tree/BehaviorTreeTrace.h"
 #include "document_editors/IDocumentEditor.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 #include "scene/canvas/SceneCanvas.h"
 
 #include <cstdint>

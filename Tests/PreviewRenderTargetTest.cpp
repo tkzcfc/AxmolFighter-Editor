@@ -1,6 +1,6 @@
 #include "doctest/doctest.h"
 
-#include "preview/PreviewRenderTarget.h"
+#include "runtime/axmol/PreviewRenderTarget.h"
 
 #include <type_traits>
 

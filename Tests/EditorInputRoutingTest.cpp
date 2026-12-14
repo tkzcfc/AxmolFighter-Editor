@@ -2,7 +2,7 @@
 #include "core/ModalDialogService.h"
 #include "core/ShortcutRouting.h"
 #include "doctest/doctest.h"
-#include "documents/DocumentCloseService.h"
+#include "framework/documents/DocumentCloseService.h"
 #include "framework/panels/PanelCatalog.h"
 #include "imgui.h"
 #include "imgui_internal.h"

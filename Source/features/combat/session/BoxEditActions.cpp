@@ -1,6 +1,6 @@
 #include "features/combat/session/BoxEditActions.h"
 
-#include "combat/BoxEditorSessionService.h"
+#include "features/combat/session/BoxEditorSessionService.h"
 #include "documents/BoxDocument.h"
 #include "features/combat/domain/BoxTrackOperations.h"
 

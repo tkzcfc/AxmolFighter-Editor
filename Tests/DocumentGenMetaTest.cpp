@@ -2,7 +2,7 @@
 
 #include "documents/AniDocument.h"
 #include "documents/BoxDocument.h"
-#include "documents/DocumentGenMeta.h"
+#include "framework/documents/DocumentGenMeta.h"
 #include "documents/LayerDocument.h"
 #include "documents/MotionDocument.h"
 

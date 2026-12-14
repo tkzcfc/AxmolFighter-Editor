@@ -1,7 +1,7 @@
 #include "TestTempDirectory.h"
 #include "core/EditorContext.h"
 #include "doctest/doctest.h"
-#include "documents/DocumentRegistry.h"
+#include "framework/documents/DocumentRegistry.h"
 #include "documents/LayerDocument.h"
 #include "document_editors/LayerDocumentEditor.h"
 #include "editor_properties/EditorProperty.h"

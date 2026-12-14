@@ -1,7 +1,7 @@
 #include "modules/ShapeListModule.h"
 
 #include "core/EditorContext.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 #include "documents/LayerDocument.h"
 #include "framework/panels/PanelCatalog.h"
 #include "imgui.h"

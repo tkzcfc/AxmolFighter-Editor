@@ -2,7 +2,7 @@
 
 #include "core/EditorContext.h"
 #include "document_editors/DocumentEditorRegistry.h"
-#include "documents/IEditorDocument.h"
+#include "framework/documents/IEditorDocument.h"
 #include "imgui.h"
 #include "modules/PanelVisibilityService.h"
 

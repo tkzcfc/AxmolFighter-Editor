@@ -1,6 +1,6 @@
 #pragma once
 
-#include "combat/CombatBoxTypes.h"
+#include "features/combat/domain/CombatBoxTypes.h"
 #include "imgui.h"
 
 #include <array>

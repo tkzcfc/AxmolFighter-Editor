@@ -1,6 +1,6 @@
 #include "scene/node_editors/SceneNodeEditor.h"
 
-#include "core/SignatureUtils.h"
+#include "foundation/SignatureUtils.h"
 #include "scene/node_editors/LabelNodeEditor.h"
 #include "scene/node_editors/BaseNodeEditor.h"
 #include "editor_properties/EditorProperty.h"

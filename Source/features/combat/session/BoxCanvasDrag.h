@@ -1,7 +1,7 @@
 #pragma once
 
-#include "combat/CombatBoxTypes.h"
-#include "documents/IEditorDocument.h"
+#include "features/combat/domain/CombatBoxTypes.h"
+#include "framework/documents/IEditorDocument.h"
 
 namespace editor
 {
