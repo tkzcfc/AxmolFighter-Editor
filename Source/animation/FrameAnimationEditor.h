@@ -1,11 +1,13 @@
 #pragma once
 
 #include "animation/AnimationTypes.h"
+#include "documents/IEditorDocument.h"
 #include "scene/canvas/SceneCanvas.h"
 
 #include <cstddef>
-#include <filesystem>
+#include <functional>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 namespace ax
@@ -18,6 +20,7 @@ namespace editor
 {
 class AniDocument;
 class EditorContext;
+class FrameAnimationEditorSessionTest;
 struct AnimationFrameData;
 
 class FrameAnimationEditor
@@ -26,14 +29,47 @@ public:
     FrameAnimationEditor();
     ~FrameAnimationEditor();
 
-    void update(float deltaTime);
-    void prepare(AniDocument& document);
+    void update(EditorContext& context, AniDocument& document, float deltaTime);
+    void prepare(EditorContext& context, AniDocument& document);
     void drawContent(EditorContext& context, AniDocument& document);
-    void drawInspector(AniDocument& document);
+    void drawInspector(EditorContext& context, AniDocument& document);
     void drawTimeline(EditorContext& context, AniDocument& document);
-    void reset();
+    void deactivate(EditorContext& context);
+    void onDocumentClosed(DocumentId id);
 
 private:
+    friend class FrameAnimationEditorSessionTest;
+    struct DocumentIdHash
+    {
+        std::size_t operator()(DocumentId id) const noexcept { return std::hash<std::uint64_t>{}(id.value); }
+    };
+    struct Session
+    {
+        std::size_t selectedFrame = 0;
+        bool playing = false;
+        bool finished = false;
+        bool currentLoop = true;
+        float frameElapsedMs = 0.0f;
+        std::vector<ax::SpriteFrame*> previewFrames;
+        std::vector<int> frameDelaysMs;
+        std::size_t seenDocumentRevision = 0;
+        std::size_t loadGeneration = 0;
+        std::string previewError;
+        SceneCanvasViewState viewState;
+        std::string activeToolId = "animation.frame";
+        std::string previewVariableKeyEdit;
+        std::string previewVariableKeyBuffer;
+        std::string previewVariableError;
+    };
+    void switchSession(DocumentId id);
+    void pruneClosedSessions(EditorContext& context);
+    void cancelActiveDrag(EditorContext& context);
+    bool beginFrameDrag(AniDocument& document, const ImVec2& mouseWorld, const SceneVec2& frameOffset);
+    void updateFrameDrag(AniDocument& document, AnimationFrameData& frame, const ImVec2& mouseWorld);
+    void finishFrameDrag(AniDocument& document);
+    bool ownsActiveFrameDrag(const AniDocument& document) const;
+    void releaseSprite();
+    void clearSessionPreview(Session& session);
     ax::SpriteFrame* resolveFrame(const AniDocument& document,
                                   const AnimationFrameData& frame,
                                   std::string& error) const;
@@ -50,24 +86,12 @@ private:
     bool acceptFrameDrop(AniDocument& document, std::size_t insertIndex, bool replace);
 
     ax::Sprite* m_sprite = nullptr;
-    std::filesystem::path m_documentPath;
-    std::size_t m_selectedFrame = 0;
-    bool m_playing              = false;
-    bool m_finished             = false;
-    bool m_currentLoop          = true;
-    float m_frameElapsedMs      = 0.0f;
-    std::vector<ax::SpriteFrame*> m_previewFrames;
-    std::vector<int> m_frameDelaysMs;
-    std::size_t m_seenDocumentRevision = 0;
-    std::string m_previewError;
-
-    SceneCanvasViewState m_viewState;
-    std::string m_activeToolId = "animation.frame";
+    DocumentId m_activeDocumentId;
+    std::unordered_map<DocumentId, Session, DocumentIdHash> m_sessions;
+    Session m_session;
+    DocumentId m_dragOwnerId;
+    std::size_t m_dragTransactionGeneration = 0;
     ImVec2 m_dragStartWorld;
-    bool m_draggingFrameTransform = false;
     SceneVec2 m_dragStartFrameOffset;
-    std::string m_previewVariableKeyEdit;
-    std::string m_previewVariableKeyBuffer;
-    std::string m_previewVariableError;
 };
 }  // namespace editor

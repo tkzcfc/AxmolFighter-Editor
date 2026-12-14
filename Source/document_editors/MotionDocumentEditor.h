@@ -13,9 +13,11 @@ public:
     void drawContent(EditorContext& context, IEditorDocument& document) override;
     void drawInspector(EditorContext& context, IEditorDocument& document) override;
     void onDeactivate(EditorContext& context) override;
+    void onDocumentClosed(EditorContext& context, DocumentId id) override;
     void drawBottomPanel(EditorContext& context, IEditorDocument& document, std::string_view panelId) override;
 
 private:
+    friend class MotionEditorSessionTest;
     MotionEditor m_editor;
 };
 }  // namespace editor

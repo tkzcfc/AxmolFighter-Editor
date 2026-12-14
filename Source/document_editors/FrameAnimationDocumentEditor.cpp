@@ -14,11 +14,10 @@ std::type_index FrameAnimationDocumentEditor::documentType() const
     return typeid(AniDocument);
 }
 
-void FrameAnimationDocumentEditor::update(EditorContext&, IEditorDocument& document, float deltaTime)
+void FrameAnimationDocumentEditor::update(EditorContext& context, IEditorDocument& document, float deltaTime)
 {
     auto& aniDocument = static_cast<AniDocument&>(document);
-    m_editor.prepare(aniDocument);
-    m_editor.update(deltaTime);
+    m_editor.update(context, aniDocument, deltaTime);
 }
 
 void FrameAnimationDocumentEditor::drawContent(EditorContext& context, IEditorDocument& document)
@@ -26,14 +25,19 @@ void FrameAnimationDocumentEditor::drawContent(EditorContext& context, IEditorDo
     m_editor.drawContent(context, static_cast<AniDocument&>(document));
 }
 
-void FrameAnimationDocumentEditor::drawInspector(EditorContext&, IEditorDocument& document)
+void FrameAnimationDocumentEditor::drawInspector(EditorContext& context, IEditorDocument& document)
 {
-    m_editor.drawInspector(static_cast<AniDocument&>(document));
+    m_editor.drawInspector(context, static_cast<AniDocument&>(document));
 }
 
-void FrameAnimationDocumentEditor::onDeactivate(EditorContext&)
+void FrameAnimationDocumentEditor::onDeactivate(EditorContext& context)
 {
-    m_editor.reset();
+    m_editor.deactivate(context);
+}
+
+void FrameAnimationDocumentEditor::onDocumentClosed(EditorContext&, DocumentId id)
+{
+    m_editor.onDocumentClosed(id);
 }
 
 const std::vector<DocumentBottomPanelDescriptor>& FrameAnimationDocumentEditor::bottomPanels() const
@@ -49,5 +53,7 @@ void FrameAnimationDocumentEditor::drawBottomPanel(EditorContext& context,
 {
     if (panelId == kAnimationTimelinePanelId)
         m_editor.drawTimeline(context, static_cast<AniDocument&>(document));
+    else
+        m_editor.prepare(context, static_cast<AniDocument&>(document));
 }
 }  // namespace editor

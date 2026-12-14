@@ -38,6 +38,9 @@ public:
     void cancelEditTransaction();
     void markDirty();
     std::size_t revision() const;
+    std::size_t loadGeneration() const { return m_history.loadGeneration(); }
+    std::size_t transactionGeneration() const { return m_history.transactionGeneration(); }
+    bool isEditTransactionActive(std::size_t generation) const { return m_history.isEditTransactionActive(generation); }
     const DocumentGenMeta& genMeta() const;
 
 private:

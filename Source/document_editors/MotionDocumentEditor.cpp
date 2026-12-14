@@ -9,7 +9,10 @@ std::type_index MotionDocumentEditor::documentType() const
     return typeid(MotionDocument);
 }
 
-void MotionDocumentEditor::update(EditorContext&, IEditorDocument&, float) {}
+void MotionDocumentEditor::update(EditorContext& context, IEditorDocument& document, float deltaTime)
+{
+    m_editor.update(context, static_cast<MotionDocument&>(document), deltaTime);
+}
 
 void MotionDocumentEditor::drawContent(EditorContext& context, IEditorDocument& document)
 {
@@ -21,10 +24,18 @@ void MotionDocumentEditor::drawInspector(EditorContext& context, IEditorDocument
     m_editor.drawInspector(context, static_cast<MotionDocument&>(document));
 }
 
-void MotionDocumentEditor::onDeactivate(EditorContext&)
+void MotionDocumentEditor::onDeactivate(EditorContext& context)
 {
-    m_editor.reset();
+    m_editor.deactivate(context);
 }
 
-void MotionDocumentEditor::drawBottomPanel(EditorContext&, IEditorDocument&, std::string_view) {}
+void MotionDocumentEditor::onDocumentClosed(EditorContext&, DocumentId id)
+{
+    m_editor.onDocumentClosed(id);
+}
+
+void MotionDocumentEditor::drawBottomPanel(EditorContext& context, IEditorDocument& document, std::string_view)
+{
+    m_editor.update(context, static_cast<MotionDocument&>(document), 0.0f);
+}
 }  // namespace editor

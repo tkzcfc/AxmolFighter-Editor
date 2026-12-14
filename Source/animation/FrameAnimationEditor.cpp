@@ -32,6 +32,27 @@ constexpr const char* kPanToolId        = "animation.pan";
 constexpr const char* kIconMousePointer = "\xef\x89\x85";  // fa-mouse-pointer
 constexpr const char* kIconHandPaper    = "\xef\x89\x96";  // fa-hand-paper
 
+class DocumentImGuiIdScope
+{
+public:
+    explicit DocumentImGuiIdScope(const AniDocument& document)
+        : m_id(std::to_string(document.documentId().value) + "/" + std::to_string(document.loadGeneration()))
+    {
+        ImGui::PushID(m_id.c_str());
+    }
+    ~DocumentImGuiIdScope() { ImGui::PopID(); }
+
+private:
+    std::string m_id;
+};
+
+struct FrameReorderPayload
+{
+    DocumentId documentId;
+    std::size_t loadGeneration;
+    std::size_t index;
+};
+
 AnimationFrameData frameFromPayload(const AssetDragPayload& payload)
 {
     AnimationFrameData frame;
@@ -91,89 +112,213 @@ FrameAnimationEditor::FrameAnimationEditor() = default;
 FrameAnimationEditor::~FrameAnimationEditor()
 {
     clearPreviewFrames();
-    if (m_sprite)
-        m_sprite->release();
+    for (auto& entry : m_sessions)
+        clearSessionPreview(entry.second);
+    releaseSprite();
 }
 
-void FrameAnimationEditor::update(float deltaTime)
+void FrameAnimationEditor::releaseSprite()
 {
-    if (!m_playing || m_previewFrames.empty() || m_selectedFrame >= m_frameDelaysMs.size())
+    if (m_sprite)
+        m_sprite->release();
+    m_sprite = nullptr;
+}
+
+void FrameAnimationEditor::update(EditorContext& context, AniDocument& document, float deltaTime)
+{
+    prepare(context, document);
+    if (!m_session.playing || m_session.previewFrames.empty() || m_session.selectedFrame >= m_session.frameDelaysMs.size())
         return;
-    m_frameElapsedMs += std::max(0.0f, deltaTime) * 1000.0f;
-    while (m_playing && m_selectedFrame < m_frameDelaysMs.size() &&
-           m_frameElapsedMs >= static_cast<float>(std::max(1, m_frameDelaysMs[m_selectedFrame])))
+    m_session.frameElapsedMs += std::max(0.0f, deltaTime) * 1000.0f;
+    while (m_session.playing && m_session.selectedFrame < m_session.frameDelaysMs.size() &&
+           m_session.frameElapsedMs >= static_cast<float>(std::max(1, m_session.frameDelaysMs[m_session.selectedFrame])))
     {
-        m_frameElapsedMs -= static_cast<float>(std::max(1, m_frameDelaysMs[m_selectedFrame]));
-        if (m_selectedFrame + 1 < m_previewFrames.size())
+        m_session.frameElapsedMs -= static_cast<float>(std::max(1, m_session.frameDelaysMs[m_session.selectedFrame]));
+        if (m_session.selectedFrame + 1 < m_session.previewFrames.size())
         {
-            ++m_selectedFrame;
+            ++m_session.selectedFrame;
         }
-        else if (m_currentLoop)
+        else if (m_session.currentLoop)
         {
-            m_selectedFrame = 0;
+            m_session.selectedFrame = 0;
         }
         else
         {
-            m_playing        = false;
-            m_finished       = true;
-            m_frameElapsedMs = 0.0f;
+            m_session.playing        = false;
+            m_session.finished       = true;
+            m_session.frameElapsedMs = 0.0f;
         }
         if (m_sprite)
-            m_sprite->setSpriteFrame(m_previewFrames[m_selectedFrame]);
+            m_sprite->setSpriteFrame(m_session.previewFrames[m_session.selectedFrame]);
     }
 }
 
-void FrameAnimationEditor::reset()
+void FrameAnimationEditor::deactivate(EditorContext& context)
 {
-    clearPreviewFrames();
-    m_documentPath.clear();
-    m_selectedFrame        = 0;
-    m_playing              = false;
-    m_finished             = false;
-    m_frameElapsedMs       = 0.0f;
-    m_seenDocumentRevision = 0;
-    m_previewError.clear();
-    m_viewState              = {};
-    m_activeToolId           = kFrameToolId;
-    m_draggingFrameTransform = false;
+    cancelActiveDrag(context);
+    switchSession({});
+    pruneClosedSessions(context);
 }
 
-void FrameAnimationEditor::prepare(AniDocument& document)
+void FrameAnimationEditor::onDocumentClosed(DocumentId id)
 {
-    // Editor registration can run before a renderer is available.
+    if (m_dragOwnerId == id)
+    {
+        m_dragOwnerId = {};
+        m_dragTransactionGeneration = 0;
+    }
+    if (id == m_activeDocumentId)
+    {
+        releaseSprite();
+        clearPreviewFrames();
+        m_session = {};
+        m_activeDocumentId = {};
+    }
+    else if (auto saved = m_sessions.extract(id); !saved.empty())
+        clearSessionPreview(saved.mapped());
+}
+
+void FrameAnimationEditor::switchSession(DocumentId id)
+{
+    if (id == m_activeDocumentId)
+        return;
+    // The shared sprite retains its last frame even if the next tab has no preview.
+    releaseSprite();
+    if (m_activeDocumentId)
+        m_sessions.emplace(m_activeDocumentId, std::move(m_session));
+    m_activeDocumentId = id;
+    auto saved = m_sessions.extract(id);
+    m_session = saved.empty() ? Session{} : std::move(saved.mapped());
+}
+
+void FrameAnimationEditor::pruneClosedSessions(EditorContext& context)
+{
+    for (auto entry = m_sessions.begin(); entry != m_sessions.end();)
+    {
+        if (!context.documents().findById(entry->first))
+        {
+            clearSessionPreview(entry->second);
+            entry = m_sessions.erase(entry);
+        }
+        else
+            ++entry;
+    }
+}
+
+void FrameAnimationEditor::cancelActiveDrag(EditorContext& context)
+{
+    if (!m_dragOwnerId)
+        return;
+    if (auto* owner = dynamic_cast<AniDocument*>(context.documents().findById(m_dragOwnerId));
+        owner && ownsActiveFrameDrag(*owner))
+        owner->cancelEditTransaction();
+    m_dragOwnerId = {};
+    m_dragTransactionGeneration = 0;
+}
+
+bool FrameAnimationEditor::beginFrameDrag(AniDocument& document, const ImVec2& mouseWorld, const SceneVec2& frameOffset)
+{
+    if (!document.beginEditTransaction())
+        return false;
+    m_dragOwnerId = document.documentId();
+    m_dragTransactionGeneration = document.transactionGeneration();
+    m_dragStartWorld = mouseWorld;
+    m_dragStartFrameOffset = frameOffset;
+    return true;
+}
+
+bool FrameAnimationEditor::ownsActiveFrameDrag(const AniDocument& document) const
+{
+    return m_dragOwnerId == document.documentId() &&
+           document.isEditTransactionActive(m_dragTransactionGeneration);
+}
+
+void FrameAnimationEditor::updateFrameDrag(AniDocument& document, AnimationFrameData& frame, const ImVec2& mouseWorld)
+{
+    if (m_dragOwnerId != document.documentId())
+        return;
+    if (!ownsActiveFrameDrag(document))
+    {
+        m_dragOwnerId = {};
+        m_dragTransactionGeneration = 0;
+        return;
+    }
+    frame.offset = {m_dragStartFrameOffset.x + mouseWorld.x - m_dragStartWorld.x,
+                    m_dragStartFrameOffset.y + mouseWorld.y - m_dragStartWorld.y};
+    document.markDirty();
+}
+
+void FrameAnimationEditor::finishFrameDrag(AniDocument& document)
+{
+    if (m_dragOwnerId != document.documentId())
+        return;
+    if (ownsActiveFrameDrag(document))
+        document.commitEditTransaction();
+    m_dragOwnerId = {};
+    m_dragTransactionGeneration = 0;
+}
+
+void FrameAnimationEditor::clearSessionPreview(Session& session)
+{
+    for (ax::SpriteFrame* frame : session.previewFrames)
+        frame->release();
+    session.previewFrames.clear();
+    session.frameDelaysMs.clear();
+}
+
+void FrameAnimationEditor::prepare(EditorContext& context, AniDocument& document)
+{
+    const DocumentId id = document.documentId();
+    const bool switched = m_activeDocumentId != id;
+    if (switched)
+    {
+        cancelActiveDrag(context);
+        switchSession(id);
+        pruneClosedSessions(context);
+    }
+    if (m_session.loadGeneration != document.loadGeneration())
+    {
+        m_dragOwnerId = {};
+        m_dragTransactionGeneration = 0;
+        m_session.loadGeneration = document.loadGeneration();
+        m_session.previewVariableKeyEdit.clear();
+        m_session.previewVariableKeyBuffer.clear();
+        m_session.previewVariableError.clear();
+        m_session.previewError.clear();
+        releaseSprite();
+    }
+    if (m_session.seenDocumentRevision != document.revision())
+    {
+        stopPlayback(document);
+        m_session.seenDocumentRevision = document.revision();
+    }
+    else if (switched)
+        showSelectedFrame(document);
+}
+
+void FrameAnimationEditor::drawContent(EditorContext& context, AniDocument& document)
+{
+    prepare(context, document);
+    // Session updates can run before a renderer is available.
     if (!m_sprite)
     {
         m_sprite = ax::Sprite::create();
         if (m_sprite)
             m_sprite->retain();
-    }
-
-    if (m_documentPath != document.path())
-    {
-        reset();
-        m_documentPath = document.path();
         showSelectedFrame(document);
     }
-    else if (m_seenDocumentRevision != document.revision())
-    {
-        stopPlayback(document);
-    }
-}
-
-void FrameAnimationEditor::drawContent(EditorContext& context, AniDocument& document)
-{
-    prepare(document);
+    DocumentImGuiIdScope documentIdScope(document);
 
     if (ImGui::IsWindowFocused(ImGuiFocusedFlags_ChildWindows) && !ImGui::GetIO().WantTextInput)
     {
-        if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow) && m_selectedFrame > 0)
-            setSelectedFrame(document, m_selectedFrame - 1);
-        if (ImGui::IsKeyPressed(ImGuiKey_RightArrow) && m_selectedFrame + 1 < document.animation().frames.size())
-            setSelectedFrame(document, m_selectedFrame + 1);
+        if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow) && m_session.selectedFrame > 0)
+            setSelectedFrame(document, m_session.selectedFrame - 1);
+        if (ImGui::IsKeyPressed(ImGuiKey_RightArrow) && m_session.selectedFrame + 1 < document.animation().frames.size())
+            setSelectedFrame(document, m_session.selectedFrame + 1);
     }
 
     drawPreview(context, document);
-    m_seenDocumentRevision = document.revision();
+    m_session.seenDocumentRevision = document.revision();
 }
 
 ax::SpriteFrame* FrameAnimationEditor::resolveFrame(const AniDocument& document,
@@ -220,10 +365,10 @@ ax::SpriteFrame* FrameAnimationEditor::resolveFrame(const AniDocument& document,
 void FrameAnimationEditor::rebuildPreview(AniDocument& document, bool startPlaying)
 {
     clearPreviewFrames();
-    m_previewError.clear();
-    m_playing                      = false;
-    m_finished                     = false;
-    m_frameElapsedMs               = 0.0f;
+    m_session.previewError.clear();
+    m_session.playing                      = false;
+    m_session.finished                     = false;
+    m_session.frameElapsedMs               = 0.0f;
     const FrameAnimationData& data = document.animation();
     for (const AnimationFrameData& frameData : data.frames)
     {
@@ -231,63 +376,60 @@ void FrameAnimationEditor::rebuildPreview(AniDocument& document, bool startPlayi
         ax::SpriteFrame* frame = resolveFrame(document, frameData, error);
         if (!frame)
         {
-            m_previewError = error;
+            m_session.previewError = error;
             showSelectedFrame(document);
             return;
         }
         frame->retain();
-        m_previewFrames.push_back(frame);
-        m_frameDelaysMs.push_back(std::max(1, frameData.delayMs));
+        m_session.previewFrames.push_back(frame);
+        m_session.frameDelaysMs.push_back(std::max(1, frameData.delayMs));
     }
-    if (m_previewFrames.empty())
+    if (m_session.previewFrames.empty())
         return;
-    m_currentLoop   = data.loop;
-    m_selectedFrame = 0;
-    m_playing       = startPlaying;
+    m_session.currentLoop   = data.loop;
+    m_session.selectedFrame = 0;
+    m_session.playing       = startPlaying;
     if (m_sprite)
-        m_sprite->setSpriteFrame(m_previewFrames.front());
+        m_sprite->setSpriteFrame(m_session.previewFrames.front());
 }
 
 void FrameAnimationEditor::startPlayback(AniDocument& document)
 {
     if (document.animation().frames.empty())
         return;
-    if (m_previewFrames.size() != document.animation().frames.size() || !m_previewError.empty())
+    if (m_session.previewFrames.size() != document.animation().frames.size() || !m_session.previewError.empty())
     {
         rebuildPreview(document, true);
         return;
     }
-    if (m_finished)
+    if (m_session.finished)
     {
-        m_selectedFrame  = 0;
-        m_frameElapsedMs = 0.0f;
-        m_finished       = false;
+        m_session.selectedFrame  = 0;
+        m_session.frameElapsedMs = 0.0f;
+        m_session.finished       = false;
         if (m_sprite)
-            m_sprite->setSpriteFrame(m_previewFrames.front());
+            m_sprite->setSpriteFrame(m_session.previewFrames.front());
     }
-    m_currentLoop = document.animation().loop;
-    m_playing     = true;
+    m_session.currentLoop = document.animation().loop;
+    m_session.playing     = true;
 }
 
 void FrameAnimationEditor::clearPreviewFrames()
 {
-    for (ax::SpriteFrame* frame : m_previewFrames)
-        frame->release();
-    m_previewFrames.clear();
-    m_frameDelaysMs.clear();
+    clearSessionPreview(m_session);
 }
 
 void FrameAnimationEditor::showSelectedFrame(AniDocument& document)
 {
     const auto& frames = document.animation().frames;
+    m_session.selectedFrame = frames.empty() ? 0 : std::min(m_session.selectedFrame, frames.size() - 1);
     if (frames.empty() || !m_sprite)
         return;
-    m_selectedFrame = std::min(m_selectedFrame, frames.size() - 1);
     std::string error;
-    ax::SpriteFrame* frame = m_previewFrames.size() == frames.size()
-                                 ? m_previewFrames[m_selectedFrame]
-                                 : resolveFrame(document, frames[m_selectedFrame], error);
-    m_previewError         = error;
+    ax::SpriteFrame* frame = m_session.previewFrames.size() == frames.size()
+                                 ? m_session.previewFrames[m_session.selectedFrame]
+                                 : resolveFrame(document, frames[m_session.selectedFrame], error);
+    m_session.previewError         = error;
     if (frame)
         m_sprite->setSpriteFrame(frame);
 }
@@ -296,19 +438,19 @@ void FrameAnimationEditor::setSelectedFrame(AniDocument& document, std::size_t i
 {
     if (document.animation().frames.empty())
         return;
-    m_playing        = false;
-    m_finished       = false;
-    m_frameElapsedMs = 0.0f;
-    m_selectedFrame  = std::min(index, document.animation().frames.size() - 1);
+    m_session.playing        = false;
+    m_session.finished       = false;
+    m_session.frameElapsedMs = 0.0f;
+    m_session.selectedFrame  = std::min(index, document.animation().frames.size() - 1);
     showSelectedFrame(document);
 }
 
 void FrameAnimationEditor::stopPlayback(AniDocument& document)
 {
     clearPreviewFrames();
-    m_playing        = false;
-    m_finished       = false;
-    m_frameElapsedMs = 0.0f;
+    m_session.playing        = false;
+    m_session.finished       = false;
+    m_session.frameElapsedMs = 0.0f;
     showSelectedFrame(document);
 }
 
@@ -326,30 +468,30 @@ void FrameAnimationEditor::drawPreview(EditorContext& context, AniDocument& docu
     if (ImGui::Button("|<"))
         setSelectedFrame(document, 0);
     ImGui::SameLine();
-    if (ImGui::Button("<") && m_selectedFrame > 0)
-        setSelectedFrame(document, m_selectedFrame - 1);
+    if (ImGui::Button("<") && m_session.selectedFrame > 0)
+        setSelectedFrame(document, m_session.selectedFrame - 1);
     ImGui::SameLine();
-    if (ImGui::Button(m_playing ? "Pause" : "Play"))
+    if (ImGui::Button(m_session.playing ? "Pause" : "Play"))
     {
-        if (m_playing)
-            m_playing = false;
+        if (m_session.playing)
+            m_session.playing = false;
         else
             startPlayback(document);
     }
     ImGui::SameLine();
-    if (ImGui::Button(">") && m_selectedFrame + 1 < frames.size())
-        setSelectedFrame(document, m_selectedFrame + 1);
+    if (ImGui::Button(">") && m_session.selectedFrame + 1 < frames.size())
+        setSelectedFrame(document, m_session.selectedFrame + 1);
     ImGui::SameLine();
     if (ImGui::Button(">|") && hasFrames)
         setSelectedFrame(document, frames.size() - 1);
     ImGui::EndDisabled();
     ImGui::SameLine();
-    ImGui::TextDisabled("%zu / %zu", hasFrames ? m_selectedFrame + 1 : 0, frames.size());
+    ImGui::TextDisabled("%zu / %zu", hasFrames ? m_session.selectedFrame + 1 : 0, frames.size());
 }
 
 void FrameAnimationEditor::drawCanvasToolbar(float height)
 {
-    SceneCanvasToolbarContext toolbar(m_activeToolId);
+    SceneCanvasToolbarContext toolbar(m_session.activeToolId);
     ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, 8.0f);
     ImGui::PushStyleColor(ImGuiCol_ChildBg, IM_COL32(18, 21, 25, 230));
     ImGui::BeginChild("AnimationCanvasToolbar", ImVec2(kAnimationToolbarWidth, height), true);
@@ -381,14 +523,14 @@ void FrameAnimationEditor::drawAnimationCanvas(AniDocument& document, float heig
     const bool hovered = ImGui::IsItemHovered();
     SceneCanvasFrame canvas{canvasPos,       {canvasPos.x + canvasSize.x, canvasPos.y + canvasSize.y},
                             canvasSize,      {canvasPos.x + canvasSize.x * 0.5f, canvasPos.y + canvasSize.y * 0.5f},
-                            m_viewState.pan, m_viewState.zoom};
+                            m_session.viewState.pan, m_session.viewState.zoom};
 
     ImGuiIO& io             = ImGui::GetIO();
     const bool temporaryPan = hovered && ImGui::IsKeyDown(ImGuiKey_Space);
     const bool leftPan =
-        (m_activeToolId == kPanToolId || temporaryPan) && ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f);
+        (m_session.activeToolId == kPanToolId || temporaryPan) && ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f);
     handleSceneCanvasNavigation(io.MousePos, io.MouseWheel, io.MouseDelta, hovered,
-                                ImGui::IsMouseDragging(ImGuiMouseButton_Middle, 0.0f) || leftPan, m_viewState, canvas);
+                                ImGui::IsMouseDragging(ImGuiMouseButton_Middle, 0.0f) || leftPan, m_session.viewState, canvas);
 
     ImDrawList* drawList = ImGui::GetWindowDrawList();
     drawList->PushClipRect(canvas.canvasPos, canvas.canvasEnd, true);
@@ -402,14 +544,14 @@ void FrameAnimationEditor::drawAnimationCanvas(AniDocument& document, float heig
         drawList->AddText({canvas.baseCenter.x - textSize.x * 0.5f, canvas.baseCenter.y - textSize.y * 0.5f},
                           ImGui::GetColorU32(ImGuiCol_TextDisabled), text);
     }
-    else if (!m_previewError.empty())
+    else if (!m_session.previewError.empty())
     {
         drawList->AddText({canvas.canvasPos.x + 12.0f, canvas.canvasPos.y + 12.0f}, IM_COL32(242, 115, 89, 255),
-                          m_previewError.c_str());
+                          m_session.previewError.c_str());
     }
-    else if (m_sprite && m_sprite->getSpriteFrame() && m_selectedFrame < document.animation().frames.size())
+    else if (m_sprite && m_sprite->getSpriteFrame() && m_session.selectedFrame < document.animation().frames.size())
     {
-        AnimationFrameData& frame    = document.animation().frames[m_selectedFrame];
+        AnimationFrameData& frame    = document.animation().frames[m_session.selectedFrame];
         ax::SpriteFrame* spriteFrame = m_sprite->getSpriteFrame();
         const ax::Size sourceSize    = spriteFrame->getOriginalSizeInPixels();
         const auto worldCorners      = frameWorldCorners(frame, sourceSize);
@@ -423,27 +565,17 @@ void FrameAnimationEditor::drawAnimationCanvas(AniDocument& document, float heig
                                ImGui::GetColorU32(tint));
 
         const ImVec2 mouseWorld = sceneScreenToWorld(canvas, io.MousePos);
-        if (m_draggingFrameTransform && ImGui::IsMouseReleased(ImGuiMouseButton_Left))
-        {
-            document.commitEditTransaction();
-            m_draggingFrameTransform = false;
-        }
+        if (m_dragOwnerId == document.documentId() && ImGui::IsMouseReleased(ImGuiMouseButton_Left))
+            finishFrameDrag(document);
 
-        if (hovered && m_activeToolId == kFrameToolId && !temporaryPan &&
-            ImGui::IsMouseClicked(ImGuiMouseButton_Left) && pointInQuad(screenCorners, io.MousePos))
+        if (hovered && m_session.activeToolId == kFrameToolId && !temporaryPan &&
+            ImGui::IsMouseClicked(ImGuiMouseButton_Left) && pointInQuad(screenCorners, io.MousePos) &&
+            beginFrameDrag(document, mouseWorld, frame.offset))
         {
             pauseForEditing();
-            document.beginEditTransaction();
-            m_draggingFrameTransform = true;
-            m_dragStartWorld         = mouseWorld;
-            m_dragStartFrameOffset   = frame.offset;
         }
-        if (m_draggingFrameTransform && ImGui::IsMouseDown(ImGuiMouseButton_Left))
-        {
-            frame.offset = {m_dragStartFrameOffset.x + mouseWorld.x - m_dragStartWorld.x,
-                            m_dragStartFrameOffset.y + mouseWorld.y - m_dragStartWorld.y};
-            document.markDirty();
-        }
+        if (m_dragOwnerId == document.documentId() && ImGui::IsMouseDown(ImGuiMouseButton_Left))
+            updateFrameDrag(document, frame, mouseWorld);
     }
     drawList->PopClipRect();
     acceptFrameDrop(document, document.animation().frames.size(), false);
@@ -452,12 +584,14 @@ void FrameAnimationEditor::drawAnimationCanvas(AniDocument& document, float heig
 
 void FrameAnimationEditor::pauseForEditing()
 {
-    m_playing  = false;
-    m_finished = false;
+    m_session.playing  = false;
+    m_session.finished = false;
 }
 
-void FrameAnimationEditor::drawTimeline(EditorContext&, AniDocument& document)
+void FrameAnimationEditor::drawTimeline(EditorContext& context, AniDocument& document)
 {
+    prepare(context, document);
+    DocumentImGuiIdScope documentIdScope(document);
     ImGui::SeparatorText("Timeline");
     ImVec2 timelineSize = ImGui::GetContentRegionAvail();
     timelineSize.x      = std::max(1.0f, timelineSize.x);
@@ -478,30 +612,33 @@ void FrameAnimationEditor::drawTimeline(EditorContext&, AniDocument& document)
                     {frames[index].color.r, frames[index].color.g, frames[index].color.b, frames[index].color.a});
             else
                 ImGui::Button("Missing", ImVec2(64.0f, 64.0f));
-            if (index == m_selectedFrame)
+            if (index == m_session.selectedFrame)
                 ImGui::GetWindowDrawList()->AddRect(ImGui::GetItemRectMin(), ImGui::GetItemRectMax(),
                                                     ImGui::GetColorU32(ImGuiCol_ButtonActive), 2.0f, 0, 2.0f);
             if (ImGui::IsItemClicked())
                 setSelectedFrame(document, index);
             if (ImGui::BeginDragDropSource())
             {
-                ImGui::SetDragDropPayload("ANI_FRAME_INDEX", &index, sizeof(index));
+                const FrameReorderPayload reorderPayload{document.documentId(), document.loadGeneration(), index};
+                ImGui::SetDragDropPayload("ANI_FRAME_INDEX", &reorderPayload, sizeof(reorderPayload), ImGuiCond_Once);
                 ImGui::Text("Move frame %zu", index + 1);
                 ImGui::EndDragDropSource();
             }
             if (ImGui::BeginDragDropTarget())
             {
                 if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("ANI_FRAME_INDEX");
-                    payload && payload->DataSize == sizeof(std::size_t))
+                    payload && payload->DataSize == sizeof(FrameReorderPayload))
                 {
-                    const std::size_t from = *static_cast<const std::size_t*>(payload->Data);
-                    if (from < frames.size() && from != index)
+                    const auto& reorder = *static_cast<const FrameReorderPayload*>(payload->Data);
+                    const std::size_t from = reorder.index;
+                    if (reorder.documentId == document.documentId() && reorder.loadGeneration == document.loadGeneration() &&
+                        from < frames.size() && from != index)
                     {
                         AnimationFrameData moved = std::move(frames[from]);
                         frames.erase(frames.begin() + static_cast<std::ptrdiff_t>(from));
                         const std::size_t target = from < index ? index - 1 : index;
                         frames.insert(frames.begin() + static_cast<std::ptrdiff_t>(target), std::move(moved));
-                        m_selectedFrame = target;
+                        m_session.selectedFrame = target;
                         document.markDirty();
                         stopPlayback(document);
                         reordered = true;
@@ -529,8 +666,10 @@ void FrameAnimationEditor::drawTimeline(EditorContext&, AniDocument& document)
     ImGui::EndChild();
 }
 
-void FrameAnimationEditor::drawInspector(AniDocument& document)
+void FrameAnimationEditor::drawInspector(EditorContext& context, AniDocument& document)
 {
+    prepare(context, document);
+    DocumentImGuiIdScope documentIdScope(document);
     FrameAnimationData& data = document.animation();
     ImGui::SeparatorText("Animation");
     ImGui::SeparatorText("Preview Variables");
@@ -541,8 +680,8 @@ void FrameAnimationEditor::drawInspector(AniDocument& document)
         while (data.previewVars.contains(key))
             key = "var" + std::to_string(serial++);
         data.previewVars.emplace(key, "");
-        m_previewVariableKeyEdit.clear();
-        m_previewVariableError.clear();
+        m_session.previewVariableKeyEdit.clear();
+        m_session.previewVariableError.clear();
         document.markDirty();
         stopPlayback(document);
     }
@@ -553,27 +692,27 @@ void FrameAnimationEditor::drawInspector(AniDocument& document)
         {
             const std::string oldKey = it->first;
             ImGui::PushID(oldKey.c_str());
-            if (m_previewVariableKeyEdit != oldKey)
+            if (m_session.previewVariableKeyEdit != oldKey)
             {
-                m_previewVariableKeyEdit   = oldKey;
-                m_previewVariableKeyBuffer = oldKey;
+                m_session.previewVariableKeyEdit   = oldKey;
+                m_session.previewVariableKeyBuffer = oldKey;
             }
-            bool commitKey = ImGui::InputText("Key", &m_previewVariableKeyBuffer, ImGuiInputTextFlags_EnterReturnsTrue);
+            bool commitKey = ImGui::InputText("Key", &m_session.previewVariableKeyBuffer, ImGuiInputTextFlags_EnterReturnsTrue);
             commitKey |= ImGui::IsItemDeactivatedAfterEdit();
-            if (commitKey && m_previewVariableKeyBuffer != oldKey)
+            if (commitKey && m_session.previewVariableKeyBuffer != oldKey)
             {
-                const std::string newKey = m_previewVariableKeyBuffer;
+                const std::string newKey = m_session.previewVariableKeyBuffer;
                 if (!validPreviewVariableName(newKey))
-                    m_previewVariableError = "Variable name cannot be empty or contain braces.";
+                    m_session.previewVariableError = "Variable name cannot be empty or contain braces.";
                 else if (data.previewVars.contains(newKey))
-                    m_previewVariableError = "Variable name already exists.";
+                    m_session.previewVariableError = "Variable name already exists.";
                 else
                 {
                     const std::string value = std::move(it->second);
                     it                      = data.previewVars.erase(it);
                     it                      = data.previewVars.emplace_hint(it, newKey, value);
-                    m_previewVariableKeyEdit.clear();
-                    m_previewVariableError.clear();
+                    m_session.previewVariableKeyEdit.clear();
+                    m_session.previewVariableError.clear();
                     document.markDirty();
                     stopPlayback(document);
                     ImGui::PopID();
@@ -590,8 +729,8 @@ void FrameAnimationEditor::drawInspector(AniDocument& document)
             if (ImGui::SmallButton("Remove"))
             {
                 it = data.previewVars.erase(it);
-                m_previewVariableKeyEdit.clear();
-                m_previewVariableError.clear();
+                m_session.previewVariableKeyEdit.clear();
+                m_session.previewVariableError.clear();
                 document.markDirty();
                 stopPlayback(document);
                 ImGui::PopID();
@@ -602,8 +741,8 @@ void FrameAnimationEditor::drawInspector(AniDocument& document)
         }
         ImGui::EndChild();
     }
-    if (!m_previewVariableError.empty())
-        ImGui::TextColored(ImVec4(0.95f, 0.45f, 0.35f, 1.0f), "%s", m_previewVariableError.c_str());
+    if (!m_session.previewVariableError.empty())
+        ImGui::TextColored(ImVec4(0.95f, 0.45f, 0.35f, 1.0f), "%s", m_session.previewVariableError.c_str());
     if (ImGui::Checkbox("Loop", &data.loop))
     {
         document.markDirty();
@@ -616,10 +755,10 @@ void FrameAnimationEditor::drawInspector(AniDocument& document)
     if (data.frames.empty())
         return;
 
-    m_selectedFrame           = std::min(m_selectedFrame, data.frames.size() - 1);
-    AnimationFrameData& frame = data.frames[m_selectedFrame];
+    m_session.selectedFrame           = std::min(m_session.selectedFrame, data.frames.size() - 1);
+    AnimationFrameData& frame = data.frames[m_session.selectedFrame];
     ImGui::SeparatorText("Selected Frame");
-    ImGui::Text("Frame %zu", m_selectedFrame + 1);
+    ImGui::Text("Frame %zu", m_session.selectedFrame + 1);
     const char* sourceTypes[] = {"Texture", "SpriteFrame", "Template"};
     int sourceType            = frame.sourceType == AnimationFrameSourceType::SpriteFrame ? 1
                                 : frame.sourceType == AnimationFrameSourceType::Template  ? 2
@@ -712,37 +851,37 @@ void FrameAnimationEditor::drawInspector(AniDocument& document)
 
     if (ImGui::Button("Duplicate"))
     {
-        if (document.duplicateFrame(m_selectedFrame))
+        if (document.duplicateFrame(m_session.selectedFrame))
         {
-            ++m_selectedFrame;
+            ++m_session.selectedFrame;
             stopPlayback(document);
         }
     }
     ImGui::SameLine();
     if (ImGui::Button("Delete"))
     {
-        data.frames.erase(data.frames.begin() + static_cast<std::ptrdiff_t>(m_selectedFrame));
+        data.frames.erase(data.frames.begin() + static_cast<std::ptrdiff_t>(m_session.selectedFrame));
         if (!data.frames.empty())
-            m_selectedFrame = std::min(m_selectedFrame, data.frames.size() - 1);
+            m_session.selectedFrame = std::min(m_session.selectedFrame, data.frames.size() - 1);
         document.markDirty();
         stopPlayback(document);
         return;
     }
-    ImGui::BeginDisabled(m_selectedFrame == 0);
+    ImGui::BeginDisabled(m_session.selectedFrame == 0);
     if (ImGui::Button("Move Left"))
     {
-        std::swap(data.frames[m_selectedFrame], data.frames[m_selectedFrame - 1]);
-        --m_selectedFrame;
+        std::swap(data.frames[m_session.selectedFrame], data.frames[m_session.selectedFrame - 1]);
+        --m_session.selectedFrame;
         document.markDirty();
         stopPlayback(document);
     }
     ImGui::EndDisabled();
     ImGui::SameLine();
-    ImGui::BeginDisabled(m_selectedFrame + 1 >= data.frames.size());
+    ImGui::BeginDisabled(m_session.selectedFrame + 1 >= data.frames.size());
     if (ImGui::Button("Move Right"))
     {
-        std::swap(data.frames[m_selectedFrame], data.frames[m_selectedFrame + 1]);
-        ++m_selectedFrame;
+        std::swap(data.frames[m_session.selectedFrame], data.frames[m_session.selectedFrame + 1]);
+        ++m_session.selectedFrame;
         document.markDirty();
         stopPlayback(document);
     }
@@ -770,7 +909,7 @@ bool FrameAnimationEditor::acceptFrameDrop(AniDocument& document, std::size_t in
             insertIndex = std::min(insertIndex, frames.size());
             frames.insert(frames.begin() + static_cast<std::ptrdiff_t>(insertIndex), std::move(frame));
         }
-        m_selectedFrame = std::min(insertIndex, frames.size() - 1);
+        m_session.selectedFrame = std::min(insertIndex, frames.size() - 1);
         document.markDirty();
         stopPlayback(document);
         accepted = true;
@@ -790,7 +929,7 @@ bool FrameAnimationEditor::acceptFrameDrop(AniDocument& document, std::size_t in
         }
         if (added > 0)
         {
-            m_selectedFrame = insertIndex;
+            m_session.selectedFrame = insertIndex;
             document.markDirty();
             stopPlayback(document);
             accepted = true;

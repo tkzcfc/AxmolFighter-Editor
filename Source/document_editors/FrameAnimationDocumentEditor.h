@@ -13,10 +13,12 @@ public:
     void drawContent(EditorContext& context, IEditorDocument& document) override;
     void drawInspector(EditorContext& context, IEditorDocument& document) override;
     void onDeactivate(EditorContext& context) override;
+    void onDocumentClosed(EditorContext& context, DocumentId id) override;
     const std::vector<DocumentBottomPanelDescriptor>& bottomPanels() const override;
     void drawBottomPanel(EditorContext& context, IEditorDocument& document, std::string_view panelId) override;
 
 private:
+    friend class FrameAnimationEditorSessionTest;
     FrameAnimationEditor m_editor;
 };
 }  // namespace editor
