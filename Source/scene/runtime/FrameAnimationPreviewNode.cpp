@@ -1,13 +1,8 @@
 #include "scene/runtime/FrameAnimationPreviewNode.h"
 
 #include "2d/Sprite.h"
-#include "2d/SpriteFrame.h"
-#include "2d/SpriteFrameCache.h"
-#include "base/Director.h"
 #include "documents/AniDocument.h"
 #include "platform/FileUtils.h"
-#include "renderer/Texture2D.h"
-#include "renderer/TextureCache.h"
 #include "scene/node_editors/SpriteRenderUtils.h"
 
 #include <algorithm>
@@ -23,11 +18,6 @@ uint8_t colorByte(float value)
 }
 
 }  // namespace
-
-FrameAnimationPreviewNode::~FrameAnimationPreviewNode()
-{
-    clearFrames();
-}
 
 FrameAnimationPreviewNode* FrameAnimationPreviewNode::create(const std::string& aniPath,
                                                              const AnimationPreviewVariables& variables,
@@ -106,26 +96,15 @@ bool FrameAnimationPreviewNode::configure(const std::string& aniPath,
     for (const auto& [key, value] : variables)
         mergedVariables[key] = value;
 
-    std::vector<PreviewFrame> loadedFrames;
+    PreviewFrames loadedFrames;
     loadedFrames.reserve(document.animation().frames.size());
-    const auto releaseLoadedFrames = [&loadedFrames]() {
-        for (auto& frame : loadedFrames)
-        {
-            if (frame.spriteFrame)
-                frame.spriteFrame->release();
-        }
-        loadedFrames.clear();
-    };
     for (const AnimationFrameData& frameData : document.animation().frames)
     {
         std::string imagePath;
         if (frameData.sourceType == AnimationFrameSourceType::Template)
         {
             if (!document.resolveTemplatePath(frameData.templatePath, mergedVariables, imagePath, error))
-            {
-                releaseLoadedFrames();
                 return false;
-            }
         }
         else if (frameData.sourceType == AnimationFrameSourceType::SpriteFrame)
         {
@@ -143,40 +122,26 @@ bool FrameAnimationPreviewNode::configure(const std::string& aniPath,
             if (atlasPath.empty() || !fileUtils->isFileExist(atlasPath))
             {
                 error = "Frame animation atlas was not found: " + imagePath;
-                releaseLoadedFrames();
                 return false;
             }
-            auto* cache = ax::SpriteFrameCache::getInstance();
-            if (!cache->isSpriteFramesWithFileLoaded(atlasPath))
-                cache->addSpriteFramesWithFile(atlasPath);
-            spriteFrame = cache->getSpriteFrameByName(frameData.frameName);
+            spriteFrame = previewAtlasFrame(atlasPath, frameData.frameName);
         }
         else
         {
             const std::string texturePath = fileUtils->fullPathForFilename(imagePath);
-            ax::Texture2D* texture        = fileUtils->isFileExist(texturePath)
-                                                ? ax::Director::getInstance()->getTextureCache()->addImage(texturePath)
-                                                : nullptr;
-            if (texture)
-            {
-                spriteFrame = ax::SpriteFrame::createWithTexture(
-                    texture, ax::Rect(0.0f, 0.0f, static_cast<float>(texture->getPixelsWide()),
-                                      static_cast<float>(texture->getPixelsHigh())));
-            }
+            if (fileUtils->isFileExist(texturePath))
+                spriteFrame = previewTextureFrame(texturePath);
         }
 
         if (!spriteFrame)
         {
             error = "Failed to load frame animation image: " + imagePath;
-            releaseLoadedFrames();
             return false;
         }
 
-        spriteFrame->retain();
         loadedFrames.push_back({spriteFrame, frameData});
     }
 
-    clearFrames();
     m_frames       = std::move(loadedFrames);
     m_aniPath      = aniPath;
     m_variables    = variables;
@@ -199,7 +164,7 @@ void FrameAnimationPreviewNode::update(float delta)
     m_elapsedMs += static_cast<double>(delta) * 1000.0;
     while (m_playing && !m_frames.empty())
     {
-        const int delayMs = std::max(1, m_frames[m_currentFrame].data.delayMs);
+        const int delayMs = m_frames[m_currentFrame].delayMs();
         if (m_elapsedMs < delayMs)
             break;
 
@@ -222,23 +187,13 @@ void FrameAnimationPreviewNode::update(float delta)
     }
 }
 
-void FrameAnimationPreviewNode::clearFrames()
-{
-    for (auto& frame : m_frames)
-    {
-        if (frame.spriteFrame)
-            frame.spriteFrame->release();
-    }
-    m_frames.clear();
-}
-
 void FrameAnimationPreviewNode::applyCurrentFrame()
 {
     if (!m_sprite || m_frames.empty() || m_currentFrame >= m_frames.size())
         return;
 
     const PreviewFrame& frame = m_frames[m_currentFrame];
-    m_sprite->setSpriteFrame(frame.spriteFrame);
+    m_sprite->setSpriteFrame(frame.spriteFrame.get());
     applySpriteBlendFunc(*m_sprite, m_blendSrc, m_blendDst);
     m_sprite->setAnchorPoint(ax::Vec2(frame.data.anchor.x, frame.data.anchor.y));
     m_sprite->setPosition(frame.data.offset.x, frame.data.offset.y);

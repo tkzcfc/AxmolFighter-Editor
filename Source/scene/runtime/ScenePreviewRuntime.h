@@ -1,6 +1,7 @@
 #pragma once
 
 #include "documents/IEditorDocument.h"
+#include "preview/PreviewRenderTarget.h"
 #include "scene/SceneTypes.h"
 #include "scene/canvas/SceneCanvas.h"
 
@@ -12,7 +13,6 @@
 namespace ax
 {
 class Node;
-class RenderTexture;
 }
 
 namespace editor
@@ -63,11 +63,7 @@ private:
 
     ax::Node* m_root = nullptr;
     ax::Node* m_contentRoot = nullptr;
-    ax::RenderTexture* m_renderTexture = nullptr;
-    int m_renderTextureRequestedWidth = 0;
-    int m_renderTextureRequestedHeight = 0;
-    int m_renderTextureCapacityWidth = 0;
-    int m_renderTextureCapacityHeight = 0;
+    PreviewRenderTarget m_renderTarget{PreviewRenderTarget::ReleasePolicy::ReleaseOnly};
     std::unordered_map<std::string, RuntimeNodeRecord> m_runtimeNodes;
     DocumentId m_documentId;
     std::uint64_t m_contentRevision = 0;

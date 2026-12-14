@@ -41,6 +41,17 @@ macOS arm64、Xcode Debug、Axmol `0046cb4e7`。编辑器基线 `a0dd1a3` 通过
 2. 修改 Sprite 渲染模式、Label 文本和 Spine 资源，核对属性与预览。逐次修改 Object 属性表并撤销，确认每次只回退一次修改。保存重开后核对字段和预览。
 3. 修改嵌套的 Frame Animation 节点的预览变量，保存后再改一次。撤销到保存值时脏标记应消失，再撤销到保存前时应重新出现。切换标签，检查未提交的输入草稿不会带到另一文档。
 
+## 预览目标与帧归属
+
+[PreviewRenderTargetTest.cpp](../Tests/PreviewRenderTargetTest.cpp) 检查目标容量请求、扩容和不可复制约束。[PreviewFramesTest.cpp](../Tests/PreviewFramesTest.cpp) 检查帧引用计数、移动和替换时的释放以及播放延迟下限。[FrameGeometryTest.cpp](../Tests/FrameGeometryTest.cpp) 检查帧角点变换与 UV 计算。
+
+使用 Scene、ANI 和 Box 文件副本手动检查：
+
+1. 在两个场景标签分别播放不同的 Frame Animation，切换标签并暂停其一。确认预览帧和播放状态随各自场景，不串到另一标签；编辑节点后检查运行时预览同步。
+2. 在 ANI 与 Box 中打开同一动画，逐帧对照位置、尺寸、旋转帧和纹理边缘。Box 按像素边界显示，ANI 按引擎半纹素设置显示；缩放与平移画布不应改变帧数据或播放头。
+3. 在 Box 分别预览 ANI 与 Spine，拖动时间轴、逐帧和播放后检查画面及轨道键都跟随 Box 播放头。切换 Box 标签，确认播放头隔离；更换 Spine 动画或资源并关闭文档，检查预览可继续显示且无旧画面残留。
+4. 逐步放大预览区域并跨过当前纹理容量，再缩小并切换场景和 Spine 预览。确认只在容量不足时扩容，纹理尺寸与显示区域匹配，反复切换没有残留帧或 Renderer 资源错误。
+
 ## 停靠窗口与输入归属
 
 [EditorInputRoutingTest.cpp](../Tests/EditorInputRoutingTest.cpp) 覆盖文本撤销、保存拦截、全局撤销单次分派和弹窗拦截。[EditorSceneInputRoutingTest.cpp](../Tests/EditorSceneInputRoutingTest.cpp) 覆盖场景删除键的焦点归属、文本与模态框拦截，以及撤销后按住方向键的行为。

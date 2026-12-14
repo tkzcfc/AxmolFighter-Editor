@@ -60,6 +60,19 @@ Ani、Box、Motion、Layer、BehaviorTree、Text 六类文档通过 [AtomicFile.
 | `node_editors/` | 绘制属性组，处理依赖引擎的尺寸测量和预览创建、更新。 |
 | `SceneDocument` | 修改节点树，管理选区、事务和撤销历史。历史快照记录选区和下一个序号，脏状态比较忽略这两项。 |
 
+## 阶段 8 的预览目标与帧归属
+
+| 入口 | 预览目标与状态归属 |
+| --- | --- |
+| `scene/runtime/ScenePreviewRuntime` | 按场景文档同步节点树并渲染到场景专属 RenderTexture。场景节点的动画时钟随运行时更新，文档 ID 与内容版本用于同步。 |
+| `animation/FrameAnimationEditor` | ANI 会话按文档保存选帧、播放状态和帧时间；预览只显示当前会话，不把播放头写入 ANI 数据。 |
+| `combat/BoxEditorSessionService` | 按 Box 文档保存播放头与播放状态，并驱动动画预览。`AnimationPreviewController` 提供 ANI 帧或 Spine 画面。Box 时间轴按播放头选取轨道键。 |
+| `preview/PreviewFrames`、`preview/PreviewRenderTarget` | 前者持有已解析帧资源及帧数据，跨 tick 保持有效；后者按需扩容并管理 RenderTexture 生命周期。 |
+
+ANI 与 Box 共用 [FrameGeometry](../Source/animation/FrameGeometry.h)：Box 画布按像素边界取 UV，帧动画预览遵循引擎半纹素设置。不要把画布框选、时间轴选帧和播放时钟混为同一状态。
+
+RenderTexture 按轴扩容。容量不足时取请求尺寸与原容量 1.5 倍中的较大值，向上对齐到 256 像素。场景目标直接释放纹理。Spine 目标释放前清理 Renderer 队列，该操作不清除 ImGui 绘制列表。
+
 ## 跨功能复用
 
 | 共用实现 | 调用方与边界 |

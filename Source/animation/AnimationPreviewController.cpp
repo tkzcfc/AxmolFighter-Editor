@@ -3,20 +3,14 @@
 #include "2d/Node.h"
 #include "2d/RenderTexture.h"
 #include "2d/Sprite.h"
-#include "2d/SpriteFrame.h"
-#include "2d/SpriteFrameCache.h"
-#include "base/Director.h"
 #include "core/ProjectSettings.h"
 #include "documents/AniDocument.h"
 #include "documents/BoxDocument.h"
-#include "renderer/Renderer.h"
-#include "renderer/Texture2D.h"
-#include "renderer/TextureCache.h"
 #include "spine/SafeSkeletonAnimation.h"
 
 #include <algorithm>
 #include <cmath>
-#include <memory>
+#include <utility>
 
 namespace editor
 {
@@ -27,15 +21,6 @@ std::int32_t spineDurationCoveringMs(float seconds)
 {
     const double milliseconds = static_cast<double>(seconds) * 1000.0;
     return std::max<std::int32_t>(1, static_cast<std::int32_t>(std::ceil(milliseconds - 1e-4)));
-}
-
-int expandedRenderTextureCapacity(int requested, int currentCapacity)
-{
-    constexpr int kCapacityGranularity = 256;
-    if (requested <= currentCapacity)
-        return currentCapacity;
-    const int grown = currentCapacity > 0 ? static_cast<int>(std::ceil(currentCapacity * 1.5f)) : requested;
-    return ((std::max(requested, grown) + kCapacityGranularity - 1) / kCapacityGranularity) * kCapacityGranularity;
 }
 
 std::filesystem::path resolvePreviewPath(const std::string& path, const ProjectSettings& settings)
@@ -54,15 +39,12 @@ AnimationPreviewController::~AnimationPreviewController()
 
 void AnimationPreviewController::reset()
 {
-    clearFrames();
-    delete m_document;
-    m_document = nullptr;
+    m_frames.clear();
     clearSpine();
     m_kind = BoxPreviewKind::None;
     m_path.clear();
     m_atlasPath.clear();
     m_spineAnimation.clear();
-    m_delays.clear();
     m_boundaries.clear();
     m_timeMs = 0;
     m_frameIndex = 0;
@@ -119,68 +101,51 @@ bool AnimationPreviewController::load(const BoxDocument& boxDocument, const Proj
 
 bool AnimationPreviewController::loadAni(const std::filesystem::path& path)
 {
-    auto document = std::make_unique<AniDocument>();
-    if (!document->open(path))
+    AniDocument document;
+    if (!document.open(path))
     {
-        m_error = document->lastError();
+        m_error = document.lastError();
         return false;
     }
-    if (document->animation().frames.empty())
+    auto& frames = document.animation().frames;
+    if (frames.empty())
     {
         m_error = "Preview ANI contains no frames.";
         return false;
     }
 
-    for (const AnimationFrameData& frameData : document->animation().frames)
+    PreviewFrames loadedFrames;
+    loadedFrames.reserve(frames.size());
+    for (auto& frameData : frames)
     {
         ax::SpriteFrame* frame = nullptr;
         if (frameData.sourceType == AnimationFrameSourceType::SpriteFrame)
         {
-            ax::SpriteFrameCache* cache = ax::SpriteFrameCache::getInstance();
-            if (!cache->isSpriteFramesWithFileLoaded(frameData.atlasPath))
-                cache->addSpriteFramesWithFile(frameData.atlasPath);
-            frame = cache->getSpriteFrameByName(frameData.frameName);
+            frame = previewAtlasFrame(frameData.atlasPath, frameData.frameName);
         }
         else
         {
-            std::string imagePath = frameData.sourceType == AnimationFrameSourceType::Template
-                                        ? frameData.templatePath
-                                        : frameData.path;
-            if (frameData.sourceType == AnimationFrameSourceType::Template)
-            {
-                std::string resolvedTemplate;
-                std::string error;
-                if (!document->resolveTemplatePath(frameData.templatePath, resolvedTemplate, error))
-                {
-                    m_error = error;
-                    clearFrames();
-                    return false;
-                }
-                imagePath = resolvedTemplate;
-            }
-            ax::Texture2D* texture = ax::Director::getInstance()->getTextureCache()->addImage(imagePath);
-            if (texture)
-                frame = ax::SpriteFrame::createWithTexture(
-                    texture, ax::Rect(0.0f, 0.0f, static_cast<float>(texture->getPixelsWide()),
-                                      static_cast<float>(texture->getPixelsHigh())));
+            const bool isTemplate = frameData.sourceType == AnimationFrameSourceType::Template;
+            std::string resolvedPath;
+            if (isTemplate && !document.resolveTemplatePath(frameData.templatePath, resolvedPath, m_error))
+                return false;
+            frame = previewTextureFrame(isTemplate ? resolvedPath : frameData.path);
         }
         if (!frame)
         {
             m_error = "Unable to load ANI preview frame.";
-            clearFrames();
             return false;
         }
-        frame->retain();
-        m_frames.push_back(frame);
-        m_delays.push_back(std::max(1, frameData.delayMs));
+        loadedFrames.push_back({frame, std::move(frameData)});
     }
 
-    m_document = document.release();
+    m_frames = std::move(loadedFrames);
     m_kind = BoxPreviewKind::Ani;
     m_path = path;
+    m_boundaries.reserve(m_frames.size() + 1);
     m_boundaries.push_back(0);
-    for (std::int32_t delay : m_delays)
-        m_boundaries.push_back(m_boundaries.back() + delay);
+    for (const auto& frame : m_frames)
+        m_boundaries.push_back(m_boundaries.back() + frame.delayMs());
     m_error.clear();
     updateFrameFromTime();
     return true;
@@ -304,7 +269,7 @@ void AnimationPreviewController::setTime(std::int32_t timeMs)
 
 bool AnimationPreviewController::isLoaded() const
 {
-    return isAni() ? m_document != nullptr && !m_frames.empty() : isSpine() && m_spine != nullptr && m_spineDurationMs > 0;
+    return isAni() ? !m_frames.empty() : isSpine() && m_spine != nullptr && m_spineDurationMs > 0;
 }
 
 bool AnimationPreviewController::isAni() const { return m_kind == BoxPreviewKind::Ani; }
@@ -320,13 +285,11 @@ std::size_t AnimationPreviewController::frameIndex() const { return m_frameIndex
 const std::vector<std::int32_t>& AnimationPreviewController::frameBoundaries() const { return m_boundaries; }
 ax::SpriteFrame* AnimationPreviewController::currentFrame() const
 {
-    return m_frameIndex < m_frames.size() ? m_frames[m_frameIndex] : nullptr;
+    return m_frameIndex < m_frames.size() ? m_frames[m_frameIndex].spriteFrame.get() : nullptr;
 }
 const AnimationFrameData* AnimationPreviewController::currentFrameData() const
 {
-    if (!m_document || m_frameIndex >= m_document->animation().frames.size())
-        return nullptr;
-    return &m_document->animation().frames[m_frameIndex];
+    return m_frameIndex < m_frames.size() ? &m_frames[m_frameIndex].data : nullptr;
 }
 const std::vector<std::string>& AnimationPreviewController::spineAnimations() const { return m_spineAnimations; }
 
@@ -335,77 +298,33 @@ void AnimationPreviewController::renderSpine(const SceneCanvasFrame& frame)
     if (!m_spineRoot || !m_spine)
         return;
 
-    m_spineRenderTextureRequestedWidth = std::max(1, static_cast<int>(std::ceil(frame.canvasSize.x)));
-    m_spineRenderTextureRequestedHeight = std::max(1, static_cast<int>(std::ceil(frame.canvasSize.y)));
-    if (!m_spineRenderTexture || m_spineRenderTextureRequestedWidth > m_spineRenderTextureCapacityWidth ||
-        m_spineRenderTextureRequestedHeight > m_spineRenderTextureCapacityHeight)
-    {
-        if (m_spineRenderTexture)
-        {
-            if (ax::Director* director = ax::Director::getInstance())
-            {
-                if (ax::Renderer* renderer = director->getRenderer())
-                    renderer->clean();
-            }
-            m_spineRenderTexture->release();
-            m_spineRenderTexture = nullptr;
-        }
-        m_spineRenderTextureCapacityWidth =
-            expandedRenderTextureCapacity(m_spineRenderTextureRequestedWidth, m_spineRenderTextureCapacityWidth);
-        m_spineRenderTextureCapacityHeight =
-            expandedRenderTextureCapacity(m_spineRenderTextureRequestedHeight, m_spineRenderTextureCapacityHeight);
-        m_spineRenderTexture = ax::RenderTexture::create(m_spineRenderTextureCapacityWidth, m_spineRenderTextureCapacityHeight,
-                                                          ax::backend::PixelFormat::RGBA8, false);
-        if (m_spineRenderTexture)
-            m_spineRenderTexture->retain();
-        else
-            m_spineRenderTextureCapacityWidth = m_spineRenderTextureCapacityHeight = 0;
-    }
-    if (!m_spineRenderTexture)
+    auto* texture = m_spineRenderTarget.ensure(frame.canvasSize.x, frame.canvasSize.y);
+    if (!texture)
         return;
 
     m_spineRoot->setContentSize(ax::Size(frame.canvasSize.x, frame.canvasSize.y));
     m_spine->setPosition(ax::Vec2(frame.canvasSize.x * 0.5f + frame.pan.x, frame.canvasSize.y * 0.5f - frame.pan.y));
     m_spine->setScale(frame.zoom);
-    m_spineRenderTexture->beginWithClear(0.0f, 0.0f, 0.0f, 0.0f);
+    texture->beginWithClear(0.0f, 0.0f, 0.0f, 0.0f);
     m_spineRoot->visit();
-    m_spineRenderTexture->end();
+    texture->end();
 }
 
 ax::Sprite* AnimationPreviewController::spineRenderSprite() const
 {
-    return m_spineRenderTexture ? m_spineRenderTexture->getSprite() : nullptr;
+    auto* texture = m_spineRenderTarget.texture();
+    return texture ? texture->getSprite() : nullptr;
 }
-int AnimationPreviewController::spineRenderTextureRequestedWidth() const { return m_spineRenderTextureRequestedWidth; }
-int AnimationPreviewController::spineRenderTextureRequestedHeight() const { return m_spineRenderTextureRequestedHeight; }
-int AnimationPreviewController::spineRenderTextureCapacityWidth() const { return m_spineRenderTextureCapacityWidth; }
-int AnimationPreviewController::spineRenderTextureCapacityHeight() const { return m_spineRenderTextureCapacityHeight; }
+int AnimationPreviewController::spineRenderTextureRequestedWidth() const { return m_spineRenderTarget.size().requestedWidth; }
+int AnimationPreviewController::spineRenderTextureRequestedHeight() const { return m_spineRenderTarget.size().requestedHeight; }
+int AnimationPreviewController::spineRenderTextureCapacityWidth() const { return m_spineRenderTarget.size().capacityWidth; }
+int AnimationPreviewController::spineRenderTextureCapacityHeight() const { return m_spineRenderTarget.size().capacityHeight; }
 const std::string& AnimationPreviewController::error() const { return m_error; }
-
-void AnimationPreviewController::clearFrames()
-{
-    for (ax::SpriteFrame* frame : m_frames)
-        frame->release();
-    m_frames.clear();
-}
 
 void AnimationPreviewController::clearSpine()
 {
-    // beginWithClear/end 会把命令挂到 Renderer 队列；若先释放 RT，Scene::render 时 onBegin 会读空悬指针
-    if (m_spineRenderTexture)
-    {
-        if (ax::Director* director = ax::Director::getInstance())
-        {
-            if (ax::Renderer* renderer = director->getRenderer())
-                renderer->clean();
-        }
-        m_spineRenderTexture->release();
-        m_spineRenderTexture = nullptr;
-    }
-    m_spineRenderTextureRequestedWidth = 0;
-    m_spineRenderTextureRequestedHeight = 0;
-    m_spineRenderTextureCapacityWidth = 0;
-    m_spineRenderTextureCapacityHeight = 0;
+    m_spineRenderTarget.reset();
+
     if (m_spineRoot)
     {
         if (m_spineRoot->isRunning())

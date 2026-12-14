@@ -1,17 +1,14 @@
 #pragma once
 
-#include "animation/AnimationTypes.h"
 #include "2d/Node.h"
+#include "preview/PreviewFrames.h"
 
-#include <map>
 #include <string>
-#include <vector>
 
 namespace ax
 {
 class Node;
 class Sprite;
-class SpriteFrame;
 }  // namespace ax
 
 namespace editor
@@ -19,8 +16,6 @@ namespace editor
 class FrameAnimationPreviewNode final : public ax::Node
 {
 public:
-    ~FrameAnimationPreviewNode() override;
-
     static FrameAnimationPreviewNode* create(const std::string& aniPath,
                                              const AnimationPreviewVariables& variables,
                                              bool loop,
@@ -40,18 +35,11 @@ public:
     void update(float delta) override;
 
 private:
-    struct PreviewFrame
-    {
-        ax::SpriteFrame* spriteFrame = nullptr;
-        AnimationFrameData data;
-    };
-
     bool init() override;
-    void clearFrames();
     void applyCurrentFrame();
 
     ax::Sprite* m_sprite = nullptr;
-    std::vector<PreviewFrame> m_frames;
+    PreviewFrames m_frames;
     std::string m_aniPath;
     AnimationPreviewVariables m_variables;
     std::string m_blendSrc;

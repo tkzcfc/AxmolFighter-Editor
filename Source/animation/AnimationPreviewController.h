@@ -1,7 +1,8 @@
 #pragma once
 
-#include "animation/AnimationTypes.h"
 #include "combat/CombatBoxTypes.h"
+#include "preview/PreviewFrames.h"
+#include "preview/PreviewRenderTarget.h"
 #include "scene/canvas/SceneCanvas.h"
 
 #include <array>
@@ -12,15 +13,12 @@
 
 namespace ax
 {
-class SpriteFrame;
 class Sprite;
-class RenderTexture;
 class Node;
 }
 
 namespace editor
 {
-class AniDocument;
 class BoxDocument;
 class ProjectSettings;
 
@@ -59,7 +57,6 @@ private:
                    const std::string& animationName);
     /** 同骨骼资源下切换动画，不销毁 RenderTexture / Skeleton */
     bool setSpineAnimation(const std::string& animationName);
-    void clearFrames();
     void clearSpine();
     void updateFrameFromTime();
 
@@ -67,19 +64,13 @@ private:
     std::filesystem::path m_path;
     std::filesystem::path m_atlasPath;
     std::string m_spineAnimation;
-    AniDocument* m_document = nullptr;
-    std::vector<ax::SpriteFrame*> m_frames;
-    std::vector<std::int32_t> m_delays;
+    PreviewFrames m_frames;
     std::vector<std::int32_t> m_boundaries;
     std::int32_t m_timeMs = 0;
     std::size_t m_frameIndex = 0;
     ax::Node* m_spine = nullptr;
     ax::Node* m_spineRoot = nullptr;
-    ax::RenderTexture* m_spineRenderTexture = nullptr;
-    int m_spineRenderTextureRequestedWidth = 0;
-    int m_spineRenderTextureRequestedHeight = 0;
-    int m_spineRenderTextureCapacityWidth = 0;
-    int m_spineRenderTextureCapacityHeight = 0;
+    PreviewRenderTarget m_spineRenderTarget{PreviewRenderTarget::ReleasePolicy::CleanRendererFirst};
     std::int32_t m_spineDurationMs = 0;
     std::vector<std::string> m_spineAnimations;
     std::string m_error;

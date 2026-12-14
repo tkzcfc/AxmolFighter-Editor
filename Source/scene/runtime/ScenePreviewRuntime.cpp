@@ -19,23 +19,6 @@ namespace editor
 {
 namespace
 {
-int roundUpToMultiple(int value, int multiple)
-{
-    if (multiple <= 0)
-        return value;
-    return ((std::max(1, value) + multiple - 1) / multiple) * multiple;
-}
-
-int expandedRenderTextureCapacity(int requested, int currentCapacity)
-{
-    constexpr int kCapacityGranularity = 256;
-    if (requested <= currentCapacity)
-        return currentCapacity;
-
-    const int grownCapacity = currentCapacity > 0 ? static_cast<int>(std::ceil(currentCapacity * 1.5f)) : requested;
-    return roundUpToMultiple(std::max(requested, grownCapacity), kCapacityGranularity);
-}
-
 std::string sceneNodeUpdateSignature(const SceneNode& node)
 {
     SignatureBuilder builder;
@@ -166,15 +149,7 @@ void ScenePreviewRuntime::update(float deltaTime)
 
 void ScenePreviewRuntime::reset()
 {
-    if (m_renderTexture)
-    {
-        m_renderTexture->release();
-        m_renderTexture = nullptr;
-    }
-    m_renderTextureRequestedWidth  = 0;
-    m_renderTextureRequestedHeight = 0;
-    m_renderTextureCapacityWidth   = 0;
-    m_renderTextureCapacityHeight  = 0;
+    m_renderTarget.reset();
 
     if (m_root)
     {
@@ -230,41 +205,13 @@ void ScenePreviewRuntime::renderToTexture(const SceneCanvasFrame& frame)
     if (!m_root)
         return;
 
-    m_renderTextureRequestedWidth  = std::max(1, static_cast<int>(std::ceil(frame.canvasSize.x)));
-    m_renderTextureRequestedHeight = std::max(1, static_cast<int>(std::ceil(frame.canvasSize.y)));
-
-    const bool needsRenderTexture = !m_renderTexture || m_renderTextureRequestedWidth > m_renderTextureCapacityWidth ||
-                                    m_renderTextureRequestedHeight > m_renderTextureCapacityHeight;
-    if (needsRenderTexture)
-    {
-        if (m_renderTexture)
-            m_renderTexture->release();
-
-        const int capacityWidth =
-            expandedRenderTextureCapacity(m_renderTextureRequestedWidth, m_renderTextureCapacityWidth);
-        const int capacityHeight =
-            expandedRenderTextureCapacity(m_renderTextureRequestedHeight, m_renderTextureCapacityHeight);
-        m_renderTexture =
-            ax::RenderTexture::create(capacityWidth, capacityHeight, ax::backend::PixelFormat::RGBA8, false);
-        if (m_renderTexture)
-        {
-            m_renderTexture->retain();
-            m_renderTextureCapacityWidth  = capacityWidth;
-            m_renderTextureCapacityHeight = capacityHeight;
-        }
-        else
-        {
-            m_renderTextureCapacityWidth  = 0;
-            m_renderTextureCapacityHeight = 0;
-        }
-    }
-
-    if (!m_renderTexture)
+    auto* texture = m_renderTarget.ensure(frame.canvasSize.x, frame.canvasSize.y);
+    if (!texture)
         return;
 
-    m_renderTexture->beginWithClear(0.0f, 0.0f, 0.0f, 0.0f);
+    texture->beginWithClear(0.0f, 0.0f, 0.0f, 0.0f);
     m_root->visit();
-    m_renderTexture->end();
+    texture->end();
 #else
     (void)frame;
 #endif
@@ -277,27 +224,27 @@ ax::Node* ScenePreviewRuntime::rootNode() const
 
 ax::RenderTexture* ScenePreviewRuntime::renderTexture() const
 {
-    return m_renderTexture;
+    return m_renderTarget.texture();
 }
 
 int ScenePreviewRuntime::renderTextureRequestedWidth() const
 {
-    return m_renderTextureRequestedWidth;
+    return m_renderTarget.size().requestedWidth;
 }
 
 int ScenePreviewRuntime::renderTextureRequestedHeight() const
 {
-    return m_renderTextureRequestedHeight;
+    return m_renderTarget.size().requestedHeight;
 }
 
 int ScenePreviewRuntime::renderTextureCapacityWidth() const
 {
-    return m_renderTextureCapacityWidth;
+    return m_renderTarget.size().capacityWidth;
 }
 
 int ScenePreviewRuntime::renderTextureCapacityHeight() const
 {
-    return m_renderTextureCapacityHeight;
+    return m_renderTarget.size().capacityHeight;
 }
 
 void ScenePreviewRuntime::ensureRoot()

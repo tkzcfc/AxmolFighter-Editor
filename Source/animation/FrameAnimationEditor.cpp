@@ -2,7 +2,6 @@
 
 #include "2d/Sprite.h"
 #include "2d/SpriteFrame.h"
-#include "2d/SpriteFrameCache.h"
 #include "ImGui/ImGuiPresenter.h"
 #include "animation/FrameGeometry.h"
 #include "asset_browser/AssetDragPayload.h"
@@ -12,8 +11,6 @@
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
 #include "renderer/Texture2D.h"
-#include "renderer/TextureCache.h"
-#include "base/Director.h"
 #include "scene/canvas/SceneCanvasToolbarContext.h"
 #include "ui/widgets/AssetDrop.h"
 
@@ -112,9 +109,6 @@ FrameAnimationEditor::FrameAnimationEditor() = default;
 
 FrameAnimationEditor::~FrameAnimationEditor()
 {
-    clearPreviewFrames();
-    for (auto& entry : m_sessions)
-        clearSessionPreview(entry.second);
     releaseSprite();
 }
 
@@ -128,13 +122,16 @@ void FrameAnimationEditor::releaseSprite()
 void FrameAnimationEditor::update(EditorContext& context, AniDocument& document, float deltaTime)
 {
     prepare(context, document);
-    if (!m_session.playing || m_session.previewFrames.empty() || m_session.selectedFrame >= m_session.frameDelaysMs.size())
+    const auto& frames = m_session.previewFrames;
+    if (!m_session.playing || m_session.selectedFrame >= frames.size())
         return;
     m_session.frameElapsedMs += std::max(0.0f, deltaTime) * 1000.0f;
-    while (m_session.playing && m_session.selectedFrame < m_session.frameDelaysMs.size() &&
-           m_session.frameElapsedMs >= static_cast<float>(std::max(1, m_session.frameDelaysMs[m_session.selectedFrame])))
+    while (m_session.playing && m_session.selectedFrame < frames.size())
     {
-        m_session.frameElapsedMs -= static_cast<float>(std::max(1, m_session.frameDelaysMs[m_session.selectedFrame]));
+        const float delayMs = static_cast<float>(frames[m_session.selectedFrame].delayMs());
+        if (m_session.frameElapsedMs < delayMs)
+            break;
+        m_session.frameElapsedMs -= delayMs;
         if (m_session.selectedFrame + 1 < m_session.previewFrames.size())
         {
             ++m_session.selectedFrame;
@@ -150,7 +147,7 @@ void FrameAnimationEditor::update(EditorContext& context, AniDocument& document,
             m_session.frameElapsedMs = 0.0f;
         }
         if (m_sprite)
-            m_sprite->setSpriteFrame(m_session.previewFrames[m_session.selectedFrame]);
+            m_sprite->setSpriteFrame(frames[m_session.selectedFrame].spriteFrame.get());
     }
 }
 
@@ -171,12 +168,11 @@ void FrameAnimationEditor::onDocumentClosed(DocumentId id)
     if (id == m_activeDocumentId)
     {
         releaseSprite();
-        clearPreviewFrames();
         m_session = {};
         m_activeDocumentId = {};
     }
-    else if (auto saved = m_sessions.extract(id); !saved.empty())
-        clearSessionPreview(saved.mapped());
+    else
+        m_sessions.erase(id);
 }
 
 void FrameAnimationEditor::switchSession(DocumentId id)
@@ -197,10 +193,7 @@ void FrameAnimationEditor::pruneClosedSessions(EditorContext& context)
     for (auto entry = m_sessions.begin(); entry != m_sessions.end();)
     {
         if (!context.documents().findById(entry->first))
-        {
-            clearSessionPreview(entry->second);
             entry = m_sessions.erase(entry);
-        }
         else
             ++entry;
     }
@@ -257,14 +250,6 @@ void FrameAnimationEditor::finishFrameDrag(AniDocument& document)
         document.commitEditTransaction();
     m_dragOwnerId = {};
     m_dragTransactionGeneration = 0;
-}
-
-void FrameAnimationEditor::clearSessionPreview(Session& session)
-{
-    for (ax::SpriteFrame* frame : session.previewFrames)
-        frame->release();
-    session.previewFrames.clear();
-    session.frameDelaysMs.clear();
 }
 
 void FrameAnimationEditor::prepare(EditorContext& context, AniDocument& document)
@@ -338,50 +323,33 @@ ax::SpriteFrame* FrameAnimationEditor::resolveFrame(const AniDocument& document,
                                                     std::string& error) const
 {
     error.clear();
-    if (frame.sourceType == AnimationFrameSourceType::Template)
-    {
-        std::string resolvedPath;
-        if (!document.resolveTemplatePath(frame.templatePath, resolvedPath, error))
-            return nullptr;
-        ax::Texture2D* texture = ax::Director::getInstance()->getTextureCache()->addImage(resolvedPath);
-        if (!texture)
-        {
-            error = "Unable to load template texture: " + resolvedPath;
-            return nullptr;
-        }
-        return ax::SpriteFrame::createWithTexture(texture,
-                                                  ax::Rect(0.0f, 0.0f, static_cast<float>(texture->getPixelsWide()),
-                                                           static_cast<float>(texture->getPixelsHigh())));
-    }
     if (frame.sourceType == AnimationFrameSourceType::SpriteFrame)
     {
-        ax::SpriteFrameCache* cache = ax::SpriteFrameCache::getInstance();
-        if (!cache->isSpriteFramesWithFileLoaded(frame.atlasPath))
-            cache->addSpriteFramesWithFile(frame.atlasPath);
-        ax::SpriteFrame* spriteFrame = cache->getSpriteFrameByName(frame.frameName);
+        auto* spriteFrame = previewAtlasFrame(frame.atlasPath, frame.frameName);
         if (!spriteFrame)
             error = "Unable to load sprite frame: " + frame.frameName;
         return spriteFrame;
     }
-    ax::Texture2D* texture = ax::Director::getInstance()->getTextureCache()->addImage(frame.path);
-    if (!texture)
-    {
-        error = "Unable to load texture: " + frame.path;
+    const bool isTemplate = frame.sourceType == AnimationFrameSourceType::Template;
+    std::string resolvedPath;
+    if (isTemplate && !document.resolveTemplatePath(frame.templatePath, resolvedPath, error))
         return nullptr;
-    }
-    return ax::SpriteFrame::createWithTexture(texture,
-                                              ax::Rect(0.0f, 0.0f, static_cast<float>(texture->getPixelsWide()),
-                                                       static_cast<float>(texture->getPixelsHigh())));
+    const auto& path = isTemplate ? resolvedPath : frame.path;
+    auto* spriteFrame = previewTextureFrame(path);
+    if (!spriteFrame)
+        error = (isTemplate ? "Unable to load template texture: " : "Unable to load texture: ") + path;
+    return spriteFrame;
 }
 
 void FrameAnimationEditor::rebuildPreview(AniDocument& document, bool startPlaying)
 {
-    clearPreviewFrames();
+    m_session.previewFrames.clear();
     m_session.previewError.clear();
     m_session.playing                      = false;
     m_session.finished                     = false;
     m_session.frameElapsedMs               = 0.0f;
     const FrameAnimationData& data = document.animation();
+    m_session.previewFrames.reserve(data.frames.size());
     for (const AnimationFrameData& frameData : data.frames)
     {
         std::string error;
@@ -392,9 +360,7 @@ void FrameAnimationEditor::rebuildPreview(AniDocument& document, bool startPlayi
             showSelectedFrame(document);
             return;
         }
-        frame->retain();
-        m_session.previewFrames.push_back(frame);
-        m_session.frameDelaysMs.push_back(std::max(1, frameData.delayMs));
+        m_session.previewFrames.push_back({frame, frameData});
     }
     if (m_session.previewFrames.empty())
         return;
@@ -402,7 +368,7 @@ void FrameAnimationEditor::rebuildPreview(AniDocument& document, bool startPlayi
     m_session.selectedFrame = 0;
     m_session.playing       = startPlaying;
     if (m_sprite)
-        m_sprite->setSpriteFrame(m_session.previewFrames.front());
+        m_sprite->setSpriteFrame(m_session.previewFrames.front().spriteFrame.get());
 }
 
 void FrameAnimationEditor::startPlayback(AniDocument& document)
@@ -420,15 +386,10 @@ void FrameAnimationEditor::startPlayback(AniDocument& document)
         m_session.frameElapsedMs = 0.0f;
         m_session.finished       = false;
         if (m_sprite)
-            m_sprite->setSpriteFrame(m_session.previewFrames.front());
+            m_sprite->setSpriteFrame(m_session.previewFrames.front().spriteFrame.get());
     }
     m_session.currentLoop = document.animation().loop;
     m_session.playing     = true;
-}
-
-void FrameAnimationEditor::clearPreviewFrames()
-{
-    clearSessionPreview(m_session);
 }
 
 void FrameAnimationEditor::showSelectedFrame(AniDocument& document)
@@ -439,7 +400,7 @@ void FrameAnimationEditor::showSelectedFrame(AniDocument& document)
         return;
     std::string error;
     ax::SpriteFrame* frame = m_session.previewFrames.size() == frames.size()
-                                 ? m_session.previewFrames[m_session.selectedFrame]
+                                 ? m_session.previewFrames[m_session.selectedFrame].spriteFrame.get()
                                  : resolveFrame(document, frames[m_session.selectedFrame], error);
     m_session.previewError         = error;
     if (frame)
@@ -459,7 +420,7 @@ void FrameAnimationEditor::setSelectedFrame(AniDocument& document, std::size_t i
 
 void FrameAnimationEditor::stopPlayback(AniDocument& document)
 {
-    clearPreviewFrames();
+    m_session.previewFrames.clear();
     m_session.playing        = false;
     m_session.finished       = false;
     m_session.frameElapsedMs = 0.0f;

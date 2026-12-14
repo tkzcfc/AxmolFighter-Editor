@@ -1,19 +1,17 @@
 #pragma once
 
-#include "animation/AnimationTypes.h"
 #include "documents/IEditorDocument.h"
+#include "preview/PreviewFrames.h"
 #include "scene/canvas/SceneCanvas.h"
 
 #include <cstddef>
 #include <functional>
 #include <string>
 #include <unordered_map>
-#include <vector>
 
 namespace ax
 {
 class Sprite;
-class SpriteFrame;
 }  // namespace ax
 
 namespace editor
@@ -50,8 +48,7 @@ private:
         bool finished = false;
         bool currentLoop = true;
         float frameElapsedMs = 0.0f;
-        std::vector<ax::SpriteFrame*> previewFrames;
-        std::vector<int> frameDelaysMs;
+        PreviewFrames previewFrames;
         std::size_t seenDocumentRevision = 0;
         std::size_t loadGeneration = 0;
         std::string previewError;
@@ -69,13 +66,11 @@ private:
     void finishFrameDrag(AniDocument& document);
     bool ownsActiveFrameDrag(const AniDocument& document) const;
     void releaseSprite();
-    void clearSessionPreview(Session& session);
     ax::SpriteFrame* resolveFrame(const AniDocument& document,
                                   const AnimationFrameData& frame,
                                   std::string& error) const;
     void rebuildPreview(AniDocument& document, bool startPlaying);
     void startPlayback(AniDocument& document);
-    void clearPreviewFrames();
     void showSelectedFrame(AniDocument& document);
     void setSelectedFrame(AniDocument& document, std::size_t index);
     void stopPlayback(AniDocument& document);
