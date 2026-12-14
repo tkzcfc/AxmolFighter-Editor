@@ -1,19 +1,8 @@
 #include "asset_browser/AssetFileTypeRegistry.h"
 
-#include "asset_browser/AniAsset.h"
-#include "asset_browser/BoxAsset.h"
-#include "asset_browser/BitmapFontAsset.h"
-#include "asset_browser/LayerAsset.h"
-#include "asset_browser/MotionAsset.h"
-#include "asset_browser/TextAsset.h"
-#include "asset_browser/TextureAsset.h"
-#include "asset_browser/TrueTypeFontAsset.h"
+#include "app/BuiltinDocumentFeatures.h"
 #include "asset_browser/UnknownAsset.h"
-#include "documents/AniDocument.h"
-#include "documents/BoxDocument.h"
-#include "documents/LayerDocument.h"
-#include "documents/MotionDocument.h"
-#include "documents/TextDocument.h"
+#include "documents/IEditorDocument.h"
 
 #include <algorithm>
 #include <cctype>
@@ -41,44 +30,7 @@ const AssetFileTypeRegistry& AssetFileTypeRegistry::instance()
     return registry;
 }
 
-AssetFileTypeRegistry::AssetFileTypeRegistry()
-{
-    m_types.push_back({AssetKind::Texture, {".png"}, [] { return std::make_unique<TextureAsset>(); }});
-    m_types.push_back({AssetKind::Layer,
-                       {".layer"},
-                       [] { return std::make_unique<LayerAsset>(); },
-                       [] { return std::make_unique<LayerDocument>(); },
-                       AssetFileCreationDescriptor{"Layer File", "asset.create-layer", "Create Layer File",
-                                                   "NewLayer.layer", false, LayerDocument::createDefaultFile}});
-    m_types.push_back(
-        {AssetKind::FrameAnimation,
-         {".ani"},
-         [] { return std::make_unique<AniAsset>(); },
-         [] { return std::make_unique<AniDocument>(); },
-         AssetFileCreationDescriptor{"Frame Animation", "asset.create-animation", "Create Frame Animation",
-                                     "NewAnimation.ani", true, AniDocument::createDefaultFile}});
-    m_types.push_back(
-        {AssetKind::Box,
-         {".box"},
-         [] { return std::make_unique<BoxAsset>(); },
-         [] { return std::make_unique<BoxDocument>(); },
-         AssetFileCreationDescriptor{"Combat Box", "asset.create-box", "Create Combat Box", "NewBox.box", true,
-                                     BoxDocument::createDefaultFile}});
-    m_types.push_back(
-        {AssetKind::Motion,
-         {".motion"},
-         [] { return std::make_unique<MotionAsset>(); },
-         [] { return std::make_unique<MotionDocument>(); },
-         AssetFileCreationDescriptor{"Motion Mapping", "asset.create-motion", "Create Motion Mapping",
-                                     "NewMotion.motion", true, MotionDocument::createDefaultFile}});
-    m_types.push_back({AssetKind::BitmapFont, {".fnt"}, [] { return std::make_unique<BitmapFontAsset>(); }});
-    m_types.push_back(
-        {AssetKind::TrueTypeFont, {".ttf", ".otf"}, [] { return std::make_unique<TrueTypeFontAsset>(); }});
-    m_types.push_back({AssetKind::Text,
-                       {".txt", ".json", ".md", ".ini", ".cfg", ".lua", ".glsl", ".vert", ".frag", ".plist", ".atlas"},
-                       [] { return std::make_unique<TextAsset>(); },
-                       [] { return std::make_unique<TextDocument>(); }});
-}
+AssetFileTypeRegistry::AssetFileTypeRegistry() : m_types(builtinAssetFileTypes()) {}
 
 const AssetFileTypeDescriptor* AssetFileTypeRegistry::findByKind(AssetKind kind) const
 {

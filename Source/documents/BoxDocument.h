@@ -1,12 +1,12 @@
 #pragma once
 
 #include "combat/CombatBoxTypes.h"
+#include "documents/DocumentEditHistory.h"
 #include "documents/DocumentGenMeta.h"
 #include "documents/IEditorDocument.h"
 
 #include <filesystem>
 #include <string>
-#include <vector>
 
 namespace editor
 {
@@ -40,18 +40,12 @@ public:
 private:
     bool loadFromJson(const std::string& json);
     std::string toJson() const;
-    void pushUndoSnapshot(const BoxData& snapshot);
 
     std::filesystem::path m_path;
     BoxData m_data;
     BoxData m_savedData;
-    BoxData m_undoCheckpoint;
-    BoxData m_transactionSnapshot;
+    DocumentEditHistory<BoxData> m_history;
     DocumentGenMeta m_genMeta;
     std::string m_lastError;
-    std::vector<BoxData> m_undoStack;
-    std::vector<BoxData> m_redoStack;
-    bool m_editTransactionActive = false;
-    std::size_t m_revision = 0;
 };
 }  // namespace editor

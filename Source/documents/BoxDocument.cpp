@@ -268,11 +268,7 @@ bool BoxDocument::open(const std::filesystem::path& path)
 
     m_path = path.lexically_normal();
     m_savedData = m_data;
-    m_undoCheckpoint = m_data;
-    m_undoStack.clear();
-    m_redoStack.clear();
-    m_editTransactionActive = false;
-    ++m_revision;
+    m_history.resetAfterLoad(m_data);
     return true;
 }
 
@@ -313,37 +309,13 @@ const std::filesystem::path& BoxDocument::path() const { return m_path; }
 
 std::string BoxDocument::lastError() const { return m_lastError; }
 
-bool BoxDocument::canUndo() const { return !m_undoStack.empty(); }
+bool BoxDocument::canUndo() const { return m_history.canUndo(); }
 
-bool BoxDocument::undo()
-{
-    if (m_editTransactionActive)
-        cancelEditTransaction();
-    if (m_undoStack.empty())
-        return false;
-    m_redoStack.push_back(m_data);
-    m_data = std::move(m_undoStack.back());
-    m_undoStack.pop_back();
-    m_undoCheckpoint = m_data;
-    ++m_revision;
-    return true;
-}
+bool BoxDocument::undo() { return m_history.undo(m_data); }
 
-bool BoxDocument::canRedo() const { return !m_redoStack.empty(); }
+bool BoxDocument::canRedo() const { return m_history.canRedo(); }
 
-bool BoxDocument::redo()
-{
-    if (m_editTransactionActive)
-        cancelEditTransaction();
-    if (m_redoStack.empty())
-        return false;
-    m_undoStack.push_back(m_data);
-    m_data = std::move(m_redoStack.back());
-    m_redoStack.pop_back();
-    m_undoCheckpoint = m_data;
-    ++m_revision;
-    return true;
-}
+bool BoxDocument::redo() { return m_history.redo(m_data); }
 
 bool BoxDocument::createDefaultFile(const std::filesystem::path& path, std::string& message)
 {
@@ -361,51 +333,13 @@ bool BoxDocument::createDefaultFile(const std::filesystem::path& path, std::stri
 BoxData& BoxDocument::data() { return m_data; }
 const BoxData& BoxDocument::data() const { return m_data; }
 
-bool BoxDocument::beginEditTransaction()
-{
-    if (m_editTransactionActive)
-        return false;
-    m_transactionSnapshot = m_data;
-    m_editTransactionActive = true;
-    return true;
-}
+bool BoxDocument::beginEditTransaction() { return m_history.beginEditTransaction(m_data); }
 
-void BoxDocument::commitEditTransaction()
-{
-    if (!m_editTransactionActive)
-        return;
-    if (m_data != m_transactionSnapshot)
-    {
-        pushUndoSnapshot(m_transactionSnapshot);
-        m_undoCheckpoint = m_data;
-        ++m_revision;
-    }
-    m_editTransactionActive = false;
-}
+void BoxDocument::commitEditTransaction() { m_history.commitEditTransaction(m_data); }
 
-void BoxDocument::cancelEditTransaction()
-{
-    if (!m_editTransactionActive)
-        return;
-    m_data = m_transactionSnapshot;
-    m_undoCheckpoint = m_data;
-    m_editTransactionActive = false;
-    ++m_revision;
-}
+void BoxDocument::cancelEditTransaction() { m_history.cancelEditTransaction(m_data); }
 
-void BoxDocument::markDirty()
-{
-    if (m_editTransactionActive)
-    {
-        ++m_revision;
-        return;
-    }
-    if (m_data == m_undoCheckpoint)
-        return;
-    pushUndoSnapshot(m_undoCheckpoint);
-    m_undoCheckpoint = m_data;
-    ++m_revision;
-}
+void BoxDocument::markDirty() { m_history.markDirty(m_data); }
 
 void BoxDocument::normalizeToDuration()
 {
@@ -421,7 +355,7 @@ void BoxDocument::normalizeKeys()
         normalizeTrackKeys(track, m_data.duration);
 }
 
-std::size_t BoxDocument::revision() const { return m_revision; }
+std::size_t BoxDocument::revision() const { return m_history.revision(); }
 
 const DocumentGenMeta& BoxDocument::genMeta() const { return m_genMeta; }
 
@@ -581,14 +515,5 @@ std::string BoxDocument::toJson() const
     m_genMeta.writeTo(writer);
     writer.EndObject();
     return buffer.GetString();
-}
-
-void BoxDocument::pushUndoSnapshot(const BoxData& snapshot)
-{
-    constexpr std::size_t kMaxUndoEntries = 100;
-    if (m_undoStack.size() >= kMaxUndoEntries)
-        m_undoStack.erase(m_undoStack.begin());
-    m_undoStack.push_back(snapshot);
-    m_redoStack.clear();
 }
 }  // namespace editor

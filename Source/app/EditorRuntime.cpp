@@ -1,5 +1,6 @@
 #include "app/EditorRuntime.h"
 
+#include "app/BuiltinDocumentFeatures.h"
 #include "asset_browser/AssetBrowserService.h"
 #include "asset_browser/AssetSelectionService.h"
 #include "core/ApplicationRestartService.h"
@@ -7,10 +8,7 @@
 #include "core/EditorPreferencesService.h"
 #include "core/LayoutService.h"
 #include "core/ModalDialogService.h"
-#include "document_editors/BoxDocumentEditor.h"
 #include "document_editors/DocumentEditorRegistry.h"
-#include "document_editors/FrameAnimationDocumentEditor.h"
-#include "document_editors/MotionDocumentEditor.h"
 #include "documents/DocumentCloseService.h"
 #include "modules/AssetBrowserModule.h"
 #include "modules/AssetPreviewModule.h"
@@ -32,7 +30,6 @@
 #include "scene/SceneNodeClipboardService.h"
 
 #include <memory>
-#include <stdexcept>
 
 namespace editor
 {
@@ -54,11 +51,7 @@ void EditorRuntime::initialize()
     m_context.services().add(std::make_shared<AssetSelectionService>());
     m_context.services().add(std::make_shared<BoxEditorSessionService>());
     auto documentEditors = std::make_shared<DocumentEditorRegistry>();
-    std::string registrationError;
-    if (!documentEditors->registerEditor(std::make_unique<FrameAnimationDocumentEditor>(), registrationError) ||
-        !documentEditors->registerEditor(std::make_unique<BoxDocumentEditor>(), registrationError) ||
-        !documentEditors->registerEditor(std::make_unique<MotionDocumentEditor>(), registrationError))
-        throw std::runtime_error("Failed to register document editor: " + registrationError);
+    registerBuiltinDocumentEditors(*documentEditors);
     m_context.services().add(documentEditors);
     m_context.services().add(std::make_shared<SceneNodeClipboardService>());
     if (auto browser = m_context.services().get<AssetBrowserService>())

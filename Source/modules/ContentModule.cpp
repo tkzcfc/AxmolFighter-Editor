@@ -3,12 +3,9 @@
 #include "core/EditorContext.h"
 #include "document_editors/DocumentEditorRegistry.h"
 #include "documents/DocumentCloseService.h"
-#include "documents/LayerDocument.h"
-#include "documents/TextDocument.h"
-#include "layer/LayerSceneContentExtension.h"
+#include "documents/IEditorDocument.h"
 #include "imgui.h"
 #include "imgui_internal.h"
-#include "misc/cpp/imgui_stdlib.h"
 
 #include <algorithm>
 #include <unordered_map>
@@ -17,13 +14,6 @@
 namespace editor
 {
 ContentModule::ContentModule() : PanelModule("Content") {}
-
-ContentModule::~ContentModule() = default;
-
-void ContentModule::onUpdate(EditorContext&, float deltaTime)
-{
-    m_sceneContentEditor.update(deltaTime);
-}
 
 void ContentModule::drawContent(EditorContext& context)
 {
@@ -179,53 +169,17 @@ void ContentModule::drawActiveDocument(EditorContext& context)
 {
     IEditorDocument* activeDocument = context.documents().activeDocument();
     if (!activeDocument)
-    {
-        m_sceneContentEditor.reset();
         return;
-    }
 
     if (auto registry = context.services().get<DocumentEditorRegistry>())
     {
         if (IDocumentEditor* editor = registry->find(*activeDocument))
         {
-            m_sceneContentEditor.reset();
             editor->drawContent(context, *activeDocument);
             return;
         }
     }
 
-    if (auto* layerDocument = dynamic_cast<LayerDocument*>(activeDocument))
-    {
-        drawLayerDocument(context, *layerDocument);
-        return;
-    }
-
-    m_sceneContentEditor.reset();
-    if (auto* textDocument = dynamic_cast<TextDocument*>(activeDocument))
-    {
-        drawTextDocument(*textDocument);
-        return;
-    }
-
     ImGui::TextDisabled("This document type has no editor yet.");
-}
-
-void ContentModule::drawLayerDocument(EditorContext& context, LayerDocument& document)
-{
-    SceneContentExtensionHooks hooks = makeLayerSceneContentExtensionHooks(document);
-    m_sceneContentEditor.draw(context, document, document.getDisplayName(), document.path(), hooks);
-}
-
-void ContentModule::drawTextDocument(TextDocument& document)
-{
-    ImVec2 editorSize = ImGui::GetContentRegionAvail();
-    if (editorSize.y < 120.0f)
-        editorSize.y = 120.0f;
-
-    if (ImGui::InputTextMultiline("##TextDocumentEditor", &document.content(), editorSize,
-                                  ImGuiInputTextFlags_AllowTabInput))
-    {
-        document.markDirty();
-    }
 }
 }  // namespace editor

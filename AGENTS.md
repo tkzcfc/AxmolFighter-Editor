@@ -13,5 +13,5 @@ A docking editor built on Axmol with Spine 3.4. It edits animation, motion, hitb
 - `documents/` holds the `*Document` classes and `DocumentRegistry`. `document_editors/` holds the editors for them.
 - `asset_browser/` holds the `*Asset` and `*AssetScanner` classes. `editor_properties/` holds the `*EditorProperty` classes.
 - Features: `combat/BoxEditor*`, `motion/`, `animation/`, `layer/`, `npk/`, `spine/Spine34Runtime`, `tools/ToolRegistry`.
-- New features follow the same pattern: register them through the registries instead of wiring them in directly.
+- See `README.md` for the document extension checklist. Register asset factories and document editors in `Source/app/BuiltinDocumentFeatures.cpp`.
 - The `.box` format is shared with `Client/Source/mugen`, so keep the two in sync.

@@ -99,11 +99,7 @@ bool MotionDocument::open(const std::filesystem::path& path)
 
     m_path = path.lexically_normal();
     m_savedData = m_data;
-    m_undoCheckpoint = m_data;
-    m_undoStack.clear();
-    m_redoStack.clear();
-    m_editTransactionActive = false;
-    ++m_revision;
+    m_history.resetAfterLoad(m_data);
     return true;
 }
 
@@ -147,37 +143,13 @@ const std::filesystem::path& MotionDocument::path() const { return m_path; }
 
 std::string MotionDocument::lastError() const { return m_lastError; }
 
-bool MotionDocument::canUndo() const { return !m_undoStack.empty(); }
+bool MotionDocument::canUndo() const { return m_history.canUndo(); }
 
-bool MotionDocument::undo()
-{
-    if (m_editTransactionActive)
-        cancelEditTransaction();
-    if (m_undoStack.empty())
-        return false;
-    m_redoStack.push_back(m_data);
-    m_data = std::move(m_undoStack.back());
-    m_undoStack.pop_back();
-    m_undoCheckpoint = m_data;
-    ++m_revision;
-    return true;
-}
+bool MotionDocument::undo() { return m_history.undo(m_data); }
 
-bool MotionDocument::canRedo() const { return !m_redoStack.empty(); }
+bool MotionDocument::canRedo() const { return m_history.canRedo(); }
 
-bool MotionDocument::redo()
-{
-    if (m_editTransactionActive)
-        cancelEditTransaction();
-    if (m_redoStack.empty())
-        return false;
-    m_undoStack.push_back(m_data);
-    m_data = std::move(m_redoStack.back());
-    m_redoStack.pop_back();
-    m_undoCheckpoint = m_data;
-    ++m_revision;
-    return true;
-}
+bool MotionDocument::redo() { return m_history.redo(m_data); }
 
 bool MotionDocument::createDefaultFile(const std::filesystem::path& path, std::string& message)
 {
@@ -195,53 +167,15 @@ bool MotionDocument::createDefaultFile(const std::filesystem::path& path, std::s
 MotionData& MotionDocument::data() { return m_data; }
 const MotionData& MotionDocument::data() const { return m_data; }
 
-bool MotionDocument::beginEditTransaction()
-{
-    if (m_editTransactionActive)
-        return false;
-    m_transactionSnapshot = m_data;
-    m_editTransactionActive = true;
-    return true;
-}
+bool MotionDocument::beginEditTransaction() { return m_history.beginEditTransaction(m_data); }
 
-void MotionDocument::commitEditTransaction()
-{
-    if (!m_editTransactionActive)
-        return;
-    if (m_data != m_transactionSnapshot)
-    {
-        pushUndoSnapshot(m_transactionSnapshot);
-        m_undoCheckpoint = m_data;
-        ++m_revision;
-    }
-    m_editTransactionActive = false;
-}
+void MotionDocument::commitEditTransaction() { m_history.commitEditTransaction(m_data); }
 
-void MotionDocument::cancelEditTransaction()
-{
-    if (!m_editTransactionActive)
-        return;
-    m_data = m_transactionSnapshot;
-    m_undoCheckpoint = m_data;
-    m_editTransactionActive = false;
-    ++m_revision;
-}
+void MotionDocument::cancelEditTransaction() { m_history.cancelEditTransaction(m_data); }
 
-void MotionDocument::markDirty()
-{
-    if (m_editTransactionActive)
-    {
-        ++m_revision;
-        return;
-    }
-    if (m_data == m_undoCheckpoint)
-        return;
-    pushUndoSnapshot(m_undoCheckpoint);
-    m_undoCheckpoint = m_data;
-    ++m_revision;
-}
+void MotionDocument::markDirty() { m_history.markDirty(m_data); }
 
-std::size_t MotionDocument::revision() const { return m_revision; }
+std::size_t MotionDocument::revision() const { return m_history.revision(); }
 
 const DocumentGenMeta& MotionDocument::genMeta() const { return m_genMeta; }
 
@@ -381,15 +315,6 @@ std::string MotionDocument::toJson() const
     m_genMeta.writeTo(writer);
     writer.EndObject();
     return buffer.GetString();
-}
-
-void MotionDocument::pushUndoSnapshot(const MotionData& snapshot)
-{
-    constexpr std::size_t kMaxUndoEntries = 100;
-    if (m_undoStack.size() >= kMaxUndoEntries)
-        m_undoStack.erase(m_undoStack.begin());
-    m_undoStack.push_back(snapshot);
-    m_redoStack.clear();
 }
 
 void MotionDocument::sortMotionsByName()

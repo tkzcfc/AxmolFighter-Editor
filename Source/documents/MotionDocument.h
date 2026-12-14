@@ -1,12 +1,12 @@
 #pragma once
 
+#include "documents/DocumentEditHistory.h"
 #include "documents/DocumentGenMeta.h"
 #include "documents/IEditorDocument.h"
 #include "motion/MotionTypes.h"
 
 #include <filesystem>
 #include <string>
-#include <vector>
 
 namespace editor
 {
@@ -38,19 +38,13 @@ public:
 private:
     bool loadFromJson(const std::string& json);
     std::string toJson() const;
-    void pushUndoSnapshot(const MotionData& snapshot);
     void sortMotionsByName();
 
     std::filesystem::path m_path;
     MotionData m_data;
     MotionData m_savedData;
-    MotionData m_undoCheckpoint;
-    MotionData m_transactionSnapshot;
+    DocumentEditHistory<MotionData> m_history;
     DocumentGenMeta m_genMeta;
     std::string m_lastError;
-    std::vector<MotionData> m_undoStack;
-    std::vector<MotionData> m_redoStack;
-    bool m_editTransactionActive = false;
-    std::size_t m_revision = 0;
 };
 }  // namespace editor

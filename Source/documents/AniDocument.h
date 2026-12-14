@@ -1,11 +1,11 @@
 #pragma once
 
 #include "animation/AnimationTypes.h"
+#include "documents/DocumentEditHistory.h"
 #include "documents/DocumentGenMeta.h"
 #include "documents/IEditorDocument.h"
 
 #include <string>
-#include <vector>
 
 namespace editor
 {
@@ -43,18 +43,12 @@ public:
 private:
     bool loadFromJson(const std::string& json);
     std::string toJson() const;
-    void pushUndoSnapshot(const FrameAnimationData& snapshot);
 
     std::filesystem::path m_path;
     FrameAnimationData m_animation;
     std::string m_lastError;
     FrameAnimationData m_savedAnimation;
-    FrameAnimationData m_undoCheckpoint;
-    std::vector<FrameAnimationData> m_undoStack;
-    std::vector<FrameAnimationData> m_redoStack;
-    FrameAnimationData m_transactionSnapshot;
+    DocumentEditHistory<FrameAnimationData> m_history;
     DocumentGenMeta m_genMeta;
-    bool m_editTransactionActive = false;
-    std::size_t m_revision       = 0;
 };
 }  // namespace editor

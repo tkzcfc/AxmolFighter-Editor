@@ -1,7 +1,19 @@
 #include "document_editors/IDocumentEditor.h"
 
+#include "documents/IEditorDocument.h"
+#include "imgui.h"
+
 namespace editor
 {
+void drawDocumentInfoInspector(const IEditorDocument& document)
+{
+    ImGui::Text("Document");
+    ImGui::Separator();
+    ImGui::Text("Name: %s", document.getDisplayName().c_str());
+    ImGui::TextWrapped("Path: %s", document.path().generic_string().c_str());
+    ImGui::Text("Dirty: %s", document.isDirty() ? "Yes" : "No");
+}
+
 const std::vector<DocumentBottomPanelDescriptor>& IDocumentEditor::bottomPanels() const
 {
     static const std::vector<DocumentBottomPanelDescriptor> kNoPanels;

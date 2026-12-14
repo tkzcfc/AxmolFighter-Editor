@@ -127,10 +127,7 @@ bool AniDocument::open(const std::filesystem::path& path)
 
     m_path           = path.lexically_normal();
     m_savedAnimation = m_animation;
-    m_undoCheckpoint = m_animation;
-    m_undoStack.clear();
-    m_redoStack.clear();
-    ++m_revision;
+    m_history.resetAfterLoad(m_animation, DocumentEditHistory<FrameAnimationData>::TransactionOnLoad::Preserve);
     return true;
 }
 
@@ -174,43 +171,13 @@ std::string AniDocument::lastError() const
 {
     return m_lastError;
 }
-bool AniDocument::canUndo() const
-{
-    return !m_undoStack.empty();
-}
+bool AniDocument::canUndo() const { return m_history.canUndo(); }
 
-bool AniDocument::undo()
-{
-    if (m_editTransactionActive)
-        cancelEditTransaction();
-    if (m_undoStack.empty())
-        return false;
-    m_redoStack.push_back(m_animation);
-    m_animation = std::move(m_undoStack.back());
-    m_undoStack.pop_back();
-    m_undoCheckpoint = m_animation;
-    ++m_revision;
-    return true;
-}
+bool AniDocument::undo() { return m_history.undo(m_animation); }
 
-bool AniDocument::canRedo() const
-{
-    return !m_redoStack.empty();
-}
+bool AniDocument::canRedo() const { return m_history.canRedo(); }
 
-bool AniDocument::redo()
-{
-    if (m_editTransactionActive)
-        cancelEditTransaction();
-    if (m_redoStack.empty())
-        return false;
-    m_undoStack.push_back(m_animation);
-    m_animation = std::move(m_redoStack.back());
-    m_redoStack.pop_back();
-    m_undoCheckpoint = m_animation;
-    ++m_revision;
-    return true;
-}
+bool AniDocument::redo() { return m_history.redo(m_animation); }
 
 bool AniDocument::createDefaultFile(const std::filesystem::path& path, std::string& message)
 {
@@ -315,65 +282,15 @@ bool AniDocument::duplicateFrame(std::size_t frameIndex)
     return true;
 }
 
-bool AniDocument::beginEditTransaction()
-{
-    if (m_editTransactionActive)
-        return false;
-    m_transactionSnapshot   = m_animation;
-    m_editTransactionActive = true;
-    return true;
-}
+bool AniDocument::beginEditTransaction() { return m_history.beginEditTransaction(m_animation); }
 
-void AniDocument::commitEditTransaction()
-{
-    if (!m_editTransactionActive)
-        return;
-    if (m_animation != m_transactionSnapshot)
-    {
-        pushUndoSnapshot(m_transactionSnapshot);
-        m_undoCheckpoint = m_animation;
-        ++m_revision;
-    }
-    m_editTransactionActive = false;
-}
+void AniDocument::commitEditTransaction() { m_history.commitEditTransaction(m_animation); }
 
-void AniDocument::cancelEditTransaction()
-{
-    if (!m_editTransactionActive)
-        return;
-    m_animation             = m_transactionSnapshot;
-    m_undoCheckpoint        = m_animation;
-    m_editTransactionActive = false;
-    ++m_revision;
-}
+void AniDocument::cancelEditTransaction() { m_history.cancelEditTransaction(m_animation); }
 
-void AniDocument::markDirty()
-{
-    if (m_editTransactionActive)
-    {
-        ++m_revision;
-        return;
-    }
-    if (m_animation == m_undoCheckpoint)
-        return;
-    pushUndoSnapshot(m_undoCheckpoint);
-    m_undoCheckpoint = m_animation;
-    ++m_revision;
-}
+void AniDocument::markDirty() { m_history.markDirty(m_animation); }
 
-void AniDocument::pushUndoSnapshot(const FrameAnimationData& snapshot)
-{
-    constexpr std::size_t kMaxUndoEntries = 100;
-    if (m_undoStack.size() >= kMaxUndoEntries)
-        m_undoStack.erase(m_undoStack.begin());
-    m_undoStack.push_back(snapshot);
-    m_redoStack.clear();
-}
-
-std::size_t AniDocument::revision() const
-{
-    return m_revision;
-}
+std::size_t AniDocument::revision() const { return m_history.revision(); }
 
 const DocumentGenMeta& AniDocument::genMeta() const
 {
