@@ -43,8 +43,8 @@ private:
 
     bool m_pending = false;
     DocumentIntent m_intent = DocumentIntent::Close;
-    const IEditorDocument* m_target = nullptr;
-    std::filesystem::path m_path;
+    DocumentId m_targetId;
+    std::filesystem::path m_reloadPath;
     std::function<void()> m_onConfirmed;
     std::string m_message;
 };

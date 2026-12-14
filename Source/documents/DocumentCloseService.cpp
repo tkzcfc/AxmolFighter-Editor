@@ -15,8 +15,9 @@ void DocumentCloseService::request(DocumentRegistry& registry, DocumentIntent in
     case DocumentIntent::Reload:
         if (index >= registry.documents().size())
             return;
-        m_target = registry.documents()[index].get();
-        m_path = m_target->path();
+        m_targetId = registry.documents()[index]->documentId();
+        if (intent == DocumentIntent::Reload)
+            m_reloadPath = registry.documents()[index]->path();
         break;
     case DocumentIntent::Exit:
     case DocumentIntent::Restart:
@@ -29,8 +30,8 @@ void DocumentCloseService::request(DocumentRegistry& registry, DocumentIntent in
 void DocumentCloseService::clearRequest()
 {
     m_pending = false;
-    m_target = nullptr;
-    m_path.clear();
+    m_targetId = {};
+    m_reloadPath.clear();
     m_onConfirmed = {};
     m_message.clear();
 }
@@ -50,7 +51,7 @@ std::size_t DocumentCloseService::targetIndex(const DocumentRegistry& registry) 
     const auto& documents = registry.documents();
     for (std::size_t index = 0; index < documents.size(); ++index)
     {
-        if (documents[index].get() == m_target && documents[index]->path() == m_path)
+        if (documents[index]->documentId() == m_targetId)
             return index;
     }
     return DocumentRegistry::npos;
@@ -63,18 +64,16 @@ bool DocumentCloseService::needsConfirmation(DocumentRegistry& registry) const
     // A failed reload can leave a clean document. Require an explicit retry.
     if (!m_message.empty())
         return true;
-    if (!m_target)
+    if (!m_targetId)
         return registry.hasDirtyDocuments();
-    const auto index = targetIndex(registry);
-    return index != DocumentRegistry::npos && registry.documents()[index]->isDirty();
+    const auto* document = registry.findById(m_targetId);
+    return document && document->isDirty();
 }
 
 std::string DocumentCloseService::targetName(DocumentRegistry& registry) const
 {
-    if (!m_target)
-        return {};
-    const auto index = targetIndex(registry);
-    return index == DocumentRegistry::npos ? std::string{} : registry.documents()[index]->getDisplayName();
+    const auto* document = registry.findById(m_targetId);
+    return document ? document->getDisplayName() : std::string{};
 }
 
 bool DocumentCloseService::resolve(DocumentRegistry& registry, UnsavedChoice choice)
@@ -87,7 +86,7 @@ bool DocumentCloseService::resolve(DocumentRegistry& registry, UnsavedChoice cho
         return true;
     }
 
-    if (!m_target)
+    if (!m_targetId)
     {
         std::size_t savedCount = 0;
         if (choice == UnsavedChoice::Save && !registry.saveAll(m_message, savedCount))
@@ -100,28 +99,27 @@ bool DocumentCloseService::resolve(DocumentRegistry& registry, UnsavedChoice cho
         return true;
     }
 
-    const auto index = targetIndex(registry);
-    if (index == DocumentRegistry::npos)
+    auto* document = registry.findById(m_targetId);
+    if (!document)
     {
         clearRequest();
         m_message = "The requested document is no longer open.";
         return false;
     }
 
-    auto& document = *registry.documents()[index];
-    if (choice == UnsavedChoice::Save && document.isDirty() && !document.save())
+    if (choice == UnsavedChoice::Save && document->isDirty() && !document->save())
     {
-        m_message = "Save failed: " + document.lastError();
+        m_message = "Save failed: " + document->lastError();
         return false;
     }
     if (m_intent == DocumentIntent::Close)
     {
-        if (!registry.closeDocument(index, m_message, choice == UnsavedChoice::Discard))
+        if (!registry.closeDocument(targetIndex(registry), m_message, choice == UnsavedChoice::Discard))
             return false;
     }
-    else if (!document.open(m_path))
+    else if (!document->open(m_reloadPath))
     {
-        m_message = "Reload failed: " + document.lastError();
+        m_message = "Reload failed: " + document->lastError();
         return false;
     }
     clearRequest();

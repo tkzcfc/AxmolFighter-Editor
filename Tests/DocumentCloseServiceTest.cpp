@@ -118,6 +118,35 @@ TEST_SUITE("DocumentCloseService")
         CHECK(registry.activeDocument() == active);
     }
 
+    TEST_CASE("pending close and reload reject a replacement opened at the same path")
+    {
+        for (auto intent : {DocumentIntent::Close, DocumentIntent::Reload})
+        {
+            CAPTURE(intent);
+            DocumentState original, replacement;
+            DocumentRegistry registry;
+            const auto originalId =
+                registry.openOrActivate(std::make_unique<MockDocument>("target", original))->documentId();
+            DocumentCloseService service;
+            service.request(registry, intent, 0);
+            std::string message;
+            REQUIRE(registry.closeDocument(0, message, true));
+            const auto replacementId =
+                registry.openOrActivate(std::make_unique<MockDocument>("target", replacement))->documentId();
+            REQUIRE(replacementId != originalId);
+
+            CHECK(service.targetName(registry).empty());
+            CHECK_FALSE(service.needsConfirmation(registry));
+            CHECK_FALSE(service.resolve(registry, UnsavedChoice::Save));
+            CHECK_FALSE(service.hasRequest());
+            CHECK(service.message() == "The requested document is no longer open.");
+            CHECK(replacement.saves == 0);
+            CHECK(replacement.opens == 0);
+            CHECK(replacement.dirty);
+            CHECK(registry.findById(replacementId) != nullptr);
+        }
+    }
+
     TEST_CASE("clean reload failure waits for explicit retry even with another dirty tab")
     {
         DocumentState target, other;
