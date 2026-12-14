@@ -19,9 +19,9 @@ OptionalStringEnumEditorProperty::OptionalStringEnumEditorProperty(std::string i
 
 void OptionalStringEnumEditorProperty::draw(EditorPropertyContext& context)
 {
-    if (!m_value.empty() && std::find(m_items.begin(), m_items.end(), m_value) == m_items.end())
+    if (!m_value.empty() && std::find(m_items.begin(), m_items.end(), m_value) == m_items.end() &&
+        context.document.beginUndoTransaction())
     {
-        context.document.beginUndoTransaction();
         m_value.clear();
         context.document.markDirty();
         context.document.commitUndoTransaction();
@@ -31,9 +31,8 @@ void OptionalStringEnumEditorProperty::draw(EditorPropertyContext& context)
     if (!ImGui::BeginCombo(label().c_str(), preview.c_str()))
         return;
 
-    if (ImGui::Selectable("None", m_value.empty()))
+    if (ImGui::Selectable("None", m_value.empty()) && context.document.beginUndoTransaction())
     {
-        context.document.beginUndoTransaction();
         m_value.clear();
         if (m_onChanged)
             m_onChanged(context);
@@ -44,9 +43,8 @@ void OptionalStringEnumEditorProperty::draw(EditorPropertyContext& context)
     for (const std::string& item : m_items)
     {
         const bool isSelected = m_value == item;
-        if (ImGui::Selectable(item.c_str(), isSelected))
+        if (ImGui::Selectable(item.c_str(), isSelected) && context.document.beginUndoTransaction())
         {
-            context.document.beginUndoTransaction();
             m_value = item;
             if (m_onChanged)
                 m_onChanged(context);

@@ -61,7 +61,8 @@ std::string nextPropertyKey(const std::vector<ObjectKeyValue>& properties)
 
 void commitImmediateEdit(LayerDocument& document, const std::function<void()>& edit)
 {
-    document.beginUndoTransaction();
+    if (!document.beginUndoTransaction())
+        return;
     edit();
     document.markDirty();
     document.commitUndoTransaction();
@@ -95,7 +96,6 @@ void drawShapePropertiesTable(LayerDocument& document, LayerShape& shape)
     for (int index = 0; index < static_cast<int>(shape.properties.size()); ++index)
     {
         ObjectKeyValue& property = shape.properties[index];
-        property.type = normalizeValueType(property.type);
 
         ImGui::PushID(index);
         ImGui::TableNextRow();
@@ -109,7 +109,7 @@ void drawShapePropertiesTable(LayerDocument& document, LayerShape& shape)
         }
 
         ImGui::TableSetColumnIndex(1);
-        std::string type = property.type;
+        const std::string type = normalizeValueType(property.type);
         ImGui::SetNextItemWidth(-FLT_MIN);
         if (ImGui::BeginCombo("##type", type.c_str()))
         {
@@ -172,31 +172,27 @@ void drawShapePropertiesTable(LayerDocument& document, LayerShape& shape)
 
 void editPolygonPoints(LayerDocument& document,
                        LayerShape& shape,
-                       std::string& activeEditKey,
+                       SceneNodeInspectorState& inspector,
                        const std::string& editPrefix)
 {
     ImGui::TextUnformatted("Points");
     for (int index = 0; index < static_cast<int>(shape.points.size()); ++index)
     {
         ImGui::PushID(index);
-        editVec2(document, activeEditKey, editPrefix + "point." + std::to_string(index),
+        editVec2(document, inspector, editPrefix + "point." + std::to_string(index),
                  ("Point " + std::to_string(index)).c_str(), shape.points[index]);
         ImGui::SameLine();
         if (ImGui::SmallButton("Delete") && shape.points.size() > 3)
         {
-            document.beginUndoTransaction();
-            shape.points.erase(shape.points.begin() + index);
-            document.markDirty();
-            document.commitUndoTransaction();
+            commitImmediateEdit(document, [&] { shape.points.erase(shape.points.begin() + index); });
             ImGui::PopID();
             break;
         }
         ImGui::PopID();
     }
 
-    if (ImGui::Button("Add Point"))
+    if (ImGui::Button("Add Point") && document.beginUndoTransaction())
     {
-        document.beginUndoTransaction();
         if (shape.points.empty())
         {
             shape.points.push_back({0.0f, 0.0f});
@@ -232,28 +228,41 @@ void ShapeLayerPluginEditor::drawLayerContentToolbar(EditorContext&,
 }
 
 bool ShapeLayerPluginEditor::handleLayerCanvasInteraction(EditorContext& context,
-                                                          LayerDocument& document,
-                                                          const SceneCanvasContext& canvas) const
+                                                           LayerDocument& document,
+                                                           const SceneCanvasContext& canvas) const
 {
-    return m_canvasTool.handleInput(context, document, canvas);
+    return m_canvasTools[document.documentId().value].handleInput(context, document, canvas);
 }
 
 void ShapeLayerPluginEditor::drawLayerCanvasOverlay(EditorContext& context,
                                                     LayerDocument& document,
                                                     const SceneCanvasContext& canvas) const
 {
-    m_canvasTool.drawOverlay(context, document, canvas);
+    m_canvasTools[document.documentId().value].drawOverlay(context, document, canvas);
+}
+
+void ShapeLayerPluginEditor::onDocumentDeactivate(LayerDocument& document) const
+{
+    auto it = m_canvasTools.find(document.documentId().value);
+    if (it == m_canvasTools.end())
+        return;
+    it->second.cancel(document);
+}
+
+void ShapeLayerPluginEditor::onDocumentClosed(DocumentId documentId) const
+{
+    m_canvasTools.erase(documentId.value);
 }
 
 void ShapeLayerPluginEditor::drawList(EditorContext&, LayerDocument& document) const
 {
-    if (ImGui::Button("Rectangle"))
+    if (ImGui::Button("Rectangle") && !document.hasActiveUndoTransaction())
         document.addShape("Rectangle");
     ImGui::SameLine();
-    if (ImGui::Button("Circle"))
+    if (ImGui::Button("Circle") && !document.hasActiveUndoTransaction())
         document.addShape("Circle");
     ImGui::SameLine();
-    if (ImGui::Button("Polygon"))
+    if (ImGui::Button("Polygon") && !document.hasActiveUndoTransaction())
         document.addShape("Polygon");
 
     ImGui::Separator();
@@ -266,26 +275,20 @@ void ShapeLayerPluginEditor::drawList(EditorContext&, LayerDocument& document) c
         if (drawEditorIconToggle(visible ? kEditorIconEye : kEditorIconEyeSlash, visible ? "Visible" : "Hidden",
                                  visible))
         {
-            document.beginUndoTransaction();
-            shape.visible = visible;
-            document.markDirty();
-            document.commitUndoTransaction();
+            commitImmediateEdit(document, [&] { shape.visible = visible; });
         }
         ImGui::SameLine(0.0f, 4.0f);
 
         bool locked = shape.locked;
         if (drawEditorIconToggle(locked ? kEditorIconLock : kEditorIconUnlock, locked ? "Locked" : "Unlocked", locked))
         {
-            document.beginUndoTransaction();
-            shape.locked = locked;
-            document.markDirty();
-            document.commitUndoTransaction();
+            commitImmediateEdit(document, [&] { shape.locked = locked; });
         }
         ImGui::SameLine(0.0f, 4.0f);
 
         const bool selected     = document.selectedShapeId() == shape.id;
         const std::string label = shape.name + "  [" + shapeTypeLabel(shape.type) + "]";
-        if (ImGui::Selectable(label.c_str(), selected))
+        if (ImGui::Selectable(label.c_str(), selected) && !document.hasActiveUndoTransaction())
             document.selectShape(shape.id);
 
         if (ImGui::BeginPopupContextItem("ShapeContextMenu"))
@@ -298,11 +301,11 @@ void ShapeLayerPluginEditor::drawList(EditorContext&, LayerDocument& document) c
         ImGui::PopID();
     }
 
-    if (!pendingDelete.empty())
+    if (!pendingDelete.empty() && !document.hasActiveUndoTransaction())
         document.deleteShape(pendingDelete);
 }
 
-void ShapeLayerPluginEditor::drawInspector(LayerDocument& document, std::string& activeEditKey) const
+void ShapeLayerPluginEditor::drawInspector(LayerDocument& document, SceneNodeInspectorState& inspector) const
 {
     LayerShape* shape = document.selectedShape();
     if (!shape)
@@ -316,27 +319,27 @@ void ShapeLayerPluginEditor::drawInspector(LayerDocument& document, std::string&
 
     ImGui::BeginDisabled(shape->locked);
     const std::string editPrefix = shape->id + ":shape.";
-    editString(document, activeEditKey, editPrefix + "name", "Name", shape->name);
+    editString(document, inspector, editPrefix + "name", "Name", shape->name);
     ImGui::TextDisabled("ID: %s", shape->id.c_str());
     ImGui::TextDisabled("Type: %s", shape->type.c_str());
     ImGui::Separator();
-    editVec2(document, activeEditKey, editPrefix + "position", "Position", shape->position);
-    editFloat(document, activeEditKey, editPrefix + "rotation", "Rotation", shape->rotation);
-    editColor(document, activeEditKey, editPrefix + "color", "Color", shape->color);
-    editIntRange(document, activeEditKey, editPrefix + "opacity", "Opacity", shape->opacity, 0, 255);
+    editVec2(document, inspector, editPrefix + "position", "Position", shape->position);
+    editFloat(document, inspector, editPrefix + "rotation", "Rotation", shape->rotation);
+    editColor(document, inspector, editPrefix + "color", "Color", shape->color);
+    editIntRange(document, inspector, editPrefix + "opacity", "Opacity", shape->opacity, 0, 255);
 
     if (shape->type == "Circle")
     {
-        editFloat(document, activeEditKey, editPrefix + "radius", "Radius", shape->radius);
-        editIntRange(document, activeEditKey, editPrefix + "segments", "Segments", shape->segments, 3, 256);
+        editFloat(document, inspector, editPrefix + "radius", "Radius", shape->radius);
+        editIntRange(document, inspector, editPrefix + "segments", "Segments", shape->segments, 3, 256);
     }
     else if (shape->type == "Polygon")
     {
-        editPolygonPoints(document, *shape, activeEditKey, editPrefix);
+        editPolygonPoints(document, *shape, inspector, editPrefix);
     }
     else
     {
-        editSize(document, activeEditKey, editPrefix + "size", "Size", shape->size);
+        editSize(document, inspector, editPrefix + "size", "Size", shape->size);
     }
 
     drawShapePropertiesTable(document, *shape);

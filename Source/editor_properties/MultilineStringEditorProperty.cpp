@@ -21,12 +21,17 @@ MultilineStringEditorProperty::MultilineStringEditorProperty(std::string id,
 void MultilineStringEditorProperty::draw(EditorPropertyContext& context)
 {
     ImGui::TextUnformatted(label().c_str());
-    const bool prepared = beginEdit(context);
+    InspectorPropertyEdit edit(context.document, context.inspector, id());
+    std::string value = m_value;
     const bool changed =
-        ImGui::InputTextMultiline(("##" + id()).c_str(), &m_value, ImVec2(-FLT_MIN, ImGui::GetTextLineHeight() * 4.0f));
-    if (changed && m_onChanged)
-        m_onChanged(context);
-    const auto phase = finishEdit(context, prepared, changed);
+        ImGui::InputTextMultiline(("##" + id()).c_str(), &value, ImVec2(-FLT_MIN, ImGui::GetTextLineHeight() * 4.0f));
+    if (changed && edit.canWrite())
+    {
+        m_value = std::move(value);
+        if (m_onChanged)
+            m_onChanged(context);
+    }
+    const auto phase = edit.finish(changed);
     if (phase.deactivatedAfterEdit && m_afterEdit)
         m_afterEdit(context);
 }

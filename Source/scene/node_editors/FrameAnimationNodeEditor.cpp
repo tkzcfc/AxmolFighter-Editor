@@ -207,16 +207,17 @@ std::string FrameAnimationNodeEditor::defaultBlendSrc(const SceneNode& node) con
     return m_blendDefaultSrc;
 }
 
-void FrameAnimationNodeEditor::drawInspector(SceneDocument& document, SceneNode& node, std::string& activeEditKey) const
+void FrameAnimationNodeEditor::drawInspector(SceneDocument& document, SceneNode& node, SceneNodeInspectorState& inspector) const
 {
-    BaseNodeEditor::drawInspector(document, node, activeEditKey);
+    BaseNodeEditor::drawInspector(document, node, inspector);
+    auto& drafts = inspector.previewVariablesByNode[node.id];
+    ImGui::PushID(node.id.c_str());
 
     ImGui::Separator();
     ImGui::TextUnformatted("Preview Variables");
     ImGui::Separator();
-    if (ImGui::Button("Add Variable"))
+    if (ImGui::Button("Add Variable") && document.beginUndoTransaction())
     {
-        document.beginUndoTransaction();
         std::string key = "var";
         int serial      = 1;
         while (node.frameAnimation.previewVars.contains(key))
@@ -224,38 +225,32 @@ void FrameAnimationNodeEditor::drawInspector(SceneDocument& document, SceneNode&
         node.frameAnimation.previewVars.emplace(key, "");
         document.markDirty();
         document.commitUndoTransaction();
-        m_previewVariableError.clear();
+        drafts.error.clear();
     }
 
     for (auto it = node.frameAnimation.previewVars.begin(); it != node.frameAnimation.previewVars.end();)
     {
         const std::string oldKey = it->first;
         ImGui::PushID(oldKey.c_str());
-        if (m_previewVariableKeyEdit != oldKey)
-        {
-            m_previewVariableKeyEdit   = oldKey;
-            m_previewVariableKeyBuffer = oldKey;
-        }
-
-        bool keyChanged = ImGui::InputText("Key", &m_previewVariableKeyBuffer, ImGuiInputTextFlags_EnterReturnsTrue);
+        auto& keyBuffer = drafts.keys.try_emplace(oldKey, oldKey).first->second;
+        bool keyChanged = ImGui::InputText("Key", &keyBuffer, ImGuiInputTextFlags_EnterReturnsTrue);
         keyChanged |= ImGui::IsItemDeactivatedAfterEdit();
-        if (keyChanged && m_previewVariableKeyBuffer != oldKey)
+        if (keyChanged && keyBuffer != oldKey)
         {
-            const std::string newKey = m_previewVariableKeyBuffer;
+            const std::string newKey = keyBuffer;
             if (!validPreviewVariableName(newKey))
-                m_previewVariableError = "Variable name cannot be empty or contain braces.";
+                drafts.error = "Variable name cannot be empty or contain braces.";
             else if (node.frameAnimation.previewVars.contains(newKey))
-                m_previewVariableError = "Variable name already exists.";
-            else
+                drafts.error = "Variable name already exists.";
+            else if (document.beginUndoTransaction())
             {
-                document.beginUndoTransaction();
                 const std::string value = std::move(it->second);
                 it                      = node.frameAnimation.previewVars.erase(it);
                 it                      = node.frameAnimation.previewVars.emplace_hint(it, newKey, value);
                 document.markDirty();
                 document.commitUndoTransaction();
-                m_previewVariableKeyEdit.clear();
-                m_previewVariableError.clear();
+                drafts.keys.erase(oldKey);
+                drafts.error.clear();
                 ImGui::PopID();
                 continue;
             }
@@ -263,29 +258,20 @@ void FrameAnimationNodeEditor::drawInspector(SceneDocument& document, SceneNode&
 
         ImGui::SameLine();
         const std::string valueEditId = node.id + ":frameAnimation.previewVars." + oldKey + ".value";
-        const bool valueChanged       = ImGui::InputText("Value", &it->second);
-        const bool valueActivated     = ImGui::IsItemActivated();
-        if (valueActivated && activeEditKey.empty())
-        {
-            document.beginUndoTransaction();
-            activeEditKey = valueEditId;
-        }
-        if (valueChanged)
-            document.markDirty();
-        if (activeEditKey == valueEditId && ImGui::IsItemDeactivated())
-        {
-            document.commitUndoTransaction();
-            activeEditKey.clear();
-        }
+        InspectorPropertyEdit edit(document, inspector, valueEditId);
+        std::string value = it->second;
+        const bool changed = ImGui::InputText("Value", &value);
+        if (changed && edit.canWrite())
+            it->second = std::move(value);
+        edit.finish(changed);
         ImGui::SameLine();
-        if (ImGui::SmallButton("Remove"))
+        if (ImGui::SmallButton("Remove") && document.beginUndoTransaction())
         {
-            document.beginUndoTransaction();
             it = node.frameAnimation.previewVars.erase(it);
             document.markDirty();
             document.commitUndoTransaction();
-            m_previewVariableKeyEdit.clear();
-            m_previewVariableError.clear();
+            drafts.keys.erase(oldKey);
+            drafts.error.clear();
             ImGui::PopID();
             continue;
         }
@@ -293,8 +279,9 @@ void FrameAnimationNodeEditor::drawInspector(SceneDocument& document, SceneNode&
         ++it;
     }
 
-    if (!m_previewVariableError.empty())
-        ImGui::TextColored(ImVec4(0.95f, 0.45f, 0.35f, 1.0f), "%s", m_previewVariableError.c_str());
+    if (!drafts.error.empty())
+        ImGui::TextColored(ImVec4(0.95f, 0.45f, 0.35f, 1.0f), "%s", drafts.error.c_str());
+    ImGui::PopID();
 }
 
 std::tuple<std::string, ax::Node*> FrameAnimationNodeEditor::createEngineNode(const SceneNode& node,

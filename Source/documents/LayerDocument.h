@@ -6,6 +6,7 @@
 #include "scene/SceneDocument.h"
 
 #include <string>
+#include <cstdint>
 #include <vector>
 
 namespace editor
@@ -39,6 +40,7 @@ public:
     bool canDeleteShape(const std::string& id) const;
     bool deleteShape(const std::string& id);
     const DocumentGenMeta& genMeta() const;
+    std::uint64_t loadRevision() const;
 
 private:
     bool loadFromJson(const std::string& json);
@@ -63,5 +65,6 @@ private:
     DocumentGenMeta m_genMeta;
     int m_version         = kCurrentVersion;
     int m_nextShapeSerial = 1;
+    std::uint64_t m_loadRevision = 0;
 };
 }  // namespace editor

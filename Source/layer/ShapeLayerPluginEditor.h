@@ -5,6 +5,7 @@
 #include "layer/ShapeEditCanvasTool.h"
 
 #include <string>
+#include <unordered_map>
 
 namespace editor
 {
@@ -18,10 +19,12 @@ public:
     void drawLayerContentToolbar(EditorContext& context, LayerDocument& document, SceneCanvasToolbarContext& toolbar) const override;
     bool handleLayerCanvasInteraction(EditorContext& context, LayerDocument& document, const SceneCanvasContext& canvas) const override;
     void drawLayerCanvasOverlay(EditorContext& context, LayerDocument& document, const SceneCanvasContext& canvas) const override;
+    void onDocumentDeactivate(LayerDocument& document) const override;
+    void onDocumentClosed(DocumentId documentId) const override;
     void drawList(EditorContext& context, LayerDocument& document) const override;
-    void drawInspector(LayerDocument& document, std::string& activeEditKey) const override;
+    void drawInspector(LayerDocument& document, SceneNodeInspectorState& inspector) const override;
 
 private:
-    mutable ShapeEditCanvasTool m_canvasTool;
+    mutable std::unordered_map<std::uint64_t, ShapeEditCanvasTool> m_canvasTools;
 };
 }  // namespace editor

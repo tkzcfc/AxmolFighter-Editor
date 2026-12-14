@@ -130,43 +130,28 @@ void applyPreviewDrag(EditorPropertyContext& context, const SlicePreviewGeometry
     }
 
     setSpriteSliceNormalizedMargins(context.node.sprite, margins);
-    context.document.markDirty();
 }
 
 void handlePreviewInteraction(EditorPropertyContext& context, const SlicePreviewGeometry& preview, const std::string& id)
 {
-    const int activeHandle = activePreviewHandle(id, context.activeEditKey);
-    if (activeHandle >= 0)
-    {
-        if (ImGui::IsMouseDown(ImGuiMouseButton_Left))
-        {
-            applyPreviewDrag(context, preview, activeHandle);
-        }
-        else
-        {
-            context.document.commitUndoTransaction();
-            context.activeEditKey.clear();
-        }
-        ImGui::SetMouseCursor(activeHandle < 2 ? ImGuiMouseCursor_ResizeEW : ImGuiMouseCursor_ResizeNS);
+    const int activeHandle = activePreviewHandle(id, context.inspector.activeEditKey);
+    const int handle = activeHandle >= 0 ? activeHandle : hitPreviewHandle(preview);
+    if (handle < 0)
         return;
-    }
 
-    const int hoveredHandle = hitPreviewHandle(preview);
-    if (hoveredHandle >= 0)
-    {
-        ImGui::SetMouseCursor(hoveredHandle < 2 ? ImGuiMouseCursor_ResizeEW : ImGuiMouseCursor_ResizeNS);
-        if (ImGui::IsMouseClicked(ImGuiMouseButton_Left))
-        {
-            if (!context.activeEditKey.empty() && !context.document.hasActiveUndoTransaction())
-                context.activeEditKey.clear();
-            if (context.activeEditKey.empty())
-            {
-                context.document.beginUndoTransaction();
-                context.activeEditKey = previewEditKey(id, hoveredHandle);
-                applyPreviewDrag(context, preview, hoveredHandle);
-            }
-        }
-    }
+    ImGui::SetMouseCursor(handle < 2 ? ImGuiMouseCursor_ResizeEW : ImGuiMouseCursor_ResizeNS);
+    if (activeHandle < 0 && !ImGui::IsMouseClicked(ImGuiMouseButton_Left))
+        return;
+
+    InspectorPropertyEdit edit(context.document, context.inspector, previewEditKey(id, handle));
+    const bool down = ImGui::IsMouseDown(ImGuiMouseButton_Left);
+    const bool changed = down && edit.canWrite();
+    if (changed)
+        applyPreviewDrag(context, preview, handle);
+    edit.finish(changed);
+    // The preview may have been hidden on the release frame.
+    if (!down && edit.canWrite())
+        context.inspector.finishEdit(context.document);
 }
 
 bool drawMarginField(const char* label, float& value)
@@ -205,15 +190,15 @@ void SpriteSliceEditorProperty::draw(EditorPropertyContext& context)
 
     SpriteSliceMargins margins = spriteSlicePixelMargins(context.node);
     auto editMargin = [&](const std::string& key, const char* label, float& margin) {
-        const bool prepared = beginEdit(context);
+        InspectorPropertyEdit edit(context.document, context.inspector, key);
         float value = margin;
         const bool changed = drawMarginField(label, value);
-        if (changed)
+        if (changed && edit.canWrite())
         {
             margin = value;
             setSpriteSlicePixelMargins(context.node, margins);
         }
-        finishEdit(context, key, prepared, changed);
+        edit.finish(changed);
     };
 
     ImGui::PushID(id().c_str());

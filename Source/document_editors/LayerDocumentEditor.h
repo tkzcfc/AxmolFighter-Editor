@@ -5,6 +5,8 @@
 
 namespace editor
 {
+class LayerDocument;
+
 class LayerDocumentEditor final : public IDocumentEditor
 {
 public:
@@ -13,9 +15,14 @@ public:
     void drawContent(EditorContext& context, IEditorDocument& document) override;
     void drawInspector(EditorContext& context, IEditorDocument& document) override;
     void onDeactivate(EditorContext& context) override;
+    void onDocumentClosed(EditorContext& context, DocumentId documentId) override;
+    bool hasSession(DocumentId id) const { return m_sceneContentEditor.hasSession(id); }
 
 private:
+    SceneContentSessionState& activateDocument(EditorContext& context, LayerDocument& document);
+    void discardDocument(DocumentId id);
+
     SceneContentEditor m_sceneContentEditor;
-    std::string m_activeSceneEditKey;
+    DocumentId m_activeDocumentId;
 };
 }  // namespace editor

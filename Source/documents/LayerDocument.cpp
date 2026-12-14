@@ -277,6 +277,7 @@ bool LayerDocument::open(const std::filesystem::path& path)
     m_path = path.lexically_normal();
     setSceneDirty(false);
     resetSceneUndoHistory();
+    ++m_loadRevision;
     return true;
 }
 
@@ -448,6 +449,11 @@ bool LayerDocument::deleteShape(const std::string& id)
 const DocumentGenMeta& LayerDocument::genMeta() const
 {
     return m_genMeta;
+}
+
+std::uint64_t LayerDocument::loadRevision() const
+{
+    return m_loadRevision;
 }
 
 bool LayerDocument::loadFromJson(const std::string& json)

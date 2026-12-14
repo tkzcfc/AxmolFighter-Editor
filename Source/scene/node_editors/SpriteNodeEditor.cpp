@@ -259,7 +259,8 @@ void SpriteNodeEditor::appendPropertyGroups(SceneNode& node, std::vector<EditorP
     group.properties.push_back(std::make_unique<ButtonEditorProperty>(editPrefix + "setSizeToSource",
                                                                      "Set Size To Source",
                                                                      [](EditorPropertyContext& context) {
-                                                                         context.document.beginUndoTransaction();
+                                                                         if (!context.document.beginUndoTransaction())
+                                                                             return;
                                                                          if (applySpriteCurrentSourceSize(context.node))
                                                                              context.document.markDirty();
                                                                          context.document.commitUndoTransaction();

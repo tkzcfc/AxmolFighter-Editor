@@ -232,12 +232,13 @@ bool ShapeEditCanvasTool::handleInput(EditorContext&, LayerDocument& document, c
     if (canvas.activeToolId != kId)
         return false;
 
-    ImGuiIO& io = ImGui::GetIO();
-    if ((!m_draggingShapeId.empty() || !m_resizingShapeId.empty()) && ImGui::IsMouseReleased(ImGuiMouseButton_Left))
+    if (!m_draggingShapeId.empty() || !m_resizingShapeId.empty())
     {
-        document.commitUndoTransaction();
-        reset();
-        return true;
+        if (!document.ownsUndoTransaction(m_transactionGeneration) || !ImGui::IsMouseDown(ImGuiMouseButton_Left))
+        {
+            cancel(document);
+            return true;
+        }
     }
 
     const bool middleDragging = ImGui::IsMouseDragging(ImGuiMouseButton_Middle, 0.0f);
@@ -248,9 +249,11 @@ bool ShapeEditCanvasTool::handleInput(EditorContext&, LayerDocument& document, c
         return true;
     }
 
-    const ImVec2 mouseWorld = canvas.screenToWorld(io.MousePos);
+    const ImVec2 mouseWorld = canvas.screenToWorld(ImGui::GetIO().MousePos);
     if (ImGui::IsMouseClicked(ImGuiMouseButton_Left))
     {
+        if (document.hasActiveUndoTransaction())
+            return true;
         reset();
 
         if (LayerShape* selected = document.selectedShape())
@@ -258,9 +261,11 @@ bool ShapeEditCanvasTool::handleInput(EditorContext&, LayerDocument& document, c
             const int handleIndex = hitShapeHandle(*selected, canvas);
             if (handleIndex >= 0)
             {
-                document.beginUndoTransaction();
+                if (!document.beginUndoTransaction())
+                    return true;
                 m_resizingShapeId   = selected->id;
                 m_resizeHandleIndex = handleIndex;
+                m_transactionGeneration = document.transactionGeneration();
                 if (selected->type == "Rectangle")
                 {
                     const int fixedIndex = (handleIndex + 2) % 4;
@@ -277,10 +282,12 @@ bool ShapeEditCanvasTool::handleInput(EditorContext&, LayerDocument& document, c
             document.selectShape(hit->id);
             if (!hit->locked)
             {
-                document.beginUndoTransaction();
+                if (!document.beginUndoTransaction())
+                    return true;
                 m_draggingShapeId        = hit->id;
                 m_dragStartWorld         = {mouseWorld.x, mouseWorld.y};
                 m_dragStartShapePosition = {hit->position.x, hit->position.y};
+                m_transactionGeneration = document.transactionGeneration();
             }
             return true;
         }
@@ -294,8 +301,7 @@ bool ShapeEditCanvasTool::handleInput(EditorContext&, LayerDocument& document, c
         LayerShape* shape = findShape(document, m_resizingShapeId);
         if (!shape || shape->locked)
         {
-            document.commitUndoTransaction();
-            reset();
+            cancel(document);
             return true;
         }
 
@@ -326,8 +332,7 @@ bool ShapeEditCanvasTool::handleInput(EditorContext&, LayerDocument& document, c
         LayerShape* shape = findShape(document, m_draggingShapeId);
         if (!shape || shape->locked)
         {
-            document.commitUndoTransaction();
-            m_draggingShapeId.clear();
+            cancel(document);
             return true;
         }
 
@@ -401,7 +406,8 @@ void ShapeEditCanvasTool::drawOverlay(EditorContext&, LayerDocument& document, c
 
 void ShapeEditCanvasTool::cancel(LayerDocument& document) const
 {
-    if (!m_draggingShapeId.empty() || !m_resizingShapeId.empty())
+    if ((!m_draggingShapeId.empty() || !m_resizingShapeId.empty()) &&
+        document.ownsUndoTransaction(m_transactionGeneration))
         document.commitUndoTransaction();
     reset();
 }
@@ -411,5 +417,6 @@ void ShapeEditCanvasTool::reset() const
     m_draggingShapeId.clear();
     m_resizingShapeId.clear();
     m_resizeHandleIndex = -1;
+    m_transactionGeneration = 0;
 }
 }  // namespace editor

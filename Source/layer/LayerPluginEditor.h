@@ -1,5 +1,6 @@
 #pragma once
 
+#include "documents/IEditorDocument.h"
 #include "scene/ScenePluginEditor.h"
 
 #include <memory>
@@ -10,6 +11,7 @@ namespace editor
 {
 class EditorContext;
 class LayerDocument;
+struct SceneNodeInspectorState;
 
 class LayerPluginEditor : public ScenePluginEditor
 {
@@ -22,8 +24,10 @@ public:
     virtual void drawLayerContentToolbar(EditorContext& context, LayerDocument& document, SceneCanvasToolbarContext& toolbar) const;
     virtual bool handleLayerCanvasInteraction(EditorContext& context, LayerDocument& document, const SceneCanvasContext& canvas) const;
     virtual void drawLayerCanvasOverlay(EditorContext& context, LayerDocument& document, const SceneCanvasContext& canvas) const;
+    virtual void onDocumentDeactivate(LayerDocument& document) const;
+    virtual void onDocumentClosed(DocumentId documentId) const;
     virtual void drawList(EditorContext& context, LayerDocument& document) const = 0;
-    virtual void drawInspector(LayerDocument& document, std::string& activeEditKey) const = 0;
+    virtual void drawInspector(LayerDocument& document, SceneNodeInspectorState& inspector) const = 0;
 };
 
 class LayerPluginEditorRegistry

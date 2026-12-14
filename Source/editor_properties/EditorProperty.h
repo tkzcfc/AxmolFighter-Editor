@@ -1,6 +1,7 @@
 #pragma once
 
 #include "scene/SceneDocument.h"
+#include "scene/node_editors/SceneNodeEditor.h"
 #include "ui/widgets/PropertyEdit.h"
 
 #include <memory>
@@ -17,7 +18,22 @@ struct EditorPropertyContext
     EditorContext* editorContext = nullptr;
     SceneDocument& document;
     SceneNode& node;
-    std::string& activeEditKey;
+    SceneNodeInspectorState& inspector;
+};
+
+class InspectorPropertyEdit final
+{
+public:
+    InspectorPropertyEdit(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key);
+    bool canWrite() const;
+    PropertyEditPhase finish(bool changed) const;
+
+private:
+    SceneDocument& m_document;
+    SceneNodeInspectorState& m_inspector;
+    std::string m_key;
+    std::uint64_t m_generation = 0;
+    bool m_prepared = false;
 };
 
 class EditorProperty
@@ -30,11 +46,6 @@ public:
     const std::string& label() const;
     void drawWithState(EditorPropertyContext& context);
     virtual void draw(EditorPropertyContext& context) = 0;
-
-protected:
-    bool beginEdit(EditorPropertyContext& context) const;
-    PropertyEditPhase finishEdit(EditorPropertyContext& context, bool prepared, bool changed) const;
-    static PropertyEditPhase finishEdit(EditorPropertyContext& context, const std::string& key, bool prepared, bool changed);
 
 private:
     std::string m_id;

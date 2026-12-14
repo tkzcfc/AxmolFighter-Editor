@@ -3,6 +3,7 @@
 #include "documents/LayerDocument.h"
 #include "scene/canvas/SceneCanvas.h"
 
+#include <cstdint>
 #include <string>
 
 namespace editor
@@ -28,5 +29,6 @@ private:
     mutable SceneVec2 m_dragStartWorld;
     mutable SceneVec2 m_dragStartShapePosition;
     mutable SceneVec2 m_resizeFixedWorld;
+    mutable std::uint64_t m_transactionGeneration = 0;
 };
 }  // namespace editor

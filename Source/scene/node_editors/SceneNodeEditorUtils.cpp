@@ -1,11 +1,13 @@
 #include "scene/node_editors/SceneNodeEditorUtils.h"
 
+#include "editor_properties/EditorProperty.h"
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
 #include "ui/widgets/AssetDrop.h"
 
 #include <algorithm>
 #include <cfloat>
+#include <utility>
 
 namespace editor
 {
@@ -45,39 +47,6 @@ SceneColor jsonColorOr(const rapidjson::Value& object, const char* key, SceneCol
 
 namespace
 {
-void preparePropertyEdit(SceneDocument& document, std::string& activeEditKey, bool& prepared)
-{
-    prepared = false;
-    if (!activeEditKey.empty() && !document.hasActiveUndoTransaction())
-        activeEditKey.clear();
-    if (activeEditKey.empty())
-        prepared = document.beginUndoTransaction();
-}
-
-void finishPropertyEdit(SceneDocument& document,
-                        std::string& activeEditKey,
-                        const std::string& key,
-                        bool prepared,
-                        bool changed)
-{
-    if (changed)
-        document.markDirty();
-
-    if ((ImGui::IsItemActivated() || changed) && activeEditKey.empty())
-        activeEditKey = key;
-
-    const bool ownsEdit = activeEditKey == key;
-    if (ownsEdit && (ImGui::IsItemDeactivated() || (changed && !ImGui::IsItemActive())))
-    {
-        document.commitUndoTransaction();
-        activeEditKey.clear();
-        return;
-    }
-
-    if (prepared && activeEditKey.empty())
-        document.cancelUndoTransaction();
-}
-
 bool assignAssetDrop(SceneDocument& document,
                      std::initializer_list<AssetKind> allowedKinds,
                      const std::function<void(const AssetDragPayload&)>& assign)
@@ -87,9 +56,9 @@ bool assignAssetDrop(SceneDocument& document,
 
     bool changed = false;
     if (const auto* asset = acceptAssetDrop();
-        asset && std::find(allowedKinds.begin(), allowedKinds.end(), asset->kind) != allowedKinds.end())
+        asset && std::find(allowedKinds.begin(), allowedKinds.end(), asset->kind) != allowedKinds.end() &&
+        document.beginUndoTransaction())
     {
-        document.beginUndoTransaction();
         assign(*asset);
         document.markDirty();
         document.commitUndoTransaction();
@@ -100,38 +69,36 @@ bool assignAssetDrop(SceneDocument& document,
 }
 }  // namespace
 
-bool editVec2(SceneDocument& document, std::string& activeEditKey, const std::string& key, const char* label, SceneVec2& value)
+bool editVec2(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key, const char* label, SceneVec2& value)
 {
     float data[2] = {value.x, value.y};
-    bool prepared = false;
-    preparePropertyEdit(document, activeEditKey, prepared);
-    const bool changed = ImGui::DragFloat2(label, data);
+    InspectorPropertyEdit edit(document, inspector, key);
+    const bool changed = ImGui::DragFloat2(label, data) && edit.canWrite();
     if (changed)
     {
         value.x = data[0];
         value.y = data[1];
     }
-    finishPropertyEdit(document, activeEditKey, key, prepared, changed);
+    edit.finish(changed);
     return changed;
 }
 
-bool editSize(SceneDocument& document, std::string& activeEditKey, const std::string& key, const char* label, SceneSize& value)
+bool editSize(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key, const char* label, SceneSize& value)
 {
     float data[2] = {value.width, value.height};
-    bool prepared = false;
-    preparePropertyEdit(document, activeEditKey, prepared);
-    const bool changed = ImGui::DragFloat2(label, data);
+    InspectorPropertyEdit edit(document, inspector, key);
+    const bool changed = ImGui::DragFloat2(label, data) && edit.canWrite();
     if (changed)
     {
         value.width = std::max(0.0f, data[0]);
         value.height = std::max(0.0f, data[1]);
     }
-    finishPropertyEdit(document, activeEditKey, key, prepared, changed);
+    edit.finish(changed);
     return changed;
 }
 
 bool editSizeWithPolicy(SceneDocument& document,
-                        std::string& activeEditKey,
+                        SceneNodeInspectorState& inspector,
                         const std::string& key,
                         const char* label,
                         SceneSize& value,
@@ -147,12 +114,12 @@ bool editSizeWithPolicy(SceneDocument& document,
 
         if (editable)
         {
-            bool prepared = false;
-            preparePropertyEdit(document, activeEditKey, prepared);
-            changed = ImGui::DragFloat(axisLabel, &axisValue);
+            InspectorPropertyEdit edit(document, inspector, axisKey);
+            float draft = axisValue;
+            changed = ImGui::DragFloat(axisLabel, &draft) && edit.canWrite();
             if (changed)
-                axisValue = std::max(0.0f, axisValue);
-            finishPropertyEdit(document, activeEditKey, axisKey, prepared, changed);
+                axisValue = std::max(0.0f, draft);
+            edit.finish(changed);
         }
         else
         {
@@ -175,78 +142,77 @@ bool editSizeWithPolicy(SceneDocument& document,
     return widthChanged || heightChanged;
 }
 
-bool editFloat(SceneDocument& document, std::string& activeEditKey, const std::string& key, const char* label, float& value)
+bool editFloat(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key, const char* label, float& value)
 {
-    bool prepared = false;
-    preparePropertyEdit(document, activeEditKey, prepared);
-    const bool changed = ImGui::InputFloat(label, &value);
-    finishPropertyEdit(document, activeEditKey, key, prepared, changed);
+    InspectorPropertyEdit edit(document, inspector, key);
+    float draft = value;
+    const bool changed = ImGui::InputFloat(label, &draft) && edit.canWrite();
+    if (changed)
+        value = draft;
+    edit.finish(changed);
     return changed;
 }
 
 bool editIntRange(SceneDocument& document,
-                  std::string& activeEditKey,
+                  SceneNodeInspectorState& inspector,
                   const std::string& key,
                   const char* label,
                   int& value,
                   int minValue,
                   int maxValue)
 {
-    bool prepared = false;
-    preparePropertyEdit(document, activeEditKey, prepared);
-    const bool changed = ImGui::DragInt(label, &value, 1.0f, minValue, maxValue);
+    InspectorPropertyEdit edit(document, inspector, key);
+    int draft = value;
+    const bool changed = ImGui::DragInt(label, &draft, 1.0f, minValue, maxValue) && edit.canWrite();
     if (changed)
-        value = std::clamp(value, minValue, maxValue);
-    finishPropertyEdit(document, activeEditKey, key, prepared, changed);
+        value = std::clamp(draft, minValue, maxValue);
+    edit.finish(changed);
     return changed;
 }
 
 bool editBool(SceneDocument& document, const char* label, bool& value)
 {
-    bool transaction = document.beginUndoTransaction();
-    const bool changed = ImGui::Checkbox(label, &value);
-    if (changed)
-    {
-        document.markDirty();
-        if (transaction)
-            document.commitUndoTransaction();
-    }
-    else if (transaction)
-    {
-        document.commitUndoTransaction();
-    }
-    return changed;
+    bool draft = value;
+    if (!ImGui::Checkbox(label, &draft) || !document.beginUndoTransaction())
+        return false;
+    value = draft;
+    document.markDirty();
+    document.commitUndoTransaction();
+    return true;
 }
 
-bool editString(SceneDocument& document, std::string& activeEditKey, const std::string& key, const char* label, std::string& value)
+bool editString(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key, const char* label, std::string& value)
 {
-    bool prepared = false;
-    preparePropertyEdit(document, activeEditKey, prepared);
-    const bool changed = ImGui::InputText(label, &value);
-    finishPropertyEdit(document, activeEditKey, key, prepared, changed);
+    InspectorPropertyEdit edit(document, inspector, key);
+    std::string draft = value;
+    const bool changed = ImGui::InputText(label, &draft) && edit.canWrite();
+    if (changed)
+        value = std::move(draft);
+    edit.finish(changed);
     return changed;
 }
 
 bool editMultilineString(SceneDocument& document,
-                         std::string& activeEditKey,
+                         SceneNodeInspectorState& inspector,
                          const std::string& key,
                          const char* label,
                          std::string& value)
 {
     ImGui::TextUnformatted(label);
-    bool prepared = false;
-    preparePropertyEdit(document, activeEditKey, prepared);
-    const bool changed = ImGui::InputTextMultiline(("##" + key).c_str(), &value, ImVec2(-FLT_MIN, ImGui::GetTextLineHeight() * 4.0f));
-    finishPropertyEdit(document, activeEditKey, key, prepared, changed);
+    InspectorPropertyEdit edit(document, inspector, key);
+    std::string draft = value;
+    const bool changed = ImGui::InputTextMultiline(("##" + key).c_str(), &draft, ImVec2(-FLT_MIN, ImGui::GetTextLineHeight() * 4.0f)) && edit.canWrite();
+    if (changed)
+        value = std::move(draft);
+    edit.finish(changed);
     return changed;
 }
 
-bool editColor(SceneDocument& document, std::string& activeEditKey, const std::string& key, const char* label, SceneColor& value)
+bool editColor(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key, const char* label, SceneColor& value)
 {
     float data[4] = {value.r, value.g, value.b, value.a};
-    bool prepared = false;
-    preparePropertyEdit(document, activeEditKey, prepared);
-    const bool changed = ImGui::ColorEdit4(label, data);
+    InspectorPropertyEdit edit(document, inspector, key);
+    const bool changed = ImGui::ColorEdit4(label, data) && edit.canWrite();
     if (changed)
     {
         value.r = data[0];
@@ -254,7 +220,7 @@ bool editColor(SceneDocument& document, std::string& activeEditKey, const std::s
         value.b = data[2];
         value.a = data[3];
     }
-    finishPropertyEdit(document, activeEditKey, key, prepared, changed);
+    edit.finish(changed);
     return changed;
 }
 
@@ -274,10 +240,9 @@ bool editStringCombo(SceneDocument& document,
         }
     }
 
-    if (!ImGui::Combo(label, &selected, items, itemCount))
+    if (!ImGui::Combo(label, &selected, items, itemCount) || !document.beginUndoTransaction())
         return false;
 
-    document.beginUndoTransaction();
     value = items[selected];
     document.markDirty();
     document.commitUndoTransaction();
@@ -285,14 +250,14 @@ bool editStringCombo(SceneDocument& document,
 }
 
 bool drawAssetReference(SceneDocument& document,
-                        std::string& activeEditKey,
+                        SceneNodeInspectorState& inspector,
                         const std::string& key,
                         const char* label,
                         std::string& target,
                         std::initializer_list<AssetKind> allowedKinds,
                         const std::function<void(const AssetDragPayload&)>& assign)
 {
-    const bool changed = editString(document, activeEditKey, key, label, target);
+    const bool changed = editString(document, inspector, key, label, target);
     assignAssetDrop(document, allowedKinds, assign);
     return changed;
 }

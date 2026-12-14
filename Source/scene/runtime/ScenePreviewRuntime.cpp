@@ -190,11 +190,13 @@ void ScenePreviewRuntime::reset()
     m_root        = nullptr;
     m_contentRoot = nullptr;
     m_runtimeNodes.clear();
-    m_documentKey.clear();
+    m_documentId = {};
+    m_contentRevision = 0;
 }
 
 void ScenePreviewRuntime::sync(const SceneNode& rootNode,
-                               const std::filesystem::path& documentKey,
+                               DocumentId documentId,
+                               std::uint64_t contentRevision,
                                const SceneCanvasFrame& frame,
                                const ImVec2& pan,
                                float zoom)
@@ -211,11 +213,12 @@ void ScenePreviewRuntime::sync(const SceneNode& rootNode,
     m_contentRoot->setScale(zoom);
     m_contentRoot->setVisible(rootNode.visible);
 
-    if (m_documentKey != documentKey)
+    if (m_documentId != documentId || m_contentRevision != contentRevision)
     {
         m_contentRoot->removeAllChildrenWithCleanup(true);
         m_runtimeNodes.clear();
-        m_documentKey = documentKey;
+        m_documentId = documentId;
+        m_contentRevision = contentRevision;
     }
 
     syncTree(rootNode);

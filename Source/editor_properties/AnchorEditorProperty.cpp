@@ -23,15 +23,15 @@ void AnchorEditorProperty::draw(EditorPropertyContext& context)
     const float inputWidth = std::max(80.0f, ImGui::GetContentRegionAvail().x - buttonWidth - style.ItemInnerSpacing.x);
 
     float data[2] = {m_value.x, m_value.y};
-    const bool prepared = beginEdit(context);
+    InspectorPropertyEdit edit(context.document, context.inspector, id());
     ImGui::SetNextItemWidth(inputWidth);
     const bool changed = ImGui::InputFloat2("##value", data);
-    if (changed)
+    if (changed && edit.canWrite())
     {
         m_value.x = data[0];
         m_value.y = data[1];
     }
-    finishEdit(context, prepared, changed);
+    edit.finish(changed);
 
     ImGui::SameLine();
     if (ImGui::ArrowButton("##presets", ImGuiDir_Down))
@@ -71,12 +71,11 @@ bool AnchorEditorProperty::setAnchor(EditorPropertyContext& context, const Scene
     if (m_value.x == value.x && m_value.y == value.y)
         return false;
 
-    const bool began = context.document.beginUndoTransaction();
+    if (!context.document.beginUndoTransaction())
+        return false;
     m_value = value;
     context.document.markDirty();
-    if (began || context.document.hasActiveUndoTransaction())
-        context.document.commitUndoTransaction();
-    context.activeEditKey.clear();
+    context.document.commitUndoTransaction();
     return true;
 }
 }  // namespace editor

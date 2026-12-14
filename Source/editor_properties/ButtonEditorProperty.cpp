@@ -10,7 +10,7 @@ ButtonEditorProperty::ButtonEditorProperty(std::string id, std::string label, Ca
 
 void ButtonEditorProperty::draw(EditorPropertyContext& context)
 {
-    if (ImGui::Button(label().c_str()) && m_onClicked)
+    if (ImGui::Button(label().c_str()) && m_onClicked && !context.document.hasActiveUndoTransaction())
         m_onClicked(context);
 }
 }  // namespace editor

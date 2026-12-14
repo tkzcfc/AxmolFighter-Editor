@@ -5,10 +5,12 @@
 #include "framework/panels/PanelCatalog.h"
 #include "scene/node_editors/SceneNodeEditor.h"
 #include "imgui.h"
+#include "scene/SceneHierarchyDragPayload.h"
 #include "scene/SceneNodeClipboardService.h"
 #include "ui/EditorIcons.h"
 
 #include <string>
+#include <vector>
 
 namespace editor
 {
@@ -30,7 +32,10 @@ void SceneHierarchyModule::drawContent(EditorContext& context)
 
     if (auto* sceneDocument = dynamic_cast<SceneDocument*>(document))
     {
-        drawSceneDocument(context, *sceneDocument, document->path());
+        // Colliding node IDs must not resume a drag source after switching layers.
+        ImGui::PushID(std::to_string(document->documentId().value).c_str());
+        drawSceneDocument(context, *sceneDocument, document->documentId());
+        ImGui::PopID();
         return;
     }
 
@@ -43,7 +48,7 @@ void SceneHierarchyModule::drawContent(EditorContext& context)
 
 void SceneHierarchyModule::drawSceneDocument(EditorContext& context,
                                              SceneDocument& document,
-                                             const std::filesystem::path& documentKey)
+                                             DocumentId documentId)
 {
     ImGui::Text("Render Tree");
     ImGui::Separator();
@@ -67,13 +72,13 @@ void SceneHierarchyModule::drawSceneDocument(EditorContext& context,
             if (auto clipboard = context.services().get<SceneNodeClipboardService>())
             {
                 if (ImGui::IsKeyPressed(ImGuiKey_C, false))
-                    clipboard->copySelectedNode(document, documentKey);
+                    clipboard->copySelectedNode(document, documentId);
                 else if (ImGui::IsKeyPressed(ImGuiKey_V, false) && !document.hasActiveUndoTransaction())
-                    clipboard->pasteNode(document, documentKey);
+                    clipboard->pasteNode(document, documentId);
             }
         }
     }
-    drawSceneNode(context, document, documentKey, document.root(), true, pendingDeleteNodeId, pendingReparentNodeId,
+    drawSceneNode(context, document, documentId, document.root(), true, pendingDeleteNodeId, pendingReparentNodeId,
                   pendingReparentParentId, pendingMoveNodeId, pendingMove, pendingPasteParentId);
     if (!pendingReparentNodeId.empty())
         document.reparentNode(pendingReparentNodeId, pendingReparentParentId);
@@ -84,13 +89,13 @@ void SceneHierarchyModule::drawSceneDocument(EditorContext& context,
     else if (!pendingPasteParentId.empty())
     {
         if (auto clipboard = context.services().get<SceneNodeClipboardService>())
-            clipboard->pasteNode(document, documentKey, pendingPasteParentId);
+            clipboard->pasteNode(document, documentId, pendingPasteParentId);
     }
 }
 
 void SceneHierarchyModule::drawSceneNode(EditorContext& context,
                                          SceneDocument& document,
-                                         const std::filesystem::path& documentKey,
+                                         DocumentId documentId,
                                          SceneNode& node,
                                          bool isRoot,
                                          std::string& pendingDeleteNodeId,
@@ -154,7 +159,8 @@ void SceneHierarchyModule::drawSceneNode(EditorContext& context,
 
     if (!isRoot && ImGui::BeginDragDropSource())
     {
-        ImGui::SetDragDropPayload("LAYER_NODE", node.id.c_str(), node.id.size() + 1);
+        const std::vector<char> dragPayload = encodeSceneHierarchyNodeDragPayload(documentId, node.id);
+        ImGui::SetDragDropPayload("LAYER_NODE", dragPayload.data(), dragPayload.size());
         ImGui::TextUnformatted(node.name.c_str());
         if (!node.note.empty())
         {
@@ -170,13 +176,14 @@ void SceneHierarchyModule::drawSceneNode(EditorContext& context,
             ImGui::AcceptDragDropPayload("LAYER_NODE", ImGuiDragDropFlags_AcceptBeforeDelivery);
         if (payload)
         {
-            const char* draggedId           = static_cast<const char*>(payload->Data);
-            const std::string draggedNodeId = draggedId ? draggedId : "";
-            if (document.canReparent(draggedNodeId, node.id))
+            SceneHierarchyNodeDragPayload decoded;
+            const bool validPayload = decodeSceneHierarchyNodeDragPayload(payload->Data, payload->DataSize, decoded);
+            if (validPayload && isSceneHierarchyNodeDragFromDocument(decoded, documentId) &&
+                document.canReparent(decoded.nodeId, node.id))
             {
                 if (payload->IsDelivery())
                 {
-                    pendingReparentNodeId   = draggedNodeId;
+                    pendingReparentNodeId   = decoded.nodeId;
                     pendingReparentParentId = node.id;
                 }
             }
@@ -203,7 +210,7 @@ void SceneHierarchyModule::drawSceneNode(EditorContext& context,
         }
         ImGui::Separator();
         if (ImGui::MenuItem("Copy", "Ctrl+C", false, clipboard && node.id != "root"))
-            clipboard->copyNode(document, documentKey, node.id);
+            clipboard->copyNode(document, documentId, node.id);
         const bool canPaste = clipboard && clipboard->hasNode() && document.canAddChild(node.id) &&
                               !document.hasActiveUndoTransaction();
         if (ImGui::MenuItem("Paste", "Ctrl+V", false, canPaste))
@@ -243,7 +250,7 @@ void SceneHierarchyModule::drawSceneNode(EditorContext& context,
     {
         for (SceneNode& child : node.children)
         {
-            drawSceneNode(context, document, documentKey, child, false, pendingDeleteNodeId, pendingReparentNodeId,
+            drawSceneNode(context, document, documentId, child, false, pendingDeleteNodeId, pendingReparentNodeId,
                           pendingReparentParentId, pendingMoveNodeId, pendingMove, pendingPasteParentId);
         }
         ImGui::TreePop();

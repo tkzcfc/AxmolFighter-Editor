@@ -1,10 +1,10 @@
 #pragma once
 
 #include "modules/PanelModule.h"
+#include "documents/IEditorDocument.h"
 #include "scene/SceneDocument.h"
 #include "scene/SceneTypes.h"
 
-#include <filesystem>
 #include <string>
 
 namespace editor
@@ -16,10 +16,10 @@ public:
 
 private:
     void drawContent(EditorContext& context) override;
-    void drawSceneDocument(EditorContext& context, SceneDocument& document, const std::filesystem::path& documentKey);
+    void drawSceneDocument(EditorContext& context, SceneDocument& document, DocumentId documentId);
     void drawSceneNode(EditorContext& context,
                        SceneDocument& document,
-                       const std::filesystem::path& documentKey,
+                       DocumentId documentId,
                        SceneNode& node,
                        bool isRoot,
                        std::string& pendingDeleteNodeId,

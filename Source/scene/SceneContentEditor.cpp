@@ -199,39 +199,93 @@ bool moveSelectedNode(SceneDocument& document, const SceneVec2& delta)
     document.markDirty();
     return true;
 }
+
+bool ownsKeyboardMoveTransaction(const SceneDocument& document, const SceneContentSessionState& session)
+{
+    return session.keyboardMoveTransactionActive && document.ownsUndoTransaction(session.keyboardMoveTransactionGeneration);
+}
 }  // namespace
 
-void SceneContentEditor::update(float deltaTime)
+SceneContentSessionState& SceneContentSessionStore::forDocument(DocumentId id)
 {
-    m_previewRuntime.update(deltaTime);
+    auto& session = m_sessions[id.value];
+    if (!session)
+        session = std::make_unique<SceneContentSessionState>();
+    return *session;
 }
 
-void SceneContentEditor::reset()
+bool SceneContentSessionStore::contains(DocumentId id) const
 {
-    m_previewRuntime.reset();
-    m_nodeSelectTool.reset();
-    m_keyboardMoveTransactionActive = false;
+    return m_sessions.contains(id.value);
+}
+
+void SceneContentSessionStore::erase(DocumentId id)
+{
+    m_sessions.erase(id.value);
+}
+
+std::vector<DocumentId> SceneContentSessionStore::documentIds() const
+{
+    std::vector<DocumentId> ids;
+    ids.reserve(m_sessions.size());
+    for (const auto& [id, session] : m_sessions)
+    {
+        (void)session;
+        ids.push_back(DocumentId{id});
+    }
+    return ids;
+}
+
+void SceneContentEditor::deactivate(DocumentId documentId,
+                                    SceneDocument& document,
+                                    const SceneContentExtensionHooks& extensionHooks)
+{
+    if (!m_sessions.contains(documentId))
+        return;
+
+    SceneContentSessionState& session = m_sessions.forDocument(documentId);
+    commitKeyboardMoveTransaction(document, session);
+    session.nodeSelectTool.cancel(document);
+    if (extensionHooks.cancelActiveInteraction)
+        extensionHooks.cancelActiveInteraction(document);
+    session.inspector.finishEdit(document);
+    session.leftPan = session.middlePan = false;
+    session.blockHeldKeys = true;
+}
+
+void SceneContentEditor::onDocumentClosed(DocumentId documentId)
+{
+    // Destroying the session releases its preview tree and render texture even after the owner is gone.
+    m_sessions.erase(documentId);
+}
+
+std::vector<DocumentId> SceneContentEditor::documentIds() const
+{
+    return m_sessions.documentIds();
 }
 
 void SceneContentEditor::draw(EditorContext& context,
                               SceneDocument& document,
+                              DocumentId documentId,
+                              std::uint64_t previewRevision,
                               const std::string& displayName,
-                              const std::filesystem::path& documentKey,
                               const SceneContentExtensionHooks& extensionHooks)
 {
+    SceneContentSessionState& session = m_sessions.forDocument(documentId);
+
     const SceneNode* selected = document.selectedNode();
     ImGui::Text("Scene: %s", displayName.c_str());
     ImGui::SameLine();
     ImGui::TextDisabled("Nodes: %d  Visible: %d  Zoom: %.0f%%  Selected: %s",
                         document.nodeCount(),
                         countVisibleNodes(document.root()),
-                        m_zoom * 100.0f,
+                        session.zoom * 100.0f,
                         selected ? selected->name.c_str() : "None");
     ImGui::SameLine();
     if (ImGui::SmallButton("Reset View"))
     {
-        m_zoom = 1.0f;
-        m_pan = {};
+        session.zoom = 1.0f;
+        session.pan = {};
     }
     ImGui::Separator();
 
@@ -241,38 +295,46 @@ void SceneContentEditor::draw(EditorContext& context,
     ImVec2 canvasSize(availableSize.x - kSceneLeftToolbarWidth - toolbarSpacing, contentHeight);
     canvasSize.x = std::max(canvasSize.x, 240.0f);
 
-    drawLeftToolbar(context, document, extensionHooks, contentHeight);
+    drawLeftToolbar(context, document, session, extensionHooks, contentHeight);
     ImGui::SameLine();
 
     const ImVec2 canvasPos = ImGui::GetCursorScreenPos();
     const ImVec2 canvasEnd(canvasPos.x + canvasSize.x, canvasPos.y + canvasSize.y);
     const ImVec2 baseCenter(canvasPos.x + canvasSize.x * 0.5f, canvasPos.y + canvasSize.y * 0.5f);
-    SceneCanvasFrame frame{canvasPos, canvasEnd, canvasSize, baseCenter, m_pan, m_zoom};
+    SceneCanvasFrame frame{canvasPos, canvasEnd, canvasSize, baseCenter, session.pan, session.zoom};
 
     const bool hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows) &&
                          ImGui::IsMouseHoveringRect(canvasPos, canvasEnd, true);
     ImGuiIO& io = ImGui::GetIO();
-    SceneCanvasViewState viewState{m_zoom, m_pan};
-    const bool panToolActive = m_activeToolId == kPanToolId;
+    SceneCanvasViewState viewState{session.zoom, session.pan};
+    const bool panToolActive = session.activeToolId == kPanToolId;
     const bool temporaryPanActive = hovered && ImGui::IsKeyDown(ImGuiKey_Space);
-    const bool leftButtonPanning = (panToolActive || temporaryPanActive) &&
+    if (ImGui::IsMouseClicked(ImGuiMouseButton_Left))
+        session.leftPan = hovered && (panToolActive || temporaryPanActive);
+    if (!ImGui::IsMouseDown(ImGuiMouseButton_Left))
+        session.leftPan = false;
+    if (ImGui::IsMouseClicked(ImGuiMouseButton_Middle))
+        session.middlePan = hovered;
+    if (!ImGui::IsMouseDown(ImGuiMouseButton_Middle))
+        session.middlePan = false;
+    const bool leftButtonPanning = session.leftPan && (panToolActive || temporaryPanActive) &&
                                    ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f);
     handleSceneCanvasNavigation(io.MousePos,
                                 io.MouseWheel,
                                 io.MouseDelta,
                                 hovered,
-                                ImGui::IsMouseDragging(ImGuiMouseButton_Middle, 0.0f) || leftButtonPanning,
+                                (session.middlePan && ImGui::IsMouseDragging(ImGuiMouseButton_Middle, 0.0f)) || leftButtonPanning,
                                 viewState,
                                 frame);
-    m_zoom = viewState.zoom;
-    m_pan = viewState.pan;
+    session.zoom = viewState.zoom;
+    session.pan = viewState.pan;
 
     SceneCanvasContext canvasContext{canvasPos,
                                      canvasEnd,
                                      canvasSize,
                                      hovered && !temporaryPanActive,
-                                     m_zoom,
-                                     std::string_view(m_activeToolId),
+                                      session.zoom,
+                                      std::string_view(session.activeToolId),
                                      ImGui::GetWindowDrawList(),
                                      [frame](const ImVec2& world) {
                                          return worldToScreen(frame, world);
@@ -281,72 +343,42 @@ void SceneContentEditor::draw(EditorContext& context,
                                          return screenToWorld(frame, screen);
                                      }};
 
-    if (hovered && ImGui::IsKeyPressed(ImGuiKey_Delete) && !ImGui::IsAnyItemActive())
+    if (!ImGui::IsMouseDown(ImGuiMouseButton_Left) || ImGui::IsMouseClicked(ImGuiMouseButton_Left))
+    {
+        session.nodeSelectTool.cancel(document);
+        if (extensionHooks.cancelActiveInteraction)
+            extensionHooks.cancelActiveInteraction(document);
+    }
+    if (hovered && ImGui::IsKeyPressed(ImGuiKey_Delete, false) && !ImGui::IsAnyItemActive() && !document.hasActiveUndoTransaction())
     {
         bool handled = false;
-        if (m_activeToolId != NodeSelectCanvasTool::kId && extensionHooks.deleteSelection)
+        if (session.activeToolId != NodeSelectCanvasTool::kId && extensionHooks.deleteSelection)
             handled = extensionHooks.deleteSelection(document);
-        if (!handled && m_activeToolId == NodeSelectCanvasTool::kId)
+        if (!handled && session.activeToolId == NodeSelectCanvasTool::kId)
             document.deleteNode(document.selectedNodeId());
-        m_nodeSelectTool.reset();
+        session.nodeSelectTool.reset();
     }
 
-    if (m_keyboardMoveTransactionActive && !isKeyboardMoveKeyDown())
-        commitKeyboardMoveTransaction(document);
+    handleKeyboardInput(context, document, documentId, extensionHooks);
 
-    const bool keyboardFocused = ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows);
-    const bool blockedByOtherTransaction = document.hasActiveUndoTransaction() && !m_keyboardMoveTransactionActive;
-    if (keyboardFocused && !ImGui::IsAnyItemActive() && !blockedByOtherTransaction)
+    if (session.activeToolId == NodeSelectCanvasTool::kId)
     {
-        handleNodeClipboardShortcuts(context, document, documentKey);
-
-        const SceneVec2 delta = selectedKeyboardMoveDelta();
-        if (delta.x != 0.0f || delta.y != 0.0f)
-        {
-            bool startedTransaction = false;
-            if (!m_keyboardMoveTransactionActive)
-            {
-                m_keyboardMoveTransactionActive = document.beginUndoTransaction();
-                startedTransaction = m_keyboardMoveTransactionActive;
-            }
-
-            bool handled = false;
-            if (m_keyboardMoveTransactionActive)
-            {
-                if (extensionHooks.moveSelection)
-                    handled = extensionHooks.moveSelection(document, delta);
-                if (!handled)
-                    handled = moveSelectedNode(document, delta);
-            }
-
-            if (handled)
-                m_nodeSelectTool.reset();
-            else if (startedTransaction)
-            {
-                document.cancelUndoTransaction();
-                m_keyboardMoveTransactionActive = false;
-            }
-        }
-    }
-
-    if (m_activeToolId == NodeSelectCanvasTool::kId)
-    {
-        m_nodeSelectTool.handleInput(context, document, canvasContext);
+        session.nodeSelectTool.handleInput(context, document, canvasContext);
     }
     else if (panToolActive)
     {
-        m_nodeSelectTool.reset();
+        session.nodeSelectTool.reset();
     }
     else
     {
-        m_nodeSelectTool.reset();
+        session.nodeSelectTool.reset();
         if (extensionHooks.handleCanvasInteraction)
             extensionHooks.handleCanvasInteraction(context, document, canvasContext);
     }
 
-    m_previewRuntime.sync(document.root(), documentKey, frame, m_pan, m_zoom);
+    session.previewRuntime.sync(document.root(), documentId, previewRevision, frame, session.pan, session.zoom);
 #if AXMOL_FIGHTER_EDITOR_LAYER_PREVIEW_RENDER_TEXTURE
-    m_previewRuntime.renderToTexture(frame);
+    session.previewRuntime.renderToTexture(frame);
 #endif
 
     ImDrawList* drawList = ImGui::GetWindowDrawList();
@@ -356,20 +388,20 @@ void SceneContentEditor::draw(EditorContext& context,
 
     drawCanvasGrid(drawList, frame);
 #if AXMOL_FIGHTER_EDITOR_LAYER_PREVIEW_RENDER_TEXTURE
-    if (m_previewRuntime.renderTexture() && m_previewRuntime.renderTexture()->getSprite())
+    if (session.previewRuntime.renderTexture() && session.previewRuntime.renderTexture()->getSprite())
     {
-        ax::Sprite* renderTextureSprite = m_previewRuntime.renderTexture()->getSprite();
+        ax::Sprite* renderTextureSprite = session.previewRuntime.renderTexture()->getSprite();
         const float uMax =
-            m_previewRuntime.renderTextureCapacityWidth() > 0
-                ? std::clamp(static_cast<float>(m_previewRuntime.renderTextureRequestedWidth()) /
-                                 static_cast<float>(m_previewRuntime.renderTextureCapacityWidth()),
+            session.previewRuntime.renderTextureCapacityWidth() > 0
+                ? std::clamp(static_cast<float>(session.previewRuntime.renderTextureRequestedWidth()) /
+                                 static_cast<float>(session.previewRuntime.renderTextureCapacityWidth()),
                              0.0f,
                              1.0f)
                 : 1.0f;
         const float vMax =
-            m_previewRuntime.renderTextureCapacityHeight() > 0
-                ? std::clamp(static_cast<float>(m_previewRuntime.renderTextureRequestedHeight()) /
-                                 static_cast<float>(m_previewRuntime.renderTextureCapacityHeight()),
+            session.previewRuntime.renderTextureCapacityHeight() > 0
+                ? std::clamp(static_cast<float>(session.previewRuntime.renderTextureRequestedHeight()) /
+                                 static_cast<float>(session.previewRuntime.renderTextureCapacityHeight()),
                              0.0f,
                              1.0f)
                 : 1.0f;
@@ -379,10 +411,10 @@ void SceneContentEditor::draw(EditorContext& context,
         ax::extension::ImGuiPresenter::getInstance()->image(renderTextureSprite->getTexture(), canvasSize, uv0, uv1);
     }
 #else
-    if (m_previewRuntime.rootNode())
+    if (session.previewRuntime.rootNode())
     {
         ImGui::SetCursorScreenPos(canvasPos);
-        ax::extension::ImGuiPresenter::getInstance()->node(m_previewRuntime.rootNode());
+        ax::extension::ImGuiPresenter::getInstance()->node(session.previewRuntime.rootNode());
     }
 #endif
 
@@ -398,8 +430,8 @@ void SceneContentEditor::draw(EditorContext& context,
 
     if (extensionHooks.drawCanvasOverlay)
         extensionHooks.drawCanvasOverlay(context, document, canvasContext);
-    if (m_activeToolId == NodeSelectCanvasTool::kId)
-        m_nodeSelectTool.drawOverlay(context, document, canvasContext);
+    if (session.activeToolId == NodeSelectCanvasTool::kId)
+        session.nodeSelectTool.drawOverlay(context, document, canvasContext);
 
     if (hovered)
     {
@@ -418,11 +450,12 @@ void SceneContentEditor::draw(EditorContext& context,
 
 void SceneContentEditor::drawLeftToolbar(EditorContext& context,
                                          SceneDocument& document,
+                                         SceneContentSessionState& session,
                                          const SceneContentExtensionHooks& extensionHooks,
                                          float height)
 {
-    const std::string previousToolId = m_activeToolId;
-    SceneCanvasToolbarContext toolbar(m_activeToolId);
+    const std::string previousToolId = session.activeToolId;
+    SceneCanvasToolbarContext toolbar(session.activeToolId);
     ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, 8.0f);
     ImGui::PushStyleColor(ImGuiCol_ChildBg, IM_COL32(18, 21, 25, 230));
     ImGui::BeginChild("SceneLeftToolbar", ImVec2(kSceneLeftToolbarWidth, height), true);
@@ -444,22 +477,24 @@ void SceneContentEditor::drawLeftToolbar(EditorContext& context,
         extensionHooks.drawToolbar(context, document, toolbar);
 
     ImGui::Separator();
-    drawAlignmentToolbar(document);
+    drawAlignmentToolbar(document, session);
 
     ImGui::EndChild();
     ImGui::PopStyleColor();
     ImGui::PopStyleVar();
 
-    if (m_activeToolId != previousToolId)
+    if (session.activeToolId != previousToolId)
     {
-        commitKeyboardMoveTransaction(document);
-        m_nodeSelectTool.cancel(document);
+        commitKeyboardMoveTransaction(document, session);
+        session.nodeSelectTool.cancel(document);
+        if (extensionHooks.cancelActiveInteraction)
+            extensionHooks.cancelActiveInteraction(document);
     }
 }
 
-void SceneContentEditor::drawAlignmentToolbar(SceneDocument& document)
+void SceneContentEditor::drawAlignmentToolbar(SceneDocument& document, SceneContentSessionState& session)
 {
-    const bool enabled = document.canAlignSelectedNodeToParent();
+    const bool enabled = !document.hasActiveUndoTransaction() && document.canAlignSelectedNodeToParent();
 
     struct Tool
     {
@@ -507,7 +542,7 @@ void SceneContentEditor::drawAlignmentToolbar(SceneDocument& document)
         if (clicked)
         {
             if (document.alignSelectedNodeToParent(tool.alignment))
-                m_nodeSelectTool.reset();
+                session.nodeSelectTool.reset();
         }
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
             ImGui::SetTooltip("%s", tool.tooltip);
@@ -521,18 +556,77 @@ void SceneContentEditor::drawAlignmentToolbar(SceneDocument& document)
     ImGui::PopID();
 }
 
-void SceneContentEditor::commitKeyboardMoveTransaction(SceneDocument& document)
+void SceneContentEditor::handleKeyboardInput(EditorContext& context,
+                                             SceneDocument& document,
+                                             DocumentId documentId,
+                                             const SceneContentExtensionHooks& extensionHooks)
 {
-    if (!m_keyboardMoveTransactionActive)
+    auto& session = sessionFor(documentId);
+    const bool keyboardFocused = ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows);
+    const bool held = isKeyboardMoveKeyDown();
+    if (session.keyboardMoveTransactionActive &&
+        (!ownsKeyboardMoveTransaction(document, session) || !held || !keyboardFocused || ImGui::IsMouseClicked(ImGuiMouseButton_Left)))
+        commitKeyboardMoveTransaction(document, session);
+    if (!held)
+        session.blockHeldKeys = false;
+    else if (!keyboardFocused)
+        session.blockHeldKeys = true;
+
+    const bool blockedByOtherTransaction = document.hasActiveUndoTransaction() && !session.keyboardMoveTransactionActive;
+    if (keyboardFocused && !ImGui::IsAnyItemActive() && !blockedByOtherTransaction)
+    {
+        handleNodeClipboardShortcuts(context, document, documentId, session);
+
+        const SceneVec2 delta = session.blockHeldKeys || ImGui::IsMouseDown(ImGuiMouseButton_Left) ? SceneVec2{} : selectedKeyboardMoveDelta();
+        if (delta.x != 0.0f || delta.y != 0.0f)
+        {
+            bool startedTransaction = false;
+            if (!session.keyboardMoveTransactionActive)
+            {
+                session.keyboardMoveTransactionActive = document.beginUndoTransaction();
+                startedTransaction = session.keyboardMoveTransactionActive;
+                if (startedTransaction)
+                    session.keyboardMoveTransactionGeneration = document.transactionGeneration();
+            }
+
+            bool handled = false;
+            if (ownsKeyboardMoveTransaction(document, session))
+            {
+                if (extensionHooks.moveSelection)
+                    handled = extensionHooks.moveSelection(document, delta);
+                if (!handled && ownsKeyboardMoveTransaction(document, session))
+                    handled = moveSelectedNode(document, delta);
+            }
+
+            if (handled)
+                session.nodeSelectTool.reset();
+            else if (startedTransaction && ownsKeyboardMoveTransaction(document, session))
+            {
+                document.cancelUndoTransaction();
+                session.keyboardMoveTransactionActive = false;
+                session.keyboardMoveTransactionGeneration = 0;
+            }
+        }
+    }
+}
+
+void SceneContentEditor::commitKeyboardMoveTransaction(SceneDocument& document, SceneContentSessionState& session)
+{
+    if (!session.keyboardMoveTransactionActive)
         return;
 
-    document.commitUndoTransaction();
-    m_keyboardMoveTransactionActive = false;
+    if (ownsKeyboardMoveTransaction(document, session))
+        document.commitUndoTransaction();
+    else
+        session.blockHeldKeys = true;
+    session.keyboardMoveTransactionActive = false;
+    session.keyboardMoveTransactionGeneration = 0;
 }
 
 void SceneContentEditor::handleNodeClipboardShortcuts(EditorContext& context,
                                                       SceneDocument& document,
-                                                      const std::filesystem::path& documentKey)
+                                                      DocumentId documentId,
+                                                      SceneContentSessionState& session)
 {
     ImGuiIO& io = ImGui::GetIO();
     if (!io.KeyCtrl)
@@ -544,19 +638,19 @@ void SceneContentEditor::handleNodeClipboardShortcuts(EditorContext& context,
 
     if (ImGui::IsKeyPressed(ImGuiKey_C, false))
     {
-        clipboard->copySelectedNode(document, documentKey);
+        clipboard->copySelectedNode(document, documentId);
         return;
     }
 
     if (!clipboard->hasNode() || !ImGui::IsKeyPressed(ImGuiKey_V, false))
         return;
 
-    if (m_keyboardMoveTransactionActive)
-        commitKeyboardMoveTransaction(document);
+    if (session.keyboardMoveTransactionActive)
+        commitKeyboardMoveTransaction(document, session);
     if (document.hasActiveUndoTransaction())
         return;
 
-    if (clipboard->pasteNode(document, documentKey))
-        m_nodeSelectTool.reset();
+    if (clipboard->pasteNode(document, documentId))
+        session.nodeSelectTool.reset();
 }
 }  // namespace editor

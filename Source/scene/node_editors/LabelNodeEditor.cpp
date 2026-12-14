@@ -2,7 +2,6 @@
 
 #include "2d/Label.h"
 #include "core/SignatureUtils.h"
-#include "imgui.h"
 #include "scene/node_editors/SceneNodeEditorUtils.h"
 #include "editor_properties/AssetReferenceEditorProperty.h"
 #include "editor_properties/BoolEditorProperty.h"
@@ -12,11 +11,9 @@
 #include "editor_properties/MultilineStringEditorProperty.h"
 #include "editor_properties/StringEditorProperty.h"
 #include "editor_properties/Vec2EditorProperty.h"
-#include "misc/cpp/imgui_stdlib.h"
 #include "scene/SceneDocument.h"
 
 #include <algorithm>
-#include <cfloat>
 #include <cmath>
 
 namespace editor
@@ -192,100 +189,16 @@ bool applyLabelAutoSize(SceneNode& node)
     return true;
 }
 
-bool editLabelText(SceneDocument& document, SceneNode& node, std::string& activeEditKey, const std::string& key)
-{
-    ImGui::TextUnformatted("Text");
-    bool prepared = false;
-    if (!activeEditKey.empty() && !document.hasActiveUndoTransaction())
-        activeEditKey.clear();
-    if (activeEditKey.empty())
-        prepared = document.beginUndoTransaction();
-
-    const bool changed =
-        ImGui::InputTextMultiline(("##" + key).c_str(), &node.label.text, ImVec2(-FLT_MIN, ImGui::GetTextLineHeight() * 4.0f));
-    if (changed)
-    {
-        applyLabelAutoSize(node);
-        document.markDirty();
-    }
-
-    if ((ImGui::IsItemActivated() || changed) && activeEditKey.empty())
-        activeEditKey = key;
-
-    const bool ownsEdit = activeEditKey == key;
-    if (ownsEdit && (ImGui::IsItemDeactivated() || (changed && !ImGui::IsItemActive())))
-    {
-        if (applyLabelAutoSize(node))
-            document.markDirty();
-        document.commitUndoTransaction();
-        activeEditKey.clear();
-        return changed;
-    }
-
-    if (prepared && activeEditKey.empty())
-        document.cancelUndoTransaction();
-    return changed;
-}
-
 void applyLabelAutoSizeTransaction(SceneDocument& document, SceneNode& node)
 {
     if (node.label.autoSizeMode == "None" || node.label.autoSizeMode == "Shrink")
         return;
 
-    document.beginUndoTransaction();
+    if (!document.beginUndoTransaction())
+        return;
     if (applyLabelAutoSize(node))
         document.markDirty();
     document.commitUndoTransaction();
-}
-
-bool editFontType(SceneDocument& document, SceneNode& node)
-{
-    const char* fontTypes[] = {"System", "TTF", "BMFont"};
-    int selected = 0;
-    for (int index = 0; index < IM_ARRAYSIZE(fontTypes); ++index)
-    {
-        if (node.label.fontType == fontTypes[index])
-        {
-            selected = index;
-            break;
-        }
-    }
-
-    if (!ImGui::Combo("Font Type", &selected, fontTypes, IM_ARRAYSIZE(fontTypes)))
-        return false;
-
-    document.beginUndoTransaction();
-    node.label.fontType = fontTypes[selected];
-    if (node.label.fontType == "BMFont")
-        node.label.outlineEnabled = false;
-    applyLabelAutoSize(node);
-    document.markDirty();
-    document.commitUndoTransaction();
-    return true;
-}
-
-bool editLabelAutoSizeMode(SceneDocument& document, SceneNode& node)
-{
-    const char* autoSizeModes[] = {"None", "Both", "Height", "Shrink"};
-    int selected = 0;
-    for (int index = 0; index < IM_ARRAYSIZE(autoSizeModes); ++index)
-    {
-        if (node.label.autoSizeMode == autoSizeModes[index])
-        {
-            selected = index;
-            break;
-        }
-    }
-
-    if (!ImGui::Combo("Auto Size", &selected, autoSizeModes, IM_ARRAYSIZE(autoSizeModes)))
-        return false;
-
-    document.beginUndoTransaction();
-    node.label.autoSizeMode = autoSizeModes[selected];
-    applyLabelAutoSize(node);
-    document.markDirty();
-    document.commitUndoTransaction();
-    return true;
 }
 }  // namespace
 

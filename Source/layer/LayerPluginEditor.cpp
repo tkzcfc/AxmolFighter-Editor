@@ -35,6 +35,10 @@ bool LayerPluginEditor::handleLayerCanvasInteraction(EditorContext&, LayerDocume
 
 void LayerPluginEditor::drawLayerCanvasOverlay(EditorContext&, LayerDocument&, const SceneCanvasContext&) const {}
 
+void LayerPluginEditor::onDocumentDeactivate(LayerDocument&) const {}
+
+void LayerPluginEditor::onDocumentClosed(DocumentId) const {}
+
 LayerPluginEditorRegistry::LayerPluginEditorRegistry()
 {
     m_editors.push_back(std::make_unique<ShapeLayerPluginEditor>());

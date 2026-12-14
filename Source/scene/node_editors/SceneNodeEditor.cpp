@@ -25,11 +25,41 @@ void SceneNodeEditor::writeCustomData(rapidjson::PrettyWriter<rapidjson::StringB
 
 void SceneNodeEditor::appendPropertyGroups(SceneNode&, std::vector<EditorPropertyGroup>&) const {}
 
-void SceneNodeEditor::drawInspector(SceneDocument& document, SceneNode& node, std::string& activeEditKey) const
+bool SceneNodeInspectorState::ownsEdit(const SceneDocument& document) const
+{
+    return !activeEditKey.empty() && document.ownsUndoTransaction(transactionGeneration);
+}
+
+void SceneNodeInspectorState::clearEdit()
+{
+    activeEditKey.clear();
+    transactionGeneration = 0;
+}
+
+void SceneNodeInspectorState::invalidateLostEdit(const SceneDocument& document)
+{
+    if (!activeEditKey.empty() && !ownsEdit(document))
+    {
+        // Retire ImGui's in-progress input buffer along with the superseded transaction.
+        ++inputRevision;
+        clearEdit();
+    }
+}
+
+void SceneNodeInspectorState::finishEdit(SceneDocument& document)
+{
+    if (ownsEdit(document))
+        document.commitUndoTransaction();
+    if (!activeEditKey.empty())
+        ++inputRevision;
+    clearEdit();
+}
+
+void SceneNodeEditor::drawInspector(SceneDocument& document, SceneNode& node, SceneNodeInspectorState& inspector) const
 {
     std::vector<EditorPropertyGroup> groups;
     appendPropertyGroups(node, groups);
-    EditorPropertyContext context{nullptr, document, node, activeEditKey};
+    EditorPropertyContext context{nullptr, document, node, inspector};
     drawEditorPropertyGroups(context, groups);
 }
 

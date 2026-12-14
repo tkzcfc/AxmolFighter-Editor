@@ -12,10 +12,11 @@ IntEditorProperty::IntEditorProperty(std::string id, std::string label, int& val
 
 void IntEditorProperty::draw(EditorPropertyContext& context)
 {
-    const bool prepared = beginEdit(context);
-    const bool changed = ImGui::DragInt(label().c_str(), &m_value, 1.0f, m_minValue, m_maxValue);
-    if (changed)
-        m_value = std::clamp(m_value, m_minValue, m_maxValue);
-    finishEdit(context, prepared, changed);
+    InspectorPropertyEdit edit(context.document, context.inspector, id());
+    int value = m_value;
+    const bool changed = ImGui::DragInt(label().c_str(), &value, 1.0f, m_minValue, m_maxValue);
+    if (changed && edit.canWrite())
+        m_value = std::clamp(value, m_minValue, m_maxValue);
+    edit.finish(changed);
 }
 }  // namespace editor

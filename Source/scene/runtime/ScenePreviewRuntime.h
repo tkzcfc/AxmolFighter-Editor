@@ -1,9 +1,10 @@
 #pragma once
 
+#include "documents/IEditorDocument.h"
 #include "scene/SceneTypes.h"
 #include "scene/canvas/SceneCanvas.h"
 
-#include <filesystem>
+#include <cstdint>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -24,7 +25,8 @@ public:
     void update(float deltaTime);
     void reset();
     void sync(const SceneNode& rootNode,
-              const std::filesystem::path& documentKey,
+              DocumentId documentId,
+              std::uint64_t contentRevision,
               const SceneCanvasFrame& frame,
               const ImVec2& pan,
               float zoom);
@@ -67,6 +69,7 @@ private:
     int m_renderTextureCapacityWidth = 0;
     int m_renderTextureCapacityHeight = 0;
     std::unordered_map<std::string, RuntimeNodeRecord> m_runtimeNodes;
-    std::filesystem::path m_documentKey;
+    DocumentId m_documentId;
+    std::uint64_t m_contentRevision = 0;
 };
 }  // namespace editor

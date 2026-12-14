@@ -11,9 +11,12 @@ StringEditorProperty::StringEditorProperty(std::string id, std::string label, st
 
 void StringEditorProperty::draw(EditorPropertyContext& context)
 {
-    const bool prepared = beginEdit(context);
-    const bool changed = ImGui::InputText(label().c_str(), &m_value);
-    const auto phase = finishEdit(context, prepared, changed);
+    InspectorPropertyEdit edit(context.document, context.inspector, id());
+    std::string value = m_value;
+    const bool changed = ImGui::InputText(label().c_str(), &value);
+    if (changed && edit.canWrite())
+        m_value = std::move(value);
+    const auto phase = edit.finish(changed);
     if (phase.deactivatedAfterEdit && m_afterEdit)
         m_afterEdit(context);
 }

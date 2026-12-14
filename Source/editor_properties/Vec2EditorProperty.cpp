@@ -11,13 +11,13 @@ Vec2EditorProperty::Vec2EditorProperty(std::string id, std::string label, SceneV
 void Vec2EditorProperty::draw(EditorPropertyContext& context)
 {
     float data[2] = {m_value.x, m_value.y};
-    const bool prepared = beginEdit(context);
+    InspectorPropertyEdit edit(context.document, context.inspector, id());
     const bool changed = ImGui::DragFloat2(label().c_str(), data);
-    if (changed)
+    if (changed && edit.canWrite())
     {
         m_value.x = data[0];
         m_value.y = data[1];
     }
-    finishEdit(context, prepared, changed);
+    edit.finish(changed);
 }
 }  // namespace editor

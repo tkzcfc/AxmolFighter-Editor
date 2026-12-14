@@ -18,21 +18,21 @@ void SizeEditorProperty::draw(EditorPropertyContext& context)
     ImGui::TextUnformatted(label().c_str());
     ImGui::PushID(id().c_str());
 
-    auto drawAxis = [&](const char* label, const std::string& key, float& value, bool editable) {
+    auto drawAxis = [&](const char* label, float& value, bool editable) {
+        float displayValue = value;
         if (!editable)
             ImGui::BeginDisabled();
 
         if (editable)
         {
-            const bool prepared = beginEdit(context);
-            const bool changed = ImGui::DragFloat(label, &value);
-            if (changed)
-                value = std::max(0.0f, value);
-            finishEdit(context, prepared, changed);
+            InspectorPropertyEdit edit(context.document, context.inspector, id());
+            const bool changed = ImGui::DragFloat(label, &displayValue);
+            if (changed && edit.canWrite())
+                value = std::max(0.0f, displayValue);
+            edit.finish(changed);
         }
         else
         {
-            float displayValue = value;
             ImGui::InputFloat(label, &displayValue, 0.0f, 0.0f, "%.3f", ImGuiInputTextFlags_ReadOnly);
         }
 
@@ -44,8 +44,8 @@ void SizeEditorProperty::draw(EditorPropertyContext& context)
         }
     };
 
-    drawAxis("Width", id() + ".width", m_value.width, m_policy.widthEditable);
-    drawAxis("Height", id() + ".height", m_value.height, m_policy.heightEditable);
+    drawAxis("Width", m_value.width, m_policy.widthEditable);
+    drawAxis("Height", m_value.height, m_policy.heightEditable);
     ImGui::PopID();
 }
 }  // namespace editor

@@ -44,6 +44,13 @@ SceneContentExtensionHooks makeLayerSceneContentExtensionHooks(LayerDocument& do
         document.markDirty();
         return true;
     };
+    hooks.cancelActiveInteraction = [](SceneDocument& sceneDocument) {
+        auto* layerDocument = dynamic_cast<LayerDocument*>(&sceneDocument);
+        if (!layerDocument)
+            return;
+        for (const std::unique_ptr<LayerPluginEditor>& plugin : LayerPluginEditorRegistry::instance().editors())
+            plugin->onDocumentDeactivate(*layerDocument);
+    };
     return hooks;
 }
 }  // namespace editor

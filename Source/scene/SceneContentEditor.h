@@ -1,14 +1,19 @@
 #pragma once
 
+#include "documents/IEditorDocument.h"
 #include "scene/SceneDocument.h"
+#include "scene/node_editors/SceneNodeEditor.h"
 #include "scene/canvas/NodeSelectCanvasTool.h"
 #include "scene/canvas/SceneCanvas.h"
 #include "scene/canvas/SceneCanvasToolbarContext.h"
 #include "scene/runtime/ScenePreviewRuntime.h"
 
-#include <filesystem>
+#include <cstdint>
 #include <functional>
+#include <memory>
 #include <string>
+#include <unordered_map>
+#include <vector>
 
 namespace editor
 {
@@ -21,33 +26,83 @@ struct SceneContentExtensionHooks
     std::function<void(EditorContext&, SceneDocument&, const SceneCanvasContext&)> drawCanvasOverlay;
     std::function<bool(SceneDocument&)> deleteSelection;
     std::function<bool(SceneDocument&, const SceneVec2&)> moveSelection;
+    std::function<void(SceneDocument&)> cancelActiveInteraction;
+};
+
+struct SceneContentSessionState
+{
+    std::string activeToolId = "node.select";
+    float zoom = 1.0f;
+    ImVec2 pan;
+    ScenePreviewRuntime previewRuntime;
+    NodeSelectCanvasTool nodeSelectTool;
+    bool keyboardMoveTransactionActive = false;
+    std::uint64_t keyboardMoveTransactionGeneration = 0;
+    bool blockHeldKeys = true;
+    std::uint64_t loadRevision = 0;
+    SceneNodeInspectorState inspector;
+    bool leftPan = false;
+    bool middlePan = false;
+
+    void resetForReload(std::uint64_t revision)
+    {
+        loadRevision = revision;
+        previewRuntime.reset();
+        nodeSelectTool.reset();
+        keyboardMoveTransactionActive = false;
+        keyboardMoveTransactionGeneration = 0;
+        inspector = {};
+        leftPan = middlePan = false;
+        blockHeldKeys = true;
+    }
+};
+
+class SceneContentSessionStore final
+{
+public:
+    SceneContentSessionState& forDocument(DocumentId id);
+    bool contains(DocumentId id) const;
+    void erase(DocumentId id);
+    std::vector<DocumentId> documentIds() const;
+
+private:
+    std::unordered_map<std::uint64_t, std::unique_ptr<SceneContentSessionState>> m_sessions;
 };
 
 class SceneContentEditor final
 {
 public:
-    void update(float deltaTime);
-    void reset();
+    SceneContentSessionState& sessionFor(DocumentId documentId) { return m_sessions.forDocument(documentId); }
+    void deactivate(DocumentId documentId,
+                    SceneDocument& document,
+                    const SceneContentExtensionHooks& extensionHooks);
+    void onDocumentClosed(DocumentId documentId);
+    bool hasSession(DocumentId documentId) const { return m_sessions.contains(documentId); }
+    std::vector<DocumentId> documentIds() const;
+    void handleKeyboardInput(EditorContext& context,
+                             SceneDocument& document,
+                             DocumentId documentId,
+                             const SceneContentExtensionHooks& extensionHooks);
     void draw(EditorContext& context,
               SceneDocument& document,
+              DocumentId documentId,
+              std::uint64_t previewRevision,
               const std::string& displayName,
-              const std::filesystem::path& documentKey,
               const SceneContentExtensionHooks& extensionHooks);
 
 private:
     void drawLeftToolbar(EditorContext& context,
                          SceneDocument& document,
+                         SceneContentSessionState& session,
                          const SceneContentExtensionHooks& extensionHooks,
                          float height);
-    void drawAlignmentToolbar(SceneDocument& document);
-    void commitKeyboardMoveTransaction(SceneDocument& document);
-    void handleNodeClipboardShortcuts(EditorContext& context, SceneDocument& document, const std::filesystem::path& documentKey);
+    void drawAlignmentToolbar(SceneDocument& document, SceneContentSessionState& session);
+    void commitKeyboardMoveTransaction(SceneDocument& document, SceneContentSessionState& session);
+    void handleNodeClipboardShortcuts(EditorContext& context,
+                                      SceneDocument& document,
+                                      DocumentId documentId,
+                                      SceneContentSessionState& session);
 
-    std::string m_activeToolId = "node.select";
-    float m_zoom = 1.0f;
-    ImVec2 m_pan;
-    ScenePreviewRuntime m_previewRuntime;
-    NodeSelectCanvasTool m_nodeSelectTool;
-    bool m_keyboardMoveTransactionActive = false;
+    SceneContentSessionStore m_sessions;
 };
 }  // namespace editor

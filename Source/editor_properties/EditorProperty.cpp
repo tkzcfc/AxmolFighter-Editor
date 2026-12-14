@@ -28,40 +28,50 @@ void EditorProperty::drawWithState(EditorPropertyContext& context)
         ImGui::EndDisabled();
 }
 
-bool EditorProperty::beginEdit(EditorPropertyContext& context) const
+InspectorPropertyEdit::InspectorPropertyEdit(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key)
+    : m_document(document), m_inspector(inspector), m_key(key)
 {
-    if (!context.activeEditKey.empty() && !context.document.hasActiveUndoTransaction())
-        context.activeEditKey.clear();
-    if (context.activeEditKey.empty())
-        return context.document.beginUndoTransaction();
-    return false;
+    if (!inspector.activeEditKey.empty())
+    {
+        inspector.invalidateLostEdit(document);
+        if (inspector.activeEditKey == key)
+            m_generation = inspector.transactionGeneration;
+        return;
+    }
+    m_prepared = document.beginUndoTransaction();
+    if (m_prepared)
+        m_generation = document.transactionGeneration();
 }
 
-PropertyEditPhase EditorProperty::finishEdit(EditorPropertyContext& context, bool prepared, bool changed) const
+bool InspectorPropertyEdit::canWrite() const
 {
-    return finishEdit(context, id(), prepared, changed);
+    return m_generation != 0 && m_document.ownsUndoTransaction(m_generation) &&
+           (m_prepared ? m_inspector.activeEditKey.empty() :
+                         m_inspector.activeEditKey == m_key && m_inspector.transactionGeneration == m_generation);
 }
 
-PropertyEditPhase EditorProperty::finishEdit(EditorPropertyContext& context,
-                                             const std::string& key,
-                                             bool prepared,
-                                             bool changed)
+PropertyEditPhase InspectorPropertyEdit::finish(bool changed) const
 {
+    if (!canWrite())
+        return {};
     const PropertyEditPhase phase{changed, ImGui::IsItemActivated(), ImGui::IsItemActive(), ImGui::IsItemDeactivated(),
                                   ImGui::IsItemDeactivatedAfterEdit()};
     if (phase.changed)
-        context.document.markDirty();
+        m_document.markDirty();
 
-    const auto decision = decidePropertyEdit(context.activeEditKey, key, prepared, phase);
+    const auto decision = decidePropertyEdit(m_inspector.activeEditKey, m_key, m_prepared, phase);
     if (decision.claim)
-        context.activeEditKey = key;
+    {
+        m_inspector.activeEditKey = m_key;
+        m_inspector.transactionGeneration = m_generation;
+    }
     if (decision.commit)
     {
-        context.document.commitUndoTransaction();
-        context.activeEditKey.clear();
+        m_document.commitUndoTransaction();
+        m_inspector.clearEdit();
     }
     else if (decision.cancel)
-        context.document.cancelUndoTransaction();
+        m_document.cancelUndoTransaction();
     return phase;
 }
 

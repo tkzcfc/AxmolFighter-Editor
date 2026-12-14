@@ -48,9 +48,8 @@ void EnumEditorProperty::draw(EditorPropertyContext& context)
     for (int index = 0; index < static_cast<int>(m_items.size()); ++index)
     {
         const bool isSelected = selected == index;
-        if (ImGui::Selectable(m_items[index].c_str(), isSelected))
+        if (ImGui::Selectable(m_items[index].c_str(), isSelected) && context.document.beginUndoTransaction())
         {
-            context.document.beginUndoTransaction();
             m_value = m_items[index];
             if (m_onChanged)
                 m_onChanged(context);

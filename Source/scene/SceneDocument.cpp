@@ -494,6 +494,7 @@ bool SceneDocument::canUndo() const
 
 bool SceneDocument::undo()
 {
+    ++m_transactionGeneration;
     if (m_undoTransactionActive)
         commitUndoTransaction();
 
@@ -518,6 +519,7 @@ bool SceneDocument::beginUndoTransaction()
     m_undoTransactionSnapshot = captureSceneSnapshot();
     m_undoTransactionKey = sceneSnapshotKey(m_undoTransactionSnapshot);
     m_undoTransactionActive = true;
+    ++m_transactionGeneration;
     return true;
 }
 
@@ -543,6 +545,7 @@ void SceneDocument::commitUndoTransaction()
     m_undoCheckpointKey = currentKey;
     m_undoTransactionActive = false;
     m_undoTransactionKey.clear();
+    ++m_transactionGeneration;
     m_dirty = sceneDirtyKey(current) != m_savedStateKey;
 }
 
@@ -550,11 +553,22 @@ void SceneDocument::cancelUndoTransaction()
 {
     m_undoTransactionActive = false;
     m_undoTransactionKey.clear();
+    ++m_transactionGeneration;
 }
 
 bool SceneDocument::hasActiveUndoTransaction() const
 {
     return m_undoTransactionActive;
+}
+
+std::uint64_t SceneDocument::transactionGeneration() const
+{
+    return m_transactionGeneration;
+}
+
+bool SceneDocument::ownsUndoTransaction(std::uint64_t generation) const
+{
+    return m_undoTransactionActive && m_transactionGeneration == generation;
 }
 
 void SceneDocument::markDirty()
@@ -583,6 +597,7 @@ void SceneDocument::resetSceneUndoHistory()
     m_savedStateKey = sceneDirtyKey(m_undoCheckpoint);
     m_undoTransactionActive = false;
     m_undoTransactionKey.clear();
+    ++m_transactionGeneration;
 }
 
 void SceneDocument::markSceneSaved()

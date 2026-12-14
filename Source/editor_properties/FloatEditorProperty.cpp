@@ -10,9 +10,12 @@ FloatEditorProperty::FloatEditorProperty(std::string id, std::string label, floa
 
 void FloatEditorProperty::draw(EditorPropertyContext& context)
 {
-    const bool prepared = beginEdit(context);
-    const bool changed = ImGui::DragFloat(label().c_str(), &m_value);
-    const auto phase = finishEdit(context, prepared, changed);
+    InspectorPropertyEdit edit(context.document, context.inspector, id());
+    float value = m_value;
+    const bool changed = ImGui::DragFloat(label().c_str(), &value);
+    if (changed && edit.canWrite())
+        m_value = value;
+    const auto phase = edit.finish(changed);
     if (phase.deactivatedAfterEdit && m_afterEdit)
         m_afterEdit(context);
 }

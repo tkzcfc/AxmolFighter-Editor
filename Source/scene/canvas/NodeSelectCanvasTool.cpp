@@ -309,18 +309,13 @@ std::string_view NodeSelectCanvasTool::displayName() const
 bool NodeSelectCanvasTool::handleInput(EditorContext&, SceneDocument& document, const SceneCanvasContext& canvas) const
 {
     ImGuiIO& io = ImGui::GetIO();
-    if (!m_draggingNodeId.empty() && ImGui::IsMouseReleased(ImGuiMouseButton_Left))
+    if (!m_draggingNodeId.empty() || !m_resizingNodeId.empty())
     {
-        document.commitUndoTransaction();
-        m_draggingNodeId.clear();
-        return true;
-    }
-    if (!m_resizingNodeId.empty() && ImGui::IsMouseReleased(ImGuiMouseButton_Left))
-    {
-        document.commitUndoTransaction();
-        m_resizingNodeId.clear();
-        m_resizeNodeHandleIndex = -1;
-        return true;
+        if (!document.ownsUndoTransaction(m_transactionGeneration) || !ImGui::IsMouseDown(ImGuiMouseButton_Left))
+        {
+            cancel(document);
+            return true;
+        }
     }
 
     const bool middleDragging = ImGui::IsMouseDragging(ImGuiMouseButton_Middle, 0.0f);
@@ -334,6 +329,8 @@ bool NodeSelectCanvasTool::handleInput(EditorContext&, SceneDocument& document, 
     const ImVec2 mouseWorld = canvas.screenToWorld(io.MousePos);
     if (ImGui::IsMouseClicked(ImGuiMouseButton_Left))
     {
+        if (document.hasActiveUndoTransaction())
+            return true;
         const int resizeHandle = hitNodeControlPoint(document, canvas);
         if (resizeHandle >= 0)
         {
@@ -347,11 +344,13 @@ bool NodeSelectCanvasTool::handleInput(EditorContext&, SceneDocument& document, 
                 const SceneAffine localTransform = nodeLocalTransform(*selectedNode);
                 const int fixedIndex = (resizeHandle + 2) % 4;
                 const ImVec2 fixedParent = transformPoint(localTransform, nodeLocalCorner(selectedNode->size, fixedIndex));
-                document.beginUndoTransaction();
+                if (!document.beginUndoTransaction())
+                    return true;
                 m_draggingNodeId.clear();
                 m_resizingNodeId = selectedNode->id;
                 m_resizeNodeHandleIndex = resizeHandle;
                 m_resizeFixedParent = {fixedParent.x, fixedParent.y};
+                m_transactionGeneration = document.transactionGeneration();
                 return true;
             }
         }
@@ -366,10 +365,12 @@ bool NodeSelectCanvasTool::handleInput(EditorContext&, SceneDocument& document, 
             SceneAffine parentTransform;
             findSceneNodeWithParentTransform(document.root(), selectedNode->id, {}, parentTransform);
             const ImVec2 mouseParentLocal = inverseTransformPoint(parentTransform, mouseWorld);
-            document.beginUndoTransaction();
+            if (!document.beginUndoTransaction())
+                return true;
             m_draggingNodeId = selectedNode->id;
             m_dragStartWorld = {mouseParentLocal.x, mouseParentLocal.y};
             m_dragStartNodePosition = {selectedNode->position.x, selectedNode->position.y};
+            m_transactionGeneration = document.transactionGeneration();
         }
         return true;
     }
@@ -379,16 +380,14 @@ bool NodeSelectCanvasTool::handleInput(EditorContext&, SceneDocument& document, 
         SceneNode* node = findSceneNodeMutable(document.root(), m_resizingNodeId);
         if (!node || node->locked)
         {
-            document.commitUndoTransaction();
-            reset();
+            cancel(document);
             return true;
         }
 
         const SceneNodeSizeEditPolicy policy = sizeEditPolicyForNode(*node);
         if (!policy.widthEditable && !policy.heightEditable)
         {
-            document.commitUndoTransaction();
-            reset();
+            cancel(document);
             return true;
         }
 
@@ -410,8 +409,7 @@ bool NodeSelectCanvasTool::handleInput(EditorContext&, SceneDocument& document, 
         SceneNode* node = findSceneNodeMutable(document.root(), m_draggingNodeId);
         if (!node || node->locked)
         {
-            document.commitUndoTransaction();
-            m_draggingNodeId.clear();
+            cancel(document);
             return true;
         }
 
@@ -423,9 +421,6 @@ bool NodeSelectCanvasTool::handleInput(EditorContext&, SceneDocument& document, 
         document.markDirty();
         return true;
     }
-
-    if (ImGui::IsMouseReleased(ImGuiMouseButton_Left))
-        cancel(document);
 
     return false;
 }
@@ -459,7 +454,8 @@ void NodeSelectCanvasTool::drawOverlay(EditorContext&, SceneDocument& document, 
 
 void NodeSelectCanvasTool::cancel(SceneDocument& document) const
 {
-    if (!m_draggingNodeId.empty() || !m_resizingNodeId.empty())
+    if ((!m_draggingNodeId.empty() || !m_resizingNodeId.empty()) &&
+        document.ownsUndoTransaction(m_transactionGeneration))
         document.commitUndoTransaction();
     reset();
 }
@@ -469,5 +465,6 @@ void NodeSelectCanvasTool::reset() const
     m_draggingNodeId.clear();
     m_resizingNodeId.clear();
     m_resizeNodeHandleIndex = -1;
+    m_transactionGeneration = 0;
 }
 }  // namespace editor

@@ -443,7 +443,8 @@ std::string nextObjectPropertyKey(const std::vector<ObjectKeyValue>& properties)
 
 void commitImmediateEdit(SceneDocument& document, const std::function<void()>& edit)
 {
-    document.beginUndoTransaction();
+    if (!document.beginUndoTransaction())
+        return;
     edit();
     document.markDirty();
     document.commitUndoTransaction();
@@ -477,7 +478,6 @@ void drawObjectPropertiesTable(SceneDocument& document, SceneNode& node)
     for (int index = 0; index < static_cast<int>(node.object.properties.size()); ++index)
     {
         ObjectKeyValue& property = node.object.properties[index];
-        property.type = normalizeObjectValueType(property.type);
 
         ImGui::PushID(index);
         ImGui::TableNextRow();
@@ -493,7 +493,7 @@ void drawObjectPropertiesTable(SceneDocument& document, SceneNode& node)
         }
 
         ImGui::TableSetColumnIndex(1);
-        std::string type = property.type;
+        const std::string type = normalizeObjectValueType(property.type);
         ImGui::SetNextItemWidth(-FLT_MIN);
         if (ImGui::BeginCombo("##type", type.c_str()))
         {
@@ -679,7 +679,7 @@ void ObjectNodeEditor::writeCustomData(rapidjson::PrettyWriter<rapidjson::String
     writer.EndObject();
 }
 
-void ObjectNodeEditor::drawInspector(SceneDocument& document, SceneNode& node, std::string& activeEditKey) const
+void ObjectNodeEditor::drawInspector(SceneDocument& document, SceneNode& node, SceneNodeInspectorState& inspector) const
 {
     std::vector<EditorPropertyGroup> groups;
     BaseNodeEditor::appendPropertyGroups(node, groups);
@@ -729,7 +729,8 @@ void ObjectNodeEditor::drawInspector(SceneDocument& document, SceneNode& node, s
         editPrefix + "setSizeToPreview",
         "Set Size To Preview",
         [](EditorPropertyContext& context) {
-            context.document.beginUndoTransaction();
+            if (!context.document.beginUndoTransaction())
+                return;
             if (applyObjectPreviewCurrentSourceSize(context.node))
                 context.document.markDirty();
             context.document.commitUndoTransaction();
@@ -752,7 +753,7 @@ void ObjectNodeEditor::drawInspector(SceneDocument& document, SceneNode& node, s
 
     groups.push_back(std::move(objectGroup));
 
-    EditorPropertyContext context{nullptr, document, node, activeEditKey};
+    EditorPropertyContext context{nullptr, document, node, inspector};
     drawEditorPropertyGroups(context, groups);
     drawObjectPropertiesTable(document, node);
 }

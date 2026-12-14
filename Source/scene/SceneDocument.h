@@ -6,6 +6,7 @@
 #include "rapidjson/prettywriter.h"
 #include "rapidjson/stringbuffer.h"
 
+#include <cstdint>
 #include <optional>
 #include <string>
 #include <vector>
@@ -74,6 +75,8 @@ public:
     void commitUndoTransaction();
     void cancelUndoTransaction();
     bool hasActiveUndoTransaction() const;
+    std::uint64_t transactionGeneration() const;
+    bool ownsUndoTransaction(std::uint64_t generation) const;
     void markDirty();
 
 protected:
@@ -129,6 +132,7 @@ private:
     std::vector<SceneSnapshot> m_undoStack;
     SceneSnapshot m_undoTransactionSnapshot;
     std::string m_undoTransactionKey;
+    std::uint64_t m_transactionGeneration = 0;
     bool m_undoTransactionActive = false;
     bool m_dirty = false;
 };

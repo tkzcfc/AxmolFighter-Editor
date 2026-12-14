@@ -11,15 +11,15 @@ ColorEditorProperty::ColorEditorProperty(std::string id, std::string label, Scen
 void ColorEditorProperty::draw(EditorPropertyContext& context)
 {
     float data[4] = {m_value.r, m_value.g, m_value.b, m_value.a};
-    const bool prepared = beginEdit(context);
+    InspectorPropertyEdit edit(context.document, context.inspector, id());
     const bool changed = ImGui::ColorEdit4(label().c_str(), data);
-    if (changed)
+    if (changed && edit.canWrite())
     {
         m_value.r = data[0];
         m_value.g = data[1];
         m_value.b = data[2];
         m_value.a = data[3];
     }
-    finishEdit(context, prepared, changed);
+    edit.finish(changed);
 }
 }  // namespace editor

@@ -16,15 +16,14 @@ BoolEditorProperty::BoolEditorProperty(std::string id,
 
 void BoolEditorProperty::draw(EditorPropertyContext& context)
 {
-    const bool transaction = context.document.beginUndoTransaction();
-    const bool changed = ImGui::Checkbox(label().c_str(), &m_value);
-    if (changed)
+    bool value = m_value;
+    if (ImGui::Checkbox(label().c_str(), &value) && context.document.beginUndoTransaction())
     {
+        m_value = value;
         if (m_onChanged)
             m_onChanged(context);
         context.document.markDirty();
-    }
-    if (transaction)
         context.document.commitUndoTransaction();
+    }
 }
 }  // namespace editor

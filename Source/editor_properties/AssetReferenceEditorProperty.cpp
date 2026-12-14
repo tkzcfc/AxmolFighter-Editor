@@ -23,19 +23,22 @@ AssetReferenceEditorProperty::AssetReferenceEditorProperty(std::string id,
 
 void AssetReferenceEditorProperty::draw(EditorPropertyContext& context)
 {
-    const bool prepared = beginEdit(context);
-    const bool changed = ImGui::InputText(label().c_str(), &m_value);
-    finishEdit(context, prepared, changed);
-    if (ImGui::IsItemDeactivatedAfterEdit() && m_afterEdit)
+    InspectorPropertyEdit edit(context.document, context.inspector, id());
+    std::string value = m_value;
+    const bool changed = ImGui::InputText(label().c_str(), &value);
+    if (changed && edit.canWrite())
+        m_value = std::move(value);
+    const auto phase = edit.finish(changed);
+    if (phase.deactivatedAfterEdit && m_afterEdit)
         m_afterEdit(context);
 
     if (!ImGui::BeginDragDropTarget())
         return;
 
     if (const auto* asset = acceptAssetDrop();
-        asset && std::find(m_allowedKinds.begin(), m_allowedKinds.end(), asset->kind) != m_allowedKinds.end())
+        asset && std::find(m_allowedKinds.begin(), m_allowedKinds.end(), asset->kind) != m_allowedKinds.end() &&
+        context.document.beginUndoTransaction())
     {
-        context.document.beginUndoTransaction();
         if (m_assign)
             m_assign(context, *asset);
         context.document.markDirty();

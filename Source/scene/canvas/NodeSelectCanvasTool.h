@@ -3,6 +3,7 @@
 #include "scene/canvas/SceneCanvasTool.h"
 #include "scene/SceneTypes.h"
 
+#include <cstdint>
 #include <string>
 
 namespace editor
@@ -26,5 +27,6 @@ private:
     mutable SceneVec2 m_dragStartWorld;
     mutable SceneVec2 m_dragStartNodePosition;
     mutable SceneVec2 m_resizeFixedParent;
+    mutable std::uint64_t m_transactionGeneration = 0;
 };
 }  // namespace editor

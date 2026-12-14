@@ -18,30 +18,30 @@ float jsonNumberOr(const rapidjson::Value& object, const char* key, float fallba
 bool jsonBoolOr(const rapidjson::Value& object, const char* key, bool fallback);
 SceneColor jsonColorOr(const rapidjson::Value& object, const char* key, SceneColor fallback);
 
-bool editVec2(SceneDocument& document, std::string& activeEditKey, const std::string& key, const char* label, SceneVec2& value);
-bool editSize(SceneDocument& document, std::string& activeEditKey, const std::string& key, const char* label, SceneSize& value);
+bool editVec2(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key, const char* label, SceneVec2& value);
+bool editSize(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key, const char* label, SceneSize& value);
 bool editSizeWithPolicy(SceneDocument& document,
-                        std::string& activeEditKey,
+                        SceneNodeInspectorState& inspector,
                         const std::string& key,
                         const char* label,
                         SceneSize& value,
                         const SceneNodeSizeEditPolicy& policy);
-bool editFloat(SceneDocument& document, std::string& activeEditKey, const std::string& key, const char* label, float& value);
+bool editFloat(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key, const char* label, float& value);
 bool editIntRange(SceneDocument& document,
-                  std::string& activeEditKey,
+                  SceneNodeInspectorState& inspector,
                   const std::string& key,
                   const char* label,
                   int& value,
                   int minValue,
                   int maxValue);
 bool editBool(SceneDocument& document, const char* label, bool& value);
-bool editString(SceneDocument& document, std::string& activeEditKey, const std::string& key, const char* label, std::string& value);
+bool editString(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key, const char* label, std::string& value);
 bool editMultilineString(SceneDocument& document,
-                         std::string& activeEditKey,
+                         SceneNodeInspectorState& inspector,
                          const std::string& key,
                          const char* label,
                          std::string& value);
-bool editColor(SceneDocument& document, std::string& activeEditKey, const std::string& key, const char* label, SceneColor& value);
+bool editColor(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key, const char* label, SceneColor& value);
 bool editStringCombo(SceneDocument& document,
                      const char* label,
                      std::string& value,
@@ -49,7 +49,7 @@ bool editStringCombo(SceneDocument& document,
                      int itemCount);
 
 bool drawAssetReference(SceneDocument& document,
-                        std::string& activeEditKey,
+                        SceneNodeInspectorState& inspector,
                         const std::string& key,
                         const char* label,
                         std::string& target,

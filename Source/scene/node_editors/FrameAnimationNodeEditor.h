@@ -18,7 +18,7 @@ public:
     void writeCustomData(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer,
                          const SceneNode& node) const override;
     void appendPropertyGroups(SceneNode& node, std::vector<EditorPropertyGroup>& groups) const override;
-    void drawInspector(SceneDocument& document, SceneNode& node, std::string& activeEditKey) const override;
+    void drawInspector(SceneDocument& document, SceneNode& node, SceneNodeInspectorState& inspector) const override;
     std::tuple<std::string, ax::Node*> createEngineNode(const SceneNode& node,
                                                         const SceneNodeRuntimeContext& context) const override;
     std::string engineSignature(const SceneNode& node, const SceneNodeRuntimeContext& context) const override;
@@ -29,9 +29,6 @@ public:
 private:
     std::string defaultBlendSrc(const SceneNode& node) const;
 
-    mutable std::string m_previewVariableKeyEdit;
-    mutable std::string m_previewVariableKeyBuffer;
-    mutable std::string m_previewVariableError;
     mutable std::string m_blendDefaultCacheKey;
     mutable std::string m_blendDefaultSrc = "SRC_ALPHA";
 };
