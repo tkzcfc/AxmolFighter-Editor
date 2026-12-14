@@ -1,24 +1,30 @@
 #pragma once
 
 #include "combat/CombatBoxTypes.h"
+#include "documents/IEditorDocument.h"
 
 namespace editor
 {
 class BoxDocument;
+class DocumentRegistry;
 
 class BoxCanvasDrag
 {
 public:
-    bool active() const { return m_trackIndex >= 0; }
-    void reset();
+    bool active() const { return static_cast<bool>(m_documentId); }
     void begin(BoxDocument& document, int trackIndex, int keyIndex, float worldX, float worldZ,
                bool positiveX, bool negativeX, bool positiveZ, bool negativeZ);
-    void update(BoxDocument& document, float worldX, float worldZ);
-    void finish(BoxDocument& document);
+    void update(DocumentRegistry& registry, BoxDocument& activeDocument, float worldX, float worldZ);
+    void finish(DocumentRegistry& registry, BoxDocument& activeDocument);
+    void cancel(DocumentRegistry& registry);
 
 private:
     enum class Edge { None, Positive, Negative };
 
+    void resetState();
+
+    DocumentId m_documentId;
+    std::size_t m_transactionGeneration = 0;
     int m_trackIndex = -1;
     int m_keyIndex = -1;
     float m_startX = 0.0f;

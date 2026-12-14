@@ -3,9 +3,10 @@
 #include "animation/AnimationPreviewController.h"
 #include "combat/CombatBoxTypes.h"
 #include "core/IService.h"
+#include "documents/IEditorDocument.h"
 
 #include <cstdint>
-#include <filesystem>
+#include <map>
 #include <string>
 
 namespace editor
@@ -16,8 +17,11 @@ class ProjectSettings;
 class BoxEditorSessionService final : public IService
 {
 public:
-    void bind(BoxDocument& document, const ProjectSettings& settings);
+    void bind(DocumentRegistry& registry, BoxDocument& document, const ProjectSettings& settings);
+    void refresh(const ProjectSettings& settings);
     void clear();
+    void discardDocument(DocumentId id);
+    bool hasSession(DocumentId id) const;
     void update(float deltaTime);
 
     BoxDocument* document() const;
@@ -35,6 +39,7 @@ public:
     int selectedTrack = -1;
     int selectedKey = -1;
     int selectedEvent = -1;
+    int shiftKeysMs = 0;
 
     bool hasTrackClipboard() const;
     const BoxTrack& trackClipboard() const;
@@ -46,8 +51,29 @@ public:
     void clearKeyClipboard();
 
 private:
-    BoxDocument* m_document = nullptr;
-    std::filesystem::path m_documentPath;
+    struct DocumentIdLess
+    {
+        bool operator()(DocumentId left, DocumentId right) const { return left.value < right.value; }
+    };
+
+    struct DocumentSessionState
+    {
+        int selectedTrack = -1;
+        int selectedKey = -1;
+        int selectedEvent = -1;
+        int shiftKeysMs = 0;
+        std::int32_t playheadMs = 0;
+        float playheadRemainder = 0.0f;
+        bool playing = false;
+    };
+
+    void storeActiveSession();
+    void restoreSession(DocumentId id);
+    void resetActiveSession();
+
+    DocumentRegistry* m_registry = nullptr;
+    DocumentId m_documentId;
+    std::map<DocumentId, DocumentSessionState, DocumentIdLess> m_sessions;
     std::int32_t m_playheadMs = 0;
     float m_playheadRemainder = 0.0f;
     bool m_playing = false;

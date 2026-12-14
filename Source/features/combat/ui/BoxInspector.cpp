@@ -4,6 +4,7 @@
 #include "combat/BoxEditorSessionService.h"
 #include "core/EditorContext.h"
 #include "documents/BoxDocument.h"
+#include "documents/DocumentRegistry.h"
 #include "features/combat/session/BoxEditActions.h"
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
@@ -48,7 +49,7 @@ void commitPreview(InspectorFrame frame, const ProjectSettings& settings)
 {
     frame.document.markDirty();
     frame.document.commitEditTransaction();
-    frame.session.bind(frame.document, settings);
+    frame.session.refresh(settings);
 }
 
 void drawPreviewType(InspectorFrame frame, const ProjectSettings& settings)
@@ -59,7 +60,8 @@ void drawPreviewType(InspectorFrame frame, const ProjectSettings& settings)
     if (!ImGui::Combo("Type", &index, kinds, IM_ARRAYSIZE(kinds)))
         return;
 
-    frame.document.beginEditTransaction();
+    if (!frame.document.beginEditTransaction())
+        return;
     preview = {};
     preview.kind = index == 1 ? BoxPreviewKind::Ani : index == 2 ? BoxPreviewKind::Spine : BoxPreviewKind::None;
     commitPreview(frame, settings);
@@ -71,7 +73,7 @@ void drawPreviewPath(InspectorFrame frame, const ProjectSettings& settings, cons
     if (ImGui::InputText(label, &path))
     {
         frame.document.markDirty();
-        frame.session.bind(frame.document, settings);
+        frame.session.refresh(settings);
         frame.session.setPlayheadMs(frame.session.playheadMs());
     }
 }
@@ -82,7 +84,8 @@ void applyPreviewAsset(InspectorFrame frame, const ProjectSettings& settings, co
         return;
 
     auto& preview = frame.document.data().preview;
-    frame.document.beginEditTransaction();
+    if (!frame.document.beginEditTransaction())
+        return;
     preview.kind = asset.kind == AssetKind::Spine ? BoxPreviewKind::Spine : BoxPreviewKind::Ani;
     preview.path = asset.relativePath;
     preview.atlasPath = asset.kind == AssetKind::Spine ? asset.atlasPath : "";
@@ -92,7 +95,8 @@ void applyPreviewAsset(InspectorFrame frame, const ProjectSettings& settings, co
     // The initial Spine animation is a separate undo step after loading the asset.
     if (preview.kind == BoxPreviewKind::Spine && !frame.session.preview().spineAnimations().empty())
     {
-        frame.document.beginEditTransaction();
+        if (!frame.document.beginEditTransaction())
+            return;
         preview.animation = frame.session.preview().spineAnimations().front();
         commitPreview(frame, settings);
     }
@@ -117,16 +121,15 @@ void drawSpineAnimation(InspectorFrame frame, const ProjectSettings& settings)
     bool changed = false;
     for (const auto& animation : frame.session.preview().spineAnimations())
     {
-        if (ImGui::Selectable(animation.c_str(), animation == selected))
+        if (ImGui::Selectable(animation.c_str(), animation == selected) && frame.document.beginEditTransaction())
         {
-            frame.document.beginEditTransaction();
             selected = animation;
             changed = true;
         }
     }
     ImGui::EndCombo();
 
-    // bind() can replace the animation list being displayed.
+    // Refreshing the preview can replace the animation list being displayed.
     if (changed)
     {
         commitPreview(frame, settings);
@@ -149,9 +152,8 @@ void drawPreview(InspectorFrame frame, const ProjectSettings& settings)
 
     const bool canMatch = session.preview().isLoaded() && session.preview().durationMs() > 0;
     ImGui::BeginDisabled(!canMatch);
-    if (ImGui::Button("Match Box Duration to Preview"))
+    if (ImGui::Button("Match Box Duration to Preview") && document.beginEditTransaction())
     {
-        document.beginEditTransaction();
         actions.setDuration(session.preview().durationMs());
         document.commitEditTransaction();
         session.setPlayheadMs(session.playheadMs());
@@ -319,61 +321,76 @@ void drawEventFields(InspectorFrame frame)
 }
 }  // namespace
 
-void BoxInspector::reset()
+void BoxInspector::cancelActiveEdit(DocumentRegistry& registry)
 {
+    if (m_activePropertyEditDocumentId)
+    {
+        if (auto* document = dynamic_cast<BoxDocument*>(registry.findById(m_activePropertyEditDocumentId));
+            document && document->transactionGeneration() == m_transactionGeneration)
+            document->cancelEditTransaction();
+    }
     m_activePropertyEdit.clear();
+    m_activePropertyEditDocumentId = {};
 }
 
 bool BoxInspector::beginPropertyEdit(BoxDocument& document, const char* key)
 {
-    if (!m_activePropertyEdit.empty() && m_activePropertyEdit != key)
+    if (!m_activePropertyEdit.empty())
+        return m_activePropertyEditDocumentId == document.documentId() && m_activePropertyEdit == key;
+    if (!ImGui::IsItemActivated() || !document.documentId() || !document.beginEditTransaction())
         return false;
-    return document.beginEditTransaction();
+    m_activePropertyEdit = key;
+    m_activePropertyEditDocumentId = document.documentId();
+    m_transactionGeneration = document.transactionGeneration();
+    return true;
 }
 
-void BoxInspector::finishPropertyEdit(BoxDocument& document, const char* key, bool prepared, bool changed)
+void BoxInspector::finishPropertyEdit(BoxDocument& document, bool changed)
 {
     if (changed)
         document.markDirty();
-
-    if ((ImGui::IsItemActivated() || changed) && m_activePropertyEdit.empty())
-        m_activePropertyEdit = key;
-
-    const bool ownsEdit = m_activePropertyEdit == key;
-    if (ownsEdit && (ImGui::IsItemDeactivated() || (changed && !ImGui::IsItemActive())))
-    {
-        document.commitEditTransaction();
-        m_activePropertyEdit.clear();
+    if (ImGui::IsItemActive())
         return;
-    }
-
-    if (prepared && m_activePropertyEdit.empty())
+    if (ImGui::IsItemDeactivatedAfterEdit() || changed)
+        document.commitEditTransaction();
+    else
         document.cancelEditTransaction();
+    m_activePropertyEdit.clear();
+    m_activePropertyEditDocumentId = {};
 }
 
 void BoxInspector::drawBoxProperties(BoxDocument& document, int trackIndex, int keyIndex)
 {
-    // Cancelling an idle field restores the entire document snapshot, including tracks and keys.
     const auto box = [&]() -> CombatBox& { return *document.data().tracks[trackIndex].keys[keyIndex].box; };
     const Vec3i pos = box().pos;
     int values[3] = {pos.x, pos.y, pos.z};
-    const bool positionPrepared = beginPropertyEdit(document, "Position");
     const bool positionChanged = ImGui::DragInt3("Position", values);
-    if (positionChanged)
-        box().pos = {values[0], values[1], values[2]};
-    finishPropertyEdit(document, "Position", positionPrepared, positionChanged);
+    if (beginPropertyEdit(document, "Position"))
+    {
+        if (positionChanged)
+            box().pos = {values[0], values[1], values[2]};
+        finishPropertyEdit(document, positionChanged);
+    }
 
     const Vec3i size = box().size;
     int sizes[3] = {size.x, size.y, size.z};
-    const bool sizePrepared = beginPropertyEdit(document, "Size");
     const bool sizeChanged = ImGui::DragInt3("Size", sizes);
-    if (sizeChanged)
-        box().size = {std::max(1, sizes[0]), std::max(1, sizes[1]), std::max(1, sizes[2])};
-    finishPropertyEdit(document, "Size", sizePrepared, sizeChanged);
+    if (beginPropertyEdit(document, "Size"))
+    {
+        if (sizeChanged)
+            box().size = {std::max(1, sizes[0]), std::max(1, sizes[1]), std::max(1, sizes[2])};
+        finishPropertyEdit(document, sizeChanged);
+    }
 }
 
 void BoxInspector::draw(EditorContext& context, BoxDocument& document)
 {
+    if (m_activePropertyEditDocumentId && (m_activePropertyEditDocumentId != document.documentId() ||
+        m_transactionGeneration != document.transactionGeneration() || ImGui::IsKeyPressed(ImGuiKey_Escape)))
+    {
+        cancelActiveEdit(context.documents());
+        return;
+    }
     auto session = context.services().get<BoxEditorSessionService>();
     if (!session)
         return;
@@ -384,21 +401,30 @@ void BoxInspector::draw(EditorContext& context, BoxDocument& document)
     drawDuration(frame);
     drawPreview(frame, context.settings());
     drawTracks(frame);
+    bool propertiesDrawn = false;
     if (session->selectedTrack >= 0 && session->selectedTrack < static_cast<int>(document.data().tracks.size()))
     {
         drawTrackFields(document, session->selectedTrack);
         drawTrackActions(frame);
-        drawKeyActions(frame, m_shiftKeysMs);
+        drawKeyActions(frame, session->shiftKeysMs);
         drawKeys(frame);
         const auto keyCount = document.data().tracks[session->selectedTrack].keys.size();
         if (session->selectedKey >= 0 && session->selectedKey < static_cast<int>(keyCount))
         {
             if (drawKeyTime(frame))
+            {
+                cancelActiveEdit(context.documents());
                 return;
+            }
             if (drawKeyBoxActions(frame))
+            {
+                propertiesDrawn = true;
                 drawBoxProperties(document, session->selectedTrack, session->selectedKey);
+            }
         }
     }
+    if (!propertiesDrawn && m_activePropertyEditDocumentId)
+        cancelActiveEdit(context.documents());
     drawEvents(frame);
     drawEventFields(frame);
 }

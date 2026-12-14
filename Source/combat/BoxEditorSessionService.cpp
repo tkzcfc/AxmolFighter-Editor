@@ -1,6 +1,7 @@
 #include "combat/BoxEditorSessionService.h"
 
 #include "documents/BoxDocument.h"
+#include "documents/DocumentRegistry.h"
 #include "core/ProjectSettings.h"
 
 #include <algorithm>
@@ -51,24 +52,32 @@ int frameSpanIndex(const std::vector<FrameSpan>& spans, std::int32_t time)
 }
 }  // namespace
 
-void BoxEditorSessionService::bind(BoxDocument& document, const ProjectSettings& settings)
+void BoxEditorSessionService::bind(DocumentRegistry& registry, BoxDocument& document, const ProjectSettings& settings)
 {
-    if (m_documentPath != document.path())
+    const DocumentId id = document.documentId();
+    if (m_registry != &registry)
     {
-        m_document = &document;
-        m_documentPath = document.path();
-        selectedTrack = -1;
-        selectedKey = -1;
-        selectedEvent = -1;
-        m_playheadMs = 0;
-        m_playheadRemainder = 0.0f;
-        m_playing = false;
+        m_sessions.clear();
+        m_documentId = {};
+        m_registry = &registry;
     }
-    else
+    if (!id || id != m_documentId)
     {
-        m_document = &document;
+        clear();
+        if (!id)
+            return;
+        m_documentId = id;
+        restoreSession(id);
     }
+    refresh(settings);
+}
 
+void BoxEditorSessionService::refresh(const ProjectSettings& settings)
+{
+    auto* bound = document();
+    if (!bound)
+        return;
+    auto& document = *bound;
     m_preview.load(document, settings);
     m_previewError = m_preview.error();
     if (m_playheadMs >= document.data().duration)
@@ -90,13 +99,60 @@ void BoxEditorSessionService::bind(BoxDocument& document, const ProjectSettings&
 
 void BoxEditorSessionService::clear()
 {
-    m_document = nullptr;
-    m_documentPath.clear();
+    storeActiveSession();
+    resetActiveSession();
+    m_documentId = {};
     m_preview.reset();
     m_previewError.clear();
+}
+
+void BoxEditorSessionService::discardDocument(DocumentId id)
+{
+    if (!id)
+        return;
+    if (id == m_documentId)
+    {
+        m_documentId = {};
+        clear();
+    }
+    m_sessions.erase(id);
+}
+
+bool BoxEditorSessionService::hasSession(DocumentId id) const
+{
+    return id && (m_documentId == id || m_sessions.contains(id));
+}
+
+void BoxEditorSessionService::storeActiveSession()
+{
+    if (!document())
+        return;
+    m_sessions[m_documentId] = {selectedTrack, selectedKey, selectedEvent, shiftKeysMs, m_playheadMs, m_playheadRemainder, m_playing};
+}
+
+void BoxEditorSessionService::restoreSession(DocumentId id)
+{
+    const auto found = m_sessions.find(id);
+    if (found == m_sessions.end())
+    {
+        resetActiveSession();
+        return;
+    }
+    selectedTrack = found->second.selectedTrack;
+    selectedKey = found->second.selectedKey;
+    selectedEvent = found->second.selectedEvent;
+    shiftKeysMs = found->second.shiftKeysMs;
+    m_playheadMs = found->second.playheadMs;
+    m_playheadRemainder = found->second.playheadRemainder;
+    m_playing = found->second.playing;
+}
+
+void BoxEditorSessionService::resetActiveSession()
+{
     selectedTrack = -1;
     selectedKey = -1;
     selectedEvent = -1;
+    shiftKeysMs = 0;
     m_playheadMs = 0;
     m_playheadRemainder = 0.0f;
     m_playing = false;
@@ -104,9 +160,10 @@ void BoxEditorSessionService::clear()
 
 void BoxEditorSessionService::update(float deltaTime)
 {
-    if (!m_document || !m_playing)
+    auto* bound = document();
+    if (!bound || !m_playing)
         return;
-    const std::int32_t duration = m_document->data().duration;
+    const std::int32_t duration = bound->data().duration;
     if (duration <= 0)
     {
         m_playheadMs = 0;
@@ -132,7 +189,10 @@ void BoxEditorSessionService::update(float deltaTime)
     m_preview.setTime(m_playheadMs);
 }
 
-BoxDocument* BoxEditorSessionService::document() const { return m_document; }
+BoxDocument* BoxEditorSessionService::document() const
+{
+    return m_documentId ? static_cast<BoxDocument*>(m_registry->findById(m_documentId)) : nullptr;
+}
 AnimationPreviewController& BoxEditorSessionService::preview() { return m_preview; }
 const AnimationPreviewController& BoxEditorSessionService::preview() const { return m_preview; }
 const std::string& BoxEditorSessionService::previewError() const { return m_previewError; }
@@ -140,9 +200,10 @@ std::int32_t BoxEditorSessionService::playheadMs() const { return m_playheadMs; 
 
 void BoxEditorSessionService::setPlayheadMs(std::int32_t value)
 {
-    if (!m_document)
+    auto* bound = document();
+    if (!bound)
         return;
-    const std::int32_t duration = m_document->data().duration;
+    const std::int32_t duration = bound->data().duration;
     m_playing = false;
     m_playheadMs = std::clamp(value, 0, std::max<std::int32_t>(0, duration - 1));
     m_playheadRemainder = 0.0f;
@@ -153,7 +214,8 @@ bool BoxEditorSessionService::isPlaying() const { return m_playing; }
 
 void BoxEditorSessionService::setPlaying(bool playing)
 {
-    if (!m_document || m_document->data().duration <= 0)
+    auto* bound = document();
+    if (!bound || bound->data().duration <= 0)
         playing = false;
     m_playing = playing;
     m_playheadRemainder = 0.0f;
@@ -161,13 +223,14 @@ void BoxEditorSessionService::setPlaying(bool playing)
 
 void BoxEditorSessionService::stepFrame(int direction)
 {
-    if (!m_document || direction == 0)
+    auto* bound = document();
+    if (!bound || direction == 0)
         return;
-    const std::int32_t duration = m_document->data().duration;
+    const std::int32_t duration = bound->data().duration;
     if (duration <= 0)
         return;
 
-    const std::vector<FrameSpan> spans = animationFrameSpans(*m_document, m_preview);
+    const std::vector<FrameSpan> spans = animationFrameSpans(*bound, m_preview);
     if (spans.size() > 1)
     {
         const int index = frameSpanIndex(spans, m_playheadMs);

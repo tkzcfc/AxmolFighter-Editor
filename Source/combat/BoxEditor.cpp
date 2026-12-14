@@ -9,6 +9,7 @@
 #include "combat/CombatBoxTypes.h"
 #include "core/EditorContext.h"
 #include "documents/BoxDocument.h"
+#include "documents/DocumentRegistry.h"
 #include "imgui.h"
 
 #include <algorithm>
@@ -183,12 +184,57 @@ void drawPreviewControls(BoxEditorSessionService& session, const BoxData& data)
 }
 }  // namespace
 
-void BoxEditor::reset()
+void BoxEditor::activateDocument(EditorContext& context, BoxDocument& document)
 {
-    m_documentPath.clear();
+    const DocumentId id = document.documentId();
+    if (m_documentId == id)
+    {
+        if (m_loadGeneration != document.loadGeneration())
+        {
+            m_drag.cancel(context.documents());
+            m_inspector.cancelActiveEdit(context.documents());
+            m_loadGeneration = document.loadGeneration();
+        }
+        return;
+    }
+
+    reset(context.documents());
+    if (id)
+    {
+        const auto saved = m_viewStates.find(id);
+        if (saved != m_viewStates.end())
+            m_viewState = saved->second;
+    }
+    m_documentId = id;
+    m_loadGeneration = document.loadGeneration();
+}
+
+void BoxEditor::reset(DocumentRegistry& registry)
+{
+    if (m_documentId)
+        m_viewStates[m_documentId] = m_viewState;
+    m_drag.cancel(registry);
+    m_inspector.cancelActiveEdit(registry);
     m_viewState = {};
-    m_inspector.reset();
-    m_drag.reset();
+    m_documentId = {};
+}
+
+void BoxEditor::discardDocument(DocumentRegistry& registry, DocumentId id)
+{
+    if (m_documentId == id)
+        reset(registry);
+    m_viewStates.erase(id);
+}
+
+void BoxEditor::beginFrame(DocumentRegistry& registry)
+{
+    // A hidden panel cannot observe release or deactivation.
+    if (!m_canvasDrawn)
+        m_drag.cancel(registry);
+    if (!m_inspectorDrawn)
+        m_inspector.cancelActiveEdit(registry);
+    m_canvasDrawn = false;
+    m_inspectorDrawn = false;
 }
 
 void BoxEditor::drawContent(EditorContext& context, BoxDocument& document)
@@ -200,24 +246,18 @@ void BoxEditor::drawContent(EditorContext& context, BoxDocument& document)
         return;
     }
 
-    const std::string path = document.path().generic_string();
-    if (m_documentPath != path)
-    {
-        reset();
-        m_documentPath = path;
-    }
-    session->bind(document, context.settings());
-
+    m_canvasDrawn = true;
     drawPreviewControls(*session, document.data());
     const float canvasHeight = std::max(120.0f, ImGui::GetContentRegionAvail().y);
-    drawCanvas(*session, document, canvasHeight);
+    drawCanvas(context.documents(), *session, document, canvasHeight);
 }
 
-void BoxEditor::drawCanvas(BoxEditorSessionService& session, BoxDocument& document, float height)
+void BoxEditor::drawCanvas(DocumentRegistry& registry, BoxEditorSessionService& session, BoxDocument& document, float height)
 {
     if (!ImGui::BeginChild("BoxCanvas", ImVec2(0.0f, height), true,
                            ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse))
     {
+        m_drag.cancel(registry);
         ImGui::EndChild();
         return;
     }
@@ -246,12 +286,13 @@ void BoxEditor::drawCanvas(BoxEditorSessionService& session, BoxDocument& docume
     drawSceneCanvasGrid(drawList, canvas);
     drawPreview(drawList, canvas, session);
     const CombatBox* editableBox = drawBoxes(drawList, canvas, session, document.data());
-    handleCanvasDrag(session, document, canvas, hovered, editableBox);
+    handleCanvasDrag(session, registry, document, canvas, hovered, editableBox);
     drawList.PopClipRect();
     ImGui::EndChild();
 }
 
 void BoxEditor::handleCanvasDrag(const BoxEditorSessionService& session,
+                                 DocumentRegistry& registry,
                                  BoxDocument& document,
                                  const SceneCanvasFrame& canvas,
                                  bool hovered,
@@ -271,14 +312,21 @@ void BoxEditor::handleCanvasDrag(const BoxEditorSessionService& session,
     // 拖出画布后仍跟踪原来的关键帧，释放当帧的位置也要计入事务。
     if (!m_drag.active())
         return;
+    if ((!ImGui::IsMouseDown(ImGuiMouseButton_Left) && !ImGui::IsMouseReleased(ImGuiMouseButton_Left)) ||
+        ImGui::IsKeyPressed(ImGuiKey_Escape) || !ImGui::IsMousePosValid())
+    {
+        m_drag.cancel(registry);
+        return;
+    }
     const ImVec2 world = sceneScreenToWorld(canvas, mouse);
-    m_drag.update(document, world.x, world.y);
+    m_drag.update(registry, document, world.x, world.y);
     if (ImGui::IsMouseReleased(ImGuiMouseButton_Left))
-        m_drag.finish(document);
+        m_drag.finish(registry, document);
 }
 
 void BoxEditor::drawInspector(EditorContext& context, BoxDocument& document)
 {
+    m_inspectorDrawn = true;
     m_inspector.draw(context, document);
 }
 }  // namespace editor

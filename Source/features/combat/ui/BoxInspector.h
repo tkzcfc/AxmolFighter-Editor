@@ -1,24 +1,28 @@
 #pragma once
 
+#include "documents/IEditorDocument.h"
+
 #include <string>
 
 namespace editor
 {
 class BoxDocument;
 class EditorContext;
+class DocumentRegistry;
 
 class BoxInspector
 {
 public:
     void draw(EditorContext& context, BoxDocument& document);
-    void reset();
+    void cancelActiveEdit(DocumentRegistry& registry);
 
 private:
     void drawBoxProperties(BoxDocument& document, int trackIndex, int keyIndex);
     bool beginPropertyEdit(BoxDocument& document, const char* key);
-    void finishPropertyEdit(BoxDocument& document, const char* key, bool prepared, bool changed);
+    void finishPropertyEdit(BoxDocument& document, bool changed);
 
     std::string m_activePropertyEdit;
-    int m_shiftKeysMs = 0;
+    DocumentId m_activePropertyEditDocumentId;
+    std::size_t m_transactionGeneration = 0;
 };
 }  // namespace editor

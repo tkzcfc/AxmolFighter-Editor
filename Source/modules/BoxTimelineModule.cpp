@@ -3,6 +3,7 @@
 #include "combat/BoxEditorSessionService.h"
 #include "core/EditorContext.h"
 #include "documents/BoxDocument.h"
+#include "documents/DocumentRegistry.h"
 #include "features/combat/session/BoxEditActions.h"
 #include "imgui.h"
 
@@ -287,6 +288,7 @@ struct BoxTimelineEditor::Frame
 {
     BoxDocument& document;
     BoxEditorSessionService& session;
+    DocumentRegistry& registry;
     BoxEditActions actions{document, session};
 };
 
@@ -299,19 +301,62 @@ struct BoxTimelineEditor::TrackRow
 
 void BoxTimelineEditor::draw(EditorContext& context, BoxDocument& document)
 {
+    onDocumentChanged(document.documentId(), context.documents());
+    if (m_dragDocumentId && (ImGui::IsKeyPressed(ImGuiKey_Escape) || !ImGui::IsMousePosValid() ||
+        (!ImGui::IsMouseDown(ImGuiMouseButton_Left) && !ImGui::IsMouseReleased(ImGuiMouseButton_Left))))
+        cancelDrag(context.documents());
     auto session = context.services().get<BoxEditorSessionService>();
     if (!session)
     {
+        cancelDrag(context.documents());
         ImGui::TextDisabled("Box editor session is not available.");
         return;
     }
 
-    Frame frame{document, *session};
+    Frame frame{document, *session, context.documents()};
     drawToolbar(frame);
     ImGui::Separator();
     if (ImGui::BeginChild("BoxTimelineRegion", ImVec2(0.0f, 0.0f), false, ImGuiWindowFlags_HorizontalScrollbar))
         drawTable(frame);
+    else
+        cancelDrag(context.documents());
     ImGui::EndChild();
+}
+
+void BoxTimelineEditor::onDocumentChanged(DocumentId documentId, DocumentRegistry& registry)
+{
+    if (m_dragDocumentId)
+    {
+        auto* owner = dynamic_cast<BoxDocument*>(registry.findById(m_dragDocumentId));
+        if (m_dragDocumentId != documentId || !owner || owner->transactionGeneration() != m_dragGeneration ||
+            m_dragTrack < 0 || m_dragTrack >= static_cast<int>(owner->data().tracks.size()) ||
+            m_dragKey < 0 || m_dragKey >= static_cast<int>(owner->data().tracks[m_dragTrack].keys.size()))
+            cancelDrag(registry);
+    }
+    if (m_contextDocumentId && m_contextDocumentId != documentId)
+        discardDocument(registry, m_contextDocumentId);
+}
+
+void BoxTimelineEditor::discardDocument(DocumentRegistry& registry, DocumentId id)
+{
+    if (m_dragDocumentId == id)
+        cancelDrag(registry);
+    if (m_contextDocumentId == id)
+    {
+        m_contextTrack = -1;
+        m_contextKey = -1;
+        m_contextDocumentId = {};
+    }
+}
+
+void BoxTimelineEditor::cancelDrag(DocumentRegistry& registry)
+{
+    if (m_dragMode == DragMode::None)
+        return;
+    if (auto* document = dynamic_cast<BoxDocument*>(registry.findById(m_dragDocumentId));
+        document && document->transactionGeneration() == m_dragGeneration)
+        document->cancelEditTransaction();
+    finishDrag();
 }
 
 void BoxTimelineEditor::drawToolbar(Frame& frame)
@@ -359,7 +404,10 @@ void BoxTimelineEditor::handleShortcuts(Frame& frame, bool canAddKey)
 void BoxTimelineEditor::drawTable(Frame& frame)
 {
     if (!ImGui::BeginTable("BoxTimelineTable", 2, ImGuiTableFlags_SizingStretchProp))
+    {
+        cancelDrag(frame.registry);
         return;
+    }
 
     ImGui::TableSetupColumn("TrackName", ImGuiTableColumnFlags_WidthFixed, 130.0f);
     ImGui::TableSetupColumn("TrackTimeline", ImGuiTableColumnFlags_WidthStretch);
@@ -396,8 +444,15 @@ void BoxTimelineEditor::drawTable(Frame& frame)
     }
     if (m_dragMode != DragMode::None && ImGui::IsMouseReleased(ImGuiMouseButton_Left))
     {
-        frame.document.commitEditTransaction();
-        finishDrag();
+        if (frame.document.documentId() == m_dragDocumentId)
+        {
+            if (auto* document = dynamic_cast<BoxDocument*>(frame.registry.findById(m_dragDocumentId));
+                document && document->transactionGeneration() == m_dragGeneration)
+                document->commitEditTransaction();
+            finishDrag();
+        }
+        else
+            cancelDrag(frame.registry);
     }
     ImGui::EndTable();
 }
@@ -410,12 +465,15 @@ void BoxTimelineEditor::handleRowInput(Frame& frame, const TrackRow& row)
         if (hitKey >= 0)
         {
             frame.actions.selectKey(row.index, hitKey);
+            if (!frame.document.documentId() || !frame.document.beginEditTransaction())
+                return;
             m_dragMode = DragMode::Key;
+            m_dragDocumentId = frame.document.documentId();
+            m_dragGeneration = frame.document.transactionGeneration();
             m_dragTrack = row.index;
             m_dragKey = hitKey;
             m_dragOriginalKey = row.track.keys[hitKey];
             m_dragStartMouseTime = row.area.mouseTime();
-            frame.document.beginEditTransaction();
         }
         else
         {
@@ -425,6 +483,7 @@ void BoxTimelineEditor::handleRowInput(Frame& frame, const TrackRow& row)
     }
     if (ImGui::IsMouseClicked(ImGuiMouseButton_Right) && hitKey >= 0)
     {
+        m_contextDocumentId = frame.document.documentId();
         m_contextTrack = row.index;
         m_contextKey = hitKey;
         ImGui::PushID(row.index);
@@ -471,6 +530,7 @@ void BoxTimelineEditor::updateDrag(Frame& frame, const TrackRow& row)
 void BoxTimelineEditor::finishDrag()
 {
     m_dragMode = DragMode::None;
+    m_dragDocumentId = {};
     m_dragTrack = -1;
     m_dragKey = -1;
 }

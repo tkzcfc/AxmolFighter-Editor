@@ -35,6 +35,8 @@ public:
     void normalizeKeys();
     void normalizeToDuration();
     std::size_t revision() const;
+    std::size_t loadGeneration() const { return m_history.loadGeneration(); }
+    std::size_t transactionGeneration() const { return m_history.transactionGeneration(); }
     const DocumentGenMeta& genMeta() const;
 
 private:

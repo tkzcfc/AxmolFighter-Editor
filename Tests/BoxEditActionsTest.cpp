@@ -2,9 +2,11 @@
 #include "combat/BoxEditorSessionService.h"
 #include "core/ProjectSettings.h"
 #include "documents/BoxDocument.h"
+#include "documents/DocumentRegistry.h"
 #include "doctest/doctest.h"
 #include "features/combat/session/BoxEditActions.h"
 
+#include <memory>
 #include <string>
 
 TEST_SUITE("BoxEditActions")
@@ -15,8 +17,10 @@ TEST_SUITE("BoxEditActions")
         const auto path = files.file("actions.box");
         std::string message;
         REQUIRE_MESSAGE(editor::BoxDocument::createDefaultFile(path, message), message);
-        editor::BoxDocument document;
-        REQUIRE_MESSAGE(document.open(path), document.lastError());
+        editor::DocumentRegistry registry;
+        auto owned = std::make_unique<editor::BoxDocument>();
+        REQUIRE_MESSAGE(owned->open(path), owned->lastError());
+        auto& document = static_cast<editor::BoxDocument&>(*registry.openOrActivate(std::move(owned)));
         auto& data = document.data();
         const editor::CombatBox box{{1, 2, 3}, {4, 5, 6}};
         data.duration = 100;
@@ -28,7 +32,7 @@ TEST_SUITE("BoxEditActions")
 
         const editor::ProjectSettings settings;
         editor::BoxEditorSessionService session;
-        session.bind(document, settings);
+        session.bind(registry, document, settings);
         editor::BoxEditActions actions(document, session);
         const auto revision = document.revision();
 

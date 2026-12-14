@@ -1,6 +1,7 @@
 #include "features/combat/session/BoxCanvasDrag.h"
 
 #include "documents/BoxDocument.h"
+#include "documents/DocumentRegistry.h"
 
 #include <algorithm>
 #include <cmath>
@@ -24,17 +25,22 @@ CombatBox* boxAt(BoxDocument& document, int trackIndex, int keyIndex)
 }
 }  // namespace
 
-void BoxCanvasDrag::reset() { *this = BoxCanvasDrag{}; }
+void BoxCanvasDrag::resetState() { *this = BoxCanvasDrag{}; }
 
 void BoxCanvasDrag::begin(BoxDocument& document, int trackIndex, int keyIndex, float worldX, float worldZ,
                           bool positiveX, bool negativeX, bool positiveZ, bool negativeZ)
 {
-    if (active())
+    if (active() || !document.documentId())
         return;
     const CombatBox* box = boxAt(document, trackIndex, keyIndex);
     if (!box)
         return;
 
+    if (!document.beginEditTransaction())
+        return;
+
+    m_documentId = document.documentId();
+    m_transactionGeneration = document.transactionGeneration();
     m_trackIndex = trackIndex;
     m_keyIndex = keyIndex;
     m_startX = worldX;
@@ -42,14 +48,31 @@ void BoxCanvasDrag::begin(BoxDocument& document, int trackIndex, int keyIndex, f
     m_original = *box;
     m_edgeX = positiveX ? Edge::Positive : negativeX ? Edge::Negative : Edge::None;
     m_edgeZ = positiveZ ? Edge::Positive : negativeZ ? Edge::Negative : Edge::None;
-    document.beginEditTransaction();
 }
 
-void BoxCanvasDrag::update(BoxDocument& document, float worldX, float worldZ)
+void BoxCanvasDrag::update(DocumentRegistry& registry, BoxDocument& activeDocument, float worldX, float worldZ)
 {
-    CombatBox* box = boxAt(document, m_trackIndex, m_keyIndex);
-    if (!box)
+    if (!active())
         return;
+    if (activeDocument.documentId() != m_documentId)
+    {
+        cancel(registry);
+        return;
+    }
+
+    auto* document = dynamic_cast<BoxDocument*>(registry.findById(m_documentId));
+    if (!document || document->transactionGeneration() != m_transactionGeneration)
+    {
+        cancel(registry);
+        return;
+    }
+
+    CombatBox* box = boxAt(*document, m_trackIndex, m_keyIndex);
+    if (!box)
+    {
+        cancel(registry);
+        return;
+    }
 
     const auto dx = static_cast<std::int32_t>(std::lround(worldX - m_startX));
     const auto dz = static_cast<std::int32_t>(std::lround(worldZ - m_startZ));
@@ -72,14 +95,32 @@ void BoxCanvasDrag::update(BoxDocument& document, float worldX, float worldZ)
         box->pos.x = m_original.pos.x + dx;
         box->pos.z = m_original.pos.z + dz;
     }
-    document.markDirty();
+    document->markDirty();
 }
 
-void BoxCanvasDrag::finish(BoxDocument& document)
+void BoxCanvasDrag::finish(DocumentRegistry& registry, BoxDocument& activeDocument)
 {
     if (!active())
         return;
-    document.commitEditTransaction();
-    reset();
+    if (activeDocument.documentId() != m_documentId || activeDocument.transactionGeneration() != m_transactionGeneration ||
+        !boxAt(activeDocument, m_trackIndex, m_keyIndex))
+    {
+        cancel(registry);
+        return;
+    }
+    if (auto* document = dynamic_cast<BoxDocument*>(registry.findById(m_documentId)))
+        document->commitEditTransaction();
+    resetState();
+}
+
+void BoxCanvasDrag::cancel(DocumentRegistry& registry)
+{
+    if (!active())
+        return;
+    // Reload and undo discard the old transaction. A new one may already be open.
+    if (auto* document = dynamic_cast<BoxDocument*>(registry.findById(m_documentId));
+        document && document->transactionGeneration() == m_transactionGeneration)
+        document->cancelEditTransaction();
+    resetState();
 }
 }  // namespace editor
