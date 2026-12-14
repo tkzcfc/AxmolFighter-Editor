@@ -40,4 +40,10 @@ void ModuleHost::renderAll(EditorContext& context)
     for (auto& module : m_modules)
         module->onImGuiRender(context);
 }
+
+void ModuleHost::afterRenderAll(EditorContext& context)
+{
+    for (auto& module : m_modules)
+        module->onAfterImGuiRender(context);
+}
 }  // namespace editor

@@ -76,6 +76,7 @@ void EditorRuntime::renderImGui()
 {
     m_context.modules().renderAll(m_context);
     m_context.tools().renderActive(m_context);
+    m_context.modules().afterRenderAll(m_context);
 }
 
 EditorContext& EditorRuntime::context()

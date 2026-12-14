@@ -17,6 +17,7 @@ public:
     void detachAll(EditorContext& context);
     void updateAll(EditorContext& context, float deltaTime);
     void renderAll(EditorContext& context);
+    void afterRenderAll(EditorContext& context);
 
 private:
     std::vector<std::unique_ptr<IEditorModule>> m_modules;
