@@ -22,6 +22,12 @@
 
 启动时先注册文档编辑器，再生成面板目录，调用 `applyDefaults` 设置初始可见性。模块装配顺序由 `app/BuiltinModules.cpp` 维护，独立于菜单和停靠顺序。
 
+## 阶段 4 的文档保存与关闭
+
+Ani、Box、Motion、Layer、BehaviorTree、Text 六类文档通过 [AtomicFile.h](../Source/infrastructure/filesystem/AtomicFile.h) 的 `publishFile` 保存。先在目标目录写完临时文件，再用 `Replace` 原子替换目标，或用 `CreateNew` 新建并拒绝覆盖同名文件。失败时清理临时文件，保留原文件和文档的未保存状态。
+
+[DocumentCloseService](../Source/documents/DocumentCloseService.h) 在编辑器执行 `Close`、`Reload`、`Exit`、`Restart` 前检查未保存的修改。保存失败时中止请求，批量保存中已成功的文件不回滚。取消设置触发的重启时，新设置不写入磁盘。“关闭全部”仍跳过有未保存修改的文档。
+
 ## 跨功能复用
 
 | 共用实现 | 调用方与边界 |

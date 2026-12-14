@@ -1,5 +1,6 @@
 #include "documents/BoxDocument.h"
 
+#include "infrastructure/filesystem/AtomicFile.h"
 #include "rapidjson/document.h"
 #include "rapidjson/error/en.h"
 #include "rapidjson/prettywriter.h"
@@ -282,18 +283,8 @@ bool BoxDocument::save()
         m_lastError = "Box document path is empty.";
         return false;
     }
-    std::ofstream file(m_path, std::ios::binary | std::ios::trunc);
-    if (!file)
-    {
-        m_lastError = "Failed to open box file for writing: " + m_path.generic_string();
+    if (!publishFile(m_path, toJson(), PublishMode::Replace, m_lastError))
         return false;
-    }
-    file << toJson();
-    if (!file)
-    {
-        m_lastError = "Failed to write box file: " + m_path.generic_string();
-        return false;
-    }
     m_savedData = m_data;
     return true;
 }
@@ -319,13 +310,16 @@ bool BoxDocument::redo() { return m_history.redo(m_data); }
 
 bool BoxDocument::createDefaultFile(const std::filesystem::path& path, std::string& message)
 {
-    BoxDocument document;
-    document.m_path = path.lexically_normal();
-    if (!document.save())
+    if (path.empty())
     {
-        message = document.lastError();
+        message = "Box document path is empty.";
         return false;
     }
+    BoxDocument document;
+    if (!validateData(document.m_data, message))
+        return false;
+    if (!publishFile(path.lexically_normal(), document.toJson(), PublishMode::CreateNew, message))
+        return false;
     message = "Created box file.";
     return true;
 }

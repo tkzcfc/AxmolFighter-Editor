@@ -121,7 +121,7 @@ void ContentModule::drawDocumentTabs(EditorContext& context)
     {
         if (closeService)
         {
-            closeService->requestClose(pendingClose);
+            closeService->request(context.documents(), DocumentIntent::Close, pendingClose);
             m_preserveActiveTabSelection = true;
         }
         else
@@ -133,7 +133,7 @@ void ContentModule::drawDocumentTabs(EditorContext& context)
         if (closeService)
         {
             context.documents().setActiveIndex(commandTarget);
-            closeService->requestClose(commandTarget);
+            closeService->request(context.documents(), DocumentIntent::Close, commandTarget);
             m_preserveActiveTabSelection = true;
         }
         else

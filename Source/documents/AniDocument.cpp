@@ -1,11 +1,13 @@
 #include "documents/AniDocument.h"
 
+#include "infrastructure/filesystem/AtomicFile.h"
 #include "rapidjson/document.h"
 #include "rapidjson/error/en.h"
 #include "rapidjson/prettywriter.h"
 #include "rapidjson/stringbuffer.h"
 
 #include <algorithm>
+#include <cmath>
 #include <fstream>
 #include <sstream>
 
@@ -84,14 +86,22 @@ void writeString(JsonWriter& writer, const char* key, const std::string& value)
     writer.String(value.c_str());
 }
 
+void writeNumber(JsonWriter& writer, const char* key, float value, bool clampColor = false)
+{
+    writer.Key(key);
+    // Keep invalid numbers visible to the document parser even for clamped color channels.
+    if (!std::isfinite(value))
+        writer.Null();
+    else
+        writer.Double(clampColor ? std::clamp(value, 0.0f, 1.0f) : value);
+}
+
 void writeVec2(JsonWriter& writer, const char* key, const SceneVec2& value)
 {
     writer.Key(key);
     writer.StartObject();
-    writer.Key("x");
-    writer.Double(value.x);
-    writer.Key("y");
-    writer.Double(value.y);
+    writeNumber(writer, "x", value.x);
+    writeNumber(writer, "y", value.y);
     writer.EndObject();
 }
 
@@ -99,14 +109,10 @@ void writeColor(JsonWriter& writer, const char* key, const SceneColor& value)
 {
     writer.Key(key);
     writer.StartObject();
-    writer.Key("r");
-    writer.Double(std::clamp(value.r, 0.0f, 1.0f));
-    writer.Key("g");
-    writer.Double(std::clamp(value.g, 0.0f, 1.0f));
-    writer.Key("b");
-    writer.Double(std::clamp(value.b, 0.0f, 1.0f));
-    writer.Key("a");
-    writer.Double(std::clamp(value.a, 0.0f, 1.0f));
+    writeNumber(writer, "r", value.r, true);
+    writeNumber(writer, "g", value.g, true);
+    writeNumber(writer, "b", value.b, true);
+    writeNumber(writer, "a", value.a, true);
     writer.EndObject();
 }
 }  // namespace
@@ -139,18 +145,15 @@ bool AniDocument::save()
         m_lastError = "Animation document path is empty.";
         return false;
     }
-    std::ofstream file(m_path, std::ios::binary | std::ios::trunc);
-    if (!file)
+    const std::string json = toJson();
+    AniDocument validation;
+    if (!validation.loadFromJson(json))
     {
-        m_lastError = "Failed to open animation file for writing: " + m_path.generic_string();
+        m_lastError = validation.lastError();
         return false;
     }
-    file << toJson();
-    if (!file)
-    {
-        m_lastError = "Failed to write animation file: " + m_path.generic_string();
+    if (!publishFile(m_path, json, PublishMode::Replace, m_lastError))
         return false;
-    }
     m_savedAnimation = m_animation;
     return true;
 }
@@ -181,13 +184,20 @@ bool AniDocument::redo() { return m_history.redo(m_animation); }
 
 bool AniDocument::createDefaultFile(const std::filesystem::path& path, std::string& message)
 {
+    if (path.empty())
+    {
+        message = "Animation document path is empty.";
+        return false;
+    }
     AniDocument document;
-    document.m_path = path.lexically_normal();
-    if (!document.save())
+    const std::string json = document.toJson();
+    if (!document.loadFromJson(json))
     {
         message = document.lastError();
         return false;
     }
+    if (!publishFile(path.lexically_normal(), json, PublishMode::CreateNew, message))
+        return false;
     message = "Created animation file.";
     return true;
 }
@@ -475,8 +485,7 @@ std::string AniDocument::toJson() const
         writeVec2(writer, "offset", frame.offset);
         writeVec2(writer, "anchor", frame.anchor);
         writeVec2(writer, "scale", frame.scale);
-        writer.Key("rotation");
-        writer.Double(frame.rotation);
+        writeNumber(writer, "rotation", frame.rotation);
         writeColor(writer, "color", frame.color);
         writer.EndObject();
         writer.EndObject();

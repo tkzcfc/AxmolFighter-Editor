@@ -1,9 +1,8 @@
 #include "modules/DocumentCloseDialogModule.h"
 
-#include "core/ModalDialogService.h"
 #include "core/EditorContext.h"
+#include "core/ModalDialogService.h"
 #include "documents/DocumentCloseService.h"
-#include "documents/IEditorDocument.h"
 #include "imgui.h"
 
 namespace editor
@@ -11,8 +10,48 @@ namespace editor
 namespace
 {
 constexpr const char* kDialogId = "document.close-unsaved";
-constexpr const char* kDialogTitle = "Unsaved Document";
+
+void drawError(const std::string& message)
+{
+    ImGui::PushTextWrapPos(ImGui::GetFontSize() * 32.0f);
+    ImGui::TextColored(ImVec4(0.95f, 0.45f, 0.35f, 1.0f), "%s", message.c_str());
+    ImGui::PopTextWrapPos();
 }
+
+void drawPrompt(EditorContext& context)
+{
+    auto service = context.services().get<DocumentCloseService>();
+    if (service->hasRequest())
+    {
+        switch (service->intent())
+        {
+        case DocumentIntent::Close:
+            ImGui::Text("Save changes to %s before closing?", service->targetName(context.documents()).c_str());
+            break;
+        case DocumentIntent::Reload:
+            ImGui::Text("Save changes to %s before reloading?", service->targetName(context.documents()).c_str());
+            break;
+        case DocumentIntent::Exit:
+            ImGui::TextUnformatted("Save changes to all modified documents before exiting?");
+            break;
+        case DocumentIntent::Restart:
+            ImGui::TextUnformatted("Save changes to all modified documents before restarting?");
+            break;
+        }
+    }
+
+    if (!service->message().empty())
+        drawError(service->message());
+}
+
+ModalDialogService::ButtonCallback choose(UnsavedChoice choice)
+{
+    return [choice](EditorContext& context) {
+        auto service = context.services().get<DocumentCloseService>();
+        return !service->hasRequest() || service->resolve(context.documents(), choice);
+    };
+}
+}  // namespace
 
 void DocumentCloseDialogModule::onAttach(EditorContext&) {}
 
@@ -22,96 +61,29 @@ void DocumentCloseDialogModule::onUpdate(EditorContext&, float) {}
 
 void DocumentCloseDialogModule::onImGuiRender(EditorContext& context)
 {
-    auto closeService = context.services().get<DocumentCloseService>();
-    if (!closeService || !closeService->hasRequest())
+    auto service = context.services().get<DocumentCloseService>();
+    if (!service || !service->hasRequest())
         return;
-
-    const std::size_t index = closeService->requestedIndex();
-    auto& documents = context.documents().documents();
-    if (index >= documents.size())
-    {
-        closeService->clearRequest();
-        return;
-    }
-
-    IEditorDocument* document = documents[index].get();
-    if (!document->isDirty())
-    {
-        closeRequestedDocument(context, false);
-        return;
-    }
 
     auto modal = context.services().get<ModalDialogService>();
     if (!modal || modal->hasDialog())
         return;
 
-    modal->open(kDialogId,
-                kDialogTitle,
-                [](EditorContext& context) {
-                    auto closeService = context.services().get<DocumentCloseService>();
-                    if (!closeService || !closeService->hasRequest())
-                        return;
-
-                    const std::size_t index = closeService->requestedIndex();
-                    auto& documents = context.documents().documents();
-                    if (index >= documents.size())
-                        return;
-
-                    IEditorDocument* document = documents[index].get();
-                    ImGui::Text("Save changes to %s before closing?", document->getDisplayName().c_str());
-                    if (!closeService->message().empty())
-                    {
-                        ImGui::TextColored(ImVec4(0.95f, 0.45f, 0.35f, 1.0f),
-                                           "%s",
-                                           closeService->message().c_str());
-                    }
-                },
-                {{"Save",
-                  [this](EditorContext& context) {
-                      auto closeService = context.services().get<DocumentCloseService>();
-                      if (!closeService || !closeService->hasRequest())
-                          return true;
-
-                      const std::size_t index = closeService->requestedIndex();
-                      auto& documents = context.documents().documents();
-                      if (index >= documents.size())
-                      {
-                          closeService->clearRequest();
-                          return true;
-                      }
-
-                      IEditorDocument* document = documents[index].get();
-                      if (document->save())
-                      {
-                          closeRequestedDocument(context, true);
-                          return true;
-                      }
-
-                      closeService->setMessage("Save failed: " + document->lastError());
-                      return false;
-                  }},
-                 {"Discard",
-                  [this](EditorContext& context) {
-                      closeRequestedDocument(context, true);
-                      return true;
-                  }},
-                 {"Cancel",
-                  [](EditorContext& context) {
-                      auto closeService = context.services().get<DocumentCloseService>();
-                      if (closeService)
-                          closeService->clearRequest();
-                      return true;
-                  }}});
-}
-
-void DocumentCloseDialogModule::closeRequestedDocument(EditorContext& context, bool discardDirty)
-{
-    auto closeService = context.services().get<DocumentCloseService>();
-    if (!closeService)
+    auto& documents = context.documents();
+    if (service->message().empty() && !service->needsConfirmation(documents) &&
+        service->resolve(documents, UnsavedChoice::Save))
         return;
 
-    std::string message;
-    context.documents().closeDocument(closeService->requestedIndex(), message, discardDirty);
-    closeService->clearRequest();
+    if (!service->message().empty())
+    {
+        modal->open(kDialogId, "Document Error", [message = service->message()](EditorContext&) { drawError(message); },
+                    {{"Close", choose(UnsavedChoice::Cancel)}});
+        return;
+    }
+
+    modal->open(kDialogId, "Unsaved Document", drawPrompt,
+                {{"Save", choose(UnsavedChoice::Save)},
+                 {"Discard", choose(UnsavedChoice::Discard)},
+                 {"Cancel", choose(UnsavedChoice::Cancel)}});
 }
 }  // namespace editor

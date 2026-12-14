@@ -3,6 +3,7 @@
 #include "modules/IEditorModule.h"
 #include "scene/SceneTypes.h"
 
+#include <memory>
 #include <string>
 
 namespace editor
@@ -24,9 +25,11 @@ private:
         SceneDefaults,
     };
 
+    void requestWorkspaceRestart(EditorContext& context, const std::string& directory);
+
     std::string m_workingDirectoryInput;
     std::string m_editorFontPathInput;
-    std::string m_workspaceStatusMessage;
+    std::shared_ptr<std::string> m_workspaceStatusMessage = std::make_shared<std::string>();
     std::string m_editorStatusMessage;
     std::string m_contentViewStatusMessage;
     std::string m_sceneDefaultsStatusMessage;

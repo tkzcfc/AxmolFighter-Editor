@@ -10,8 +10,6 @@
 #include "imgui.h"
 #include "modules/PanelVisibilityService.h"
 
-#include <filesystem>
-
 namespace editor
 {
 namespace
@@ -88,7 +86,13 @@ void MainMenuModule::onImGuiRender(EditorContext& context)
         drawPanelMenuItems(context, PanelMenu::File);
         ImGui::Separator();
         if (ImGui::MenuItem("Exit"))
-            ax::Director::getInstance()->end();
+        {
+            if (auto closeService = context.services().get<DocumentCloseService>())
+                closeService->request(context.documents(), DocumentIntent::Exit, DocumentRegistry::npos,
+                                      [] { ax::Director::getInstance()->end(); });
+            else
+                m_statusMessage = "Document close service is not available.";
+        }
         ImGui::EndMenu();
     }
 
@@ -211,11 +215,18 @@ void MainMenuModule::reloadActiveDocument(EditorContext& context)
         return;
     }
 
-    const std::filesystem::path path = document->path();
-    if (document->open(path))
+    auto closeService = context.services().get<DocumentCloseService>();
+    if (!closeService)
+    {
+        m_statusMessage = "Document close service is not available.";
+        return;
+    }
+
+    auto& documents = context.documents();
+    closeService->request(documents, DocumentIntent::Reload, documents.activeIndex());
+    m_statusMessage.clear();
+    if (!closeService->needsConfirmation(documents) && closeService->resolve(documents, UnsavedChoice::Save))
         m_statusMessage = "Reloaded " + document->getDisplayName();
-    else
-        m_statusMessage = "Reload failed: " + document->lastError();
 }
 
 void MainMenuModule::closeActiveDocument(EditorContext& context)
@@ -227,7 +238,7 @@ void MainMenuModule::closeActiveDocument(EditorContext& context)
     }
 
     if (auto closeService = context.services().get<DocumentCloseService>())
-        closeService->requestClose(context.documents().activeIndex());
+        closeService->request(context.documents(), DocumentIntent::Close, context.documents().activeIndex());
     else
         m_statusMessage = "Document close service is not available.";
 }

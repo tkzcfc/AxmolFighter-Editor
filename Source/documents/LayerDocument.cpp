@@ -1,14 +1,17 @@
 #include "documents/LayerDocument.h"
 
 #include "core/EditorPreferencesService.h"
+#include "infrastructure/filesystem/AtomicFile.h"
 #include "infrastructure/serialization/SceneJson.h"
 #include "rapidjson/document.h"
 #include "rapidjson/error/en.h"
 #include "rapidjson/prettywriter.h"
 #include "rapidjson/stringbuffer.h"
+#include "rapidjson/writer.h"
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <fstream>
 #include <sstream>
 #include <system_error>
@@ -18,6 +21,7 @@ namespace editor
 namespace
 {
 using JsonValue = rapidjson::Value;
+constexpr unsigned kSnapshotParseFlags = kDocumentJsonParseFlags | rapidjson::kParseNanAndInfFlag;
 
 LayerShape defaultShape(const std::string& type)
 {
@@ -106,6 +110,61 @@ LayerShape parseShape(const JsonValue& value)
     return shape;
 }
 
+// Preserve non-finite edits for undo. The strict file parser rejects these tokens before publication.
+void writeShapeFloat(scene_json::JsonWriter& writer, float value)
+{
+    if (std::isfinite(value))
+        writer.Double(value);
+    else if (std::isnan(value))
+        writer.RawValue("NaN", 3, rapidjson::kNumberType);
+    else if (value < 0)
+        writer.RawValue("-Infinity", 9, rapidjson::kNumberType);
+    else
+        writer.RawValue("Infinity", 8, rapidjson::kNumberType);
+}
+
+void writeShapeVec2Value(scene_json::JsonWriter& writer, const SceneVec2& value)
+{
+    writer.StartObject();
+    writer.Key("x");
+    writeShapeFloat(writer, value.x);
+    writer.Key("y");
+    writeShapeFloat(writer, value.y);
+    writer.EndObject();
+}
+
+void writeShapeVec2(scene_json::JsonWriter& writer, const char* key, const SceneVec2& value)
+{
+    writer.Key(key);
+    writeShapeVec2Value(writer, value);
+}
+
+void writeShapeSize(scene_json::JsonWriter& writer, const char* key, const SceneSize& value)
+{
+    writer.Key(key);
+    writer.StartObject();
+    writer.Key("width");
+    writeShapeFloat(writer, value.width);
+    writer.Key("height");
+    writeShapeFloat(writer, value.height);
+    writer.EndObject();
+}
+
+void writeShapeColor(scene_json::JsonWriter& writer, const char* key, const SceneColor& value)
+{
+    writer.Key(key);
+    writer.StartObject();
+    writer.Key("r");
+    writeShapeFloat(writer, value.r);
+    writer.Key("g");
+    writeShapeFloat(writer, value.g);
+    writer.Key("b");
+    writeShapeFloat(writer, value.b);
+    writer.Key("a");
+    writeShapeFloat(writer, value.a);
+    writer.EndObject();
+}
+
 void writeShape(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const LayerShape& shape)
 {
     writer.StartObject();
@@ -119,22 +178,22 @@ void writeShape(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const 
     writer.Bool(shape.visible);
     writer.Key("locked");
     writer.Bool(shape.locked);
-    scene_json::writeVec2(writer, "position", shape.position);
+    writeShapeVec2(writer, "position", shape.position);
     writer.Key("rotation");
-    writer.Double(shape.rotation);
-    scene_json::writeColor(writer, "color", shape.color);
-    scene_json::writeColor(writer, "strokeColor", shape.strokeColor);
+    writeShapeFloat(writer, shape.rotation);
+    writeShapeColor(writer, "color", shape.color);
+    writeShapeColor(writer, "strokeColor", shape.strokeColor);
     writer.Key("opacity");
     writer.Int(std::clamp(shape.opacity, 0, 255));
-    scene_json::writeSize(writer, "size", shape.size);
+    writeShapeSize(writer, "size", shape.size);
     writer.Key("radius");
-    writer.Double(shape.radius);
+    writeShapeFloat(writer, shape.radius);
     writer.Key("segments");
     writer.Int(std::clamp(shape.segments, 3, 256));
     writer.Key("points");
     writer.StartArray();
     for (const SceneVec2& point : shape.points)
-        scene_json::writeVec2Value(writer, point);
+        writeShapeVec2Value(writer, point);
     writer.EndArray();
     writer.Key("properties");
     writer.StartArray();
@@ -149,7 +208,7 @@ void writeShape(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const 
         if (property.type == "Int")
             writer.Int(property.intValue);
         else if (property.type == "Float")
-            writer.Double(property.floatValue);
+            writeShapeFloat(writer, property.floatValue);
         else
             writer.String(property.stringValue.c_str());
         writer.EndObject();
@@ -230,19 +289,15 @@ bool LayerDocument::save()
         return false;
     }
 
-    std::ofstream file(m_path, std::ios::binary | std::ios::trunc);
-    if (!file)
+    const std::string json = toJson();
+    LayerDocument validation;
+    if (!validation.loadFromJson(json))
     {
-        m_lastError = "Failed to open layer file for writing: " + m_path.generic_string();
+        m_lastError = validation.lastError();
         return false;
     }
-
-    file << toJson();
-    if (!file)
-    {
-        m_lastError = "Failed to write layer file: " + m_path.generic_string();
+    if (!publishFile(m_path, json, PublishMode::Replace, m_lastError))
         return false;
-    }
 
     markSceneSaved();
     return true;
@@ -281,20 +336,13 @@ bool LayerDocument::createDefaultFile(const std::filesystem::path& path, std::st
         return false;
     }
 
-    std::ofstream file(path, std::ios::binary | std::ios::trunc);
-    if (!file)
+    const std::string json = document.toJson();
+    if (!document.loadFromJson(json))
     {
-        message = "Failed to create layer file: " + path.generic_string();
+        message = document.lastError();
         return false;
     }
-
-    file << document.toJson();
-    if (!file)
-    {
-        message = "Failed to write layer file: " + path.generic_string();
-        return false;
-    }
-    return true;
+    return publishFile(path, json, PublishMode::CreateNew, message);
 }
 
 bool LayerDocument::hasShapeSelection() const
@@ -552,14 +600,14 @@ std::string LayerDocument::captureSceneExtensionJson() const
 
 void LayerDocument::restoreSceneExtensionJson(const std::string& json)
 {
+    rapidjson::Document document;
+    document.Parse<kSnapshotParseFlags>(json.c_str());
+    if (document.HasParseError() || !document.IsObject())
+        return;
+
     m_selectedShapeId.clear();
     m_shapes.clear();
     m_nextShapeSerial = 1;
-
-    rapidjson::Document document;
-    document.Parse(json.c_str());
-    if (!document.IsObject())
-        return;
 
     m_selectedShapeId = scene_json::stringOr(document, "selectedShapeId", "");
     m_nextShapeSerial = std::max(1, scene_json::intOr(document, "nextShapeSerial", 1));
@@ -585,20 +633,19 @@ void LayerDocument::writeSceneExtensionSnapshot(rapidjson::PrettyWriter<rapidjso
 std::string LayerDocument::sceneDirtyExtensionJson(const std::string& extensionJson) const
 {
     rapidjson::Document document;
-    document.Parse(extensionJson.c_str());
+    document.Parse<kSnapshotParseFlags>(extensionJson.c_str());
     if (document.HasParseError() || !document.IsObject())
         return extensionJson;
 
     rapidjson::StringBuffer buffer;
-    rapidjson::PrettyWriter<rapidjson::StringBuffer> writer(buffer);
+    rapidjson::PrettyWriter<rapidjson::StringBuffer, rapidjson::UTF8<>, rapidjson::UTF8<>, rapidjson::CrtAllocator,
+                            rapidjson::kWriteNanAndInfFlag> writer(buffer);
     writer.StartObject();
     writer.Key("nextShapeSerial");
     writer.Int(scene_json::intOr(document, "nextShapeSerial", 1));
     writer.Key("shapes");
     if (document.HasMember("shapes") && document["shapes"].IsArray())
-    {
         document["shapes"].Accept(writer);
-    }
     else
     {
         writer.StartArray();

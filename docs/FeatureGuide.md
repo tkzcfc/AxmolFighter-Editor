@@ -11,6 +11,8 @@
 
 ## 复用现有实现
 
+- 保存时调用 `Source/infrastructure/filesystem/AtomicFile.h` 的 `publishFile`。更新文件用 `Replace`，禁止覆盖的新建操作用 `CreateNew`。仅在发布成功后清除脏标记。
+- 可能丢弃修改的操作交给 `DocumentCloseService` 确认。将重启所需的设置写入延后到确认通过后。见[保存与关闭回归](Verification.md#保存与关闭)。
 - 资源拖放和属性控件先查 `ui/widgets/`。ANI 与 Box 的帧几何计算共用 `animation/FrameGeometry`。
 - 场景和图层读写先查 `infrastructure/serialization/SceneJson.h`。在文档侧保留字段名和缺省值，用已有文件副本检查往返结果。
 

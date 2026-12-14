@@ -1,5 +1,6 @@
 #include "documents/MotionDocument.h"
 
+#include "infrastructure/filesystem/AtomicFile.h"
 #include "rapidjson/document.h"
 #include "rapidjson/error/en.h"
 #include "rapidjson/prettywriter.h"
@@ -114,20 +115,13 @@ bool MotionDocument::save()
         return false;
     }
 
-    sortMotionsByName();
-
-    std::ofstream file(m_path, std::ios::binary | std::ios::trunc);
-    if (!file)
-    {
-        m_lastError = "Failed to open motion file for writing: " + m_path.generic_string();
+    MotionDocument pending;
+    pending.m_data    = m_data;
+    pending.m_genMeta = m_genMeta;
+    pending.sortMotionsByName();
+    if (!publishFile(m_path, pending.toJson(), PublishMode::Replace, m_lastError))
         return false;
-    }
-    file << toJson();
-    if (!file)
-    {
-        m_lastError = "Failed to write motion file: " + m_path.generic_string();
-        return false;
-    }
+    m_data = std::move(pending.m_data);
     m_savedData = m_data;
     return true;
 }
@@ -153,13 +147,17 @@ bool MotionDocument::redo() { return m_history.redo(m_data); }
 
 bool MotionDocument::createDefaultFile(const std::filesystem::path& path, std::string& message)
 {
-    MotionDocument document;
-    document.m_path = path.lexically_normal();
-    if (!document.save())
+    if (path.empty())
     {
-        message = document.lastError();
+        message = "Motion document path is empty.";
         return false;
     }
+    MotionDocument document;
+    if (!validateData(document.m_data, message))
+        return false;
+    document.sortMotionsByName();
+    if (!publishFile(path.lexically_normal(), document.toJson(), PublishMode::CreateNew, message))
+        return false;
     message = "Created motion file.";
     return true;
 }

@@ -1,22 +1,17 @@
 #include "documents/BehaviorTreeDocument.h"
 
 #include "AiTreeCompile.h"
+#include "infrastructure/filesystem/AtomicFile.h"
 #include "rapidjson/document.h"
 #include "rapidjson/prettywriter.h"
 #include "rapidjson/stringbuffer.h"
 
 #include <algorithm>
 #include <cctype>
-#include <chrono>
 #include <cmath>
-#include <cstdio>
 #include <fstream>
 #include <limits>
 #include <set>
-
-#ifdef _WIN32
-#include <windows.h>
-#endif
 
 namespace editor
 {
@@ -177,48 +172,6 @@ std::string encode(const BehaviorTreeData& data, std::string& json)
     return {};
 }
 
-bool publish(const fs::path& file, const std::string& bytes, bool replace, std::string& error)
-{
-    fs::path temp = file;
-    temp += ".tmp-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
-#ifdef _WIN32
-    auto* stream = _wfopen(temp.c_str(), L"wbx");
-#else
-    auto* stream = std::fopen(temp.c_str(), "wbx");
-#endif
-    if (!stream)
-    {
-        error = "Cannot create temporary behavior tree file.";
-        return false;
-    }
-    const bool written = std::fwrite(bytes.data(), 1, bytes.size(), stream) == bytes.size();
-    const bool closed = std::fclose(stream) == 0;
-    std::error_code ec;
-    if (written && closed)
-    {
-#ifdef _WIN32
-        if (MoveFileExW(temp.c_str(), file.c_str(), MOVEFILE_WRITE_THROUGH | (replace ? MOVEFILE_REPLACE_EXISTING : 0)))
-            return true;
-        ec = std::error_code(GetLastError(), std::system_category());
-#else
-        if (replace)
-            fs::rename(temp, file, ec);
-        else
-            fs::create_hard_link(temp, file, ec); // Exclusive publication even if another creator raced us.
-        if (!ec)
-        {
-            if (!replace)
-                fs::remove(temp, ec);
-            return true;
-        }
-#endif
-        error = "Cannot publish behavior tree file: " + ec.message();
-    }
-    else
-        error = "Cannot write temporary behavior tree file.";
-    fs::remove(temp, ec);
-    return false;
-}
 }  // namespace
 
 bool BehaviorTreeDocument::open(const fs::path& path)
@@ -275,7 +228,7 @@ bool BehaviorTreeDocument::save()
     m_validationError = validatedJson(json);
     m_validatedRevision = revision();
     m_lastError = m_validationError;
-    if (!m_lastError.empty() || !publish(m_path, json, true, m_lastError))
+    if (!m_lastError.empty() || !publishFile(m_path, json, PublishMode::Replace, m_lastError))
         return false;
     m_savedData = m_data;
     return true;
@@ -322,7 +275,7 @@ bool BehaviorTreeDocument::createDefaultFile(const fs::path& path, std::string& 
     document.m_data = {id, {}, 1, {{1, "Selector", {2}}, {2, "Sequence", {3}}, {3, "Idle"}}};
     std::string json;
     message = document.validatedJson(json);
-    if (!message.empty() || !publish(document.m_path, json, false, message))
+    if (!message.empty() || !publishFile(document.m_path, json, PublishMode::CreateNew, message))
         return false;
     message = "Created behavior tree file.";
     return true;

@@ -4,6 +4,7 @@
 #include "core/EditorContext.h"
 #include "core/EditorPreferencesService.h"
 #include "core/ProjectSettings.h"
+#include "documents/DocumentCloseService.h"
 #include "framework/panels/PanelCatalog.h"
 #include "modules/PanelVisibilityService.h"
 #include "imgui.h"
@@ -18,18 +19,6 @@ namespace editor
 {
 namespace
 {
-void restartEditor(EditorContext& context, std::string& statusMessage)
-{
-    if (auto restartService = context.services().get<ApplicationRestartService>())
-    {
-        std::string message;
-        if (!restartService->restart(&message))
-            statusMessage = message.empty() ? "Failed to restart editor." : message;
-        return;
-    }
-    statusMessage = "Application restart service is not available.";
-}
-
 std::string normalizedPathString(const std::string& path)
 {
     if (path.empty())
@@ -77,6 +66,39 @@ void EditorSettingsModule::onAttach(EditorContext&) {}
 void EditorSettingsModule::onDetach(EditorContext&) {}
 
 void EditorSettingsModule::onUpdate(EditorContext&, float) {}
+
+void EditorSettingsModule::requestWorkspaceRestart(EditorContext& context, const std::string& directory)
+{
+    std::error_code error;
+    if (!directory.empty() && !std::filesystem::is_directory(directory, error))
+    {
+        *m_workspaceStatusMessage = "Working directory does not exist.";
+        return;
+    }
+
+    auto closeService = context.services().get<DocumentCloseService>();
+    auto restartService = context.services().get<ApplicationRestartService>();
+    if (!closeService || !restartService)
+    {
+        *m_workspaceStatusMessage = !closeService ? "Document close service is not available."
+                                                  : "Application restart service is not available.";
+        return;
+    }
+
+    m_workspaceStatusMessage->clear();
+    auto preferences = context.services().get<EditorPreferencesService>();
+    const std::string path = normalizedPathString(directory);
+    closeService->request(context.documents(), DocumentIntent::Restart, DocumentRegistry::npos,
+                          [preferences, restartService, path, status = m_workspaceStatusMessage] {
+                              if (path.empty())
+                                  preferences->clearWorkingDirectoryOverride();
+                              else
+                                  preferences->setWorkingDirectoryOverride(path);
+
+                              if (!restartService->restart(status.get()) && status->empty())
+                                  *status = "Failed to restart editor.";
+                          });
+}
 
 void EditorSettingsModule::onImGuiRender(EditorContext& context)
 {
@@ -144,35 +166,12 @@ void EditorSettingsModule::onImGuiRender(EditorContext& context)
                 ImGui::TextDisabled("Current: %s", context.settings().resourceRoot().c_str());
                 ImGui::InputText("Working Directory", &m_workingDirectoryInput);
                 if (ImGui::Button("Apply and Restart"))
-                {
-                    const std::filesystem::path requested(m_workingDirectoryInput);
-                    if (m_workingDirectoryInput.empty())
-                    {
-                        preferences->clearWorkingDirectoryOverride();
-                        restartEditor(context, m_workspaceStatusMessage);
-                    }
-                    else
-                    {
-                        std::error_code error;
-                        if (std::filesystem::exists(requested, error) && std::filesystem::is_directory(requested, error))
-                        {
-                            preferences->setWorkingDirectoryOverride(requested.lexically_normal().generic_string());
-                            restartEditor(context, m_workspaceStatusMessage);
-                        }
-                        else
-                        {
-                            m_workspaceStatusMessage = "Working directory does not exist.";
-                        }
-                    }
-                }
+                    requestWorkspaceRestart(context, m_workingDirectoryInput);
                 ImGui::SameLine();
                 if (ImGui::Button("Reset to Default"))
-                {
-                    preferences->clearWorkingDirectoryOverride();
-                    restartEditor(context, m_workspaceStatusMessage);
-                }
-                if (!m_workspaceStatusMessage.empty())
-                    ImGui::TextDisabled("%s", m_workspaceStatusMessage.c_str());
+                    requestWorkspaceRestart(context, {});
+                if (!m_workspaceStatusMessage->empty())
+                    ImGui::TextDisabled("%s", m_workspaceStatusMessage->c_str());
             }
             else if (m_selectedCategory == Category::Editor)
             {

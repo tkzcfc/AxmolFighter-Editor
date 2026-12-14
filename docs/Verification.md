@@ -31,4 +31,15 @@ macOS arm64、Xcode Debug、Axmol `0046cb4e7`。编辑器基线 `a0dd1a3` 通过
 | 面板菜单与默认布局 | `PanelCatalogTest.cpp` | 使用默认布局启动，分别核对菜单顺序、停靠顺序和初始可见性。切换文档，检查底栏是否重复，并用菜单隐藏和重新显示面板。 |
 | 注册与标签 | `BuiltinDocumentFeaturesTest.cpp`、`DocumentEditorLifecycleTest.cpp`、`DocumentRegistryTest.cpp` | 同一份 JSON 内容分别存为 `.btree` 和 `.json`，用有效树确认 Behavior Tree 与 Text 分流。切换两个同类标签再切到异类，检查选区、预览和底部面板。 |
 
-涉及保存时，再用不可写目标检查失败提示和脏状态。保存失败后文档应保留未保存的修改。
+## 保存与关闭
+
+相关用例见 [Tests/AtomicFileTest.cpp](../Tests/AtomicFileTest.cpp)、[Tests/DocumentSaveTest.cpp](../Tests/DocumentSaveTest.cpp) 和 [Tests/DocumentCloseServiceTest.cpp](../Tests/DocumentCloseServiceTest.cpp)。
+
+用文件副本手动检查以下操作。
+
+1. 分别修改 Ani、Box、Motion、Layer、BehaviorTree、Text，保存后重开，核对修改和脏标记。用同名文件测试 `CreateNew`，确认原文件未被覆盖。
+2. 让目标目录不可写，尝试保存。检查错误提示、原文件内容和未保存修改，确认目录中没有残留临时文件。恢复权限后重试。
+3. 对有修改的文档分别执行 `Close`、`Reload`，逐次试取消、放弃和保存。取消应保留编辑内容，放弃应保留磁盘原文，保存后再执行请求。
+4. 修改两份文档，让后一份无法保存。从编辑器菜单退出并选择保存，确认退出中止，前一份已落盘，后一份仍有脏标记。
+5. 保留未保存修改，更改需要重启的设置，在重启前的文档确认框中取消。确认编辑器继续运行，磁盘上的设置未变。
+6. 同时打开已保存和未保存的文档，执行“关闭全部”，确认仅关闭没有未保存修改的标签。

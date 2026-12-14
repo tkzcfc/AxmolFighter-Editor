@@ -1,7 +1,10 @@
 #include "documents/TextDocument.h"
 
+#include "infrastructure/filesystem/AtomicFile.h"
+
 #include <fstream>
-#include <sstream>
+#include <limits>
+#include <system_error>
 
 namespace editor
 {
@@ -15,9 +18,23 @@ bool TextDocument::open(const std::filesystem::path& path)
         return false;
     }
 
-    std::ostringstream buffer;
-    buffer << file.rdbuf();
-    m_content = buffer.str();
+    // An empty file is valid, but a directory or a short read must not discard edits.
+    std::error_code ec;
+    const auto size = std::filesystem::file_size(path, ec);
+    std::string content;
+    if (ec || size > content.max_size() || size > (std::numeric_limits<std::streamsize>::max)())
+    {
+        m_lastError = "Failed to determine text file size: " + path.generic_string();
+        return false;
+    }
+    content.resize(static_cast<std::size_t>(size));
+    if (!file.read(content.data(), static_cast<std::streamsize>(size)) ||
+        file.peek() != std::char_traits<char>::eof() || file.bad())
+    {
+        m_lastError = "Failed to read text file: " + path.generic_string();
+        return false;
+    }
+    m_content.swap(content);
     m_path = path.lexically_normal();
     m_dirty = false;
     return true;
@@ -32,19 +49,8 @@ bool TextDocument::save()
         return false;
     }
 
-    std::ofstream file(m_path, std::ios::binary | std::ios::trunc);
-    if (!file)
-    {
-        m_lastError = "Failed to open text file for writing: " + m_path.generic_string();
+    if (!publishFile(m_path, m_content, PublishMode::Replace, m_lastError))
         return false;
-    }
-
-    file << m_content;
-    if (!file)
-    {
-        m_lastError = "Failed to write text file: " + m_path.generic_string();
-        return false;
-    }
 
     m_dirty = false;
     return true;
