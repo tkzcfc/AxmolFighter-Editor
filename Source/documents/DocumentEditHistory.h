@@ -10,15 +10,13 @@ template <typename T>
 class DocumentEditHistory
 {
 public:
-    enum class TransactionOnLoad { Discard, Preserve };
-
-    void resetAfterLoad(const T& data, TransactionOnLoad transaction = TransactionOnLoad::Discard)
+    void resetAfterLoad(const T& data)
     {
         m_undoCheckpoint = data;
         m_undoStack.clear();
         m_redoStack.clear();
-        if (transaction == TransactionOnLoad::Discard)
-            m_editTransactionActive = false;
+        m_editTransactionActive = false;
+        ++m_loadGeneration;
         ++m_revision;
     }
 
@@ -27,6 +25,7 @@ public:
     bool undo(T& data) { return restore(data, m_undoStack, m_redoStack); }
     bool redo(T& data) { return restore(data, m_redoStack, m_undoStack); }
     std::size_t revision() const { return m_revision; }
+    std::size_t loadGeneration() const { return m_loadGeneration; }
 
     bool beginEditTransaction(const T& data)
     {
@@ -100,5 +99,6 @@ private:
     std::vector<T> m_redoStack;
     bool m_editTransactionActive = false;
     std::size_t m_revision = 0;
+    std::size_t m_loadGeneration = 0;
 };
 }  // namespace editor

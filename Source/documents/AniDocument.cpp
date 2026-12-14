@@ -133,7 +133,7 @@ bool AniDocument::open(const std::filesystem::path& path)
 
     m_path           = path.lexically_normal();
     m_savedAnimation = m_animation;
-    m_history.resetAfterLoad(m_animation, DocumentEditHistory<FrameAnimationData>::TransactionOnLoad::Preserve);
+    m_history.resetAfterLoad(m_animation);
     return true;
 }
 
