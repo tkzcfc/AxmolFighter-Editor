@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <stdexcept>
 #include <system_error>
 
 namespace editor
@@ -43,11 +44,6 @@ const IEditorDocument* DocumentRegistry::activeDocument() const
     return hasActiveDocument() ? m_documents[m_activeIndex].get() : nullptr;
 }
 
-std::vector<std::unique_ptr<IEditorDocument>>& DocumentRegistry::documents()
-{
-    return m_documents;
-}
-
 const std::vector<std::unique_ptr<IEditorDocument>>& DocumentRegistry::documents() const
 {
     return m_documents;
@@ -82,6 +78,18 @@ IEditorDocument* DocumentRegistry::findByPath(const std::filesystem::path& path)
     return index == npos ? nullptr : m_documents[index].get();
 }
 
+IEditorDocument* DocumentRegistry::findById(DocumentId id)
+{
+    const std::size_t index = findIndexById(id);
+    return index == npos ? nullptr : m_documents[index].get();
+}
+
+const IEditorDocument* DocumentRegistry::findById(DocumentId id) const
+{
+    const std::size_t index = findIndexById(id);
+    return index == npos ? nullptr : m_documents[index].get();
+}
+
 IEditorDocument* DocumentRegistry::openOrActivate(std::unique_ptr<IEditorDocument> document, bool* activatedExisting)
 {
     if (activatedExisting)
@@ -103,7 +111,10 @@ IEditorDocument* DocumentRegistry::openOrActivate(std::unique_ptr<IEditorDocumen
         return m_documents[m_activeIndex].get();
     }
 
+    if (m_nextDocumentId == 0)
+        throw std::overflow_error("Document ID space is exhausted.");
     m_documents.push_back(std::move(document));
+    m_documents.back()->m_documentId = DocumentId{m_nextDocumentId++};
     m_activeIndex = m_documents.size() - 1;
     ++m_activeRevision;
     return m_documents[m_activeIndex].get();
@@ -123,6 +134,7 @@ bool DocumentRegistry::closeDocument(std::size_t index, std::string& message, bo
         return false;
     }
 
+    m_documents[index]->m_documentId = {};
     m_documents.erase(m_documents.begin() + static_cast<std::ptrdiff_t>(index));
     if (m_documents.empty())
     {
@@ -177,6 +189,7 @@ std::size_t DocumentRegistry::closeCleanDocuments(const std::vector<std::size_t>
             activeDocumentClosed = true;
         else if (documentIndex < previousActiveIndex)
             ++removedBeforeActive;
+        m_documents[documentIndex]->m_documentId = {};
         m_documents.erase(m_documents.begin() + static_cast<std::ptrdiff_t>(documentIndex));
         ++closedCount;
     }
@@ -234,6 +247,19 @@ std::size_t DocumentRegistry::findIndexByPath(const std::filesystem::path& path)
     for (std::size_t index = 0; index < m_documents.size(); ++index)
     {
         if (comparablePathKey(m_documents[index]->path()) == key)
+            return index;
+    }
+    return npos;
+}
+
+std::size_t DocumentRegistry::findIndexById(DocumentId id) const
+{
+    if (!id)
+        return npos;
+
+    for (std::size_t index = 0; index < m_documents.size(); ++index)
+    {
+        if (m_documents[index]->documentId() == id)
             return index;
     }
     return npos;

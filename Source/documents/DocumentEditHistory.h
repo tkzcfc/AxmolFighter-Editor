@@ -16,6 +16,7 @@ public:
         m_undoStack.clear();
         m_redoStack.clear();
         m_editTransactionActive = false;
+        ++m_transactionGeneration;
         ++m_loadGeneration;
         ++m_revision;
     }
@@ -26,6 +27,11 @@ public:
     bool redo(T& data) { return restore(data, m_redoStack, m_undoStack); }
     std::size_t revision() const { return m_revision; }
     std::size_t loadGeneration() const { return m_loadGeneration; }
+    std::size_t transactionGeneration() const { return m_transactionGeneration; }
+    bool isEditTransactionActive(std::size_t generation) const
+    {
+        return m_editTransactionActive && generation == m_transactionGeneration;
+    }
 
     bool beginEditTransaction(const T& data)
     {
@@ -33,6 +39,7 @@ public:
             return false;
         m_transactionSnapshot = data;
         m_editTransactionActive = true;
+        ++m_transactionGeneration;
         return true;
     }
 
@@ -43,10 +50,13 @@ public:
         if (data != m_transactionSnapshot)
             recordEdit(m_transactionSnapshot, data);
         m_editTransactionActive = false;
+        ++m_transactionGeneration;
     }
 
     void cancelEditTransaction(T& data)
     {
+        // Undo and redo also invalidate ownership when there is no pending edit or stack entry.
+        ++m_transactionGeneration;
         if (!m_editTransactionActive)
             return;
         data = m_transactionSnapshot;
@@ -100,5 +110,6 @@ private:
     bool m_editTransactionActive = false;
     std::size_t m_revision = 0;
     std::size_t m_loadGeneration = 0;
+    std::size_t m_transactionGeneration = 0;
 };
 }  // namespace editor
