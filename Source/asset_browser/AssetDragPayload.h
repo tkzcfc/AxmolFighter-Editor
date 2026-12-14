@@ -31,5 +31,23 @@ struct AssetDragPayloadBatch
 {
     std::uint32_t count = 0;
     AssetDragPayload items[kMaxAssetDragBatchItems];
+
+    std::size_t boundedCount() const { return count < kMaxAssetDragBatchItems ? count : kMaxAssetDragBatchItems; }
 };
+
+inline const AssetDragPayload* decodeAssetDragPayload(const void* data, std::size_t size)
+{
+    if (!data || size != sizeof(AssetDragPayload))
+        return nullptr;
+    return static_cast<const AssetDragPayload*>(data);
+}
+
+// Borrow the original batch. Iterate up to boundedCount() even if the stored count exceeds capacity.
+inline const AssetDragPayloadBatch* decodeAssetDragPayloadBatch(const void* data, std::size_t size)
+{
+    if (!data || size != sizeof(AssetDragPayloadBatch))
+        return nullptr;
+    const auto* batch = static_cast<const AssetDragPayloadBatch*>(data);
+    return batch->count == 0 ? nullptr : batch;
+}
 }  // namespace editor

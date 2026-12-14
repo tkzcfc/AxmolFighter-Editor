@@ -2,6 +2,7 @@
 
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
+#include "ui/widgets/AssetDrop.h"
 
 #include <algorithm>
 
@@ -31,22 +32,16 @@ void AssetReferenceEditorProperty::draw(EditorPropertyContext& context)
     if (!ImGui::BeginDragDropTarget())
         return;
 
-    if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload(kAssetDragPayloadType))
+    if (const auto* asset = acceptAssetDrop();
+        asset && std::find(m_allowedKinds.begin(), m_allowedKinds.end(), asset->kind) != m_allowedKinds.end())
     {
-        if (payload->DataSize == sizeof(AssetDragPayload))
-        {
-            const auto* asset = static_cast<const AssetDragPayload*>(payload->Data);
-            if (std::find(m_allowedKinds.begin(), m_allowedKinds.end(), asset->kind) != m_allowedKinds.end())
-            {
-                context.document.beginUndoTransaction();
-                if (m_assign)
-                    m_assign(context, *asset);
-                context.document.markDirty();
-                context.document.commitUndoTransaction();
-                if (m_afterEdit)
-                    m_afterEdit(context);
-            }
-        }
+        context.document.beginUndoTransaction();
+        if (m_assign)
+            m_assign(context, *asset);
+        context.document.markDirty();
+        context.document.commitUndoTransaction();
+        if (m_afterEdit)
+            m_afterEdit(context);
     }
     ImGui::EndDragDropTarget();
 }

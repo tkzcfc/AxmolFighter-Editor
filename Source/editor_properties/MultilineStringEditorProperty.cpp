@@ -26,8 +26,8 @@ void MultilineStringEditorProperty::draw(EditorPropertyContext& context)
         ImGui::InputTextMultiline(("##" + id()).c_str(), &m_value, ImVec2(-FLT_MIN, ImGui::GetTextLineHeight() * 4.0f));
     if (changed && m_onChanged)
         m_onChanged(context);
-    finishEdit(context, prepared, changed);
-    if (ImGui::IsItemDeactivatedAfterEdit() && m_afterEdit)
+    const auto phase = finishEdit(context, prepared, changed);
+    if (phase.deactivatedAfterEdit && m_afterEdit)
         m_afterEdit(context);
 }
 }  // namespace editor

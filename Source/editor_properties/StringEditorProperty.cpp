@@ -13,8 +13,8 @@ void StringEditorProperty::draw(EditorPropertyContext& context)
 {
     const bool prepared = beginEdit(context);
     const bool changed = ImGui::InputText(label().c_str(), &m_value);
-    finishEdit(context, prepared, changed);
-    if (ImGui::IsItemDeactivatedAfterEdit() && m_afterEdit)
+    const auto phase = finishEdit(context, prepared, changed);
+    if (phase.deactivatedAfterEdit && m_afterEdit)
         m_afterEdit(context);
 }
 }  // namespace editor

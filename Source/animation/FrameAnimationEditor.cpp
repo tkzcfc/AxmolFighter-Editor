@@ -4,6 +4,7 @@
 #include "2d/SpriteFrame.h"
 #include "2d/SpriteFrameCache.h"
 #include "ImGui/ImGuiPresenter.h"
+#include "animation/FrameGeometry.h"
 #include "asset_browser/AssetDragPayload.h"
 #include "core/EditorContext.h"
 #include "documents/AniDocument.h"
@@ -13,6 +14,7 @@
 #include "renderer/TextureCache.h"
 #include "base/Director.h"
 #include "scene/canvas/SceneCanvasToolbarContext.h"
+#include "ui/widgets/AssetDrop.h"
 
 #include <algorithm>
 #include <array>
@@ -62,56 +64,6 @@ std::int64_t animationDurationMs(const FrameAnimationData& animation)
     for (const AnimationFrameData& frame : animation.frames)
         result += std::max(1, frame.delayMs);
     return result;
-}
-
-std::array<ImVec2, 4> spriteFrameUvs(ax::SpriteFrame* frame)
-{
-    std::array<ImVec2, 4> uvs{};
-    if (!frame || !frame->getTexture())
-        return uvs;
-    const ax::Rect rect     = frame->getRectInPixels();
-    const float atlasWidth  = static_cast<float>(frame->getTexture()->getPixelsWide());
-    const float atlasHeight = static_cast<float>(frame->getTexture()->getPixelsHigh());
-    float width             = rect.size.width;
-    float height            = rect.size.height;
-    if (frame->isRotated())
-        std::swap(width, height);
-#if AX_FIX_ARTIFACTS_BY_STRECHING_TEXEL
-    const float left   = (2.0f * rect.origin.x + 1.0f) / (2.0f * atlasWidth);
-    const float right  = left + (width * 2.0f - 2.0f) / (2.0f * atlasWidth);
-    const float top    = (2.0f * rect.origin.y + 1.0f) / (2.0f * atlasHeight);
-    const float bottom = top + (height * 2.0f - 2.0f) / (2.0f * atlasHeight);
-#else
-    const float left   = rect.origin.x / atlasWidth;
-    const float right  = (rect.origin.x + width) / atlasWidth;
-    const float top    = rect.origin.y / atlasHeight;
-    const float bottom = (rect.origin.y + height) / atlasHeight;
-#endif
-    if (frame->isRotated())
-        uvs = {ImVec2(right, top), ImVec2(right, bottom), ImVec2(left, bottom), ImVec2(left, top)};
-    else
-        uvs = {ImVec2(left, top), ImVec2(right, top), ImVec2(right, bottom), ImVec2(left, bottom)};
-    return uvs;
-}
-
-ImVec2 transformFramePoint(const ImVec2& local, const AnimationFrameData& frame)
-{
-    const float radians = frame.rotation * 3.14159265358979323846f / 180.0f;
-    const float cosine  = std::cos(radians);
-    const float sine    = std::sin(radians);
-    const float x       = local.x * frame.scale.x;
-    const float y       = local.y * frame.scale.y;
-    return {frame.offset.x + x * cosine - y * sine, frame.offset.y + x * sine + y * cosine};
-}
-
-std::array<ImVec2, 4> frameWorldCorners(const AnimationFrameData& frame, const ax::Size& sourceSize)
-{
-    const float left   = -frame.anchor.x * sourceSize.width;
-    const float right  = (1.0f - frame.anchor.x) * sourceSize.width;
-    const float bottom = -frame.anchor.y * sourceSize.height;
-    const float top    = (1.0f - frame.anchor.y) * sourceSize.height;
-    return {transformFramePoint({left, top}, frame), transformFramePoint({right, top}, frame),
-            transformFramePoint({right, bottom}, frame), transformFramePoint({left, bottom}, frame)};
 }
 
 bool pointInQuad(const std::array<ImVec2, 4>& points, const ImVec2& point)
@@ -464,7 +416,7 @@ void FrameAnimationEditor::drawAnimationCanvas(AniDocument& document, float heig
         std::array<ImVec2, 4> screenCorners;
         for (int index = 0; index < 4; ++index)
             screenCorners[index] = sceneWorldToScreen(canvas, worldCorners[index]);
-        const auto uvs = spriteFrameUvs(spriteFrame);
+        const auto uvs = animationFrameUvs(spriteFrame);
         const ImVec4 tint(frame.color.r, frame.color.g, frame.color.b, frame.color.a);
         drawList->AddImageQuad(reinterpret_cast<ImTextureID>(spriteFrame->getTexture()), screenCorners[0],
                                screenCorners[1], screenCorners[2], screenCorners[3], uvs[0], uvs[1], uvs[2], uvs[3],
@@ -802,45 +754,38 @@ bool FrameAnimationEditor::acceptFrameDrop(AniDocument& document, std::size_t in
     if (!ImGui::BeginDragDropTarget())
         return false;
     bool accepted = false;
-    if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload(kAssetDragPayloadType);
-        payload && payload->DataSize == sizeof(AssetDragPayload))
+    if (const auto* asset = acceptAssetDrop(); asset && isSupportedFrameAsset(*asset))
     {
-        const auto& asset = *static_cast<const AssetDragPayload*>(payload->Data);
-        if (isSupportedFrameAsset(asset))
+        auto& frames             = document.animation().frames;
+        AnimationFrameData frame = frameFromPayload(*asset);
+        if (replace && insertIndex < frames.size())
         {
-            auto& frames             = document.animation().frames;
-            AnimationFrameData frame = frameFromPayload(asset);
-            if (replace && insertIndex < frames.size())
-            {
-                frames[insertIndex].sourceType = frame.sourceType;
-                frames[insertIndex].path       = std::move(frame.path);
-                frames[insertIndex].atlasPath  = std::move(frame.atlasPath);
-                frames[insertIndex].frameName  = std::move(frame.frameName);
-            }
-            else
-            {
-                insertIndex = std::min(insertIndex, frames.size());
-                frames.insert(frames.begin() + static_cast<std::ptrdiff_t>(insertIndex), std::move(frame));
-            }
-            m_selectedFrame = std::min(insertIndex, frames.size() - 1);
-            document.markDirty();
-            stopPlayback(document);
-            accepted = true;
+            frames[insertIndex].sourceType = frame.sourceType;
+            frames[insertIndex].path       = std::move(frame.path);
+            frames[insertIndex].atlasPath  = std::move(frame.atlasPath);
+            frames[insertIndex].frameName  = std::move(frame.frameName);
         }
+        else
+        {
+            insertIndex = std::min(insertIndex, frames.size());
+            frames.insert(frames.begin() + static_cast<std::ptrdiff_t>(insertIndex), std::move(frame));
+        }
+        m_selectedFrame = std::min(insertIndex, frames.size() - 1);
+        document.markDirty();
+        stopPlayback(document);
+        accepted = true;
     }
-    if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload(kAssetDragBatchPayloadType);
-        payload && payload->DataSize == sizeof(AssetDragPayloadBatch))
+    if (const auto* batch = acceptAssetBatchDrop())
     {
-        const auto& batch = *static_cast<const AssetDragPayloadBatch*>(payload->Data);
         auto& frames      = document.animation().frames;
         insertIndex       = std::min(insertIndex, frames.size());
         std::size_t added = 0;
-        for (std::uint32_t index = 0; index < std::min<std::uint32_t>(batch.count, kMaxAssetDragBatchItems); ++index)
+        for (std::uint32_t index = 0; index < std::min<std::uint32_t>(batch->count, kMaxAssetDragBatchItems); ++index)
         {
-            if (!isSupportedFrameAsset(batch.items[index]))
+            if (!isSupportedFrameAsset(batch->items[index]))
                 continue;
             frames.insert(frames.begin() + static_cast<std::ptrdiff_t>(insertIndex + added),
-                          frameFromPayload(batch.items[index]));
+                          frameFromPayload(batch->items[index]));
             ++added;
         }
         if (added > 0)

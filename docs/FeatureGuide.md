@@ -6,8 +6,13 @@
 
 1. 写出输入、预期数据和边界用例。例如给 `.box` 插关键帧，先约定首帧、两帧之间和同一毫秒重复写入的结果。
 2. 在 `features/combat/domain/BoxTrackOperations.cpp` 查可复用的规则。`upsertKeyAt` 通过 `keyBefore` 继承严格早于目标时间的最后一键。没有前键或前键为空框时使用默认框。`upsertKey` 按时间插入或同刻替换，返回新索引。插入可能使旧指针失效，先复制需要的值。
-3. 在 `combat/BoxEditor.cpp` 和 `modules/BoxTimelineModule.cpp` 接入需要的入口，用返回值更新会话选区。沿用 `documents/BoxDocument.cpp` 的事务边界，一次拖动只产生一步撤销，取消时恢复原状态。
-4. 涉及场景或图层读写时，先查 `infrastructure/serialization/SceneJson.h`。在文档侧保留字段名和缺省值，用已有文件副本检查往返结果。
+3. 在 `features/combat/session/BoxEditActions` 协调文档历史和选区。把 `BoxInspector` 的加键按钮、BoxTimeline 的按钮和 K 键接到同一个 `addKey()`。
+4. 画布移框或缩放走 `BoxCanvasDrag` 的 `begin → update → finish`，一次拖动只产生一步撤销。按[回归验证](Verification.md)补对应操作用例。
+
+## 复用现有实现
+
+- 资源拖放和属性控件先查 `ui/widgets/`。ANI 与 Box 的帧几何计算共用 `animation/FrameGeometry`。
+- 场景和图层读写先查 `infrastructure/serialization/SceneJson.h`。在文档侧保留字段名和缺省值，用已有文件副本检查往返结果。
 
 ## 新增可编辑文件类型
 

@@ -6,11 +6,22 @@
 
 `DocumentRegistry` 管理打开的文档。每份文档持有自己的数据和保存状态，同类型标签共享编辑器实例。以 `.box` 为例，[BoxDocumentEditor](../Source/document_editors/BoxDocumentEditor.cpp) 通过 `BoxEditorSessionService` 绑定活动文档，画布和时间轴共用会话。切换同类标签时要在 `update()` 检查绑定，不能只靠 `onDeactivate()` 清理。
 
-首批只提取两处重复逻辑，保留现有历史、渲染和文件格式。
+## 阶段 2 的 Box 编辑边界
 
 | 共用实现 | 调用方与边界 |
 | --- | --- |
-| [BoxTrackOperations](../Source/features/combat/domain/BoxTrackOperations.h) | `combat/BoxEditor.cpp` 与 `modules/BoxTimelineModule.cpp` 通过 `upsertKeyAt` 在播放头加键，通过 `upsertKey` 粘贴或移动键。调用方负责选区和编辑事务。 |
+| [BoxTrackOperations](../Source/features/combat/domain/BoxTrackOperations.h) | 处理前键继承、排序和同刻替换，返回键索引。 |
+| [BoxEditActions](../Source/features/combat/session/BoxEditActions.h) | 属性区和时间轴共用的编辑入口，协调轨道、关键帧和事件修改、文档历史与会话选区。 |
+| [BoxCanvasDrag](../Source/features/combat/session/BoxCanvasDrag.h) | `BoxEditor` 负责画布命中和坐标转换。拖动开始时锁定原键和框，移动或缩放结束时提交一次编辑。 |
+| [BoxInspector](../Source/features/combat/ui/BoxInspector.h) | 绘制属性区，管理连续输入的事务和临时值。 |
+| BoxTimeline | 绘制时间轴，处理播放头、快捷键和拖键交互，调用 `BoxEditActions` 修改键。 |
+
+## 跨功能复用
+
+| 共用实现 | 调用方与边界 |
+| --- | --- |
+| `ui/widgets/` | 各面板复用资源拖放和属性控件，具体编辑操作由调用方处理。 |
+| [FrameGeometry](../Source/animation/FrameGeometry.h) | ANI 与 Box 共用帧顶点变换和 UV 计算。ANI 遵循引擎半纹素开关，Box 使用像素边界。 |
 | `infrastructure/serialization/SceneJson.h` | `scene/SceneDocument.cpp` 与 `documents/LayerDocument.cpp` 共用 JSON 字段读取及向量、尺寸、颜色读写。节点和形状的结构仍由各自文档处理。 |
 
 ## 后续方向

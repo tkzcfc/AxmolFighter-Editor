@@ -177,43 +177,6 @@ bool drawMarginField(const char* label, float& value)
         value = std::max(0.0f, value);
     return changed;
 }
-
-bool editMarginField(EditorPropertyContext& context,
-                     const std::string& key,
-                     const char* label,
-                     SpriteSliceMargins& margins,
-                     float SpriteSliceMargins::*member)
-{
-    bool prepared = false;
-    if (!context.activeEditKey.empty() && !context.document.hasActiveUndoTransaction())
-        context.activeEditKey.clear();
-    if (context.activeEditKey.empty())
-        prepared = context.document.beginUndoTransaction();
-
-    float value = margins.*member;
-    const bool changed = drawMarginField(label, value);
-    if (changed)
-    {
-        margins.*member = value;
-        setSpriteSlicePixelMargins(context.node, margins);
-        context.document.markDirty();
-    }
-
-    if ((ImGui::IsItemActivated() || changed) && context.activeEditKey.empty())
-        context.activeEditKey = key;
-
-    const bool ownsEdit = context.activeEditKey == key;
-    if (ownsEdit && (ImGui::IsItemDeactivated() || (changed && !ImGui::IsItemActive())))
-    {
-        context.document.commitUndoTransaction();
-        context.activeEditKey.clear();
-    }
-    else if (prepared && context.activeEditKey.empty())
-    {
-        context.document.cancelUndoTransaction();
-    }
-    return changed;
-}
 }  // namespace
 
 SpriteSliceEditorProperty::SpriteSliceEditorProperty(std::string id, std::string label)
@@ -241,11 +204,23 @@ void SpriteSliceEditorProperty::draw(EditorPropertyContext& context)
     ImGui::PopID();
 
     SpriteSliceMargins margins = spriteSlicePixelMargins(context.node);
+    auto editMargin = [&](const std::string& key, const char* label, float& margin) {
+        const bool prepared = beginEdit(context);
+        float value = margin;
+        const bool changed = drawMarginField(label, value);
+        if (changed)
+        {
+            margin = value;
+            setSpriteSlicePixelMargins(context.node, margins);
+        }
+        finishEdit(context, key, prepared, changed);
+    };
+
     ImGui::PushID(id().c_str());
-    editMarginField(context, id() + ".left", "Left", margins, &SpriteSliceMargins::left);
-    editMarginField(context, id() + ".right", "Right", margins, &SpriteSliceMargins::right);
-    editMarginField(context, id() + ".top", "Top", margins, &SpriteSliceMargins::top);
-    editMarginField(context, id() + ".bottom", "Bottom", margins, &SpriteSliceMargins::bottom);
+    editMargin(id() + ".left", "Left", margins.left);
+    editMargin(id() + ".right", "Right", margins.right);
+    editMargin(id() + ".top", "Top", margins.top);
+    editMargin(id() + ".bottom", "Bottom", margins.bottom);
     ImGui::PopID();
 }
 }  // namespace editor

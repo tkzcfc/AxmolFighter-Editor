@@ -2,6 +2,7 @@
 
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
+#include "ui/widgets/AssetDrop.h"
 
 #include <algorithm>
 #include <cfloat>
@@ -77,7 +78,7 @@ void finishPropertyEdit(SceneDocument& document,
         document.cancelUndoTransaction();
 }
 
-bool acceptAssetDrop(SceneDocument& document,
+bool assignAssetDrop(SceneDocument& document,
                      std::initializer_list<AssetKind> allowedKinds,
                      const std::function<void(const AssetDragPayload&)>& assign)
 {
@@ -85,20 +86,14 @@ bool acceptAssetDrop(SceneDocument& document,
         return false;
 
     bool changed = false;
-    if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload(kAssetDragPayloadType))
+    if (const auto* asset = acceptAssetDrop();
+        asset && std::find(allowedKinds.begin(), allowedKinds.end(), asset->kind) != allowedKinds.end())
     {
-        if (payload->DataSize == sizeof(AssetDragPayload))
-        {
-            const auto* asset = static_cast<const AssetDragPayload*>(payload->Data);
-            if (std::find(allowedKinds.begin(), allowedKinds.end(), asset->kind) != allowedKinds.end())
-            {
-                document.beginUndoTransaction();
-                assign(*asset);
-                document.markDirty();
-                document.commitUndoTransaction();
-                changed = true;
-            }
-        }
+        document.beginUndoTransaction();
+        assign(*asset);
+        document.markDirty();
+        document.commitUndoTransaction();
+        changed = true;
     }
     ImGui::EndDragDropTarget();
     return changed;
@@ -298,7 +293,7 @@ bool drawAssetReference(SceneDocument& document,
                         const std::function<void(const AssetDragPayload&)>& assign)
 {
     const bool changed = editString(document, activeEditKey, key, label, target);
-    acceptAssetDrop(document, allowedKinds, assign);
+    assignAssetDrop(document, allowedKinds, assign);
     return changed;
 }
 }  // namespace editor

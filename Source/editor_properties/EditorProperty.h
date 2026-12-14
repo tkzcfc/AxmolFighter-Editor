@@ -1,6 +1,7 @@
 #pragma once
 
 #include "scene/SceneDocument.h"
+#include "ui/widgets/PropertyEdit.h"
 
 #include <memory>
 #include <string>
@@ -32,7 +33,8 @@ public:
 
 protected:
     bool beginEdit(EditorPropertyContext& context) const;
-    void finishEdit(EditorPropertyContext& context, bool prepared, bool changed) const;
+    PropertyEditPhase finishEdit(EditorPropertyContext& context, bool prepared, bool changed) const;
+    static PropertyEditPhase finishEdit(EditorPropertyContext& context, const std::string& key, bool prepared, bool changed);
 
 private:
     std::string m_id;

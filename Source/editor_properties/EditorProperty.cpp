@@ -37,24 +37,32 @@ bool EditorProperty::beginEdit(EditorPropertyContext& context) const
     return false;
 }
 
-void EditorProperty::finishEdit(EditorPropertyContext& context, bool prepared, bool changed) const
+PropertyEditPhase EditorProperty::finishEdit(EditorPropertyContext& context, bool prepared, bool changed) const
 {
-    if (changed)
+    return finishEdit(context, id(), prepared, changed);
+}
+
+PropertyEditPhase EditorProperty::finishEdit(EditorPropertyContext& context,
+                                             const std::string& key,
+                                             bool prepared,
+                                             bool changed)
+{
+    const PropertyEditPhase phase{changed, ImGui::IsItemActivated(), ImGui::IsItemActive(), ImGui::IsItemDeactivated(),
+                                  ImGui::IsItemDeactivatedAfterEdit()};
+    if (phase.changed)
         context.document.markDirty();
 
-    if ((ImGui::IsItemActivated() || changed) && context.activeEditKey.empty())
-        context.activeEditKey = id();
-
-    const bool ownsEdit = context.activeEditKey == id();
-    if (ownsEdit && (ImGui::IsItemDeactivated() || (changed && !ImGui::IsItemActive())))
+    const auto decision = decidePropertyEdit(context.activeEditKey, key, prepared, phase);
+    if (decision.claim)
+        context.activeEditKey = key;
+    if (decision.commit)
     {
         context.document.commitUndoTransaction();
         context.activeEditKey.clear();
-        return;
     }
-
-    if (prepared && context.activeEditKey.empty())
+    else if (decision.cancel)
         context.document.cancelUndoTransaction();
+    return phase;
 }
 
 void drawEditorPropertyGroups(EditorPropertyContext& context, const std::vector<EditorPropertyGroup>& groups)

@@ -15,13 +15,21 @@ public:
     void draw(EditorContext& context, BoxDocument& document);
 
 private:
+    struct Frame;
+    struct TrackRow;
+
     enum class DragMode
     {
         None,
         Key
     };
 
-    std::int32_t snapTime(EditorContext& context, std::int32_t value) const;
+    void drawToolbar(Frame& frame);
+    void handleShortcuts(Frame& frame, bool canAddKey);
+    void drawTable(Frame& frame);
+    void handleRowInput(Frame& frame, const TrackRow& row);
+    void drawKeyContextMenu(Frame& frame, const TrackRow& row);
+    void updateDrag(Frame& frame, const TrackRow& row);
     void finishDrag();
 
     DragMode m_dragMode = DragMode::None;

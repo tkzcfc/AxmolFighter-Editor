@@ -1,6 +1,6 @@
 #include "motion/MotionEditor.h"
 
-#include "asset_browser/AssetDragPayload.h"
+#include "ui/widgets/AssetDrop.h"
 #include "asset_browser/AssetKind.h"
 #include "core/EditorContext.h"
 #include "documents/MotionDocument.h"
@@ -351,19 +351,14 @@ bool MotionEditor::acceptAniDrop(MotionDocument& document, MotionAnimationEntry&
     bool changed = false;
     if (ImGui::BeginDragDropTarget())
     {
-        if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload(kAssetDragPayloadType);
-            payload && payload->DataSize == sizeof(AssetDragPayload))
+        if (const auto* asset = acceptAssetDrop(); asset && asset->kind == AssetKind::FrameAnimation)
         {
-            const auto& asset = *static_cast<const AssetDragPayload*>(payload->Data);
-            if (asset.kind == AssetKind::FrameAnimation)
-            {
-                document.beginEditTransaction();
-                entry.type   = MotionAnimationType::Ani;
-                entry.source = std::filesystem::path(asset.relativePath).filename().generic_string();
-                document.markDirty();
-                document.commitEditTransaction();
-                changed = true;
-            }
+            document.beginEditTransaction();
+            entry.type   = MotionAnimationType::Ani;
+            entry.source = std::filesystem::path(asset->relativePath).filename().generic_string();
+            document.markDirty();
+            document.commitEditTransaction();
+            changed = true;
         }
         ImGui::EndDragDropTarget();
     }
@@ -375,18 +370,13 @@ bool MotionEditor::acceptBoxDrop(MotionDocument& document, std::string& boxField
     bool changed = false;
     if (ImGui::BeginDragDropTarget())
     {
-        if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload(kAssetDragPayloadType);
-            payload && payload->DataSize == sizeof(AssetDragPayload))
+        if (const auto* asset = acceptAssetDrop(); asset && asset->kind == AssetKind::Box)
         {
-            const auto& asset = *static_cast<const AssetDragPayload*>(payload->Data);
-            if (asset.kind == AssetKind::Box)
-            {
-                document.beginEditTransaction();
-                boxField = asset.relativePath;
-                document.markDirty();
-                document.commitEditTransaction();
-                changed = true;
-            }
+            document.beginEditTransaction();
+            boxField = asset->relativePath;
+            document.markDirty();
+            document.commitEditTransaction();
+            changed = true;
         }
         ImGui::EndDragDropTarget();
     }

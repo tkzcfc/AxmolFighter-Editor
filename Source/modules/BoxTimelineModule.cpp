@@ -3,12 +3,14 @@
 #include "combat/BoxEditorSessionService.h"
 #include "core/EditorContext.h"
 #include "documents/BoxDocument.h"
-#include "features/combat/domain/BoxTrackOperations.h"
+#include "features/combat/session/BoxEditActions.h"
 #include "imgui.h"
 
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <string>
+#include <utility>
 
 namespace editor
 {
@@ -53,24 +55,22 @@ int chooseStep(float pixelsPerUnit, float minPixels)
         step = nextNiceStep(step);
     return step;
 }
-}  // namespace
 
-std::int32_t BoxTimelineEditor::snapTime(EditorContext& context, std::int32_t value) const
+std::int32_t snapTime(const BoxEditorSessionService& session, std::int32_t value)
 {
-    auto session = context.services().get<BoxEditorSessionService>();
-    auto* document = session ? session->document() : nullptr;
-    if (!session || !document)
+    const auto* document = session.document();
+    if (!document)
         return value;
 
     const std::int32_t duration = document->data().duration;
     if (duration <= 0)
         return 0;
-    if (!session->preview().isAni() || !session->preview().isLoaded() || session->preview().durationMs() <= 0)
+    if (!session.preview().isAni() || !session.preview().isLoaded() || session.preview().durationMs() <= 0)
         return std::clamp(value, 0, duration - 1);
 
     std::int32_t best = std::clamp(value, 0, duration - 1);
     std::int32_t bestDistance = std::abs(best - value);
-    for (std::int32_t boundary : session->preview().frameBoundaries())
+    for (std::int32_t boundary : session.preview().frameBoundaries())
     {
         if (boundary >= duration)
             continue;
@@ -84,14 +84,220 @@ std::int32_t BoxTimelineEditor::snapTime(EditorContext& context, std::int32_t va
     return std::clamp(best, 0, duration - 1);
 }
 
-void BoxTimelineEditor::finishDrag()
+struct PlayheadBadge
 {
-    m_dragMode = DragMode::None;
-    m_dragTrack = -1;
-    m_dragKey = -1;
+    float x;
+    std::string label;
+    ImVec2 min;
+    ImVec2 max;
+};
+
+struct TimelineArea
+{
+    ImDrawList& drawList;
+    ImVec2 min;
+    ImVec2 max;
+    float width;
+    std::int32_t duration;
+
+    float timeToX(std::int32_t timeMs) const
+    {
+        return min.x + width * static_cast<float>(timeMs) / static_cast<float>(std::max(1, duration));
+    }
+
+    std::int32_t mouseTime() const
+    {
+        return static_cast<std::int32_t>(std::lround((ImGui::GetIO().MousePos.x - min.x) / width * duration));
+    }
+
+    std::int32_t seekTime() const { return std::clamp(mouseTime(), 0, std::max(0, duration - 1)); }
+    float centerY() const { return (min.y + max.y) * 0.5f; }
+};
+
+PlayheadBadge layoutPlayhead(const TimelineArea& ruler, std::int32_t playheadMs)
+{
+    const float playheadX = ruler.timeToX(playheadMs);
+    const std::string playheadLabel = std::to_string(playheadMs);
+    const ImVec2 playheadTextSize = ImGui::CalcTextSize(playheadLabel.c_str());
+    const float badgeWidth = playheadTextSize.x + 8.0f;
+    const float badgeHeight = playheadTextSize.y + 2.0f;
+    float badgeX = playheadX + 5.0f;
+    if (badgeX + badgeWidth > ruler.max.x - 2.0f)
+        badgeX = std::max(ruler.min.x + 1.0f, playheadX - badgeWidth - 4.0f);
+    const ImVec2 badgeMin(badgeX, ruler.min.y + 1.0f);
+    const ImVec2 badgeMax(badgeX + badgeWidth, badgeMin.y + badgeHeight);
+    return {playheadX, playheadLabel, badgeMin, badgeMax};
 }
 
-void BoxTimelineEditor::draw(EditorContext& context, BoxDocument& boxDocument)
+void drawRulerTicks(const TimelineArea& ruler, const PlayheadBadge& badge)
+{
+    const float pixelsPerMs = ruler.width / static_cast<float>(std::max(1, ruler.duration));
+    const int minorStep = chooseStep(pixelsPerMs, 6.0f);
+    int majorStep = minorStep;
+    while (static_cast<float>(majorStep) * pixelsPerMs < 44.0f && majorStep <= std::max(ruler.duration, 1))
+        majorStep = nextNiceStep(majorStep);
+
+    const auto labelFits = [&](float textX, const std::string& text) {
+        const float textWidth = ImGui::CalcTextSize(text.c_str()).x;
+        if (textX < badge.max.x + 2.0f && textX + textWidth > badge.min.x - 2.0f)
+            return false;
+        return textX + textWidth < ruler.max.x - 1.0f;
+    };
+    for (std::int32_t time = 0;;)
+    {
+        const float x = ruler.timeToX(time);
+        const bool atEnd = time == ruler.duration;
+        const bool major = majorStep > 0 && time % majorStep == 0;
+        const float gapFromMajor = static_cast<float>(time % majorStep) * pixelsPerMs;
+        if (!major && !atEnd)
+        {
+            ruler.drawList.AddLine(ImVec2(x, ruler.max.y - 6.0f), ImVec2(x, ruler.max.y),
+                                   IM_COL32(110, 116, 128, 200));
+        }
+        else
+        {
+            ruler.drawList.AddLine(ImVec2(x, ruler.min.y + 16.0f), ImVec2(x, ruler.max.y),
+                                   IM_COL32(168, 174, 186, 230));
+            const std::string label = std::to_string(time);
+            if ((major || gapFromMajor >= 28.0f) && labelFits(x + 3.0f, label))
+                ruler.drawList.AddText(ImVec2(x + 3.0f, ruler.min.y + 1.0f), IM_COL32(190, 195, 205, 230),
+                                       label.c_str());
+        }
+        if (atEnd)
+            break;
+        std::int32_t next = time + minorStep;
+        if (next > ruler.duration)
+            next = ruler.duration;
+        time = next;
+    }
+}
+
+void drawRulerMarkers(const TimelineArea& ruler, const BoxEditorSessionService& session, const BoxData& data)
+{
+    if (session.preview().isAni() && session.preview().isLoaded())
+    {
+        for (std::int32_t boundary : session.preview().frameBoundaries())
+        {
+            if (boundary > ruler.duration)
+                continue;
+            const float x = ruler.timeToX(boundary);
+            ruler.drawList.AddLine(ImVec2(x, ruler.min.y), ImVec2(x, ruler.max.y), IM_COL32(120, 160, 210, 80));
+        }
+    }
+    for (std::size_t eventIndex = 0; eventIndex < data.events.size(); ++eventIndex)
+    {
+        const BoxEvent& event = data.events[eventIndex];
+        const float x = ruler.timeToX(event.timeMs);
+        const bool selected = session.selectedEvent == static_cast<int>(eventIndex);
+        const ImU32 color = selected ? IM_COL32(255, 235, 80, 255) : IM_COL32(240, 180, 60, 220);
+        ruler.drawList.AddLine(ImVec2(x, ruler.min.y + 4.0f), ImVec2(x, ruler.max.y), color, 2.0f);
+    }
+}
+
+void drawPlayhead(const TimelineArea& ruler, const PlayheadBadge& badge)
+{
+    ruler.drawList.AddLine(ImVec2(badge.x, ruler.min.y), ImVec2(badge.x, ruler.max.y),
+                           IM_COL32(255, 70, 70, 255), 1.0f);
+    ruler.drawList.AddTriangleFilled(ImVec2(badge.x - 4.5f, ruler.min.y), ImVec2(badge.x + 4.5f, ruler.min.y),
+                                     ImVec2(badge.x, ruler.min.y + 7.0f), IM_COL32(255, 70, 70, 255));
+    ruler.drawList.AddRectFilled(badge.min, badge.max, IM_COL32(48, 16, 16, 255));
+    ruler.drawList.AddRect(badge.min, badge.max, IM_COL32(255, 90, 90, 255));
+    ruler.drawList.AddText(ImVec2(badge.min.x + 4.0f, badge.min.y + 1.0f), IM_COL32(255, 228, 228, 255),
+                           badge.label.c_str());
+}
+
+TimelineArea drawRuler(const BoxData& data, BoxEditorSessionService& session, BoxEditActions& actions)
+{
+    ImGui::TableNextRow();
+    ImGui::TableSetColumnIndex(0);
+    ImGui::TextDisabled("Time / Track");
+    ImGui::TableSetColumnIndex(1);
+    const float width = std::max(1.0f, ImGui::GetContentRegionAvail().x);
+    const ImVec2 min = ImGui::GetCursorScreenPos();
+    ImGui::InvisibleButton("BoxTimelineRuler", ImVec2(width, 26.0f), ImGuiButtonFlags_MouseButtonLeft);
+    const ImVec2 max = ImGui::GetItemRectMax();
+    const TimelineArea ruler{*ImGui::GetWindowDrawList(), min, max, width, data.duration};
+    ruler.drawList.AddRectFilled(min, max, IM_COL32(35, 39, 46, 255));
+
+    // 刻度避让和标尺上的播放头使用同一份位置，轨道则反映本次输入后的时间。
+    const PlayheadBadge badge = layoutPlayhead(ruler, session.playheadMs());
+    drawRulerTicks(ruler, badge);
+    drawRulerMarkers(ruler, session, data);
+    if (ImGui::IsItemHovered() && ImGui::IsMouseDown(ImGuiMouseButton_Left))
+    {
+        session.setPlayheadMs(ruler.seekTime());
+        actions.selectTrack(-1);
+    }
+    drawPlayhead(ruler, badge);
+    return ruler;
+}
+
+void drawTrackRanges(const TimelineArea& area, const BoxTrack& track)
+{
+    const float rowCenterY = area.centerY();
+    const ImU32 rangeColor = track.kind == "attack" ? IM_COL32(190, 50, 50, 72)
+                           : track.kind == "hitbox" ? IM_COL32(200, 150, 30, 72)
+                                                    : IM_COL32(50, 105, 190, 72);
+    for (std::size_t keyIndex = 0; keyIndex < track.keys.size(); ++keyIndex)
+    {
+        const BoxKey& key = track.keys[keyIndex];
+        if (!key.box)
+            continue;
+        const float x = area.timeToX(key.timeMs);
+        const auto endTime = keyIndex + 1 < track.keys.size() ? track.keys[keyIndex + 1].timeMs : area.duration;
+        const float endX = area.timeToX(endTime);
+        area.drawList.AddRectFilled(ImVec2(x, rowCenterY - 3.0f), ImVec2(endX, rowCenterY + 3.0f), rangeColor);
+    }
+}
+
+void drawTrack(const TimelineArea& area, const BoxTrack& track, const BoxEditorSessionService& session, int trackIndex)
+{
+    area.drawList.AddRectFilled(area.min, area.max, IM_COL32(31, 34, 40, 255));
+    drawTrackRanges(area, track);
+    const float rowCenterY = area.centerY();
+    const float rowPlayheadX = area.timeToX(session.playheadMs());
+    area.drawList.AddLine(ImVec2(rowPlayheadX, area.min.y), ImVec2(rowPlayheadX, area.max.y),
+                          IM_COL32(255, 70, 70, 255), 1.0f);
+    for (std::size_t keyIndex = 0; keyIndex < track.keys.size(); ++keyIndex)
+    {
+        const BoxKey& key = track.keys[keyIndex];
+        const float x = area.timeToX(key.timeMs);
+        const bool selected = session.selectedTrack == trackIndex && session.selectedKey == static_cast<int>(keyIndex);
+        const ImU32 keyColor = selected ? IM_COL32(255, 235, 100, 255)
+                             : key.box  ? IM_COL32(230, 235, 245, 255)
+                                        : IM_COL32(165, 175, 190, 255);
+        drawDiamond(area.drawList, ImVec2(x, rowCenterY), selected ? 7.0f : 5.5f, keyColor, key.box.has_value());
+    }
+}
+
+int pickKey(const TimelineArea& area, const BoxTrack& track)
+{
+    // 重叠时先拾取最后绘制的键。
+    for (int index = static_cast<int>(track.keys.size()) - 1; index >= 0; --index)
+    {
+        const float x = area.timeToX(track.keys[index].timeMs);
+        if (isKeyHit(ImGui::GetIO().MousePos, x, area.centerY()))
+            return index;
+    }
+    return -1;
+}
+}  // namespace
+
+struct BoxTimelineEditor::Frame
+{
+    BoxDocument& document;
+    BoxEditorSessionService& session;
+    BoxEditActions actions{document, session};
+};
+
+struct BoxTimelineEditor::TrackRow
+{
+    int index;
+    const BoxTrack& track;
+    const TimelineArea& area;
+};
+
+void BoxTimelineEditor::draw(EditorContext& context, BoxDocument& document)
 {
     auto session = context.services().get<BoxEditorSessionService>();
     if (!session)
@@ -99,320 +305,173 @@ void BoxTimelineEditor::draw(EditorContext& context, BoxDocument& boxDocument)
         ImGui::TextDisabled("Box editor session is not available.");
         return;
     }
-    BoxDocument& document = boxDocument;
-    const std::int32_t documentDuration = document.data().duration;
 
+    Frame frame{document, *session};
+    drawToolbar(frame);
+    ImGui::Separator();
+    if (ImGui::BeginChild("BoxTimelineRegion", ImVec2(0.0f, 0.0f), false, ImGuiWindowFlags_HorizontalScrollbar))
+        drawTable(frame);
+    ImGui::EndChild();
+}
+
+void BoxTimelineEditor::drawToolbar(Frame& frame)
+{
+    auto& session = frame.session;
+    const std::int32_t documentDuration = frame.document.data().duration;
     const bool canTransport = documentDuration > 0;
     ImGui::BeginDisabled(!canTransport);
     if (ImGui::Button("<"))
-        session->stepFrame(-1);
+        session.stepFrame(-1);
     ImGui::SetItemTooltip("Previous Frame");
     ImGui::SameLine();
-    if (ImGui::Button(session->isPlaying() ? "Pause" : "Play"))
-        session->setPlaying(!session->isPlaying());
+    if (ImGui::Button(session.isPlaying() ? "Pause" : "Play"))
+        session.setPlaying(!session.isPlaying());
     ImGui::SameLine();
     if (ImGui::Button(">"))
-        session->stepFrame(1);
+        session.stepFrame(1);
     ImGui::SetItemTooltip("Next Frame");
     ImGui::EndDisabled();
     ImGui::SameLine();
-    ImGui::Text("%d / %d ms", session->playheadMs(), documentDuration);
+    ImGui::Text("%d / %d ms", session.playheadMs(), documentDuration);
     ImGui::SameLine();
-    const bool canAddKey = session->selectedTrack >= 0 &&
-                           session->selectedTrack < static_cast<int>(document.data().tracks.size()) &&
-                           documentDuration > 0;
+    const bool canAddKey = frame.actions.canAddKey();
     ImGui::BeginDisabled(!canAddKey);
     if (ImGui::Button("Add Key at Playhead"))
-    {
-        BoxTrack& track = document.data().tracks[session->selectedTrack];
-        session->selectedKey = static_cast<int>(box_track::upsertKeyAt(track, session->playheadMs()));
-        document.markDirty();
-    }
+        frame.actions.addKey();
     ImGui::EndDisabled();
-    if (ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) && !ImGui::GetIO().WantTextInput &&
-        m_dragMode == DragMode::None && !ImGui::IsAnyItemActive())
+    handleShortcuts(frame, canAddKey);
+}
+
+void BoxTimelineEditor::handleShortcuts(Frame& frame, bool canAddKey)
+{
+    if (!ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) || ImGui::GetIO().WantTextInput ||
+        m_dragMode != DragMode::None || ImGui::IsAnyItemActive())
+        return;
+
+    if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow))
+        frame.session.stepFrame(-1);
+    if (ImGui::IsKeyPressed(ImGuiKey_RightArrow))
+        frame.session.stepFrame(1);
+    if (ImGui::IsKeyPressed(ImGuiKey_K) && canAddKey)
+        frame.actions.addKey();
+}
+
+void BoxTimelineEditor::drawTable(Frame& frame)
+{
+    if (!ImGui::BeginTable("BoxTimelineTable", 2, ImGuiTableFlags_SizingStretchProp))
+        return;
+
+    ImGui::TableSetupColumn("TrackName", ImGuiTableColumnFlags_WidthFixed, 130.0f);
+    ImGui::TableSetupColumn("TrackTimeline", ImGuiTableColumnFlags_WidthStretch);
+    const BoxData& data = frame.document.data();
+    const TimelineArea ruler = drawRuler(data, frame.session, frame.actions);
+    for (std::size_t i = 0; i < data.tracks.size(); ++i)
     {
-        if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow))
-            session->stepFrame(-1);
-        if (ImGui::IsKeyPressed(ImGuiKey_RightArrow))
-            session->stepFrame(1);
-        if (ImGui::IsKeyPressed(ImGuiKey_K) && canAddKey)
+        const int index = static_cast<int>(i);
+        const BoxTrack& track = data.tracks[i];
+        ImGui::TableNextRow();
+        ImGui::TableSetColumnIndex(0);
+        ImGui::PushID(index);
+        if (ImGui::Selectable(track.name.c_str(), frame.session.selectedTrack == index))
+            frame.actions.selectTrack(index);
+        ImGui::TextDisabled("%s", track.kind.c_str());
+        ImGui::PopID();
+
+        ImGui::TableSetColumnIndex(1);
+        const ImVec2 min = ImGui::GetCursorScreenPos();
+        ImGui::PushID(index);
+        ImGui::InvisibleButton("BoxKeyTimelineRow", ImVec2(ruler.width, 30.0f),
+                               ImGuiButtonFlags_MouseButtonLeft | ImGuiButtonFlags_MouseButtonRight);
+        const ImVec2 max = ImGui::GetItemRectMax();
+        const bool hovered = ImGui::IsItemHovered();
+        ImGui::PopID();
+
+        const TimelineArea area{ruler.drawList, min, max, ruler.width, ruler.duration};
+        const TrackRow row{index, track, area};
+        drawTrack(area, track, frame.session, index);
+        if (hovered)
+            handleRowInput(frame, row);
+        drawKeyContextMenu(frame, row);
+        updateDrag(frame, row);
+    }
+    if (m_dragMode != DragMode::None && ImGui::IsMouseReleased(ImGuiMouseButton_Left))
+    {
+        frame.document.commitEditTransaction();
+        finishDrag();
+    }
+    ImGui::EndTable();
+}
+
+void BoxTimelineEditor::handleRowInput(Frame& frame, const TrackRow& row)
+{
+    const int hitKey = pickKey(row.area, row.track);
+    if (ImGui::IsMouseClicked(ImGuiMouseButton_Left) && m_dragMode == DragMode::None)
+    {
+        if (hitKey >= 0)
         {
-            BoxTrack& track = document.data().tracks[session->selectedTrack];
-            session->selectedKey = static_cast<int>(box_track::upsertKeyAt(track, session->playheadMs()));
-            document.markDirty();
+            frame.actions.selectKey(row.index, hitKey);
+            m_dragMode = DragMode::Key;
+            m_dragTrack = row.index;
+            m_dragKey = hitKey;
+            m_dragOriginalKey = row.track.keys[hitKey];
+            m_dragStartMouseTime = row.area.mouseTime();
+            frame.document.beginEditTransaction();
+        }
+        else
+        {
+            frame.actions.selectTrack(row.index);
+            frame.session.setPlayheadMs(row.area.seekTime());
         }
     }
-    ImGui::Separator();
-
-    const float labelWidth = 130.0f;
-    const float rulerHeight = 26.0f;
-    const float duration = static_cast<float>(std::max(1, documentDuration));
-    if (ImGui::BeginChild("BoxTimelineRegion", ImVec2(0.0f, 0.0f), false,
-                          ImGuiWindowFlags_HorizontalScrollbar))
+    if (ImGui::IsMouseClicked(ImGuiMouseButton_Right) && hitKey >= 0)
     {
-        if (ImGui::BeginTable("BoxTimelineTable", 2, ImGuiTableFlags_SizingStretchProp))
-        {
-            ImGui::TableSetupColumn("TrackName", ImGuiTableColumnFlags_WidthFixed, labelWidth);
-            ImGui::TableSetupColumn("TrackTimeline", ImGuiTableColumnFlags_WidthStretch);
-
-            ImGui::TableNextRow();
-            ImGui::TableSetColumnIndex(0);
-            ImGui::TextDisabled("Time / Track");
-            ImGui::TableSetColumnIndex(1);
-            const float trackWidth = std::max(1.0f, ImGui::GetContentRegionAvail().x);
-            const auto timeToX = [trackWidth, duration](float originX, std::int32_t timeMs) {
-                return originX + trackWidth * static_cast<float>(timeMs) / duration;
-            };
-            const ImVec2 rulerMin = ImGui::GetCursorScreenPos();
-            ImGui::InvisibleButton("BoxTimelineRuler", ImVec2(trackWidth, rulerHeight),
-                                   ImGuiButtonFlags_MouseButtonLeft);
-            const ImVec2 rulerMax = ImGui::GetItemRectMax();
-            ImDrawList* drawList = ImGui::GetWindowDrawList();
-            drawList->AddRectFilled(rulerMin, rulerMax, IM_COL32(35, 39, 46, 255));
-            const float pixelsPerMs = trackWidth / duration;
-            const int minorStep = chooseStep(pixelsPerMs, 6.0f);
-            int majorStep = minorStep;
-            while (static_cast<float>(majorStep) * pixelsPerMs < 44.0f && majorStep <= std::max(documentDuration, 1))
-                majorStep = nextNiceStep(majorStep);
-            const float playheadX = timeToX(rulerMin.x, session->playheadMs());
-            const std::string playheadLabel = std::to_string(session->playheadMs());
-            const ImVec2 playheadTextSize = ImGui::CalcTextSize(playheadLabel.c_str());
-            const float badgeWidth = playheadTextSize.x + 8.0f;
-            const float badgeHeight = playheadTextSize.y + 2.0f;
-            float badgeX = playheadX + 5.0f;
-            if (badgeX + badgeWidth > rulerMax.x - 2.0f)
-                badgeX = std::max(rulerMin.x + 1.0f, playheadX - badgeWidth - 4.0f);
-            const ImVec2 badgeMin(badgeX, rulerMin.y + 1.0f);
-            const ImVec2 badgeMax(badgeX + badgeWidth, badgeMin.y + badgeHeight);
-            const auto labelFits = [&](float textX, const std::string& text) {
-                const float textWidth = ImGui::CalcTextSize(text.c_str()).x;
-                if (textX < badgeMax.x + 2.0f && textX + textWidth > badgeMin.x - 2.0f)
-                    return false;
-                return textX + textWidth < rulerMax.x - 1.0f;
-            };
-            for (std::int32_t time = 0;;)
-            {
-                const float x = timeToX(rulerMin.x, time);
-                const bool atEnd = time == documentDuration;
-                const bool major = majorStep > 0 && time % majorStep == 0;
-                const float gapFromMajor = static_cast<float>(time % majorStep) * pixelsPerMs;
-                if (!major && !atEnd)
-                {
-                    drawList->AddLine(ImVec2(x, rulerMax.y - 6.0f), ImVec2(x, rulerMax.y), IM_COL32(110, 116, 128, 200));
-                }
-                else
-                {
-                    drawList->AddLine(ImVec2(x, rulerMin.y + 16.0f), ImVec2(x, rulerMax.y), IM_COL32(168, 174, 186, 230));
-                    const std::string label = std::to_string(time);
-                    if ((major || gapFromMajor >= 28.0f) && labelFits(x + 3.0f, label))
-                        drawList->AddText(ImVec2(x + 3.0f, rulerMin.y + 1.0f), IM_COL32(190, 195, 205, 230),
-                                          label.c_str());
-                }
-                if (atEnd)
-                    break;
-                std::int32_t next = time + minorStep;
-                if (next > documentDuration)
-                    next = documentDuration;
-                time = next;
-            }
-            if (session->preview().isAni() && session->preview().isLoaded())
-            {
-                for (std::int32_t boundary : session->preview().frameBoundaries())
-                {
-                    if (boundary > documentDuration)
-                        continue;
-                    const float x = timeToX(rulerMin.x, boundary);
-                    drawList->AddLine(ImVec2(x, rulerMin.y), ImVec2(x, rulerMax.y), IM_COL32(120, 160, 210, 80));
-                }
-            }
-            for (std::size_t eventIndex = 0; eventIndex < document.data().events.size(); ++eventIndex)
-            {
-                const BoxEvent& event = document.data().events[eventIndex];
-                const float x = timeToX(rulerMin.x, event.timeMs);
-                drawList->AddLine(ImVec2(x, rulerMin.y + 4.0f), ImVec2(x, rulerMax.y),
-                                  session->selectedEvent == static_cast<int>(eventIndex)
-                                      ? IM_COL32(255, 235, 80, 255)
-                                      : IM_COL32(240, 180, 60, 220), 2.0f);
-            }
-            if (ImGui::IsItemHovered() && ImGui::IsMouseDown(ImGuiMouseButton_Left))
-            {
-                const int time = static_cast<int>(std::lround(
-                    (ImGui::GetIO().MousePos.x - rulerMin.x) / trackWidth * documentDuration));
-                session->setPlayheadMs(std::clamp(time, 0, std::max(0, documentDuration - 1)));
-                session->selectedTrack = -1;
-                session->selectedKey = -1;
-                session->selectedEvent = -1;
-            }
-            drawList->AddLine(ImVec2(playheadX, rulerMin.y), ImVec2(playheadX, rulerMax.y), IM_COL32(255, 70, 70, 255),
-                              1.0f);
-            drawList->AddTriangleFilled(ImVec2(playheadX - 4.5f, rulerMin.y), ImVec2(playheadX + 4.5f, rulerMin.y),
-                                        ImVec2(playheadX, rulerMin.y + 7.0f), IM_COL32(255, 70, 70, 255));
-            drawList->AddRectFilled(badgeMin, badgeMax, IM_COL32(48, 16, 16, 255));
-            drawList->AddRect(badgeMin, badgeMax, IM_COL32(255, 90, 90, 255));
-            drawList->AddText(ImVec2(badgeMin.x + 4.0f, badgeMin.y + 1.0f), IM_COL32(255, 228, 228, 255),
-                              playheadLabel.c_str());
-
-            for (std::size_t trackIndex = 0; trackIndex < document.data().tracks.size(); ++trackIndex)
-            {
-                BoxTrack& track = document.data().tracks[trackIndex];
-                ImGui::TableNextRow();
-                ImGui::TableSetColumnIndex(0);
-                ImGui::PushID(static_cast<int>(trackIndex));
-                if (ImGui::Selectable(track.name.c_str(), session->selectedTrack == static_cast<int>(trackIndex)))
-                {
-                    session->selectedTrack = static_cast<int>(trackIndex);
-                    session->selectedKey = -1;
-                    session->selectedEvent = -1;
-                }
-                ImGui::TextDisabled("%s", track.kind.c_str());
-                ImGui::PopID();
-
-                ImGui::TableSetColumnIndex(1);
-                const ImVec2 rowMin = ImGui::GetCursorScreenPos();
-                ImGui::PushID(static_cast<int>(trackIndex));
-                ImGui::InvisibleButton("BoxKeyTimelineRow", ImVec2(trackWidth, 30.0f),
-                                       ImGuiButtonFlags_MouseButtonLeft | ImGuiButtonFlags_MouseButtonRight);
-                const ImVec2 rowMax = ImGui::GetItemRectMax();
-                const bool rowHovered = ImGui::IsItemHovered();
-                ImGui::PopID();
-                drawList->AddRectFilled(rowMin, rowMax, IM_COL32(31, 34, 40, 255));
-                const float rowCenterY = (rowMin.y + rowMax.y) * 0.5f;
-                for (std::size_t keyIndex = 0; keyIndex < track.keys.size(); ++keyIndex)
-                {
-                    const BoxKey& key = track.keys[keyIndex];
-                    if (!key.box)
-                        continue;
-                    const float x = timeToX(rowMin.x, key.timeMs);
-                    const std::int32_t endTime = keyIndex + 1 < track.keys.size() ? track.keys[keyIndex + 1].timeMs
-                                                                                    : documentDuration;
-                    const float endX = timeToX(rowMin.x, endTime);
-                    const ImU32 rangeColor = track.kind == "attack" ? IM_COL32(190, 50, 50, 72)
-                                          : track.kind == "hitbox"  ? IM_COL32(200, 150, 30, 72)
-                                                                    : IM_COL32(50, 105, 190, 72);
-                    drawList->AddRectFilled(ImVec2(x, rowCenterY - 3.0f), ImVec2(endX, rowCenterY + 3.0f), rangeColor);
-                }
-                const float rowPlayheadX = timeToX(rowMin.x, session->playheadMs());
-                drawList->AddLine(ImVec2(rowPlayheadX, rowMin.y), ImVec2(rowPlayheadX, rowMax.y),
-                                  IM_COL32(255, 70, 70, 255), 1.0f);
-                for (std::size_t keyIndex = 0; keyIndex < track.keys.size(); ++keyIndex)
-                {
-                    const BoxKey& key = track.keys[keyIndex];
-                    const float x = timeToX(rowMin.x, key.timeMs);
-                    const bool selected = session->selectedTrack == static_cast<int>(trackIndex) &&
-                                          session->selectedKey == static_cast<int>(keyIndex);
-                    const ImU32 keyColor = selected ? IM_COL32(255, 235, 100, 255)
-                                                     : (key.box ? IM_COL32(230, 235, 245, 255)
-                                                                : IM_COL32(165, 175, 190, 255));
-                    drawDiamond(*drawList, ImVec2(x, rowCenterY), selected ? 7.0f : 5.5f, keyColor, key.box.has_value());
-                }
-
-                int hitKey = -1;
-                if (rowHovered)
-                {
-                    const float centerY = (rowMin.y + rowMax.y) * 0.5f;
-                    for (int keyIndex = static_cast<int>(track.keys.size()) - 1; keyIndex >= 0; --keyIndex)
-                    {
-                        const float x = timeToX(rowMin.x, track.keys[keyIndex].timeMs);
-                        if (isKeyHit(ImGui::GetIO().MousePos, x, centerY))
-                        {
-                            hitKey = keyIndex;
-                            break;
-                        }
-                    }
-                }
-                if (rowHovered && ImGui::IsMouseClicked(ImGuiMouseButton_Left) && m_dragMode == DragMode::None)
-                {
-                    session->selectedTrack = static_cast<int>(trackIndex);
-                    session->selectedEvent = -1;
-                    if (hitKey >= 0)
-                    {
-                        session->selectedKey = hitKey;
-                        session->setPlayheadMs(track.keys[hitKey].timeMs);
-                        m_dragMode = DragMode::Key;
-                        m_dragTrack = static_cast<int>(trackIndex);
-                        m_dragKey = hitKey;
-                        m_dragOriginalKey = track.keys[hitKey];
-                        m_dragStartMouseTime = static_cast<std::int32_t>(std::lround(
-                            (ImGui::GetIO().MousePos.x - rowMin.x) / trackWidth * documentDuration));
-                        document.beginEditTransaction();
-                    }
-                    else
-                    {
-                        session->selectedKey = -1;
-                        const int time = static_cast<int>(std::lround(
-                            (ImGui::GetIO().MousePos.x - rowMin.x) / trackWidth * documentDuration));
-                        session->setPlayheadMs(std::clamp(time, 0, std::max(0, documentDuration - 1)));
-                    }
-                }
-                if (rowHovered && ImGui::IsMouseClicked(ImGuiMouseButton_Right) && hitKey >= 0)
-                {
-                    m_contextTrack = static_cast<int>(trackIndex);
-                    m_contextKey = hitKey;
-                    ImGui::PushID(static_cast<int>(trackIndex));
-                    ImGui::OpenPopup("BoxKeyContext");
-                    ImGui::PopID();
-                }
-                ImGui::PushID(static_cast<int>(trackIndex));
-                if (ImGui::BeginPopup("BoxKeyContext"))
-                {
-                    if (m_contextTrack == static_cast<int>(trackIndex) && m_contextKey >= 0 &&
-                        m_contextKey < static_cast<int>(track.keys.size()))
-                    {
-                        BoxKey& key = track.keys[m_contextKey];
-                        if (ImGui::MenuItem("Copy"))
-                            session->setKeyClipboard(key);
-                        if (ImGui::MenuItem("Paste at Playhead", nullptr, false,
-                                            session->hasKeyClipboard() && documentDuration > 0))
-                        {
-                            BoxKey pasted = session->keyClipboard();
-                            pasted.timeMs = session->playheadMs();
-                            session->selectedKey = static_cast<int>(box_track::upsertKey(track, std::move(pasted)));
-                            session->selectedTrack = static_cast<int>(trackIndex);
-                            document.markDirty();
-                        }
-                        if (ImGui::MenuItem("Set Null"))
-                        {
-                            key.box.reset();
-                            document.markDirty();
-                        }
-                        if (ImGui::MenuItem("Delete"))
-                        {
-                            track.keys.erase(track.keys.begin() + m_contextKey);
-                            if (session->selectedTrack == static_cast<int>(trackIndex) &&
-                                session->selectedKey == m_contextKey)
-                                session->selectedKey = -1;
-                            document.markDirty();
-                        }
-                    }
-                    ImGui::EndPopup();
-                }
-                ImGui::PopID();
-
-                if (m_dragMode == DragMode::Key && m_dragTrack == static_cast<int>(trackIndex) &&
-                    ImGui::IsMouseDown(ImGuiMouseButton_Left) && m_dragKey >= 0 &&
-                    m_dragKey < static_cast<int>(track.keys.size()))
-                {
-                    const int currentMouseTime = static_cast<int>(std::lround(
-                        (ImGui::GetIO().MousePos.x - rowMin.x) / trackWidth * documentDuration));
-                    BoxKey moved = m_dragOriginalKey;
-                    moved.timeMs = snapTime(context, m_dragOriginalKey.timeMs + currentMouseTime - m_dragStartMouseTime);
-                    track.keys.erase(track.keys.begin() + m_dragKey);
-                    m_dragKey = static_cast<int>(box_track::upsertKey(track, std::move(moved)));
-                    session->selectedTrack = static_cast<int>(trackIndex);
-                    session->selectedKey = m_dragKey;
-                    session->setPlayheadMs(track.keys[m_dragKey].timeMs);
-                    document.markDirty();
-                }
-            }
-            if (m_dragMode != DragMode::None && ImGui::IsMouseReleased(ImGuiMouseButton_Left))
-            {
-                document.commitEditTransaction();
-                finishDrag();
-            }
-            ImGui::EndTable();
-        }
+        m_contextTrack = row.index;
+        m_contextKey = hitKey;
+        ImGui::PushID(row.index);
+        ImGui::OpenPopup("BoxKeyContext");
+        ImGui::PopID();
     }
-    ImGui::EndChild();
+}
+
+void BoxTimelineEditor::drawKeyContextMenu(Frame& frame, const TrackRow& row)
+{
+    ImGui::PushID(row.index);
+    if (ImGui::BeginPopup("BoxKeyContext"))
+    {
+        if (m_contextTrack == row.index && m_contextKey >= 0 && m_contextKey < static_cast<int>(row.track.keys.size()))
+        {
+            if (ImGui::MenuItem("Copy"))
+                frame.session.setKeyClipboard(row.track.keys[m_contextKey]);
+            if (ImGui::MenuItem("Paste at Playhead", nullptr, false,
+                                frame.session.hasKeyClipboard() && row.area.duration > 0))
+                frame.actions.pasteKey(row.index);
+            if (ImGui::MenuItem("Set Null"))
+                frame.actions.clearKey(row.index, m_contextKey);
+            if (ImGui::MenuItem("Delete"))
+                frame.actions.deleteKey(row.index, m_contextKey);
+        }
+        ImGui::EndPopup();
+    }
+    ImGui::PopID();
+}
+
+void BoxTimelineEditor::updateDrag(Frame& frame, const TrackRow& row)
+{
+    if (m_dragMode != DragMode::Key || m_dragTrack != row.index || !ImGui::IsMouseDown(ImGuiMouseButton_Left) ||
+        m_dragKey < 0 || m_dragKey >= static_cast<int>(row.track.keys.size()))
+        return;
+
+    const auto currentMouseTime = row.area.mouseTime();
+    BoxKey moved = m_dragOriginalKey;
+    moved.timeMs = snapTime(frame.session, m_dragOriginalKey.timeMs + currentMouseTime - m_dragStartMouseTime);
+    frame.actions.moveKey(row.index, m_dragKey, std::move(moved));
+    m_dragKey = frame.session.selectedKey;
+}
+
+void BoxTimelineEditor::finishDrag()
+{
+    m_dragMode = DragMode::None;
+    m_dragTrack = -1;
+    m_dragKey = -1;
 }
 }  // namespace editor
