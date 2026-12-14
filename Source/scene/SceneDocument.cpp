@@ -1,5 +1,6 @@
 #include "scene/SceneDocument.h"
 
+#include "infrastructure/serialization/SceneJson.h"
 #include "scene/node_editors/SceneNodeEditor.h"
 
 #include <algorithm>
@@ -13,69 +14,6 @@ namespace editor
 namespace
 {
 using JsonValue = rapidjson::Value;
-
-float numberOr(const JsonValue& object, const char* key, float fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsNumber())
-        return fallback;
-    return object[key].GetFloat();
-}
-
-bool boolOr(const JsonValue& object, const char* key, bool fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsBool())
-        return fallback;
-    return object[key].GetBool();
-}
-
-int intOr(const JsonValue& object, const char* key, int fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsInt())
-        return fallback;
-    return object[key].GetInt();
-}
-
-std::string stringOr(const JsonValue& object, const char* key, const std::string& fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsString())
-        return fallback;
-    return object[key].GetString();
-}
-
-SceneVec2 vec2Or(const JsonValue& object, const char* key, SceneVec2 fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsObject())
-        return fallback;
-
-    const JsonValue& value = object[key];
-    fallback.x = numberOr(value, "x", fallback.x);
-    fallback.y = numberOr(value, "y", fallback.y);
-    return fallback;
-}
-
-SceneSize sizeOr(const JsonValue& object, const char* key, SceneSize fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsObject())
-        return fallback;
-
-    const JsonValue& value = object[key];
-    fallback.width = numberOr(value, "width", fallback.width);
-    fallback.height = numberOr(value, "height", fallback.height);
-    return fallback;
-}
-
-SceneColor colorOr(const JsonValue& object, const char* key, SceneColor fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsObject())
-        return fallback;
-
-    const JsonValue& value = object[key];
-    fallback.r = numberOr(value, "r", fallback.r);
-    fallback.g = numberOr(value, "g", fallback.g);
-    fallback.b = numberOr(value, "b", fallback.b);
-    fallback.a = numberOr(value, "a", fallback.a);
-    return fallback;
-}
 
 SceneNode defaultRootNode()
 {
@@ -92,21 +30,21 @@ SceneNode parseNode(const JsonValue& value, const SceneNode& fallback)
     if (!value.IsObject())
         return node;
 
-    node.id = stringOr(value, "id", node.id);
-    node.type = stringOr(value, "type", node.type);
-    node.name = stringOr(value, "name", node.name);
-    node.note = stringOr(value, "note", node.note);
-    node.visible = boolOr(value, "visible", node.visible);
-    node.locked = boolOr(value, "locked", node.locked);
-    node.position = vec2Or(value, "position", node.position);
-    node.positionZ = numberOr(value, "positionZ", node.positionZ);
-    node.size = sizeOr(value, "size", node.size);
-    node.anchor = vec2Or(value, "anchor", node.anchor);
-    node.scale = vec2Or(value, "scale", node.scale);
-    node.rotation = numberOr(value, "rotation", node.rotation);
-    node.skew = vec2Or(value, "skew", node.skew);
-    node.color = colorOr(value, "color", node.color);
-    node.opacity = std::clamp(intOr(value, "opacity", node.opacity), 0, 255);
+    node.id = scene_json::stringOr(value, "id", node.id);
+    node.type = scene_json::stringOr(value, "type", node.type);
+    node.name = scene_json::stringOr(value, "name", node.name);
+    node.note = scene_json::stringOr(value, "note", node.note);
+    node.visible = scene_json::boolOr(value, "visible", node.visible);
+    node.locked = scene_json::boolOr(value, "locked", node.locked);
+    node.position = scene_json::vec2Or(value, "position", node.position);
+    node.positionZ = scene_json::numberOr(value, "positionZ", node.positionZ);
+    node.size = scene_json::sizeOr(value, "size", node.size);
+    node.anchor = scene_json::vec2Or(value, "anchor", node.anchor);
+    node.scale = scene_json::vec2Or(value, "scale", node.scale);
+    node.rotation = scene_json::numberOr(value, "rotation", node.rotation);
+    node.skew = scene_json::vec2Or(value, "skew", node.skew);
+    node.color = scene_json::colorOr(value, "color", node.color);
+    node.opacity = std::clamp(scene_json::intOr(value, "opacity", node.opacity), 0, 255);
     if (const SceneNodeEditor* editor = SceneNodeEditorRegistry::instance().find(node.type))
         editor->readCustomData(node, value);
     node.children.clear();
@@ -125,43 +63,6 @@ SceneNode parseNode(const JsonValue& value, const SceneNode& fallback)
     return node;
 }
 
-void writeVec2(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const char* key, const SceneVec2& value)
-{
-    writer.Key(key);
-    writer.StartObject();
-    writer.Key("x");
-    writer.Double(value.x);
-    writer.Key("y");
-    writer.Double(value.y);
-    writer.EndObject();
-}
-
-void writeSize(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const char* key, const SceneSize& value)
-{
-    writer.Key(key);
-    writer.StartObject();
-    writer.Key("width");
-    writer.Double(value.width);
-    writer.Key("height");
-    writer.Double(value.height);
-    writer.EndObject();
-}
-
-void writeColor(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const char* key, const SceneColor& value)
-{
-    writer.Key(key);
-    writer.StartObject();
-    writer.Key("r");
-    writer.Double(value.r);
-    writer.Key("g");
-    writer.Double(value.g);
-    writer.Key("b");
-    writer.Double(value.b);
-    writer.Key("a");
-    writer.Double(value.a);
-    writer.EndObject();
-}
-
 void writeNode(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const SceneNode& node)
 {
     writer.StartObject();
@@ -177,16 +78,16 @@ void writeNode(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const S
     writer.Bool(node.visible);
     writer.Key("locked");
     writer.Bool(node.locked);
-    writeVec2(writer, "position", node.position);
+    scene_json::writeVec2(writer, "position", node.position);
     writer.Key("positionZ");
     writer.Double(node.positionZ);
-    writeSize(writer, "size", node.size);
-    writeVec2(writer, "anchor", node.anchor);
-    writeVec2(writer, "scale", node.scale);
+    scene_json::writeSize(writer, "size", node.size);
+    scene_json::writeVec2(writer, "anchor", node.anchor);
+    scene_json::writeVec2(writer, "scale", node.scale);
     writer.Key("rotation");
     writer.Double(node.rotation);
-    writeVec2(writer, "skew", node.skew);
-    writeColor(writer, "color", node.color);
+    scene_json::writeVec2(writer, "skew", node.skew);
+    scene_json::writeColor(writer, "color", node.color);
     writer.Key("opacity");
     writer.Int(std::clamp(node.opacity, 0, 255));
     if (const SceneNodeEditor* editor = SceneNodeEditorRegistry::instance().find(node.type))

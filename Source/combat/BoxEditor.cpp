@@ -10,6 +10,7 @@
 #include "core/EditorContext.h"
 #include "core/ProjectSettings.h"
 #include "documents/BoxDocument.h"
+#include "features/combat/domain/BoxTrackOperations.h"
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
 
@@ -74,34 +75,6 @@ bool pointInRect(const ImVec2& point, const ImVec2& min, const ImVec2& max)
 std::int32_t rounded(float value)
 {
     return static_cast<std::int32_t>(std::lround(value));
-}
-
-CombatBox defaultCombatBox()
-{
-    return {{0, 0, 0}, {40, 10, 80}};
-}
-
-std::size_t upsertKey(BoxTrack& track, BoxKey key)
-{
-    const auto it = std::lower_bound(track.keys.begin(), track.keys.end(), key.timeMs,
-                                     [](const BoxKey& item, std::int32_t timeMs) {
-                                         return item.timeMs < timeMs;
-                                     });
-    if (it != track.keys.end() && it->timeMs == key.timeMs)
-    {
-        *it = std::move(key);
-        return static_cast<std::size_t>(it - track.keys.begin());
-    }
-    return static_cast<std::size_t>(track.keys.insert(it, std::move(key)) - track.keys.begin());
-}
-
-const BoxKey* keyBefore(const BoxTrack& track, std::int32_t timeMs)
-{
-    const auto it = std::lower_bound(track.keys.begin(), track.keys.end(), timeMs,
-                                     [](const BoxKey& item, std::int32_t value) {
-                                         return item.timeMs < value;
-                                     });
-    return it == track.keys.begin() ? nullptr : &*(it - 1);
 }
 
 std::string frameHint(const BoxEditorSessionService& session, std::int32_t timeMs, std::int32_t durationMs)
@@ -607,10 +580,7 @@ void BoxEditor::drawInspector(EditorContext& context, BoxDocument& document)
         ImGui::SameLine();
         if (ImGui::Button("Add Key at Playhead") && document.data().duration > 0)
         {
-            const std::int32_t timeMs = session->playheadMs();
-            const BoxKey* previous = keyBefore(track, timeMs);
-            BoxKey key{timeMs, previous && previous->box ? previous->box : std::optional<CombatBox>(defaultCombatBox())};
-            session->selectedKey = static_cast<int>(upsertKey(track, std::move(key)));
+            session->selectedKey = static_cast<int>(box_track::upsertKeyAt(track, session->playheadMs()));
             document.markDirty();
         }
         ImGui::SameLine();
@@ -634,7 +604,7 @@ void BoxEditor::drawInspector(EditorContext& context, BoxDocument& document)
         {
             BoxKey key = session->keyClipboard();
             key.timeMs = session->playheadMs();
-            session->selectedKey = static_cast<int>(upsertKey(track, std::move(key)));
+            session->selectedKey = static_cast<int>(box_track::upsertKey(track, std::move(key)));
             document.markDirty();
         }
 
@@ -662,7 +632,7 @@ void BoxEditor::drawInspector(EditorContext& context, BoxDocument& document)
                 BoxKey moved = key;
                 moved.timeMs = std::clamp(timeMs, 0, std::max(0, document.data().duration - 1));
                 track.keys.erase(track.keys.begin() + session->selectedKey);
-                session->selectedKey = static_cast<int>(upsertKey(track, std::move(moved)));
+                session->selectedKey = static_cast<int>(box_track::upsertKey(track, std::move(moved)));
                 document.markDirty();
                 session->setPlayheadMs(track.keys[session->selectedKey].timeMs);
                 return;
@@ -698,7 +668,7 @@ void BoxEditor::drawInspector(EditorContext& context, BoxDocument& document)
             {
                 if (ImGui::Button("Create Default Box"))
                 {
-                    key.box = defaultCombatBox();
+                    key.box = box_track::defaultCombatBox();
                     document.markDirty();
                 }
                 ImGui::SameLine();

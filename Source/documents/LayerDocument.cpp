@@ -1,6 +1,7 @@
 #include "documents/LayerDocument.h"
 
 #include "core/EditorPreferencesService.h"
+#include "infrastructure/serialization/SceneJson.h"
 #include "rapidjson/document.h"
 #include "rapidjson/error/en.h"
 #include "rapidjson/prettywriter.h"
@@ -17,78 +18,6 @@ namespace editor
 namespace
 {
 using JsonValue = rapidjson::Value;
-
-float numberOr(const JsonValue& object, const char* key, float fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsNumber())
-        return fallback;
-    return object[key].GetFloat();
-}
-
-bool boolOr(const JsonValue& object, const char* key, bool fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsBool())
-        return fallback;
-    return object[key].GetBool();
-}
-
-int intOr(const JsonValue& object, const char* key, int fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsInt())
-        return fallback;
-    return object[key].GetInt();
-}
-
-std::string stringOr(const JsonValue& object, const char* key, const std::string& fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsString())
-        return fallback;
-    return object[key].GetString();
-}
-
-SceneVec2 vec2Or(const JsonValue& object, const char* key, SceneVec2 fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsObject())
-        return fallback;
-
-    const JsonValue& value = object[key];
-    fallback.x = numberOr(value, "x", fallback.x);
-    fallback.y = numberOr(value, "y", fallback.y);
-    return fallback;
-}
-
-SceneVec2 vec2ValueOr(const JsonValue& value, SceneVec2 fallback)
-{
-    if (!value.IsObject())
-        return fallback;
-    fallback.x = numberOr(value, "x", fallback.x);
-    fallback.y = numberOr(value, "y", fallback.y);
-    return fallback;
-}
-
-SceneSize sizeOr(const JsonValue& object, const char* key, SceneSize fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsObject())
-        return fallback;
-
-    const JsonValue& value = object[key];
-    fallback.width = numberOr(value, "width", fallback.width);
-    fallback.height = numberOr(value, "height", fallback.height);
-    return fallback;
-}
-
-SceneColor colorOr(const JsonValue& object, const char* key, SceneColor fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsObject())
-        return fallback;
-
-    const JsonValue& value = object[key];
-    fallback.r = numberOr(value, "r", fallback.r);
-    fallback.g = numberOr(value, "g", fallback.g);
-    fallback.b = numberOr(value, "b", fallback.b);
-    fallback.a = numberOr(value, "a", fallback.a);
-    return fallback;
-}
 
 LayerShape defaultShape(const std::string& type)
 {
@@ -117,28 +46,28 @@ LayerShape defaultShape(const std::string& type)
 
 LayerShape parseShape(const JsonValue& value)
 {
-    LayerShape shape = defaultShape(stringOr(value, "type", "Rectangle"));
+    LayerShape shape = defaultShape(scene_json::stringOr(value, "type", "Rectangle"));
     if (!value.IsObject())
         return shape;
 
-    shape.id = stringOr(value, "id", shape.id);
-    shape.type = stringOr(value, "type", shape.type);
-    shape.name = stringOr(value, "name", shape.name);
-    shape.visible = boolOr(value, "visible", shape.visible);
-    shape.locked = boolOr(value, "locked", shape.locked);
-    shape.position = vec2Or(value, "position", shape.position);
-    shape.rotation = numberOr(value, "rotation", shape.rotation);
-    shape.color = colorOr(value, "color", shape.color);
-    shape.strokeColor = colorOr(value, "strokeColor", shape.strokeColor);
-    shape.opacity = std::clamp(intOr(value, "opacity", shape.opacity), 0, 255);
-    shape.size = sizeOr(value, "size", shape.size);
-    shape.radius = numberOr(value, "radius", shape.radius);
-    shape.segments = std::clamp(intOr(value, "segments", shape.segments), 3, 256);
+    shape.id = scene_json::stringOr(value, "id", shape.id);
+    shape.type = scene_json::stringOr(value, "type", shape.type);
+    shape.name = scene_json::stringOr(value, "name", shape.name);
+    shape.visible = scene_json::boolOr(value, "visible", shape.visible);
+    shape.locked = scene_json::boolOr(value, "locked", shape.locked);
+    shape.position = scene_json::vec2Or(value, "position", shape.position);
+    shape.rotation = scene_json::numberOr(value, "rotation", shape.rotation);
+    shape.color = scene_json::colorOr(value, "color", shape.color);
+    shape.strokeColor = scene_json::colorOr(value, "strokeColor", shape.strokeColor);
+    shape.opacity = std::clamp(scene_json::intOr(value, "opacity", shape.opacity), 0, 255);
+    shape.size = scene_json::sizeOr(value, "size", shape.size);
+    shape.radius = scene_json::numberOr(value, "radius", shape.radius);
+    shape.segments = std::clamp(scene_json::intOr(value, "segments", shape.segments), 3, 256);
     if (value.HasMember("points") && value["points"].IsArray())
     {
         shape.points.clear();
         for (const JsonValue& pointValue : value["points"].GetArray())
-            shape.points.push_back(vec2ValueOr(pointValue, {}));
+            shape.points.push_back(scene_json::vec2ValueOr(pointValue, {}));
     }
     if (shape.points.empty() && shape.type == "Polygon")
         shape.points = defaultShape("Polygon").points;
@@ -152,8 +81,8 @@ LayerShape parseShape(const JsonValue& value)
                 continue;
 
             ObjectKeyValue property;
-            property.key = stringOr(propertyValue, "key", property.key);
-            const std::string type = stringOr(propertyValue, "type", "String");
+            property.key = scene_json::stringOr(propertyValue, "key", property.key);
+            const std::string type = scene_json::stringOr(propertyValue, "type", "String");
             if (type == "Int")
             {
                 property.type = "Int";
@@ -169,59 +98,12 @@ LayerShape parseShape(const JsonValue& value)
             else
             {
                 property.type = "String";
-                property.stringValue = stringOr(propertyValue, "value", property.stringValue);
+                property.stringValue = scene_json::stringOr(propertyValue, "value", property.stringValue);
             }
             shape.properties.push_back(std::move(property));
         }
     }
     return shape;
-}
-
-void writeVec2(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const char* key, const SceneVec2& value)
-{
-    writer.Key(key);
-    writer.StartObject();
-    writer.Key("x");
-    writer.Double(value.x);
-    writer.Key("y");
-    writer.Double(value.y);
-    writer.EndObject();
-}
-
-void writeSize(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const char* key, const SceneSize& value)
-{
-    writer.Key(key);
-    writer.StartObject();
-    writer.Key("width");
-    writer.Double(value.width);
-    writer.Key("height");
-    writer.Double(value.height);
-    writer.EndObject();
-}
-
-void writeColor(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const char* key, const SceneColor& value)
-{
-    writer.Key(key);
-    writer.StartObject();
-    writer.Key("r");
-    writer.Double(value.r);
-    writer.Key("g");
-    writer.Double(value.g);
-    writer.Key("b");
-    writer.Double(value.b);
-    writer.Key("a");
-    writer.Double(value.a);
-    writer.EndObject();
-}
-
-void writeVec2Value(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const SceneVec2& value)
-{
-    writer.StartObject();
-    writer.Key("x");
-    writer.Double(value.x);
-    writer.Key("y");
-    writer.Double(value.y);
-    writer.EndObject();
 }
 
 void writeShape(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const LayerShape& shape)
@@ -237,14 +119,14 @@ void writeShape(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const 
     writer.Bool(shape.visible);
     writer.Key("locked");
     writer.Bool(shape.locked);
-    writeVec2(writer, "position", shape.position);
+    scene_json::writeVec2(writer, "position", shape.position);
     writer.Key("rotation");
     writer.Double(shape.rotation);
-    writeColor(writer, "color", shape.color);
-    writeColor(writer, "strokeColor", shape.strokeColor);
+    scene_json::writeColor(writer, "color", shape.color);
+    scene_json::writeColor(writer, "strokeColor", shape.strokeColor);
     writer.Key("opacity");
     writer.Int(std::clamp(shape.opacity, 0, 255));
-    writeSize(writer, "size", shape.size);
+    scene_json::writeSize(writer, "size", shape.size);
     writer.Key("radius");
     writer.Double(shape.radius);
     writer.Key("segments");
@@ -252,7 +134,7 @@ void writeShape(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const 
     writer.Key("points");
     writer.StartArray();
     for (const SceneVec2& point : shape.points)
-        writeVec2Value(writer, point);
+        scene_json::writeVec2Value(writer, point);
     writer.EndArray();
     writer.Key("properties");
     writer.StartArray();
@@ -538,14 +420,14 @@ bool LayerDocument::loadFromJson(const std::string& json)
         return false;
     }
 
-    const std::string type = stringOr(document, "type", "layer");
+    const std::string type = scene_json::stringOr(document, "type", "layer");
     if (type != "layer")
     {
         m_lastError = "Invalid layer JSON: type must be \"layer\".";
         return false;
     }
 
-    m_version = static_cast<int>(numberOr(document, "version", static_cast<float>(kCurrentVersion)));
+    m_version = static_cast<int>(scene_json::numberOr(document, "version", static_cast<float>(kCurrentVersion)));
     if (document.HasMember("root"))
         loadSceneRootFromJson(document["root"]);
     else
@@ -561,8 +443,8 @@ bool LayerDocument::loadFromJson(const std::string& json)
         if (plugins.HasMember("shape") && plugins["shape"].IsObject())
         {
             const JsonValue& shapePlugin = plugins["shape"];
-            m_selectedShapeId = stringOr(shapePlugin, "selectedShapeId", "");
-            m_nextShapeSerial = std::max(1, intOr(shapePlugin, "nextShapeSerial", 1));
+            m_selectedShapeId = scene_json::stringOr(shapePlugin, "selectedShapeId", "");
+            m_nextShapeSerial = std::max(1, scene_json::intOr(shapePlugin, "nextShapeSerial", 1));
             if (shapePlugin.HasMember("shapes") && shapePlugin["shapes"].IsArray())
             {
                 for (const JsonValue& shapeValue : shapePlugin["shapes"].GetArray())
@@ -679,8 +561,8 @@ void LayerDocument::restoreSceneExtensionJson(const std::string& json)
     if (!document.IsObject())
         return;
 
-    m_selectedShapeId = stringOr(document, "selectedShapeId", "");
-    m_nextShapeSerial = std::max(1, intOr(document, "nextShapeSerial", 1));
+    m_selectedShapeId = scene_json::stringOr(document, "selectedShapeId", "");
+    m_nextShapeSerial = std::max(1, scene_json::intOr(document, "nextShapeSerial", 1));
     if (document.HasMember("shapes") && document["shapes"].IsArray())
     {
         for (const JsonValue& shapeValue : document["shapes"].GetArray())
@@ -711,7 +593,7 @@ std::string LayerDocument::sceneDirtyExtensionJson(const std::string& extensionJ
     rapidjson::PrettyWriter<rapidjson::StringBuffer> writer(buffer);
     writer.StartObject();
     writer.Key("nextShapeSerial");
-    writer.Int(intOr(document, "nextShapeSerial", 1));
+    writer.Int(scene_json::intOr(document, "nextShapeSerial", 1));
     writer.Key("shapes");
     if (document.HasMember("shapes") && document["shapes"].IsArray())
     {

@@ -3,6 +3,7 @@
 #include "combat/BoxEditorSessionService.h"
 #include "core/EditorContext.h"
 #include "documents/BoxDocument.h"
+#include "features/combat/domain/BoxTrackOperations.h"
 #include "imgui.h"
 
 #include <algorithm>
@@ -13,34 +14,6 @@ namespace editor
 {
 namespace
 {
-CombatBox defaultCombatBox()
-{
-    return {{0, 0, 0}, {40, 10, 80}};
-}
-
-std::size_t upsertKey(BoxTrack& track, BoxKey key)
-{
-    const auto it = std::lower_bound(track.keys.begin(), track.keys.end(), key.timeMs,
-                                     [](const BoxKey& item, std::int32_t timeMs) {
-                                         return item.timeMs < timeMs;
-                                     });
-    if (it != track.keys.end() && it->timeMs == key.timeMs)
-    {
-        *it = std::move(key);
-        return static_cast<std::size_t>(it - track.keys.begin());
-    }
-    return static_cast<std::size_t>(track.keys.insert(it, std::move(key)) - track.keys.begin());
-}
-
-const BoxKey* keyBefore(const BoxTrack& track, std::int32_t timeMs)
-{
-    const auto it = std::lower_bound(track.keys.begin(), track.keys.end(), timeMs,
-                                     [](const BoxKey& item, std::int32_t value) {
-                                         return item.timeMs < value;
-                                     });
-    return it == track.keys.begin() ? nullptr : &*(it - 1);
-}
-
 void drawDiamond(ImDrawList& drawList, const ImVec2& center, float radius, ImU32 color, bool filled)
 {
     const std::array<ImVec2, 4> points = {
@@ -152,10 +125,7 @@ void BoxTimelineEditor::draw(EditorContext& context, BoxDocument& boxDocument)
     if (ImGui::Button("Add Key at Playhead"))
     {
         BoxTrack& track = document.data().tracks[session->selectedTrack];
-        const std::int32_t timeMs = session->playheadMs();
-        const BoxKey* previous = keyBefore(track, timeMs);
-        BoxKey key{timeMs, previous && previous->box ? previous->box : std::optional<CombatBox>(defaultCombatBox())};
-        session->selectedKey = static_cast<int>(upsertKey(track, std::move(key)));
+        session->selectedKey = static_cast<int>(box_track::upsertKeyAt(track, session->playheadMs()));
         document.markDirty();
     }
     ImGui::EndDisabled();
@@ -169,10 +139,7 @@ void BoxTimelineEditor::draw(EditorContext& context, BoxDocument& boxDocument)
         if (ImGui::IsKeyPressed(ImGuiKey_K) && canAddKey)
         {
             BoxTrack& track = document.data().tracks[session->selectedTrack];
-            const std::int32_t timeMs = session->playheadMs();
-            const BoxKey* previous = keyBefore(track, timeMs);
-            BoxKey key{timeMs, previous && previous->box ? previous->box : std::optional<CombatBox>(defaultCombatBox())};
-            session->selectedKey = static_cast<int>(upsertKey(track, std::move(key)));
+            session->selectedKey = static_cast<int>(box_track::upsertKeyAt(track, session->playheadMs()));
             document.markDirty();
         }
     }
@@ -400,7 +367,7 @@ void BoxTimelineEditor::draw(EditorContext& context, BoxDocument& boxDocument)
                         {
                             BoxKey pasted = session->keyClipboard();
                             pasted.timeMs = session->playheadMs();
-                            session->selectedKey = static_cast<int>(upsertKey(track, std::move(pasted)));
+                            session->selectedKey = static_cast<int>(box_track::upsertKey(track, std::move(pasted)));
                             session->selectedTrack = static_cast<int>(trackIndex);
                             document.markDirty();
                         }
@@ -431,7 +398,7 @@ void BoxTimelineEditor::draw(EditorContext& context, BoxDocument& boxDocument)
                     BoxKey moved = m_dragOriginalKey;
                     moved.timeMs = snapTime(context, m_dragOriginalKey.timeMs + currentMouseTime - m_dragStartMouseTime);
                     track.keys.erase(track.keys.begin() + m_dragKey);
-                    m_dragKey = static_cast<int>(upsertKey(track, std::move(moved)));
+                    m_dragKey = static_cast<int>(box_track::upsertKey(track, std::move(moved)));
                     session->selectedTrack = static_cast<int>(trackIndex);
                     session->selectedKey = m_dragKey;
                     session->setPlayheadMs(track.keys[m_dragKey].timeMs);

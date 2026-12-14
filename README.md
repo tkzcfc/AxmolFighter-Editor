@@ -1,5 +1,7 @@
 # AxmolFighter-Editor
 
+维护手册 · [架构与目录](docs/Architecture.md) · [新增功能](docs/FeatureGuide.md) · [回归验证](docs/Verification.md)
+
 ## 怪物行为树
 
 1. 启动独立 Editor，在设置的 `Workspace` 中把 `Working Directory` 设为 `AxmolFighter-Config` 的绝对路径，点击 `Apply and Restart`。

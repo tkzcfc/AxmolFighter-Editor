@@ -2,6 +2,8 @@
 
 A docking editor built on Axmol with Spine 3.4. It edits animation, motion, hitbox (`.box`) data, scenes and layers, and exports NPK files.
 
+Maintenance guides · [Architecture](docs/Architecture.md) · [Adding features](docs/FeatureGuide.md) · [Verification](docs/Verification.md)
+
 ## Commands
 - Windows: `build.bat` (runs `axmol build -p win32`), `run.bat`.
 - Linux: `axmol build -p linux -xc -DAX_WITH_VPX=OFF`. Run it headless on Xvfb `:99`.

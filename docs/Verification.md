@@ -1,0 +1,27 @@
+# 编辑器回归验证
+
+## macOS 构建与 doctest
+
+在 `AxmolFighter-Editor/` 下设置好 `AX_ROOT`。首次构建或增删源文件时，先执行配置命令，避免 Xcode 在本次链接时仍使用旧文件列表。仅修改已有文件时可跳过第一行。
+
+```sh
+cmake -S . -B build -G Xcode -D_AX_TESTS=ON &&
+cmake --build build --config Debug --target AxmolFighter-Editor AxmolFighter-Editor_test &&
+  build/bin/AxmolFighter-Editor_test/Debug/AxmolFighter-Editor_test.app/Contents/MacOS/AxmolFighter-Editor_test
+```
+
+记录退出码和 doctest 汇总，区分通过、失败和跳过。`AX_AI_TREE_ROUNDTRIP` 指向可改写的 `monster.btree` **副本**，`AX_AI_TREE_TRACE` 指向[离线 TSV](../README.md#离线查看-ai-跟踪)。未提供相应输入时，单独注明未验证的外部样本。
+
+## 首批重构验证记录
+
+macOS arm64、Xcode Debug、Axmol `0046cb4e7`。编辑器基线 `a0dd1a3` 通过 42 个用例、2447 条断言，未提供行为树副本，跳过 1 个用例。合入 6 个新用例后，使用 `monster.btree` 临时副本完成往返测试，49 个用例、2641 条断言全部通过。两次均未提供外部 TSV，均有 `Content` 路径查找提示。以下手动检查未计入自动化结果。
+
+## 按改动选回归点
+
+| 范围 | 现有测试（`Tests/`） | 手动检查（使用副本） |
+| --- | --- | --- |
+| 框轨道 | `BoxTrackOperationsTest.cpp`、`BoxEditorSessionTest.cpp`、`DocumentEditHistoryTest.cpp` | 分别从属性区、时间轴按钮和 K 键加键，检查首键默认框、前键继承、同刻替换和时间顺序。拖动后一步撤销，再重做并保存重开。 |
+| 场景和图层 | `LayerSerializationTest.cpp`、`LayerHistoryTest.cpp`、`DocumentGenMetaTest.cpp` | 打开含节点和形状的 `.layer`，修改后保存重开。核对位置、尺寸、颜色和 `meta`，检查原文件缺省字段的显示值。 |
+| 注册与标签 | `BuiltinDocumentFeaturesTest.cpp`、`DocumentEditorLifecycleTest.cpp`、`DocumentRegistryTest.cpp` | 同一份 JSON 内容分别存为 `.btree` 和 `.json`，用有效树确认 Behavior Tree 与 Text 分流。切换两个同类标签再切到异类，检查选区、预览和底部面板。 |
+
+涉及保存时，再用不可写目标检查失败提示和脏状态。保存失败后文档应保留未保存的修改。
