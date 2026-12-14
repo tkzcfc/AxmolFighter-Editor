@@ -21,6 +21,8 @@
 #include "misc/cpp/imgui_stdlib.h"
 #include "renderer/Texture2D.h"
 #include "renderer/TextureCache.h"
+#include "scene/model/SceneNodeDefinition.h"
+#include "scene/model/SceneNodeRules.h"
 #include "scene/node_editors/SceneNodeEditorUtils.h"
 
 #include <algorithm>
@@ -31,55 +33,10 @@ namespace editor
 {
 namespace
 {
-constexpr const char* kObjectSourceTexture = "Texture";
-constexpr const char* kObjectSourceSpriteFrame = "SpriteFrame";
-constexpr const char* kObjectValueInt = "Int";
-constexpr const char* kObjectValueString = "String";
-constexpr const char* kObjectValueFloat = "Float";
 constexpr const char* kObjectPreviewNodeName = "__object_preview";
 constexpr const char* kObjectNoteNodeName = "__object_note";
 constexpr int kObjectPreviewZOrder = -100000;
 constexpr int kObjectNoteZOrder = 100000;
-
-std::string normalizePreviewSourceType(const std::string& value)
-{
-    return value == kObjectSourceSpriteFrame ? kObjectSourceSpriteFrame : kObjectSourceTexture;
-}
-
-std::string normalizeObjectValueType(const std::string& value)
-{
-    if (value == kObjectValueInt || value == kObjectValueFloat)
-        return value;
-    return kObjectValueString;
-}
-
-int jsonIntOr(const rapidjson::Value& object, const char* key, int fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsInt())
-        return fallback;
-    return object[key].GetInt();
-}
-
-float jsonFloatOr(const rapidjson::Value& object, const char* key, float fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsNumber())
-        return fallback;
-    return object[key].GetFloat();
-}
-
-void writeColor(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const SceneColor& color)
-{
-    writer.StartObject();
-    writer.Key("r");
-    writer.Double(color.r);
-    writer.Key("g");
-    writer.Double(color.g);
-    writer.Key("b");
-    writer.Double(color.b);
-    writer.Key("a");
-    writer.Double(color.a);
-    writer.EndObject();
-}
 
 unsigned char colorByte(float value)
 {
@@ -565,118 +522,7 @@ void drawObjectPropertiesTable(SceneDocument& document, SceneNode& node)
 
 std::string_view ObjectNodeEditor::typeId() const
 {
-    return "Object";
-}
-
-std::string_view ObjectNodeEditor::displayName() const
-{
-    return "Object";
-}
-
-std::string_view ObjectNodeEditor::defaultName() const
-{
-    return "Object";
-}
-
-void ObjectNodeEditor::initializeNode(SceneNode& node) const
-{
-    BaseNodeEditor::initializeNode(node);
-    node.anchor = {0.5f, 0.0f};
-
-    const EditorPreferencesService preferences;
-    node.object.noteColor = preferences.objectNoteColor();
-    node.object.noteFontSize = preferences.objectNoteFontSize();
-    node.object.noteOutlineEnabled = preferences.objectNoteOutlineEnabled();
-    node.object.noteOutlineColor = preferences.objectNoteOutlineColor();
-    node.object.noteOutlineSize = preferences.objectNoteOutlineSize();
-}
-
-void ObjectNodeEditor::readCustomData(SceneNode& node, const rapidjson::Value& value) const
-{
-    if (!value.HasMember("object") || !value["object"].IsObject())
-        return;
-
-    const rapidjson::Value& object = value["object"];
-    node.object.previewSourceType =
-        normalizePreviewSourceType(jsonStringOr(object, "previewSourceType", node.object.previewSourceType));
-    node.object.previewImagePath = jsonStringOr(object, "previewImagePath", node.object.previewImagePath);
-    node.object.previewAtlasPath = jsonStringOr(object, "previewAtlasPath", node.object.previewAtlasPath);
-    node.object.previewFrameName = jsonStringOr(object, "previewFrameName", node.object.previewFrameName);
-    node.object.note = jsonStringOr(object, "note", node.object.note);
-    node.object.noteColor = jsonColorOr(object, "noteColor", node.object.noteColor);
-    node.object.noteFontSize = jsonNumberOr(object, "noteFontSize", node.object.noteFontSize);
-    node.object.noteOutlineEnabled = jsonBoolOr(object, "noteOutlineEnabled", node.object.noteOutlineEnabled);
-    node.object.noteOutlineColor = jsonColorOr(object, "noteOutlineColor", node.object.noteOutlineColor);
-    node.object.noteOutlineSize = jsonNumberOr(object, "noteOutlineSize", node.object.noteOutlineSize);
-    node.object.properties.clear();
-
-    if (!object.HasMember("properties") || !object["properties"].IsArray())
-        return;
-
-    for (const rapidjson::Value& propertyValue : object["properties"].GetArray())
-    {
-        if (!propertyValue.IsObject())
-            continue;
-
-        ObjectKeyValue property;
-        property.key = jsonStringOr(propertyValue, "key", property.key);
-        property.type = normalizeObjectValueType(jsonStringOr(propertyValue, "type", property.type));
-        if (property.type == kObjectValueInt)
-            property.intValue = jsonIntOr(propertyValue, "value", property.intValue);
-        else if (property.type == kObjectValueFloat)
-            property.floatValue = jsonFloatOr(propertyValue, "value", property.floatValue);
-        else
-            property.stringValue = jsonStringOr(propertyValue, "value", property.stringValue);
-        node.object.properties.push_back(std::move(property));
-    }
-}
-
-void ObjectNodeEditor::writeCustomData(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer,
-                                       const SceneNode& node) const
-{
-    writer.Key("object");
-    writer.StartObject();
-    writer.Key("previewSourceType");
-    writer.String(normalizePreviewSourceType(node.object.previewSourceType).c_str());
-    writer.Key("previewImagePath");
-    writer.String(node.object.previewImagePath.c_str());
-    writer.Key("previewAtlasPath");
-    writer.String(node.object.previewAtlasPath.c_str());
-    writer.Key("previewFrameName");
-    writer.String(node.object.previewFrameName.c_str());
-    writer.Key("note");
-    writer.String(node.object.note.c_str());
-    writer.Key("noteColor");
-    writeColor(writer, node.object.noteColor);
-    writer.Key("noteFontSize");
-    writer.Double(node.object.noteFontSize);
-    writer.Key("noteOutlineEnabled");
-    writer.Bool(node.object.noteOutlineEnabled);
-    writer.Key("noteOutlineColor");
-    writeColor(writer, node.object.noteOutlineColor);
-    writer.Key("noteOutlineSize");
-    writer.Double(node.object.noteOutlineSize);
-    writer.Key("properties");
-    writer.StartArray();
-    for (const ObjectKeyValue& property : node.object.properties)
-    {
-        const std::string type = normalizeObjectValueType(property.type);
-        writer.StartObject();
-        writer.Key("key");
-        writer.String(property.key.c_str());
-        writer.Key("type");
-        writer.String(type.c_str());
-        writer.Key("value");
-        if (type == kObjectValueInt)
-            writer.Int(property.intValue);
-        else if (type == kObjectValueFloat)
-            writer.Double(property.floatValue);
-        else
-            writer.String(property.stringValue.c_str());
-        writer.EndObject();
-    }
-    writer.EndArray();
-    writer.EndObject();
+    return sceneNodeDefinition(SceneNodeKind::Object).typeId;
 }
 
 void ObjectNodeEditor::drawInspector(SceneDocument& document, SceneNode& node, SceneNodeInspectorState& inspector) const
@@ -762,11 +608,6 @@ std::tuple<std::string, ax::Node*> ObjectNodeEditor::createEngineNode(const Scen
                                                                       const SceneNodeRuntimeContext& context) const
 {
     return createObjectContainer(node, context);
-}
-
-bool ObjectNodeEditor::canHaveChildren() const
-{
-    return false;
 }
 
 std::string ObjectNodeEditor::engineSignature(const SceneNode& node, const SceneNodeRuntimeContext&) const

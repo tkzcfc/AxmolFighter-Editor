@@ -31,6 +31,16 @@ macOS arm64、Xcode Debug、Axmol `0046cb4e7`。编辑器基线 `a0dd1a3` 通过
 | 面板菜单与默认布局 | `PanelCatalogTest.cpp` | 使用默认布局启动，分别核对菜单顺序、停靠顺序和初始可见性。切换文档，检查底栏是否重复，并用菜单隐藏和重新显示面板。 |
 | 注册与标签 | `BuiltinDocumentFeaturesTest.cpp`、`DocumentEditorLifecycleTest.cpp`、`DocumentRegistryTest.cpp` | 同一份 JSON 内容分别存为 `.btree` 和 `.json`，用有效树确认 Behavior Tree 与 Text 分流。切换两个同类标签再切到异类，检查选区、预览和底部面板。 |
 
+## 场景节点
+
+[SceneBasicNodeContractTest.cpp](../Tests/SceneBasicNodeContractTest.cpp) 检查 Node、Object、Sprite 的新建初值、缺字段加载、保存重开和未知类型处理。[SceneMediaNodeContractTest.cpp](../Tests/SceneMediaNodeContractTest.cpp) 检查 Label、Spine、FrameAnimation 的创建尺寸、字段往返、非法值过滤和预览变量的撤销历史。
+
+用 `.layer` 副本手动检查以下操作。
+
+1. 从层级菜单依次新建上述六类节点，核对名称、尺寸和锚点。确认 Object 下不能添加子节点。另打开省略尺寸的文件，检查加载时没有套用新建尺寸。
+2. 修改 Sprite 渲染模式、Label 文本和 Spine 资源，核对属性与预览。逐次修改 Object 属性表并撤销，确认每次只回退一次修改。保存重开后核对字段和预览。
+3. 修改嵌套的 Frame Animation 节点的预览变量，保存后再改一次。撤销到保存值时脏标记应消失，再撤销到保存前时应重新出现。切换标签，检查未提交的输入草稿不会带到另一文档。
+
 ## 停靠窗口与输入归属
 
 [EditorInputRoutingTest.cpp](../Tests/EditorInputRoutingTest.cpp) 覆盖文本撤销、保存拦截、全局撤销单次分派和弹窗拦截。[EditorSceneInputRoutingTest.cpp](../Tests/EditorSceneInputRoutingTest.cpp) 覆盖场景删除键的焦点归属、文本与模态框拦截，以及撤销后按住方向键的行为。

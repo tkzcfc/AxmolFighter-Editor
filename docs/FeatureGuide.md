@@ -16,12 +16,19 @@
 3. 开始拖动或连续输入时记下事务所属的文档。`onDeactivate()` 只处理原文档仍有效的交互，例如取消 Box 拖键和 ANI 变换拖动，结束行为树编辑或 Layer 键盘移动。层级拖放要核对来源 ID。`onDocumentClosed()` 只清理对应 ID 的资源，忽略无关通知。
 4. 原地重载保留 ID，还要检查内容版本。[BoxCanvasDrag](../Source/features/combat/session/BoxCanvasDrag.cpp) 在版本失配时丢弃旧拖动，避免提交或取消新事务。[LayerDocumentEditor](../Source/document_editors/LayerDocumentEditor.cpp) 根据 `loadRevision()` 清理旧手势并重建预览。补充[多标签回归](Verification.md#多标签与重载)用例。
 
+## 新增场景节点类型
+
+1. 在 `scene/model/SceneNodeDefinition` 登记类型 ID、菜单顺序、显示名、默认名称、创建初值和子节点限制。各处按类型 ID 分派，例如 `FrameAnimation` 显示为 `Frame Animation`。
+2. 在 `scene/codec/` 补齐专属字段的读写。单独指定加载时缺字段的取值，避免套用新建初值。把加载与属性编辑共用的校验和规范化规则放入 `scene/model/SceneNodeRules`。
+3. 在 `scene/node_editors/` 按同一 ID 注册属性界面和预览。输入草稿交给 `scene/inspector/SceneNodeInspectorState`，通过 `SceneDocument` 的事务提交修改。
+4. 参照[场景节点回归](Verification.md#场景节点)补新建、缺字段加载、保存重开和撤销用例，再核对层级菜单、属性区与预览。
+
 ## 复用现有实现
 
 - 保存时调用 `Source/infrastructure/filesystem/AtomicFile.h` 的 `publishFile`。更新文件用 `Replace`，禁止覆盖的新建操作用 `CreateNew`。仅在发布成功后清除脏标记。
 - 可能丢弃修改的操作交给 `DocumentCloseService` 确认。将重启所需的设置写入延后到确认通过后。见[保存与关闭回归](Verification.md#保存与关闭)。
 - 资源拖放和属性控件先查 `ui/widgets/`。ANI 与 Box 的帧几何计算共用 `animation/FrameGeometry`。
-- 场景和图层读写先查 `infrastructure/serialization/SceneJson.h`。在文档侧保留字段名和缺省值，用已有文件副本检查往返结果。
+- 场景和图层读写先查 `infrastructure/serialization/SceneJson.h`。节点字段名和缺省值由 `scene/codec/` 管理，形状字段由 `LayerDocument` 管理。
 
 ## 扩展面板菜单与默认布局
 

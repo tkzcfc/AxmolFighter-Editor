@@ -4,8 +4,8 @@
 #include "core/ShortcutRouting.h"
 #include "documents/IEditorDocument.h"
 #include "framework/panels/PanelCatalog.h"
-#include "scene/node_editors/SceneNodeEditor.h"
 #include "imgui.h"
+#include "scene/model/SceneNodeDefinition.h"
 #include "scene/SceneContentEditor.h"
 #include "scene/SceneHierarchyDragPayload.h"
 #include "scene/SceneNodeClipboardService.h"
@@ -206,10 +206,10 @@ void SceneHierarchyModule::drawSceneNode(EditorContext& context,
 
         if (document.canAddChild(node.id) && ImGui::BeginMenu("Add Child"))
         {
-            for (const std::unique_ptr<SceneNodeEditor>& editor : SceneNodeEditorRegistry::instance().editors())
+            for (const SceneNodeDefinition& definition : sceneNodeDefinitions())
             {
-                if (ImGui::MenuItem(std::string(editor->displayName()).c_str()))
-                    document.addChildOfType(node.id, std::string(editor->typeId()));
+                if (ImGui::MenuItem(std::string(definition.displayName).c_str()))
+                    document.addChildOfType(node.id, std::string(definition.typeId));
             }
             ImGui::EndMenu();
         }

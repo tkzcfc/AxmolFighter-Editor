@@ -1,7 +1,7 @@
 #pragma once
 
 #include "scene/SceneDocument.h"
-#include "scene/node_editors/SceneNodeEditor.h"
+#include "scene/inspector/SceneNodeInspectorState.h"
 #include "ui/widgets/PropertyEdit.h"
 
 #include <memory>

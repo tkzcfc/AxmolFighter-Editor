@@ -2,6 +2,7 @@
 
 #include "2d/Label.h"
 #include "core/SignatureUtils.h"
+#include "scene/model/SceneNodeDefinition.h"
 #include "scene/node_editors/SceneNodeEditorUtils.h"
 #include "editor_properties/AssetReferenceEditorProperty.h"
 #include "editor_properties/BoolEditorProperty.h"
@@ -36,20 +37,6 @@ ax::TextVAlignment toVerticalAlignment(const std::string& value)
     if (value == "Center")
         return ax::TextVAlignment::CENTER;
     return ax::TextVAlignment::TOP;
-}
-
-void writeColor(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const SceneColor& color)
-{
-    writer.StartObject();
-    writer.Key("r");
-    writer.Double(color.r);
-    writer.Key("g");
-    writer.Double(color.g);
-    writer.Key("b");
-    writer.Double(color.b);
-    writer.Key("a");
-    writer.Double(color.a);
-    writer.EndObject();
 }
 
 unsigned char colorByte(float value)
@@ -204,92 +191,7 @@ void applyLabelAutoSizeTransaction(SceneDocument& document, SceneNode& node)
 
 std::string_view LabelNodeEditor::typeId() const
 {
-    return "Label";
-}
-
-std::string_view LabelNodeEditor::displayName() const
-{
-    return "Label";
-}
-
-std::string_view LabelNodeEditor::defaultName() const
-{
-    return "Label";
-}
-
-void LabelNodeEditor::initializeNode(SceneNode& node) const
-{
-    BaseNodeEditor::initializeNode(node);
-    node.type = std::string(typeId());
-    node.name = std::string(defaultName());
-    node.size = {180.0f, 48.0f};
-    node.label.text = "Label";
-}
-
-void LabelNodeEditor::readCustomData(SceneNode& node, const rapidjson::Value& value) const
-{
-    if (!value.HasMember("label") || !value["label"].IsObject())
-        return;
-
-    const rapidjson::Value& label = value["label"];
-    node.label.text = jsonStringOr(label, "text", node.label.text);
-    node.label.fontType = jsonStringOr(label, "fontType", node.label.fontType);
-    node.label.fontName = jsonStringOr(label, "fontName", node.label.fontName);
-    node.label.fontPath = jsonStringOr(label, "fontPath", node.label.fontPath);
-    node.label.fontSize = jsonNumberOr(label, "fontSize", node.label.fontSize);
-    node.label.autoSizeMode = jsonStringOr(label, "autoSizeMode", node.label.autoSizeMode);
-    node.label.horizontalAlignment = jsonStringOr(label, "horizontalAlignment", node.label.horizontalAlignment);
-    node.label.verticalAlignment = jsonStringOr(label, "verticalAlignment", node.label.verticalAlignment);
-    node.label.color = jsonColorOr(label, "color", node.label.color);
-    node.label.outlineEnabled = jsonBoolOr(label, "outlineEnabled", node.label.outlineEnabled);
-    node.label.outlineSize = jsonNumberOr(label, "outlineSize", node.label.outlineSize);
-    node.label.outlineColor = jsonColorOr(label, "outlineColor", node.label.outlineColor);
-    node.label.shadowEnabled = jsonBoolOr(label, "shadowEnabled", node.label.shadowEnabled);
-    node.label.shadowOffset = {jsonNumberOr(label, "shadowOffsetX", node.label.shadowOffset.x),
-                               jsonNumberOr(label, "shadowOffsetY", node.label.shadowOffset.y)};
-    node.label.shadowColor = jsonColorOr(label, "shadowColor", node.label.shadowColor);
-    if (isBitmapFont(node))
-        node.label.outlineEnabled = false;
-}
-
-void LabelNodeEditor::writeCustomData(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer,
-                                           const SceneNode& node) const
-{
-    writer.Key("label");
-    writer.StartObject();
-    writer.Key("text");
-    writer.String(node.label.text.c_str());
-    writer.Key("fontType");
-    writer.String(node.label.fontType.c_str());
-    writer.Key("fontName");
-    writer.String(node.label.fontName.c_str());
-    writer.Key("fontPath");
-    writer.String(node.label.fontPath.c_str());
-    writer.Key("fontSize");
-    writer.Double(node.label.fontSize);
-    writer.Key("autoSizeMode");
-    writer.String(node.label.autoSizeMode.c_str());
-    writer.Key("horizontalAlignment");
-    writer.String(node.label.horizontalAlignment.c_str());
-    writer.Key("verticalAlignment");
-    writer.String(node.label.verticalAlignment.c_str());
-    writer.Key("color");
-    writeColor(writer, node.label.color);
-    writer.Key("outlineEnabled");
-    writer.Bool(node.label.outlineEnabled);
-    writer.Key("outlineSize");
-    writer.Double(node.label.outlineSize);
-    writer.Key("outlineColor");
-    writeColor(writer, node.label.outlineColor);
-    writer.Key("shadowEnabled");
-    writer.Bool(node.label.shadowEnabled);
-    writer.Key("shadowOffsetX");
-    writer.Double(node.label.shadowOffset.x);
-    writer.Key("shadowOffsetY");
-    writer.Double(node.label.shadowOffset.y);
-    writer.Key("shadowColor");
-    writeColor(writer, node.label.shadowColor);
-    writer.EndObject();
+    return sceneNodeDefinition(SceneNodeKind::Label).typeId;
 }
 
 void LabelNodeEditor::appendPropertyGroups(SceneNode& node, std::vector<EditorPropertyGroup>& groups) const

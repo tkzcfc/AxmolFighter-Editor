@@ -1,7 +1,8 @@
 #include "scene/SceneDocument.h"
 
-#include "infrastructure/serialization/SceneJson.h"
-#include "scene/node_editors/SceneNodeEditor.h"
+#include "core/EditorPreferencesService.h"
+#include "scene/codec/SceneNodeCodec.h"
+#include "scene/model/SceneNodeDefinition.h"
 
 #include <algorithm>
 #include <cctype>
@@ -13,8 +14,6 @@ namespace editor
 {
 namespace
 {
-using JsonValue = rapidjson::Value;
-
 SceneNode defaultRootNode()
 {
     SceneNode root;
@@ -22,82 +21,6 @@ SceneNode defaultRootNode()
     root.name = "Root";
     root.size = {960.0f, 640.0f};
     return root;
-}
-
-SceneNode parseNode(const JsonValue& value, const SceneNode& fallback)
-{
-    SceneNode node = fallback;
-    if (!value.IsObject())
-        return node;
-
-    node.id = scene_json::stringOr(value, "id", node.id);
-    node.type = scene_json::stringOr(value, "type", node.type);
-    node.name = scene_json::stringOr(value, "name", node.name);
-    node.note = scene_json::stringOr(value, "note", node.note);
-    node.visible = scene_json::boolOr(value, "visible", node.visible);
-    node.locked = scene_json::boolOr(value, "locked", node.locked);
-    node.position = scene_json::vec2Or(value, "position", node.position);
-    node.positionZ = scene_json::numberOr(value, "positionZ", node.positionZ);
-    node.size = scene_json::sizeOr(value, "size", node.size);
-    node.anchor = scene_json::vec2Or(value, "anchor", node.anchor);
-    node.scale = scene_json::vec2Or(value, "scale", node.scale);
-    node.rotation = scene_json::numberOr(value, "rotation", node.rotation);
-    node.skew = scene_json::vec2Or(value, "skew", node.skew);
-    node.color = scene_json::colorOr(value, "color", node.color);
-    node.opacity = std::clamp(scene_json::intOr(value, "opacity", node.opacity), 0, 255);
-    if (const SceneNodeEditor* editor = SceneNodeEditorRegistry::instance().find(node.type))
-        editor->readCustomData(node, value);
-    node.children.clear();
-
-    if (value.HasMember("children") && value["children"].IsArray())
-    {
-        int childIndex = 1;
-        for (const JsonValue& childValue : value["children"].GetArray())
-        {
-            SceneNode child;
-            child.id = "node_" + std::to_string(childIndex++);
-            child.name = "Node";
-            node.children.push_back(parseNode(childValue, child));
-        }
-    }
-    return node;
-}
-
-void writeNode(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const SceneNode& node)
-{
-    writer.StartObject();
-    writer.Key("id");
-    writer.String(node.id.c_str());
-    writer.Key("type");
-    writer.String(node.type.c_str());
-    writer.Key("name");
-    writer.String(node.name.c_str());
-    writer.Key("note");
-    writer.String(node.note.c_str());
-    writer.Key("visible");
-    writer.Bool(node.visible);
-    writer.Key("locked");
-    writer.Bool(node.locked);
-    scene_json::writeVec2(writer, "position", node.position);
-    writer.Key("positionZ");
-    writer.Double(node.positionZ);
-    scene_json::writeSize(writer, "size", node.size);
-    scene_json::writeVec2(writer, "anchor", node.anchor);
-    scene_json::writeVec2(writer, "scale", node.scale);
-    writer.Key("rotation");
-    writer.Double(node.rotation);
-    scene_json::writeVec2(writer, "skew", node.skew);
-    scene_json::writeColor(writer, "color", node.color);
-    writer.Key("opacity");
-    writer.Int(std::clamp(node.opacity, 0, 255));
-    if (const SceneNodeEditor* editor = SceneNodeEditorRegistry::instance().find(node.type))
-        editor->writeCustomData(writer, node);
-    writer.Key("children");
-    writer.StartArray();
-    for (const SceneNode& child : node.children)
-        writeNode(writer, child);
-    writer.EndArray();
-    writer.EndObject();
 }
 
 int countNodes(const SceneNode& node)
@@ -187,15 +110,24 @@ SceneNode* SceneDocument::addChildOfType(const std::string& parentId, const std:
     if (!canAddChild(parentId))
         return nullptr;
 
-    const SceneNodeEditor* editor = SceneNodeEditorRegistry::instance().find(typeId);
-    if (!editor)
+    const SceneNodeDefinition* definition = findSceneNodeDefinition(typeId);
+    if (!definition)
         return nullptr;
 
     beginUndoTransaction();
     SceneNode child;
     child.id = nextNodeId();
-    editor->initializeNode(child);
-    child.name = nextUniqueNodeName(std::string(editor->defaultName()));
+    initializeSceneNode(child, *definition);
+    if (definition->kind == SceneNodeKind::Object)
+    {
+        const EditorPreferencesService preferences;
+        child.object.noteColor = preferences.objectNoteColor();
+        child.object.noteFontSize = preferences.objectNoteFontSize();
+        child.object.noteOutlineEnabled = preferences.objectNoteOutlineEnabled();
+        child.object.noteOutlineColor = preferences.objectNoteOutlineColor();
+        child.object.noteOutlineSize = preferences.objectNoteOutlineSize();
+    }
+    child.name = nextUniqueNodeName(std::string(definition->defaultName));
     parent->children.push_back(std::move(child));
     SceneNode* added = &parent->children.back();
     m_selectedNodeId = added->id;
@@ -221,8 +153,8 @@ bool SceneDocument::canAddChild(const std::string& parentId) const
     if (!parent)
         return false;
 
-    const SceneNodeEditor* editor = SceneNodeEditorRegistry::instance().find(parent->type);
-    return !editor || editor->canHaveChildren();
+    const SceneNodeDefinition* definition = findSceneNodeDefinition(parent->type);
+    return !definition || definition->canHaveChildren;
 }
 
 bool SceneDocument::canReparent(const std::string& nodeId, const std::string& newParentId) const
@@ -620,7 +552,7 @@ void SceneDocument::setSceneDirty(bool dirty)
 
 bool SceneDocument::loadSceneRootFromJson(const rapidjson::Value& value)
 {
-    m_root = parseNode(value, defaultRootNode());
+    m_root = scene_codec::parseNode(value, defaultRootNode());
     if (m_root.id.empty())
         m_root.id = "root";
     m_root.id = "root";
@@ -632,7 +564,7 @@ bool SceneDocument::loadSceneRootFromJson(const rapidjson::Value& value)
 
 void SceneDocument::writeSceneRootJson(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer) const
 {
-    writeNode(writer, m_root);
+    scene_codec::writeNode(writer, m_root);
 }
 
 void SceneDocument::scanSceneNodeIds()
@@ -750,7 +682,7 @@ std::string SceneDocument::sceneSnapshotKey(const SceneSnapshot& snapshot) const
     rapidjson::PrettyWriter<rapidjson::StringBuffer> writer(buffer);
     writer.StartObject();
     writer.Key("root");
-    writeNode(writer, snapshot.root);
+    scene_codec::writeNode(writer, snapshot.root);
     writer.Key("selectedNodeId");
     writer.String(snapshot.selectedNodeId.c_str());
     writer.Key("nextNodeSerial");
@@ -766,7 +698,7 @@ std::string SceneDocument::sceneDirtyKey(const SceneSnapshot& snapshot) const
     rapidjson::PrettyWriter<rapidjson::StringBuffer> writer(buffer);
     writer.StartObject();
     writer.Key("root");
-    writeNode(writer, snapshot.root);
+    scene_codec::writeNode(writer, snapshot.root);
     writeSceneExtensionSnapshot(writer, sceneDirtyExtensionJson(snapshot.extensionJson));
     writer.EndObject();
     return std::string(buffer.GetString(), buffer.GetSize());

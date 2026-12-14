@@ -49,13 +49,24 @@ Ani、Box、Motion、Layer、BehaviorTree、Text 六类文档通过 [AtomicFile.
 - 面板在 `Begin` 与 `End` 之间提交相关控件后调用 `canRouteFocusedPanelShortcut()`。默认包含子窗口，鼠标悬停不会转移键盘焦点。
 - [EditorRuntime](../Source/app/EditorRuntime.cpp) 在工具绘制完成后调用模块的 `onAfterImGuiRender()`。全局保存、撤销等命令在此阶段调用 `canRouteGlobalShortcut()`，按本帧的输入状态和活动文档分派一次。
 
+## 阶段 7 的场景节点职责
+
+| `scene/` 下的入口 | 职责 |
+| --- | --- |
+| `model/SceneNodeDefinition` | 定义类型顺序、显示名、默认名称、新建初值和能否添加子节点。 |
+| `model/SceneNodeRules` | 供属性区和加载逻辑共用，统一处理 Sprite 渲染与混合模式、Object 类型和帧动画变量名。 |
+| `codec/` | 递归读写节点公共字段，按类型处理专属字段。保存、历史快照和脏状态比较共用节点写入逻辑。 |
+| `inspector/SceneNodeInspectorState` | 管理属性草稿、编辑归属和输入版本。 |
+| `node_editors/` | 绘制属性组，处理依赖引擎的尺寸测量和预览创建、更新。 |
+| `SceneDocument` | 修改节点树，管理选区、事务和撤销历史。历史快照记录选区和下一个序号，脏状态比较忽略这两项。 |
+
 ## 跨功能复用
 
 | 共用实现 | 调用方与边界 |
 | --- | --- |
 | `ui/widgets/` | 各面板复用资源拖放和属性控件，具体编辑操作由调用方处理。 |
 | [FrameGeometry](../Source/animation/FrameGeometry.h) | ANI 与 Box 共用帧顶点变换和 UV 计算。ANI 遵循引擎半纹素开关，Box 使用像素边界。 |
-| `infrastructure/serialization/SceneJson.h` | `scene/SceneDocument.cpp` 与 `documents/LayerDocument.cpp` 共用 JSON 字段读取及向量、尺寸、颜色读写。节点和形状的结构仍由各自文档处理。 |
+| `infrastructure/serialization/SceneJson.h` | `scene/codec/` 与 `documents/LayerDocument.cpp` 共用 JSON 字段读取及向量、尺寸、颜色读写。节点结构由前者处理，图层形状由后者处理。 |
 
 ## 后续方向
 

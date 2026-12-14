@@ -12,48 +12,7 @@
 
 namespace editor
 {
-void SceneNodeEditor::initializeNode(SceneNode& node) const
-{
-    node.type = std::string(typeId());
-    node.name = std::string(defaultName());
-    node.size = {100.0f, 100.0f};
-}
-
-void SceneNodeEditor::readCustomData(SceneNode&, const rapidjson::Value&) const {}
-
-void SceneNodeEditor::writeCustomData(rapidjson::PrettyWriter<rapidjson::StringBuffer>&, const SceneNode&) const {}
-
 void SceneNodeEditor::appendPropertyGroups(SceneNode&, std::vector<EditorPropertyGroup>&) const {}
-
-bool SceneNodeInspectorState::ownsEdit(const SceneDocument& document) const
-{
-    return !activeEditKey.empty() && document.ownsUndoTransaction(transactionGeneration);
-}
-
-void SceneNodeInspectorState::clearEdit()
-{
-    activeEditKey.clear();
-    transactionGeneration = 0;
-}
-
-void SceneNodeInspectorState::invalidateLostEdit(const SceneDocument& document)
-{
-    if (!activeEditKey.empty() && !ownsEdit(document))
-    {
-        // Retire ImGui's in-progress input buffer along with the superseded transaction.
-        ++inputRevision;
-        clearEdit();
-    }
-}
-
-void SceneNodeInspectorState::finishEdit(SceneDocument& document)
-{
-    if (ownsEdit(document))
-        document.commitUndoTransaction();
-    if (!activeEditKey.empty())
-        ++inputRevision;
-    clearEdit();
-}
 
 void SceneNodeEditor::drawInspector(SceneDocument& document, SceneNode& node, SceneNodeInspectorState& inspector) const
 {
@@ -61,11 +20,6 @@ void SceneNodeEditor::drawInspector(SceneDocument& document, SceneNode& node, Sc
     appendPropertyGroups(node, groups);
     EditorPropertyContext context{nullptr, document, node, inspector};
     drawEditorPropertyGroups(context, groups);
-}
-
-bool SceneNodeEditor::canHaveChildren() const
-{
-    return true;
 }
 
 SceneNodeSizeEditPolicy SceneNodeEditor::sizeEditPolicy(const SceneNode&) const
@@ -122,10 +76,5 @@ const SceneNodeEditor* SceneNodeEditorRegistry::find(std::string_view typeId) co
 const SceneNodeEditor& SceneNodeEditorRegistry::fallbackEditor() const
 {
     return *m_editors.front();
-}
-
-const std::vector<std::unique_ptr<SceneNodeEditor>>& SceneNodeEditorRegistry::editors() const
-{
-    return m_editors;
 }
 }  // namespace editor

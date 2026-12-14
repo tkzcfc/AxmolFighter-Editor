@@ -2,10 +2,10 @@
 
 #include "documents/IEditorDocument.h"
 #include "scene/SceneDocument.h"
-#include "scene/node_editors/SceneNodeEditor.h"
 #include "scene/canvas/NodeSelectCanvasTool.h"
 #include "scene/canvas/SceneCanvas.h"
 #include "scene/canvas/SceneCanvasToolbarContext.h"
+#include "scene/inspector/SceneNodeInspectorState.h"
 #include "scene/runtime/ScenePreviewRuntime.h"
 
 #include <cstdint>

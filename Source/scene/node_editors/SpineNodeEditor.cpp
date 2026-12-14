@@ -2,6 +2,7 @@
 
 #include "core/SignatureUtils.h"
 #include "imgui.h"
+#include "scene/model/SceneNodeDefinition.h"
 #include "scene/node_editors/SceneNodeEditorUtils.h"
 #include "editor_properties/AssetReferenceEditorProperty.h"
 #include "editor_properties/BoolEditorProperty.h"
@@ -114,71 +115,7 @@ void applySpineAutoSizeTransaction(SceneDocument& document, SceneNode& node, con
 
 std::string_view SpineNodeEditor::typeId() const
 {
-    return "Spine";
-}
-
-std::string_view SpineNodeEditor::displayName() const
-{
-    return "Spine";
-}
-
-std::string_view SpineNodeEditor::defaultName() const
-{
-    return "Spine";
-}
-
-void SpineNodeEditor::initializeNode(SceneNode& node) const
-{
-    BaseNodeEditor::initializeNode(node);
-    node.type = std::string(typeId());
-    node.name = std::string(defaultName());
-    node.size = {160.0f, 160.0f};
-}
-
-void SpineNodeEditor::readCustomData(SceneNode& node, const rapidjson::Value& value) const
-{
-    if (!value.HasMember("spine") || !value["spine"].IsObject())
-        return;
-
-    const rapidjson::Value& spine = value["spine"];
-    node.spine.jsonPath = jsonStringOr(spine, "jsonPath", node.spine.jsonPath);
-    node.spine.atlasPath = jsonStringOr(spine, "atlasPath", node.spine.atlasPath);
-    node.spine.animationName = jsonStringOr(spine, "animationName", node.spine.animationName);
-    node.spine.skinName = jsonStringOr(spine, "skinName", node.spine.skinName);
-    node.spine.loop = jsonBoolOr(spine, "loop", node.spine.loop);
-    node.spine.timeScale = jsonNumberOr(spine, "timeScale", node.spine.timeScale);
-    node.spine.debugBones = jsonBoolOr(spine, "debugBones", node.spine.debugBones);
-    node.spine.debugSlots = jsonBoolOr(spine, "debugSlots", node.spine.debugSlots);
-    node.spine.debugMeshes = jsonBoolOr(spine, "debugMeshes", node.spine.debugMeshes);
-    node.spine.autoSize = jsonBoolOr(spine, "autoSize", node.spine.autoSize);
-}
-
-void SpineNodeEditor::writeCustomData(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer,
-                                           const SceneNode& node) const
-{
-    writer.Key("spine");
-    writer.StartObject();
-    writer.Key("jsonPath");
-    writer.String(node.spine.jsonPath.c_str());
-    writer.Key("atlasPath");
-    writer.String(node.spine.atlasPath.c_str());
-    writer.Key("animationName");
-    writer.String(node.spine.animationName.c_str());
-    writer.Key("skinName");
-    writer.String(node.spine.skinName.c_str());
-    writer.Key("loop");
-    writer.Bool(node.spine.loop);
-    writer.Key("timeScale");
-    writer.Double(node.spine.timeScale);
-    writer.Key("debugBones");
-    writer.Bool(node.spine.debugBones);
-    writer.Key("debugSlots");
-    writer.Bool(node.spine.debugSlots);
-    writer.Key("debugMeshes");
-    writer.Bool(node.spine.debugMeshes);
-    writer.Key("autoSize");
-    writer.Bool(node.spine.autoSize);
-    writer.EndObject();
+    return sceneNodeDefinition(SceneNodeKind::Spine).typeId;
 }
 
 void SpineNodeEditor::appendPropertyGroups(SceneNode& node, std::vector<EditorPropertyGroup>& groups) const

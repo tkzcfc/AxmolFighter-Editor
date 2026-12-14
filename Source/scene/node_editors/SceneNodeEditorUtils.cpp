@@ -11,40 +11,6 @@
 
 namespace editor
 {
-std::string jsonStringOr(const rapidjson::Value& object, const char* key, const std::string& fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsString())
-        return fallback;
-    return object[key].GetString();
-}
-
-float jsonNumberOr(const rapidjson::Value& object, const char* key, float fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsNumber())
-        return fallback;
-    return object[key].GetFloat();
-}
-
-bool jsonBoolOr(const rapidjson::Value& object, const char* key, bool fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsBool())
-        return fallback;
-    return object[key].GetBool();
-}
-
-SceneColor jsonColorOr(const rapidjson::Value& object, const char* key, SceneColor fallback)
-{
-    if (!object.IsObject() || !object.HasMember(key) || !object[key].IsObject())
-        return fallback;
-
-    const rapidjson::Value& value = object[key];
-    fallback.r = jsonNumberOr(value, "r", fallback.r);
-    fallback.g = jsonNumberOr(value, "g", fallback.g);
-    fallback.b = jsonNumberOr(value, "b", fallback.b);
-    fallback.a = jsonNumberOr(value, "a", fallback.a);
-    return fallback;
-}
-
 namespace
 {
 bool assignAssetDrop(SceneDocument& document,

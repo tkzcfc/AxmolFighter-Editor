@@ -2,8 +2,8 @@
 
 #include "asset_browser/AssetDragPayload.h"
 #include "scene/SceneDocument.h"
+#include "scene/inspector/SceneNodeInspectorState.h"
 #include "scene/node_editors/SceneNodeEditor.h"
-#include "rapidjson/document.h"
 
 #include "math/Color.h"
 
@@ -13,11 +13,6 @@
 
 namespace editor
 {
-std::string jsonStringOr(const rapidjson::Value& object, const char* key, const std::string& fallback);
-float jsonNumberOr(const rapidjson::Value& object, const char* key, float fallback);
-bool jsonBoolOr(const rapidjson::Value& object, const char* key, bool fallback);
-SceneColor jsonColorOr(const rapidjson::Value& object, const char* key, SceneColor fallback);
-
 bool editVec2(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key, const char* label, SceneVec2& value);
 bool editSize(SceneDocument& document, SceneNodeInspectorState& inspector, const std::string& key, const char* label, SceneSize& value);
 bool editSizeWithPolicy(SceneDocument& document,

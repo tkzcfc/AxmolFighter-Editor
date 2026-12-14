@@ -9,6 +9,8 @@
 #include "editor_properties/EnumEditorProperty.h"
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
+#include "scene/model/SceneNodeDefinition.h"
+#include "scene/model/SceneNodeRules.h"
 #include "scene/node_editors/SceneNodeEditorUtils.h"
 #include "scene/node_editors/SpriteRenderUtils.h"
 #include "scene/runtime/FrameAnimationPreviewNode.h"
@@ -23,24 +25,6 @@ namespace editor
 {
 namespace
 {
-bool validPreviewVariableName(const std::string& name)
-{
-    return !name.empty() && name.find('{') == std::string::npos && name.find('}') == std::string::npos;
-}
-
-void writePreviewVariables(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer,
-                           const std::map<std::string, std::string>& variables)
-{
-    writer.Key("previewVars");
-    writer.StartObject();
-    for (const auto& [key, value] : variables)
-    {
-        writer.Key(key.c_str());
-        writer.String(value.c_str());
-    }
-    writer.EndObject();
-}
-
 std::string blendDefaultCacheKey(const SceneNode& node)
 {
     std::ostringstream key;
@@ -101,67 +85,7 @@ ax::Texture2D* firstFrameTexture(const SceneNode& node)
 
 std::string_view FrameAnimationNodeEditor::typeId() const
 {
-    return "FrameAnimation";
-}
-
-std::string_view FrameAnimationNodeEditor::displayName() const
-{
-    return "Frame Animation";
-}
-
-std::string_view FrameAnimationNodeEditor::defaultName() const
-{
-    return "Frame Animation";
-}
-
-void FrameAnimationNodeEditor::initializeNode(SceneNode& node) const
-{
-    BaseNodeEditor::initializeNode(node);
-    node.type           = std::string(typeId());
-    node.name           = std::string(defaultName());
-    node.size           = {100.0f, 100.0f};
-    node.frameAnimation = {};
-}
-
-void FrameAnimationNodeEditor::readCustomData(SceneNode& node, const rapidjson::Value& value) const
-{
-    if (!value.HasMember("frameAnimation") || !value["frameAnimation"].IsObject())
-        return;
-
-    const rapidjson::Value& data = value["frameAnimation"];
-    node.frameAnimation.aniPath  = jsonStringOr(data, "aniPath", node.frameAnimation.aniPath);
-    node.frameAnimation.blendSrc = normalizeSpriteBlendFactor(jsonStringOr(data, "blendSrc", node.frameAnimation.blendSrc), "");
-    node.frameAnimation.blendDst = normalizeSpriteBlendFactor(jsonStringOr(data, "blendDst", node.frameAnimation.blendDst), "");
-    node.frameAnimation.playing  = jsonBoolOr(data, "playing", node.frameAnimation.playing);
-    node.frameAnimation.loop     = jsonBoolOr(data, "loop", node.frameAnimation.loop);
-    if (data.HasMember("previewVars") && data["previewVars"].IsObject())
-    {
-        node.frameAnimation.previewVars.clear();
-        for (auto it = data["previewVars"].MemberBegin(); it != data["previewVars"].MemberEnd(); ++it)
-        {
-            if (it->name.IsString() && it->value.IsString() && validPreviewVariableName(it->name.GetString()))
-                node.frameAnimation.previewVars[it->name.GetString()] = it->value.GetString();
-        }
-    }
-}
-
-void FrameAnimationNodeEditor::writeCustomData(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer,
-                                               const SceneNode& node) const
-{
-    writer.Key("frameAnimation");
-    writer.StartObject();
-    writer.Key("aniPath");
-    writer.String(node.frameAnimation.aniPath.c_str());
-    writer.Key("blendSrc");
-    writer.String(normalizeSpriteBlendFactor(node.frameAnimation.blendSrc, "").c_str());
-    writer.Key("blendDst");
-    writer.String(normalizeSpriteBlendFactor(node.frameAnimation.blendDst, "").c_str());
-    writer.Key("playing");
-    writer.Bool(node.frameAnimation.playing);
-    writer.Key("loop");
-    writer.Bool(node.frameAnimation.loop);
-    writePreviewVariables(writer, node.frameAnimation.previewVars);
-    writer.EndObject();
+    return sceneNodeDefinition(SceneNodeKind::FrameAnimation).typeId;
 }
 
 void FrameAnimationNodeEditor::appendPropertyGroups(SceneNode& node, std::vector<EditorPropertyGroup>& groups) const

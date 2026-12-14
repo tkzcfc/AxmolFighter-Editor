@@ -3,6 +3,7 @@
 #include "2d/DrawNode.h"
 #include "core/SignatureUtils.h"
 #include "imgui.h"
+#include "scene/model/SceneNodeDefinition.h"
 #include "scene/node_editors/SceneNodeEditorUtils.h"
 #include "editor_properties/AnchorEditorProperty.h"
 #include "editor_properties/BoolEditorProperty.h"
@@ -31,30 +32,7 @@ ax::Color4F nodeFillColor(const SceneNode& node)
 
 std::string_view BaseNodeEditor::typeId() const
 {
-    return "Node";
-}
-
-std::string_view BaseNodeEditor::displayName() const
-{
-    return "Node";
-}
-
-std::string_view BaseNodeEditor::defaultName() const
-{
-    return "Node";
-}
-
-void BaseNodeEditor::readCustomData(SceneNode& node, const rapidjson::Value& value) const
-{
-    if (value.IsObject() && value.HasMember("drawFill") && value["drawFill"].IsBool())
-        node.node.drawFill = value["drawFill"].GetBool();
-}
-
-void BaseNodeEditor::writeCustomData(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer,
-                                     const SceneNode& node) const
-{
-    writer.Key("drawFill");
-    writer.Bool(node.node.drawFill);
+    return sceneNodeDefinition(SceneNodeKind::Node).typeId;
 }
 
 void BaseNodeEditor::appendPropertyGroups(SceneNode& node, std::vector<EditorPropertyGroup>& groups) const
