@@ -64,7 +64,7 @@ void ContentModule::drawDocumentTabs(EditorContext& context)
             std::string label = document->getDisplayName();
             if (document->isDirty())
                 label += "*";
-            label += "###" + document->path().generic_string();
+            label += "###" + std::to_string(document->documentId().value);
 
             bool open = true;
             const ImGuiTabItemFlags tabFlags =
@@ -169,16 +169,18 @@ void ContentModule::drawDocumentTabs(EditorContext& context)
 void ContentModule::drawActiveDocument(EditorContext& context)
 {
     IEditorDocument* activeDocument = context.documents().activeDocument();
+    auto registry = context.services().get<DocumentEditorRegistry>();
+    IDocumentEditor* editor = registry ? registry->synchronizeActiveDocument(context, activeDocument) : nullptr;
     if (!activeDocument)
         return;
 
-    if (auto registry = context.services().get<DocumentEditorRegistry>())
+    if (editor)
     {
-        if (IDocumentEditor* editor = registry->find(*activeDocument))
-        {
-            editor->drawContent(context, *activeDocument);
-            return;
-        }
+        const std::string documentScope = std::to_string(activeDocument->documentId().value);
+        ImGui::PushID(documentScope.c_str());
+        editor->drawContent(context, *activeDocument);
+        ImGui::PopID();
+        return;
     }
 
     ImGui::TextDisabled("This document type has no editor yet.");

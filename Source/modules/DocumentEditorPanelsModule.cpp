@@ -6,28 +6,23 @@
 #include "imgui.h"
 #include "modules/PanelVisibilityService.h"
 
+#include <string>
+
 namespace editor
 {
 void DocumentEditorPanelsModule::onAttach(EditorContext&) {}
 
 void DocumentEditorPanelsModule::onDetach(EditorContext& context)
 {
-    if (m_activeEditor)
-        m_activeEditor->onDeactivate(context);
-    m_activeEditor = nullptr;
+    if (const auto registry = context.services().get<DocumentEditorRegistry>())
+        registry->synchronizeActiveDocument(context, nullptr);
 }
 
 void DocumentEditorPanelsModule::onUpdate(EditorContext& context, float deltaTime)
 {
     const auto registry = context.services().get<DocumentEditorRegistry>();
     IEditorDocument* document = context.documents().activeDocument();
-    IDocumentEditor* editor = registry && document ? registry->find(*document) : nullptr;
-    if (editor != m_activeEditor)
-    {
-        if (m_activeEditor)
-            m_activeEditor->onDeactivate(context);
-        m_activeEditor = editor;
-    }
+    IDocumentEditor* editor = registry ? registry->synchronizeActiveDocument(context, document) : nullptr;
     if (editor && document)
         editor->update(context, *document, deltaTime);
 }
@@ -40,7 +35,7 @@ void DocumentEditorPanelsModule::onImGuiRender(EditorContext& context)
         return;
 
     IEditorDocument* document = context.documents().activeDocument();
-    IDocumentEditor* activeEditor = document ? registry->find(*document) : nullptr;
+    IDocumentEditor* activeEditor = registry->synchronizeActiveDocument(context, document);
     for (const DocumentBottomPanelDescriptor& panel : registry->bottomPanels())
     {
         if (visibility && !visibility->isOpen(panel.panelId))
@@ -55,7 +50,12 @@ void DocumentEditorPanelsModule::onImGuiRender(EditorContext& context)
         }
         IDocumentEditor* owner = registry->findPanelOwner(panel.panelId);
         if (document && owner && owner == activeEditor)
+        {
+            const std::string documentScope = std::to_string(document->documentId().value);
+            ImGui::PushID(documentScope.c_str());
             owner->drawBottomPanel(context, *document, panel.panelId);
+            ImGui::PopID();
+        }
         else
             ImGui::TextDisabled("Open the matching document type to edit this panel.");
         ImGui::End();

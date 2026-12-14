@@ -4,6 +4,8 @@
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
 
+#include <string>
+
 namespace editor
 {
 std::type_index TextDocumentEditor::documentType() const
@@ -14,6 +16,8 @@ std::type_index TextDocumentEditor::documentType() const
 void TextDocumentEditor::drawContent(EditorContext&, IEditorDocument& document)
 {
     auto& text = static_cast<TextDocument&>(document);
+    const std::string documentId = std::to_string(document.documentId().value);
+    ImGui::PushID(documentId.c_str());
     ImVec2 editorSize = ImGui::GetContentRegionAvail();
     if (editorSize.y < 120.0f)
         editorSize.y = 120.0f;
@@ -23,5 +27,6 @@ void TextDocumentEditor::drawContent(EditorContext&, IEditorDocument& document)
     {
         text.markDirty();
     }
+    ImGui::PopID();
 }
 }  // namespace editor

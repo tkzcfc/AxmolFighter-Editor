@@ -9,6 +9,13 @@
 3. 在 `features/combat/session/BoxEditActions` 协调文档历史和选区。把 `BoxInspector` 的加键按钮、BoxTimeline 的按钮和 K 键接到同一个 `addKey()`。
 4. 画布移框或缩放走 `BoxCanvasDrag` 的 `begin → update → finish`，一次拖动只产生一步撤销。按[回归验证](Verification.md)补对应操作用例。
 
+## 给共享编辑器加交互
+
+1. 用 `documentId()` 标识已登记的文档。跨帧操作保存 ID，执行时用 `findById()` 找回原文档。标签下标、路径和对象地址都可能复用。将选区、播放头等状态放进该文档的会话，跨标签剪贴板保存数据副本。
+2. 新增面板时，参照 [InspectorModule](../Source/modules/InspectorModule.cpp) 在分派前同步活动文档，用文档 ID 隔离 ImGui 控件。绘制入口也要能绑定会话，因为同帧切换后可能还没调用新文档的 `update()`。
+3. 开始拖动或连续输入时记下事务所属的文档。`onDeactivate()` 只处理原文档仍有效的交互，例如取消 Box 拖键和 ANI 变换拖动，结束行为树编辑或 Layer 键盘移动。层级拖放要核对来源 ID。`onDocumentClosed()` 只清理对应 ID 的资源，忽略无关通知。
+4. 原地重载保留 ID，还要检查内容版本。[BoxCanvasDrag](../Source/features/combat/session/BoxCanvasDrag.cpp) 在版本失配时丢弃旧拖动，避免提交或取消新事务。[LayerDocumentEditor](../Source/document_editors/LayerDocumentEditor.cpp) 根据 `loadRevision()` 清理旧手势并重建预览。补充[多标签回归](Verification.md#多标签与重载)用例。
+
 ## 复用现有实现
 
 - 保存时调用 `Source/infrastructure/filesystem/AtomicFile.h` 的 `publishFile`。更新文件用 `Replace`，禁止覆盖的新建操作用 `CreateNew`。仅在发布成功后清除脏标记。

@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <string>
 #include <unordered_set>
 
 namespace editor
@@ -919,14 +920,17 @@ std::type_index BehaviorTreeDocumentEditor::documentType() const
     return typeid(BehaviorTreeDocument);
 }
 
-BehaviorTreeView& BehaviorTreeDocumentEditor::viewFor(BehaviorTreeDocument& document)
+void BehaviorTreeDocumentEditor::pushDocumentId(DocumentId id)
 {
-    auto& view = m_views[&document];
-    if (view.path != document.path())
-    {
-        view = {};
-        view.path = document.path();
-    }
+    ImGui::PushID(std::to_string(id.value).c_str());
+}
+
+BehaviorTreeView* BehaviorTreeDocumentEditor::viewFor(BehaviorTreeDocument& document)
+{
+    const DocumentId id = document.documentId();
+    if (!id)
+        return nullptr;
+    auto& view = m_views.try_emplace(id).first->second;
     if (!findNode(document.data(), view.selected))
         view.selected = document.data().rootId;
     if (view.revision != document.revision())
@@ -937,22 +941,21 @@ BehaviorTreeView& BehaviorTreeDocumentEditor::viewFor(BehaviorTreeDocument& docu
         view.feedback.clear();
         view.revision = document.revision();
     }
-    return view;
+    return &view;
 }
 
 void BehaviorTreeDocumentEditor::finishInactiveEdits(EditorContext& context, IEditorDocument* active)
 {
-    const auto& docs = context.documents().documents();
     for (auto it = m_views.begin(); it != m_views.end();)
     {
-        auto* document = it->first;
-        if (std::none_of(docs.begin(), docs.end(), [document](const auto& doc) { return doc.get() == document; }))
+        auto* registeredDocument = context.documents().findById(it->first);
+        if (!registeredDocument)
         {
             it = m_views.erase(it);
             continue;
         }
-        if (document != active)
-            finishEdit(*document, it->second);
+        if (registeredDocument != active)
+            finishEdit(static_cast<BehaviorTreeDocument&>(*registeredDocument), it->second);
         ++it;
     }
 }
@@ -961,9 +964,9 @@ void BehaviorTreeDocumentEditor::update(EditorContext& context, IEditorDocument&
 {
     finishInactiveEdits(context, &document);
     auto& doc = static_cast<BehaviorTreeDocument&>(document);
-    auto& view = viewFor(doc);
-    if (view.editingField && ImGui::GetFrameCount() > view.editFrame + 1)
-        finishEdit(doc, view);
+    auto* view = viewFor(doc);
+    if (view && view->editingField && ImGui::GetFrameCount() > view->editFrame + 1)
+        finishEdit(doc, *view);
 }
 
 void BehaviorTreeDocumentEditor::onDeactivate(EditorContext& context)
@@ -971,11 +974,26 @@ void BehaviorTreeDocumentEditor::onDeactivate(EditorContext& context)
     finishInactiveEdits(context, nullptr);
 }
 
-void BehaviorTreeDocumentEditor::drawContent(EditorContext&, IEditorDocument& document)
+void BehaviorTreeDocumentEditor::onDocumentClosed(EditorContext& context, DocumentId documentId)
+{
+    const auto view = m_views.find(documentId);
+    if (view == m_views.end())
+        return;
+
+    if (auto* registeredDocument = dynamic_cast<BehaviorTreeDocument*>(context.documents().findById(documentId)))
+        finishEdit(*registeredDocument, view->second);
+    m_views.erase(view);
+}
+
+void BehaviorTreeDocumentEditor::drawContent(EditorContext& context, IEditorDocument& document)
 {
     auto& doc = static_cast<BehaviorTreeDocument&>(document);
-    auto& view = viewFor(doc);
-    ImGui::PushID(&doc);
+    finishInactiveEdits(context, &doc);
+    auto* session = viewFor(doc);
+    if (!session)
+        return;
+    auto& view = *session;
+    pushDocumentId(doc.documentId());
     drawToolbar(doc, view);
     view.trace.draw(doc.data().id);
     if (ImGui::BeginChild("TreeCanvas", {0, 0}, true, ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse))
@@ -985,11 +1003,15 @@ void BehaviorTreeDocumentEditor::drawContent(EditorContext&, IEditorDocument& do
     view.revision = doc.revision();
 }
 
-void BehaviorTreeDocumentEditor::drawInspector(EditorContext&, IEditorDocument& document)
+void BehaviorTreeDocumentEditor::drawInspector(EditorContext& context, IEditorDocument& document)
 {
     auto& doc = static_cast<BehaviorTreeDocument&>(document);
-    auto& view = viewFor(doc);
-    ImGui::PushID(&doc);
+    finishInactiveEdits(context, &doc);
+    auto* session = viewFor(doc);
+    if (!session)
+        return;
+    auto& view = *session;
+    pushDocumentId(doc.documentId());
     drawProperties(doc, view);
     ImGui::PopID();
     view.revision = doc.revision();

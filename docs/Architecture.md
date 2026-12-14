@@ -4,7 +4,7 @@
 
 ## 当前实现
 
-`DocumentRegistry` 管理打开的文档。每份文档持有自己的数据和保存状态，同类型标签共享编辑器实例。以 `.box` 为例，[BoxDocumentEditor](../Source/document_editors/BoxDocumentEditor.cpp) 通过 `BoxEditorSessionService` 绑定活动文档，画布和时间轴共用会话。切换同类标签时要在 `update()` 检查绑定，不能只靠 `onDeactivate()` 清理。
+`DocumentRegistry` 管理打开的文档。每份文档持有自己的数据和保存状态，同类型标签共享编辑器实例。编辑器按 `DocumentId` 区分各标签的交互状态。
 
 ## 阶段 2 的 Box 编辑边界
 
@@ -27,6 +27,20 @@
 Ani、Box、Motion、Layer、BehaviorTree、Text 六类文档通过 [AtomicFile.h](../Source/infrastructure/filesystem/AtomicFile.h) 的 `publishFile` 保存。先在目标目录写完临时文件，再用 `Replace` 原子替换目标，或用 `CreateNew` 新建并拒绝覆盖同名文件。失败时清理临时文件，保留原文件和文档的未保存状态。
 
 [DocumentCloseService](../Source/documents/DocumentCloseService.h) 在编辑器执行 `Close`、`Reload`、`Exit`、`Restart` 前检查未保存的修改。保存失败时中止请求，批量保存中已成功的文件不回滚。取消设置触发的重启时，新设置不写入磁盘。“关闭全部”仍跳过有未保存修改的文档。
+
+## 阶段 5 的文档身份与会话
+
+[DocumentRegistry](../Source/documents/DocumentRegistry.cpp) 为新登记的文档分配非零 [DocumentId](../Source/documents/IEditorDocument.h)，在该注册表内不重复使用。激活已有标签、标签移位和原地重载都保留 ID。关闭后重开同一路径会获得新 ID。待确认的关闭和重载请求按 ID 查找目标，重载另存请求时的路径用于读盘。目标已关闭时，请求失败并清除，不影响新标签。退出和重启没有单文档目标。
+
+[DocumentEditorRegistry](../Source/document_editors/DocumentEditorRegistry.cpp) 在更新、绘制内容区、属性区和底栏前通过 `synchronizeActiveDocument()` 同步活动文档。若更新后又切换标签，同帧首次绘制前就会调用旧编辑器的 `onDeactivate()`，同类标签之间也一样。后续绘制不会重复停用或补调 `update()`。
+
+同步时，注册表还会对比上次观察到的文档列表。每个已消失的 ID 都会向所有已注册编辑器发送一次 `onDocumentClosed(context, id)`，包括关闭后台标签的情况。此时文档可能已销毁，编辑器按 ID 清理相应会话。
+
+| 状态 | 切换标签时的处理 |
+| --- | --- |
+| Box | [BoxEditorSessionService](../Source/combat/BoxEditorSessionService.h) 按文档保存选区、播放头和播放状态，供画布、属性区和时间轴共用。轨道和关键帧剪贴板可跨标签使用。 |
+| ANI、Motion、行为树 | 分别按文档保存帧选择与播放状态、动作选择与筛选条件、树视图状态。 |
+| Layer | 视图、工具和预览按文档隔离。[场景节点剪贴板](../Source/scene/SceneNodeClipboardService.cpp) 保存节点副本和来源 ID，关闭来源后仍可粘贴。默认粘贴到原文档时沿用原父节点并偏移 `(16, -16)`，跨文档或同路径重开后默认粘贴到根节点，不加偏移。 |
 
 ## 跨功能复用
 

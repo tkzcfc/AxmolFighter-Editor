@@ -2,19 +2,21 @@
 
 #include "behavior_tree/BehaviorTreeTrace.h"
 #include "document_editors/IDocumentEditor.h"
+#include "documents/IEditorDocument.h"
 #include "scene/canvas/SceneCanvas.h"
 
-#include <filesystem>
+#include <cstdint>
+#include <functional>
 #include <unordered_map>
 
 namespace editor
 {
 class BehaviorTreeDocument;
+struct BehaviorTreeDocumentEditorTestAccess;
 
 // 同一编辑器实例服务多个标签。视图与回放不属于可序列化数据，也不进撤销栈。
 struct BehaviorTreeView
 {
-    std::filesystem::path path;
     BehaviorTreeTrace trace;
     SceneCanvasViewState camera;
     int selected = 0;
@@ -39,10 +41,19 @@ public:
     void drawContent(EditorContext& context, IEditorDocument& document) override;
     void drawInspector(EditorContext& context, IEditorDocument& document) override;
     void onDeactivate(EditorContext& context) override;
+    void onDocumentClosed(EditorContext& context, DocumentId documentId) override;
 
 private:
-    BehaviorTreeView& viewFor(BehaviorTreeDocument& document);
+    friend struct BehaviorTreeDocumentEditorTestAccess;
+
+    struct DocumentIdHash
+    {
+        std::size_t operator()(DocumentId id) const noexcept { return std::hash<std::uint64_t>{}(id.value); }
+    };
+
+    static void pushDocumentId(DocumentId id);
+    BehaviorTreeView* viewFor(BehaviorTreeDocument& document);
     void finishInactiveEdits(EditorContext& context, IEditorDocument* active);
-    std::unordered_map<BehaviorTreeDocument*, BehaviorTreeView> m_views;
+    std::unordered_map<DocumentId, BehaviorTreeView, DocumentIdHash> m_views;
 };
 }  // namespace editor

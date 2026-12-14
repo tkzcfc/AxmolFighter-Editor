@@ -31,6 +31,17 @@ macOS arm64、Xcode Debug、Axmol `0046cb4e7`。编辑器基线 `a0dd1a3` 通过
 | 面板菜单与默认布局 | `PanelCatalogTest.cpp` | 使用默认布局启动，分别核对菜单顺序、停靠顺序和初始可见性。切换文档，检查底栏是否重复，并用菜单隐藏和重新显示面板。 |
 | 注册与标签 | `BuiltinDocumentFeaturesTest.cpp`、`DocumentEditorLifecycleTest.cpp`、`DocumentRegistryTest.cpp` | 同一份 JSON 内容分别存为 `.btree` 和 `.json`，用有效树确认 Behavior Tree 与 Text 分流。切换两个同类标签再切到异类，检查选区、预览和底部面板。 |
 
+## 多标签与重载
+
+用两份同类文件副本 A、B 手动检查。分派顺序和后台关闭通知见 [DocumentEditorLifecycleTest.cpp](../Tests/DocumentEditorLifecycleTest.cpp)，待确认期间同路径重开的用例见 [DocumentCloseServiceTest.cpp](../Tests/DocumentCloseServiceTest.cpp)。
+
+1. 在 A、B 设置不同的 Box 选区和播放头、ANI 选帧、Motion 筛选条件或行为树视图。快速切换，检查内容区、属性区和底栏是否立即对应当前标签。关闭后台 A，确认 B 不变，重开 A 后没有旧会话。
+2. 在 A 拖动 Box 框、时间轴键或 ANI 帧变换时切到 B，再松开。确认 B 的数据和撤销历史不变。在 A 重载后重新编辑，确认新操作可单独撤销。
+3. 从 A 复制 Box 轨道或键，在 B 粘贴。另用 Layer 复制子节点，先在 A 默认粘贴并检查父节点和偏移，再关闭 A，在 B 和重开的 A 默认粘贴，检查节点位于根下且没有额外偏移。
+4. 在 Layer 中用方向键移动节点，切走再切回，检查一次撤销能恢复位置。外部修改副本后重载，确认预览刷新，旧拖动不会改写新内容。
+
+相关会话用例见 [BoxEditorSessionTest.cpp](../Tests/BoxEditorSessionTest.cpp)、[AnimationMotionEditorSessionTest.cpp](../Tests/AnimationMotionEditorSessionTest.cpp)、[BehaviorTreeDocumentEditorTest.cpp](../Tests/BehaviorTreeDocumentEditorTest.cpp) 和 [SceneLayerSessionTest.cpp](../Tests/SceneLayerSessionTest.cpp)。
+
 ## 保存与关闭
 
 相关用例见 [Tests/AtomicFileTest.cpp](../Tests/AtomicFileTest.cpp)、[Tests/DocumentSaveTest.cpp](../Tests/DocumentSaveTest.cpp) 和 [Tests/DocumentCloseServiceTest.cpp](../Tests/DocumentCloseServiceTest.cpp)。
