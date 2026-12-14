@@ -8,18 +8,7 @@
 
 namespace editor
 {
-void DocumentEditorPanelsModule::onAttach(EditorContext& context)
-{
-    const auto registry = context.services().get<DocumentEditorRegistry>();
-    const auto visibility = context.services().get<PanelVisibilityService>();
-    if (!registry || !visibility)
-        return;
-    for (const DocumentBottomPanelDescriptor& panel : registry->bottomPanels())
-    {
-        if (panel.openByDefault)
-            visibility->open(panel.panelId);
-    }
-}
+void DocumentEditorPanelsModule::onAttach(EditorContext&) {}
 
 void DocumentEditorPanelsModule::onDetach(EditorContext& context)
 {

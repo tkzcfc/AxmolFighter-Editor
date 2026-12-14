@@ -95,13 +95,12 @@ const std::vector<BuiltinDocumentFeature>& builtinDocumentFeatures()
 }
 }  // namespace
 
-std::vector<AssetFileTypeDescriptor> builtinAssetFileTypes()
+AssetFileTypeRegistry::AssetFileTypeRegistry()
 {
-    std::vector<AssetFileTypeDescriptor> types;
-    types.reserve(builtinDocumentFeatures().size());
-    for (const auto& feature : builtinDocumentFeatures())
-        types.push_back(feature.fileType);
-    return types;
+    const auto& features = builtinDocumentFeatures();
+    m_types.reserve(features.size());
+    for (const auto& feature : features)
+        m_types.push_back(feature.fileType);
 }
 
 void registerBuiltinDocumentEditors(DocumentEditorRegistry& registry)

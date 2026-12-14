@@ -1,8 +1,11 @@
 #include "app/EditorRuntime.h"
 
 #include "app/BuiltinDocumentFeatures.h"
+#include "app/BuiltinModules.h"
+#include "app/BuiltinPanels.h"
 #include "asset_browser/AssetBrowserService.h"
 #include "asset_browser/AssetSelectionService.h"
+#include "combat/BoxEditorSessionService.h"
 #include "core/ApplicationRestartService.h"
 #include "core/EditorLogService.h"
 #include "core/EditorPreferencesService.h"
@@ -10,23 +13,8 @@
 #include "core/ModalDialogService.h"
 #include "document_editors/DocumentEditorRegistry.h"
 #include "documents/DocumentCloseService.h"
-#include "modules/AssetBrowserModule.h"
-#include "modules/AssetPreviewModule.h"
-#include "modules/ContentModule.h"
-#include "modules/DocumentCloseDialogModule.h"
-#include "modules/DockingLayoutModule.h"
-#include "modules/EditorSettingsModule.h"
-#include "modules/InspectorModule.h"
-#include "modules/LoadingOverlayModule.h"
-#include "modules/LogModule.h"
-#include "modules/MainMenuModule.h"
-#include "modules/ModalDialogModule.h"
-#include "modules/NpkExporterModule.h"
-#include "combat/BoxEditorSessionService.h"
-#include "modules/DocumentEditorPanelsModule.h"
+#include "framework/panels/PanelCatalog.h"
 #include "modules/PanelVisibilityService.h"
-#include "modules/SceneHierarchyModule.h"
-#include "modules/ShapeListModule.h"
 #include "scene/SceneNodeClipboardService.h"
 
 #include <memory>
@@ -39,7 +27,8 @@ void EditorRuntime::initialize()
         return;
 
     m_context.services().add(std::make_shared<LayoutService>());
-    m_context.services().add(std::make_shared<PanelVisibilityService>());
+    auto panelVisibility = std::make_shared<PanelVisibilityService>();
+    m_context.services().add(panelVisibility);
     m_context.services().add(std::make_shared<ApplicationRestartService>());
     auto preferences = std::make_shared<EditorPreferencesService>();
     m_context.services().add(preferences);
@@ -53,10 +42,17 @@ void EditorRuntime::initialize()
     auto documentEditors = std::make_shared<DocumentEditorRegistry>();
     registerBuiltinDocumentEditors(*documentEditors);
     m_context.services().add(documentEditors);
+    auto panels = makeBuiltinPanels(*documentEditors);
+    m_context.services().add(panels);
+    panelVisibility->applyDefaults(*panels);
     m_context.services().add(std::make_shared<SceneNodeClipboardService>());
     if (auto browser = m_context.services().get<AssetBrowserService>())
         browser->refresh(m_context.settings().resolvedResourceRoot());
-    registerDefaultModules();
+    if (!m_modulesRegistered)
+    {
+        registerBuiltinModules(m_context.modules());
+        m_modulesRegistered = true;
+    }
     m_context.modules().attachAll(m_context);
     m_initialized = true;
 }
@@ -85,30 +81,5 @@ void EditorRuntime::renderImGui()
 EditorContext& EditorRuntime::context()
 {
     return m_context;
-}
-
-void EditorRuntime::registerDefaultModules()
-{
-    if (m_modulesRegistered)
-        return;
-
-    auto& modules = m_context.modules();
-    modules.add(std::make_unique<MainMenuModule>());
-    modules.add(std::make_unique<NpkExporterModule>());
-    modules.add(std::make_unique<DockingLayoutModule>());
-    modules.add(std::make_unique<DocumentEditorPanelsModule>());
-    modules.add(std::make_unique<LogModule>());
-    modules.add(std::make_unique<EditorSettingsModule>());
-    modules.add(std::make_unique<ContentModule>());
-    modules.add(std::make_unique<InspectorModule>());
-    modules.add(std::make_unique<AssetBrowserModule>());
-    modules.add(std::make_unique<AssetPreviewModule>());
-    modules.add(std::make_unique<SceneHierarchyModule>());
-    modules.add(std::make_unique<ShapeListModule>());
-    modules.add(std::make_unique<DocumentCloseDialogModule>());
-    modules.add(std::make_unique<ModalDialogModule>());
-    modules.add(std::make_unique<LoadingOverlayModule>());
-
-    m_modulesRegistered = true;
 }
 }  // namespace editor

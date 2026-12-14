@@ -4,6 +4,7 @@
 #include "document_editors/DocumentEditorRegistry.h"
 #include "documents/DocumentCloseService.h"
 #include "documents/IEditorDocument.h"
+#include "framework/panels/PanelCatalog.h"
 #include "imgui.h"
 #include "imgui_internal.h"
 
@@ -13,7 +14,7 @@
 
 namespace editor
 {
-ContentModule::ContentModule() : PanelModule("Content") {}
+ContentModule::ContentModule() : PanelModule(panel_id::Content) {}
 
 void ContentModule::drawContent(EditorContext& context)
 {

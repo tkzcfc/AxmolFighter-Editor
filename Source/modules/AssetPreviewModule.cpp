@@ -5,11 +5,12 @@
 #include "asset_browser/AssetSelectionService.h"
 #include "core/EditorContext.h"
 #include "core/ProjectSettings.h"
+#include "framework/panels/PanelCatalog.h"
 #include "imgui.h"
 
 namespace editor
 {
-AssetPreviewModule::AssetPreviewModule() : PanelModule("Asset Preview") {}
+AssetPreviewModule::AssetPreviewModule() : PanelModule(panel_id::AssetPreview) {}
 
 void AssetPreviewModule::drawContent(EditorContext& context)
 {

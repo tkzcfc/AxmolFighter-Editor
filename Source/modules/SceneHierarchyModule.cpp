@@ -2,6 +2,7 @@
 
 #include "core/EditorContext.h"
 #include "documents/IEditorDocument.h"
+#include "framework/panels/PanelCatalog.h"
 #include "scene/node_editors/SceneNodeEditor.h"
 #include "imgui.h"
 #include "scene/SceneNodeClipboardService.h"
@@ -16,7 +17,7 @@ namespace
 constexpr ImVec4 kHierarchyNoteColor = ImVec4(0.98f, 0.78f, 0.35f, 1.0f);
 }  // namespace
 
-SceneHierarchyModule::SceneHierarchyModule() : PanelModule("Scene Hierarchy") {}
+SceneHierarchyModule::SceneHierarchyModule() : PanelModule(panel_id::SceneHierarchy) {}
 
 void SceneHierarchyModule::drawContent(EditorContext& context)
 {

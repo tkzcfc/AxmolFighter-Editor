@@ -14,6 +14,12 @@
 - 资源拖放和属性控件先查 `ui/widgets/`。ANI 与 Box 的帧几何计算共用 `animation/FrameGeometry`。
 - 场景和图层读写先查 `infrastructure/serialization/SceneJson.h`。在文档侧保留字段名和缺省值，用已有文件副本检查往返结果。
 
+## 扩展面板菜单与默认布局
+
+1. 新增固定面板时，在 `framework/panels/PanelCatalog.h` 的 `editor::panel_id` 中定义常量，在 `app/BuiltinPanels.cpp` 的 `makeBuiltinPanels` 中添加 `PanelDescriptor`。文档底栏由已注册的文档编辑器提供，避免重复列为固定面板。
+2. 分别指定菜单顺序和默认停靠顺序。启动时由 `applyDefaults` 应用默认可见性。新增模块时，在 `app/BuiltinModules.cpp` 安排装配顺序。
+3. 在 `Tests/PanelCatalogTest.cpp` 补充相应的顺序和可见性用例，按[回归验证](Verification.md)检查界面。
+
 ## 新增可编辑文件类型
 
 1. 按 [README 的文档扩展指南](../README.md#文档扩展指南)接入资源、文档与编辑器。在 `app/BuiltinDocumentFeatures.cpp` 登记扩展名和工厂，按需提供新建菜单项。

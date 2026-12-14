@@ -4,13 +4,11 @@
 #include "core/EditorContext.h"
 #include "core/EditorPreferencesService.h"
 #include "core/LayoutService.h"
-#include "document_editors/DocumentEditorRegistry.h"
 #include "documents/DocumentCloseService.h"
 #include "documents/IEditorDocument.h"
-#include "modules/LogModule.h"
-#include "modules/NpkExporterModule.h"
-#include "modules/PanelVisibilityService.h"
+#include "framework/panels/PanelCatalog.h"
 #include "imgui.h"
+#include "modules/PanelVisibilityService.h"
 
 #include <filesystem>
 
@@ -18,8 +16,28 @@ namespace editor
 {
 namespace
 {
-constexpr const char* kEditorSettingsPanelId = "Editor Settings";
+void drawPanelMenuItems(EditorContext& context, PanelMenu menu)
+{
+    const auto catalog = context.services().get<PanelCatalog>();
+    const auto visibility = context.services().get<PanelVisibilityService>();
+    for (const PanelDescriptor& panel : catalog->panels())
+    {
+        if (panel.menu != menu)
+            continue;
+
+        if (menu == PanelMenu::File)
+        {
+            if (ImGui::MenuItem(panel.title.c_str()) && visibility)
+                visibility->open(panel.panelId);
+            continue;
+        }
+
+        const bool open = !panel.toggleable || (visibility && visibility->isOpen(panel.panelId));
+        if (ImGui::MenuItem(panel.title.c_str(), nullptr, open, panel.toggleable) && visibility)
+            visibility->setOpen(panel.panelId, !open);
+    }
 }
+}  // namespace
 
 void MainMenuModule::onAttach(EditorContext&) {}
 
@@ -67,11 +85,7 @@ void MainMenuModule::onImGuiRender(EditorContext& context)
         if (ImGui::MenuItem("Close All"))
             closeAllCleanDocuments(context);
         ImGui::Separator();
-        if (ImGui::MenuItem("Editor Settings"))
-        {
-            if (auto visibility = context.services().get<PanelVisibilityService>())
-                visibility->open(kEditorSettingsPanelId);
-        }
+        drawPanelMenuItems(context, PanelMenu::File);
         ImGui::Separator();
         if (ImGui::MenuItem("Exit"))
             ax::Director::getInstance()->end();
@@ -96,45 +110,19 @@ void MainMenuModule::onImGuiRender(EditorContext& context)
 
     if (ImGui::BeginMenu("Window"))
     {
-        auto visibility = context.services().get<PanelVisibilityService>();
         if (ImGui::MenuItem("Reset Layout"))
         {
             if (auto layoutService = context.services().get<LayoutService>())
                 layoutService->requestResetLayout();
         }
         ImGui::Separator();
-        ImGui::MenuItem("Content", nullptr, true, false);
-        ImGui::MenuItem("Scene Hierarchy", nullptr, true, false);
-        ImGui::MenuItem("Inspector", nullptr, true, false);
-        ImGui::MenuItem("Assets", nullptr, true, false);
-        ImGui::MenuItem("Shape List", nullptr, true, false);
-        const bool logOpen = visibility && visibility->isOpen(LogModule::PanelId);
-        if (ImGui::MenuItem(LogModule::PanelId, nullptr, logOpen))
-        {
-            if (visibility)
-                visibility->setOpen(LogModule::PanelId, !logOpen);
-        }
-        if (const auto registry = context.services().get<DocumentEditorRegistry>())
-        {
-            for (const DocumentBottomPanelDescriptor& panel : registry->bottomPanels())
-            {
-                const bool panelOpen = visibility && visibility->isOpen(panel.panelId);
-                if (ImGui::MenuItem(panel.title.c_str(), nullptr, panelOpen) && visibility)
-                    visibility->setOpen(panel.panelId, !panelOpen);
-            }
-        }
+        drawPanelMenuItems(context, PanelMenu::Window);
         ImGui::EndMenu();
     }
 
     if (ImGui::BeginMenu("Tools"))
     {
-        auto visibility = context.services().get<PanelVisibilityService>();
-        const bool exporterOpen = visibility && visibility->isOpen(NpkExporterModule::PanelId);
-        if (ImGui::MenuItem(NpkExporterModule::PanelId, nullptr, exporterOpen))
-        {
-            if (visibility)
-                visibility->setOpen(NpkExporterModule::PanelId, !exporterOpen);
-        }
+        drawPanelMenuItems(context, PanelMenu::Tools);
         ImGui::EndMenu();
     }
 

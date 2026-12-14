@@ -2,9 +2,8 @@
 
 #include "core/EditorContext.h"
 #include "core/LayoutService.h"
-#include "document_editors/DocumentEditorRegistry.h"
+#include "framework/panels/PanelCatalog.h"
 #include "imgui_internal.h"
-#include "modules/LogModule.h"
 
 namespace editor
 {
@@ -44,18 +43,31 @@ void DockingLayoutModule::buildDefaultLayout(EditorContext& context, ImGuiID doc
     ImGui::DockBuilderSplitNode(centerNode, ImGuiDir_Down, 0.28f, &bottomNode, &centerNode);
     ImGui::DockBuilderSplitNode(leftNode, ImGuiDir_Down, 0.35f, &assetPreviewNode, &leftNode);
 
-    ImGui::DockBuilderDockWindow("Assets", leftNode);
-    ImGui::DockBuilderDockWindow("Asset Preview", assetPreviewNode);
-    ImGui::DockBuilderDockWindow("Shape List", bottomNode);
-    ImGui::DockBuilderDockWindow(LogModule::PanelId, bottomNode);
-    if (const auto registry = context.services().get<DocumentEditorRegistry>())
+    const auto catalog = context.services().get<PanelCatalog>();
+    for (const std::string& panelId : catalog->dockOrder())
     {
-        for (const DocumentBottomPanelDescriptor& panel : registry->bottomPanels())
+        const PanelDescriptor& panel = catalog->at(panelId);
+        switch (panel.dock)
+        {
+        case PanelDock::None:
+            break;
+        case PanelDock::Left:
+            ImGui::DockBuilderDockWindow(panel.title.c_str(), leftNode);
+            break;
+        case PanelDock::AssetPreview:
+            ImGui::DockBuilderDockWindow(panel.title.c_str(), assetPreviewNode);
+            break;
+        case PanelDock::Bottom:
             ImGui::DockBuilderDockWindow(panel.title.c_str(), bottomNode);
+            break;
+        case PanelDock::Center:
+            ImGui::DockBuilderDockWindow(panel.title.c_str(), centerNode);
+            break;
+        case PanelDock::Right:
+            ImGui::DockBuilderDockWindow(panel.title.c_str(), rightNode);
+            break;
+        }
     }
-    ImGui::DockBuilderDockWindow("Scene Hierarchy", bottomNode);
-    ImGui::DockBuilderDockWindow("Content", centerNode);
-    ImGui::DockBuilderDockWindow("Inspector", rightNode);
 
     ImGui::DockBuilderFinish(dockSpaceId);
 }

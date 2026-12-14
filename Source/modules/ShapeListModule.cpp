@@ -3,12 +3,13 @@
 #include "core/EditorContext.h"
 #include "documents/IEditorDocument.h"
 #include "documents/LayerDocument.h"
+#include "framework/panels/PanelCatalog.h"
 #include "imgui.h"
 #include "layer/LayerPluginEditor.h"
 
 namespace editor
 {
-ShapeListModule::ShapeListModule() : PanelModule("Shape List") {}
+ShapeListModule::ShapeListModule() : PanelModule(panel_id::ShapeList) {}
 
 void ShapeListModule::drawContent(EditorContext& context)
 {

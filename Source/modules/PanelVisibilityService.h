@@ -7,9 +7,12 @@
 
 namespace editor
 {
+class PanelCatalog;
+
 class PanelVisibilityService final : public IService
 {
 public:
+    void applyDefaults(const PanelCatalog& catalog);
     void open(std::string panelId);
     void close(std::string panelId);
     void setOpen(std::string panelId, bool open);

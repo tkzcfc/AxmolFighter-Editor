@@ -12,8 +12,6 @@ namespace editor
 class NpkExporterModule final : public IEditorModule
 {
 public:
-    static constexpr const char* PanelId = "NPK Exporter";
-
     void onAttach(EditorContext& context) override;
     void onDetach(EditorContext& context) override;
     void onUpdate(EditorContext& context, float deltaTime) override;

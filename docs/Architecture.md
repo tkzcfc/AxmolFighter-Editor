@@ -1,6 +1,6 @@
 # 编辑器架构与目录
 
-以下路径相对 `Source/`。从 [app/EditorRuntime.cpp](../Source/app/EditorRuntime.cpp) 查服务和模块组装，从 [app/BuiltinDocumentFeatures.cpp](../Source/app/BuiltinDocumentFeatures.cpp) 查扩展名、资源工厂和文档编辑器。行为树只匹配 `.btree`，忽略大小写。`.json` 走 Text。
+以下路径相对 `Source/`。从 [app/EditorRuntime.cpp](../Source/app/EditorRuntime.cpp) 查启动流程和服务，从 [app/BuiltinDocumentFeatures.cpp](../Source/app/BuiltinDocumentFeatures.cpp) 查扩展名、资源工厂和文档编辑器。行为树只匹配 `.btree`，忽略大小写。`.json` 走 Text。
 
 ## 当前实现
 
@@ -15,6 +15,12 @@
 | [BoxCanvasDrag](../Source/features/combat/session/BoxCanvasDrag.h) | `BoxEditor` 负责画布命中和坐标转换。拖动开始时锁定原键和框，移动或缩放结束时提交一次编辑。 |
 | [BoxInspector](../Source/features/combat/ui/BoxInspector.h) | 绘制属性区，管理连续输入的事务和临时值。 |
 | BoxTimeline | 绘制时间轴，处理播放头、快捷键和拖键交互，调用 `BoxEditActions` 修改键。 |
+
+## 阶段 3 的面板菜单与默认布局
+
+`framework/panels/PanelCatalog.h` 定义 `editor::panel_id` 常量和 `PanelDescriptor`。`app/BuiltinPanels.cpp` 的 `makeBuiltinPanels` 将固定面板与已注册文档编辑器提供的底栏合并，分别维护菜单顺序和默认停靠顺序。
+
+启动时先注册文档编辑器，再生成面板目录，调用 `applyDefaults` 设置初始可见性。模块装配顺序由 `app/BuiltinModules.cpp` 维护，独立于菜单和停靠顺序。
 
 ## 跨功能复用
 

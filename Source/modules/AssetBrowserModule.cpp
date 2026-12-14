@@ -10,6 +10,7 @@
 #include "core/ModalDialogService.h"
 #include "core/ProjectSettings.h"
 #include "documents/IEditorDocument.h"
+#include "framework/panels/PanelCatalog.h"
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
 #include "platform/PlatformConfig.h"
@@ -64,7 +65,7 @@ ImFont* iconFont()
 }
 }  // namespace
 
-AssetBrowserModule::AssetBrowserModule() : PanelModule("Assets") {}
+AssetBrowserModule::AssetBrowserModule() : PanelModule(panel_id::Assets) {}
 
 void AssetBrowserModule::drawContent(EditorContext& context)
 {

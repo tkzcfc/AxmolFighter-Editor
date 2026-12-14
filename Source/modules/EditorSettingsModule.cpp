@@ -4,6 +4,7 @@
 #include "core/EditorContext.h"
 #include "core/EditorPreferencesService.h"
 #include "core/ProjectSettings.h"
+#include "framework/panels/PanelCatalog.h"
 #include "modules/PanelVisibilityService.h"
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
@@ -17,8 +18,6 @@ namespace editor
 {
 namespace
 {
-constexpr const char* kEditorSettingsPanelId = "Editor Settings";
-
 void restartEditor(EditorContext& context, std::string& statusMessage)
 {
     if (auto restartService = context.services().get<ApplicationRestartService>())
@@ -82,16 +81,16 @@ void EditorSettingsModule::onUpdate(EditorContext&, float) {}
 void EditorSettingsModule::onImGuiRender(EditorContext& context)
 {
     auto visibility = context.services().get<PanelVisibilityService>();
-    if (visibility && !visibility->isOpen(kEditorSettingsPanelId))
+    if (visibility && !visibility->isOpen(panel_id::EditorSettings))
         return;
 
     ImGui::SetNextWindowSize(ImVec2(760.0f, 520.0f), ImGuiCond_FirstUseEver);
     bool open = true;
-    if (!ImGui::Begin(kEditorSettingsPanelId, &open))
+    if (!ImGui::Begin(panel_id::EditorSettings, &open))
     {
         ImGui::End();
         if (!open && visibility)
-            visibility->close(kEditorSettingsPanelId);
+            visibility->close(panel_id::EditorSettings);
         return;
     }
 
@@ -299,6 +298,6 @@ void EditorSettingsModule::onImGuiRender(EditorContext& context)
 
     ImGui::End();
     if (!open && visibility)
-        visibility->close(kEditorSettingsPanelId);
+        visibility->close(panel_id::EditorSettings);
 }
 }  // namespace editor

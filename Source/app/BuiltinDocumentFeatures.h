@@ -6,6 +6,5 @@ namespace editor
 {
 class DocumentEditorRegistry;
 
-std::vector<AssetFileTypeDescriptor> builtinAssetFileTypes();
 void registerBuiltinDocumentEditors(DocumentEditorRegistry& registry);
 }  // namespace editor

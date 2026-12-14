@@ -15,8 +15,6 @@ public:
     EditorContext& context();
 
 private:
-    void registerDefaultModules();
-
     EditorContext m_context;
     bool m_modulesRegistered = false;
     bool m_initialized = false;

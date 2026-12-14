@@ -1,6 +1,5 @@
 #include "asset_browser/AssetFileTypeRegistry.h"
 
-#include "app/BuiltinDocumentFeatures.h"
 #include "asset_browser/UnknownAsset.h"
 #include "documents/IEditorDocument.h"
 
@@ -29,8 +28,6 @@ const AssetFileTypeRegistry& AssetFileTypeRegistry::instance()
     static AssetFileTypeRegistry registry;
     return registry;
 }
-
-AssetFileTypeRegistry::AssetFileTypeRegistry() : m_types(builtinAssetFileTypes()) {}
 
 const AssetFileTypeDescriptor* AssetFileTypeRegistry::findByKind(AssetKind kind) const
 {

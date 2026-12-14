@@ -18,6 +18,8 @@ macOS arm64、Xcode Debug、Axmol `0046cb4e7`。编辑器基线 `a0dd1a3` 通过
 
 阶段 2 在同一环境构建编辑器和测试目标，59 个用例、2846 条断言全部通过。行为树临时副本已改写，源文件内容保持不变。
 
+阶段 3 在同一环境构建两个目标，61 个用例、2919 条断言全部通过。面板测试覆盖 11 个面板的菜单、默认显隐和 9 个窗口的停靠顺序。尚未手动验证实际窗口布局。
+
 ## 按改动选回归点
 
 | 范围 | 现有测试（`Tests/`） | 手动检查（使用副本） |
@@ -26,6 +28,7 @@ macOS arm64、Xcode Debug、Axmol `0046cb4e7`。编辑器基线 `a0dd1a3` 通过
 | Box 画布 | [BoxCanvasDragTest.cpp](../Tests/BoxCanvasDragTest.cpp)、`DocumentEditHistoryTest.cpp` | 分别移框和拖边缩放，确认每次只改原键，能一步撤销，再重做并保存重开。 |
 | 共用控件与帧几何 | `AssetDragPayloadTest.cpp`、`PropertyEditTest.cpp`、`FrameGeometryTest.cpp` | 拖放资源并连续修改属性，检查目标和数值。用同一动画对照 ANI 与 Box 预览中同帧的位置和尺寸。 |
 | 场景和图层 | `LayerSerializationTest.cpp`、`LayerHistoryTest.cpp`、`DocumentGenMetaTest.cpp` | 打开含节点和形状的 `.layer`，修改后保存重开。核对位置、尺寸、颜色和 `meta`，检查原文件缺省字段的显示值。 |
+| 面板菜单与默认布局 | `PanelCatalogTest.cpp` | 使用默认布局启动，分别核对菜单顺序、停靠顺序和初始可见性。切换文档，检查底栏是否重复，并用菜单隐藏和重新显示面板。 |
 | 注册与标签 | `BuiltinDocumentFeaturesTest.cpp`、`DocumentEditorLifecycleTest.cpp`、`DocumentRegistryTest.cpp` | 同一份 JSON 内容分别存为 `.btree` 和 `.json`，用有效树确认 Behavior Tree 与 Text 分流。切换两个同类标签再切到异类，检查选区、预览和底部面板。 |
 
 涉及保存时，再用不可写目标检查失败提示和脏状态。保存失败后文档应保留未保存的修改。

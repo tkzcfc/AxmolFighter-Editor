@@ -2,6 +2,7 @@
 
 #include "core/EditorContext.h"
 #include "core/EditorLogService.h"
+#include "framework/panels/PanelCatalog.h"
 #include "imgui.h"
 #include "modules/PanelVisibilityService.h"
 
@@ -50,9 +51,6 @@ ImVec4 levelColor(ax::LogLevel level)
 
 void LogModule::onAttach(EditorContext& context)
 {
-    if (auto visibility = context.services().get<PanelVisibilityService>())
-        visibility->open(PanelId);
-
     if (auto logService = context.services().get<EditorLogService>())
         ax::setLogOutput(logService.get());
 }
@@ -67,15 +65,15 @@ void LogModule::onUpdate(EditorContext&, float) {}
 void LogModule::onImGuiRender(EditorContext& context)
 {
     auto visibility = context.services().get<PanelVisibilityService>();
-    if (visibility && !visibility->isOpen(PanelId))
+    if (visibility && !visibility->isOpen(panel_id::Log))
         return;
 
     bool open = true;
-    if (!ImGui::Begin(PanelId, &open))
+    if (!ImGui::Begin(panel_id::Log, &open))
     {
         ImGui::End();
         if (!open && visibility)
-            visibility->close(PanelId);
+            visibility->close(panel_id::Log);
         return;
     }
 
@@ -85,7 +83,7 @@ void LogModule::onImGuiRender(EditorContext& context)
         ImGui::TextDisabled("Log service is not available.");
         ImGui::End();
         if (!open && visibility)
-            visibility->close(PanelId);
+            visibility->close(panel_id::Log);
         return;
     }
 
@@ -149,6 +147,6 @@ void LogModule::onImGuiRender(EditorContext& context)
 
     ImGui::End();
     if (!open && visibility)
-        visibility->close(PanelId);
+        visibility->close(panel_id::Log);
 }
 }  // namespace editor

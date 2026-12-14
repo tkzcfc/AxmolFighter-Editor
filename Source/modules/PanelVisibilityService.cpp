@@ -1,9 +1,18 @@
 #include "modules/PanelVisibilityService.h"
 
+#include "framework/panels/PanelCatalog.h"
+
 #include <utility>
 
 namespace editor
 {
+void PanelVisibilityService::applyDefaults(const PanelCatalog& catalog)
+{
+    m_openPanels.clear();
+    for (const auto& panel : catalog.panels())
+        setOpen(panel.panelId, panel.openByDefault);
+}
+
 void PanelVisibilityService::open(std::string panelId)
 {
     setOpen(std::move(panelId), true);

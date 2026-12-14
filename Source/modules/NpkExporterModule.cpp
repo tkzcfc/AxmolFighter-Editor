@@ -2,6 +2,7 @@
 
 #include "core/EditorContext.h"
 #include "core/EditorPreferencesService.h"
+#include "framework/panels/PanelCatalog.h"
 #include "modules/PanelVisibilityService.h"
 #include "tools/DirectoryPicker.h"
 
@@ -133,16 +134,16 @@ std::string NpkExporterModule::defaultOutputRoot(EditorContext& context)
 void NpkExporterModule::onImGuiRender(EditorContext& context)
 {
     auto visibility = context.services().get<PanelVisibilityService>();
-    if (visibility && !visibility->isOpen(PanelId))
+    if (visibility && !visibility->isOpen(panel_id::NpkExporter))
         return;
 
     ImGui::SetNextWindowSize(ImVec2(760.0f, 560.0f), ImGuiCond_FirstUseEver);
     bool open = true;
-    if (!ImGui::Begin(PanelId, &open))
+    if (!ImGui::Begin(panel_id::NpkExporter, &open))
     {
         ImGui::End();
         if (!open && visibility)
-            visibility->close(PanelId);
+            visibility->close(panel_id::NpkExporter);
         return;
     }
 
@@ -315,7 +316,7 @@ void NpkExporterModule::onImGuiRender(EditorContext& context)
     {
         if (running)
             m_service.cancel();
-        visibility->close(PanelId);
+        visibility->close(panel_id::NpkExporter);
     }
 }
 

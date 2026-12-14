@@ -9,8 +9,6 @@ namespace editor
 class LogModule final : public IEditorModule
 {
 public:
-    static constexpr const char* PanelId = "Log";
-
     void onAttach(EditorContext& context) override;
     void onDetach(EditorContext& context) override;
     void onUpdate(EditorContext& context, float deltaTime) override;
