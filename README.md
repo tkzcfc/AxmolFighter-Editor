@@ -1,10 +1,29 @@
 # AxmolFighter-Editor
 
+## 怪物行为树
+
+1. 启动独立 Editor，在设置的 `Workspace` 中把 `Working Directory` 设为 `AxmolFighter-Config` 的绝对路径，点击 `Apply and Restart`。
+2. 打开 `ai_trees/monster.json`，或在 `ai_trees/` 下直接新建 Behavior Tree。保存的是 JSON v1 源文件。其他目录中同时带有 `rootId` 和 `nodes` 的 `.json` 也能打开为行为树，但只有 `ai_trees/` 直属目录下的树会打包。
+3. 在 `table/ai.lua` 用 `treeId` 选择树，重新打包 `config.bin`。分支限制和 `SubTree` 示例见 [AI 配置指南](../AxmolFighter-Config/AI.md#编辑怪物行为树)。
+
+拖动节点可调整位置，从父节点右侧圆点拖到子节点可更换父节点。中键平移，滚轮缩放，按 `F` 定位选中节点。画布上的位置只影响显示。要改优先级，请选中父节点，在属性面板的「执行顺序」中用上下箭头调整顺序。
+
+将鼠标停在画布上，用 `Ctrl+D` 复制选中节点及其后代，用 `Delete` 删除。要暂时拆开一条边，点击「断开」，重新连好后再保存。编辑操作支持 `Ctrl+Z` 撤销和 `Ctrl+Y` 重做。保存前会重新检查同目录的子树引用。
+
+### 离线查看 AI 跟踪
+
+从 `AxmolFighter-Client` 目录运行以下命令，将输出路径替换为可写的绝对路径。
+
+```sh
+TestsHeadless/build/mugen_sim_cli run-ai-room 2010101 --frames 600 --seed 31 --ai-trace /absolute/path/ai.tsv
+```
+
+在 Editor 打开对应行为树，展开 `Execution trace`，填入 TSV 路径并点击 `Load`，按实体 `entity` 和逻辑帧 `frame` 筛选。单个文件上限为 32 MiB 和 100 万条记录。`status` 记录节点成功 `success`、失败 `failure`、运行中 `running` 或跳过 `skipped`。跟踪使用展开后的节点 ID，`SubTree` 本身没有运行状态，不能用被引用树的源节点 ID 直接定位各次展开。Editor 只读取离线文件，不连接运行中的战斗。
+
 ## 文档扩展指南
 
 以下路径相对 `Source/`。新增可编辑文件可沿 `.box` 的 `BoxAsset`、`BoxDocument`、`BoxDocumentEditor` 三个类追踪。
-`app/BuiltinDocumentFeatures.cpp` 集中登记资源工厂和五种文档编辑器（Layer、帧动画、Box、Motion、Text）。
-当前 `.lua` 由 `TextDocument` 按文本打开。行为树专用编辑器尚未接入。
+`app/BuiltinDocumentFeatures.cpp` 集中登记资源工厂和文档编辑器（Layer、帧动画、Box、Motion、Behavior Tree、Text）。`.lua` 由 `TextDocument` 按文本打开。
 
 ### 谁持有状态
 

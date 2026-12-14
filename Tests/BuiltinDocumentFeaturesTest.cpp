@@ -1,6 +1,7 @@
 #include "app/BuiltinDocumentFeatures.h"
 
 #include "asset_browser/Asset.h"
+#include "document_editors/BehaviorTreeDocumentEditor.h"
 #include "document_editors/BoxDocumentEditor.h"
 #include "document_editors/DocumentEditorRegistry.h"
 #include "document_editors/FrameAnimationDocumentEditor.h"
@@ -8,6 +9,7 @@
 #include "document_editors/MotionDocumentEditor.h"
 #include "document_editors/TextDocumentEditor.h"
 #include "documents/AniDocument.h"
+#include "documents/BehaviorTreeDocument.h"
 #include "documents/BoxDocument.h"
 #include "documents/LayerDocument.h"
 #include "documents/MotionDocument.h"
@@ -15,6 +17,8 @@
 
 #include "doctest/doctest.h"
 
+#include <chrono>
+#include <fstream>
 #include <stdexcept>
 
 namespace editor
@@ -38,6 +42,7 @@ TEST_CASE("Built-in document factories resolve to their registered editors")
     checkDocumentEditor<AniDocument, FrameAnimationDocumentEditor>(editors, AssetKind::FrameAnimation);
     checkDocumentEditor<BoxDocument, BoxDocumentEditor>(editors, AssetKind::Box);
     checkDocumentEditor<MotionDocument, MotionDocumentEditor>(editors, AssetKind::Motion);
+    checkDocumentEditor<BehaviorTreeDocument, BehaviorTreeDocumentEditor>(editors, AssetKind::BehaviorTree);
     checkDocumentEditor<TextDocument, TextDocumentEditor>(editors, AssetKind::Text);
 
     const auto& panels = editors.bottomPanels();
@@ -73,7 +78,7 @@ TEST_CASE("Built-in creation menu preserves order, modal ids and opening policy"
 {
     const auto& types = AssetFileTypeRegistry::instance();
     const auto creatable = types.creatableTypes();
-    REQUIRE(creatable.size() == 4);
+    REQUIRE(creatable.size() == 5);
     const auto checkCreation = [&](size_t index, AssetKind kind, const char* modalId, const char* name, bool open) {
         const auto& type = *creatable[index];
         CHECK(type.kind == kind);
@@ -86,6 +91,7 @@ TEST_CASE("Built-in creation menu preserves order, modal ids and opening policy"
     checkCreation(1, AssetKind::FrameAnimation, "asset.create-animation", "NewAnimation.ani", true);
     checkCreation(2, AssetKind::Box, "asset.create-box", "NewBox.box", true);
     checkCreation(3, AssetKind::Motion, "asset.create-motion", "NewMotion.motion", true);
+    checkCreation(4, AssetKind::BehaviorTree, "asset.create-behavior-tree", "NewBehaviorTree.json", true);
 
     std::filesystem::path name;
     std::string message;
@@ -93,5 +99,46 @@ TEST_CASE("Built-in creation menu preserves order, modal ids and opening policy"
     CHECK(name == "sample.BOX");
     REQUIRE(types.resolveCreateFileName(*creatable[2], "sample", name, message));
     CHECK(name == "sample.box");
+    REQUIRE(types.resolveCreateFileName(*creatable[4], "sample", name, message));
+    CHECK(name == "sample.json");
+    REQUIRE(types.resolveCreateFileName(*creatable[4], "Patrol.V2.JSON", name, message));
+    CHECK(name == "Patrol.V2.json");
+    REQUIRE(types.resolveCreateFileName(*creatable[4], "Patrol.JsOn", name, message));
+    CHECK(name == "Patrol.json");
+}
+
+TEST_CASE("JSON document dispatch follows content in an external workspace")
+{
+    const auto& types = AssetFileTypeRegistry::instance();
+    const auto directory = std::filesystem::temp_directory_path() /
+                           ("editor-tree-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+    REQUIRE(std::filesystem::create_directory(directory));
+    const auto path = directory / "sample.json";
+    std::string message;
+    REQUIRE(types.createDefaultFile(AssetKind::BehaviorTree, path, message));
+    const auto asset = types.createAssetForPath(path);
+    REQUIRE(asset->kind == AssetKind::BehaviorTree);
+    CHECK(asset->canOpenDocument());
+    auto tree = types.createDocument(asset->kind);
+    REQUIRE(tree->open(path));
+    CHECK_FALSE(tree->isDirty());
+
+    std::ofstream(path) << R"({"version":1,"id":1,"rootId":1,"nodes":[{"id":1,"kind":"UnknownNode"}]})";
+    CHECK(types.createAssetForPath(path)->kind == AssetKind::BehaviorTree);
+    std::ofstream(path) << R"({"version":1,"nodes":[{"name":"scene"}]})";
+    const auto plain = types.createAssetForPath(path);
+    REQUIRE(plain->kind == AssetKind::Text);
+    CHECK(types.createDocument(plain->kind)->open(path));
+    const auto mixed = directory / "ai_trees";
+    REQUIRE(std::filesystem::create_directory(mixed));
+    const auto other = mixed / "notes.json";
+    std::ofstream(other) << R"({"notes":["one","two"]})";
+    CHECK(types.createAssetForPath(other)->kind == AssetKind::Text);
+    std::ofstream(other) << R"({"rootId":4,"nodes":[)";
+    CHECK(types.createAssetForPath(other)->kind == AssetKind::BehaviorTree);
+    std::filesystem::remove(other);
+    std::filesystem::remove(mixed);
+    std::filesystem::remove(path);
+    std::filesystem::remove(directory);
 }
 }  // namespace editor

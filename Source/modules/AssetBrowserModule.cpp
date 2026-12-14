@@ -593,7 +593,10 @@ bool AssetBrowserModule::deleteLayerFile(EditorContext& context)
 
 void AssetBrowserModule::openAsset(EditorContext& context, const Asset& asset)
 {
-    std::unique_ptr<IEditorDocument> document = AssetFileTypeRegistry::instance().createDocument(asset.kind);
+    // Content may have changed on disk since the last asset scan.
+    const auto& registry = AssetFileTypeRegistry::instance();
+    const auto* type = registry.findByExtension(asset.absolutePath);
+    auto document = registry.createDocument(type ? type->kind : asset.kind);
     if (!document)
     {
         m_statusMessage = "No editor registered for " + asset.displayName;
@@ -603,6 +606,18 @@ void AssetBrowserModule::openAsset(EditorContext& context, const Asset& asset)
     if (!document->open(asset.absolutePath))
     {
         m_statusMessage = document->lastError();
+        if (type && type->recognizes)
+        {
+            auto modal = context.services().get<ModalDialogService>();
+            modal->open("asset.open-error", "Cannot Open Document",
+                        [name = asset.displayName, error = m_statusMessage](EditorContext&) {
+                            ImGui::TextUnformatted(name.c_str());
+                            ImGui::PushTextWrapPos(ImGui::GetFontSize() * 28.0f);
+                            ImGui::TextWrapped("%s", error.c_str());
+                            ImGui::PopTextWrapPos();
+                        },
+                        {{"Close", [](EditorContext&) { return true; }}});
+        }
         return;
     }
 

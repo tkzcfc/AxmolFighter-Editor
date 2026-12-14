@@ -148,7 +148,15 @@ if(_AX_TESTS)
   list(APPEND EDITOR_TARGETS ${TEST_TARGET_NAME})
 endif()
 
+get_filename_component(EDITOR_WORKSPACE "${CMAKE_CURRENT_SOURCE_DIR}" DIRECTORY)
+set(EDITOR_CLIENT_SOURCE "${EDITOR_WORKSPACE}/AxmolFighter-Client/Source")
+set(EDITOR_CONVERTER_DIR "${EDITOR_WORKSPACE}/AxmolFighter-Tools/config_converter")
+
 foreach(EDITOR_TARGET ${EDITOR_TARGETS})
+  target_sources(${EDITOR_TARGET} PRIVATE
+    "${EDITOR_CLIENT_SOURCE}/mugen/conf/validation/AiTreeValidation.cpp"
+    "${EDITOR_CONVERTER_DIR}/AiTreeCompile.cpp"
+  )
   target_include_directories(${EDITOR_TARGET} BEFORE PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/Source/3rd/spine")
   target_include_directories(${EDITOR_TARGET} PRIVATE
@@ -157,6 +165,8 @@ foreach(EDITOR_TARGET ${EDITOR_TARGETS})
     "${_AX_ROOT}/extensions/spine/src"
     "${_AX_ROOT}/extensions/spine/runtime/include"
     "${_AX_ROOT}/3rdparty"
+    "${EDITOR_CONVERTER_DIR}"
+    "${EDITOR_CLIENT_SOURCE}"
   )
   target_link_libraries(${EDITOR_TARGET} ImGui)
   if(TARGET spine)

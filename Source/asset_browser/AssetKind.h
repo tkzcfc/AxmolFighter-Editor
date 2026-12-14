@@ -18,6 +18,7 @@ enum class AssetKind : std::uint8_t
     FrameAnimation,
     Box,
     Motion,
-    Text
+    Text,
+    BehaviorTree
 };
 }  // namespace editor
