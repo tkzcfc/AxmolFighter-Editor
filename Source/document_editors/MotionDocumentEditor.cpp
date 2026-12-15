@@ -1,6 +1,7 @@
 #include "document_editors/MotionDocumentEditor.h"
 
 #include "documents/MotionDocument.h"
+#include "imgui.h"
 
 namespace editor
 {
@@ -16,7 +17,9 @@ void MotionDocumentEditor::update(EditorContext& context, IEditorDocument& docum
 
 void MotionDocumentEditor::drawContent(EditorContext& context, IEditorDocument& document)
 {
+    ImGui::BeginDisabled(document.isReadOnly());
     m_editor.drawContent(context, static_cast<MotionDocument&>(document));
+    ImGui::EndDisabled();
 }
 
 void MotionDocumentEditor::drawInspector(EditorContext& context, IEditorDocument& document)

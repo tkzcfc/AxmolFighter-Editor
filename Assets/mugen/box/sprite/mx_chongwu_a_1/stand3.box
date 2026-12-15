@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/sprite/mx_chongwu_a_1.skel",
+        "atlasPath": "mugen/spine/sprite/mx_chongwu_a_1.atlas",
+        "animation": "stand3"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/sprite/mx_chongwu_a_1.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/sprite/mx_chongwu_a_1.skel",
+                "size": 135531,
+                "hash": "a2a9306af6ba460b"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/sprite/mx_chongwu_a_1.atlas",
+                "size": 3184,
+                "hash": "ef08a4559e5147e1"
+            }
+        ],
+        "select": {
+            "animation": "stand3",
+            "index": 5,
+            "count": 8
+        },
+        "outputHash": "9f25ae948645522c"
+    }
+}

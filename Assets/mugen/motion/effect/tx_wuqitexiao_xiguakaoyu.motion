@@ -1,0 +1,148 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "0",
+            "animations": [
+                {
+                    "id": "0",
+                    "type": "spine",
+                    "source": "0",
+                    "box": "mugen/box/effect/tx_wuqitexiao_xiguakaoyu/0.box"
+                }
+            ]
+        },
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/effect/tx_wuqitexiao_xiguakaoyu/2.box"
+                }
+            ]
+        },
+        {
+            "name": "4",
+            "animations": [
+                {
+                    "id": "4",
+                    "type": "spine",
+                    "source": "4",
+                    "box": "mugen/box/effect/tx_wuqitexiao_xiguakaoyu/4.box"
+                }
+            ]
+        },
+        {
+            "name": "6",
+            "animations": [
+                {
+                    "id": "6",
+                    "type": "spine",
+                    "source": "6",
+                    "box": "mugen/box/effect/tx_wuqitexiao_xiguakaoyu/6.box"
+                }
+            ]
+        },
+        {
+            "name": "8",
+            "animations": [
+                {
+                    "id": "8",
+                    "type": "spine",
+                    "source": "8",
+                    "box": "mugen/box/effect/tx_wuqitexiao_xiguakaoyu/8.box"
+                }
+            ]
+        },
+        {
+            "name": "10",
+            "animations": [
+                {
+                    "id": "10",
+                    "type": "spine",
+                    "source": "10",
+                    "box": "mugen/box/effect/tx_wuqitexiao_xiguakaoyu/10.box"
+                }
+            ]
+        },
+        {
+            "name": "12",
+            "animations": [
+                {
+                    "id": "12",
+                    "type": "spine",
+                    "source": "12",
+                    "box": "mugen/box/effect/tx_wuqitexiao_xiguakaoyu/12.box"
+                }
+            ]
+        },
+        {
+            "name": "xigua-baozha",
+            "animations": [
+                {
+                    "id": "xigua-baozha",
+                    "type": "spine",
+                    "source": "xigua-baozha",
+                    "box": "mugen/box/effect/tx_wuqitexiao_xiguakaoyu/xigua-baozha.box"
+                }
+            ]
+        },
+        {
+            "name": "xigua-xuanzhuan",
+            "animations": [
+                {
+                    "id": "xigua-xuanzhuan",
+                    "type": "spine",
+                    "source": "xigua-xuanzhuan",
+                    "box": "mugen/box/effect/tx_wuqitexiao_xiguakaoyu/xigua-xuanzhuan.box"
+                }
+            ]
+        },
+        {
+            "name": "yu-baozha",
+            "animations": [
+                {
+                    "id": "yu-baozha",
+                    "type": "spine",
+                    "source": "yu-baozha",
+                    "box": "mugen/box/effect/tx_wuqitexiao_xiguakaoyu/yu-baozha.box"
+                }
+            ]
+        },
+        {
+            "name": "yu-xuanzhuan",
+            "animations": [
+                {
+                    "id": "yu-xuanzhuan",
+                    "type": "spine",
+                    "source": "yu-xuanzhuan",
+                    "box": "mugen/box/effect/tx_wuqitexiao_xiguakaoyu/yu-xuanzhuan.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqitexiao_xiguakaoyu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqitexiao_xiguakaoyu.skel",
+                "select": "animationNames",
+                "count": 11,
+                "hash": "87402f349c455e0e"
+            }
+        ],
+        "outputHash": "4396f29bdf23a4e6"
+    }
+}

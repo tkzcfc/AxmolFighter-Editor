@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/zhangaiwu_baoxiangyin.skel",
+        "atlasPath": "mugen/spine/monster/zhangaiwu_baoxiangyin.atlas",
+        "animation": "death"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -161,
+                            "y": -40,
+                            "z": -32
+                        },
+                        "size": {
+                            "x": 320,
+                            "y": 80,
+                            "z": 192
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/zhangaiwu_baoxiangyin.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/zhangaiwu_baoxiangyin.skel",
+                "size": 15761,
+                "hash": "ec42b95630105d95"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/zhangaiwu_baoxiangyin.atlas",
+                "size": 8663,
+                "hash": "4f27a787e3736b6a"
+            }
+        ],
+        "select": {
+            "animation": "death",
+            "index": 4,
+            "count": 22
+        },
+        "outputHash": "45a903f471d9a7f5"
+    }
+}

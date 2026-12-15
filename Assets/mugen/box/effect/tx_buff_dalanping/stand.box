@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 534,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_buff_dalanping.skel",
+        "atlasPath": "mugen/spine/effect/tx_buff_dalanping.atlas",
+        "animation": "stand"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -34,
+                            "y": 0,
+                            "z": -14
+                        },
+                        "size": {
+                            "x": 64,
+                            "y": 10,
+                            "z": 64
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_buff_dalanping.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_buff_dalanping.skel",
+                "size": 3975,
+                "hash": "8d30f14789c5d740"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_buff_dalanping.atlas",
+                "size": 504,
+                "hash": "4f04f4a73e35e22a"
+            }
+        ],
+        "select": {
+            "animation": "stand",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "99c3b261b73b3219"
+    }
+}

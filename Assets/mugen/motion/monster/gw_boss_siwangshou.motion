@@ -1,0 +1,445 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "0",
+            "animations": [
+                {
+                    "id": "0",
+                    "type": "spine",
+                    "source": "0",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/0.box"
+                }
+            ]
+        },
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/2.box"
+                }
+            ]
+        },
+        {
+            "name": "4",
+            "animations": [
+                {
+                    "id": "4",
+                    "type": "spine",
+                    "source": "4",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/4.box"
+                }
+            ]
+        },
+        {
+            "name": "6",
+            "animations": [
+                {
+                    "id": "6",
+                    "type": "spine",
+                    "source": "6",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/6.box"
+                }
+            ]
+        },
+        {
+            "name": "8",
+            "animations": [
+                {
+                    "id": "8",
+                    "type": "spine",
+                    "source": "8",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/8.box"
+                }
+            ]
+        },
+        {
+            "name": "10",
+            "animations": [
+                {
+                    "id": "10",
+                    "type": "spine",
+                    "source": "10",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/10.box"
+                }
+            ]
+        },
+        {
+            "name": "12",
+            "animations": [
+                {
+                    "id": "12",
+                    "type": "spine",
+                    "source": "12",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/12.box"
+                }
+            ]
+        },
+        {
+            "name": "14",
+            "animations": [
+                {
+                    "id": "14",
+                    "type": "spine",
+                    "source": "14",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/14.box"
+                }
+            ]
+        },
+        {
+            "name": "16",
+            "animations": [
+                {
+                    "id": "16",
+                    "type": "spine",
+                    "source": "16",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/16.box"
+                }
+            ]
+        },
+        {
+            "name": "18",
+            "animations": [
+                {
+                    "id": "18",
+                    "type": "spine",
+                    "source": "18",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/18.box"
+                }
+            ]
+        },
+        {
+            "name": "20",
+            "animations": [
+                {
+                    "id": "20",
+                    "type": "spine",
+                    "source": "20",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/20.box"
+                }
+            ]
+        },
+        {
+            "name": "airmash",
+            "animations": [
+                {
+                    "id": "airmash",
+                    "type": "spine",
+                    "source": "airmash",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/airmash.box"
+                }
+            ]
+        },
+        {
+            "name": "death",
+            "animations": [
+                {
+                    "id": "death",
+                    "type": "spine",
+                    "source": "death",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/death.box"
+                }
+            ]
+        },
+        {
+            "name": "flydown",
+            "animations": [
+                {
+                    "id": "flydown",
+                    "type": "spine",
+                    "source": "flydown",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/flydown.box"
+                }
+            ]
+        },
+        {
+            "name": "flydown2",
+            "animations": [
+                {
+                    "id": "flydown2",
+                    "type": "spine",
+                    "source": "flydown2",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/flydown2.box"
+                }
+            ]
+        },
+        {
+            "name": "flyup",
+            "animations": [
+                {
+                    "id": "flyup",
+                    "type": "spine",
+                    "source": "flyup",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/flyup.box"
+                }
+            ]
+        },
+        {
+            "name": "getup",
+            "animations": [
+                {
+                    "id": "getup",
+                    "type": "spine",
+                    "source": "getup",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/getup.box"
+                }
+            ]
+        },
+        {
+            "name": "getup2",
+            "animations": [
+                {
+                    "id": "getup2",
+                    "type": "spine",
+                    "source": "getup2",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/getup2.box"
+                }
+            ]
+        },
+        {
+            "name": "ground",
+            "animations": [
+                {
+                    "id": "ground",
+                    "type": "spine",
+                    "source": "ground",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/ground.box"
+                }
+            ]
+        },
+        {
+            "name": "ground2",
+            "animations": [
+                {
+                    "id": "ground2",
+                    "type": "spine",
+                    "source": "ground2",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/ground2.box"
+                }
+            ]
+        },
+        {
+            "name": "groundhit",
+            "animations": [
+                {
+                    "id": "groundhit",
+                    "type": "spine",
+                    "source": "groundhit",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/groundhit.box"
+                }
+            ]
+        },
+        {
+            "name": "heavyhit",
+            "animations": [
+                {
+                    "id": "heavyhit",
+                    "type": "spine",
+                    "source": "heavyhit",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/heavyhit.box"
+                }
+            ]
+        },
+        {
+            "name": "hit",
+            "animations": [
+                {
+                    "id": "hit",
+                    "type": "spine",
+                    "source": "hit",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/hit.box"
+                }
+            ]
+        },
+        {
+            "name": "hitswitch",
+            "animations": [
+                {
+                    "id": "hitswitch",
+                    "type": "spine",
+                    "source": "hitswitch",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/hitswitch.box"
+                }
+            ]
+        },
+        {
+            "name": "repel",
+            "animations": [
+                {
+                    "id": "repel",
+                    "type": "spine",
+                    "source": "repel",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/repel.box"
+                }
+            ]
+        },
+        {
+            "name": "repelswitch",
+            "animations": [
+                {
+                    "id": "repelswitch",
+                    "type": "spine",
+                    "source": "repelswitch",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/repelswitch.box"
+                }
+            ]
+        },
+        {
+            "name": "running",
+            "animations": [
+                {
+                    "id": "running",
+                    "type": "spine",
+                    "source": "running",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/running.box"
+                }
+            ]
+        },
+        {
+            "name": "running2",
+            "animations": [
+                {
+                    "id": "running2",
+                    "type": "spine",
+                    "source": "running2",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/running2.box"
+                }
+            ]
+        },
+        {
+            "name": "smash",
+            "animations": [
+                {
+                    "id": "smash",
+                    "type": "spine",
+                    "source": "smash",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/smash.box"
+                }
+            ]
+        },
+        {
+            "name": "smashup",
+            "animations": [
+                {
+                    "id": "smashup",
+                    "type": "spine",
+                    "source": "smashup",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/smashup.box"
+                }
+            ]
+        },
+        {
+            "name": "stand",
+            "animations": [
+                {
+                    "id": "stand",
+                    "type": "spine",
+                    "source": "stand",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/stand.box"
+                }
+            ]
+        },
+        {
+            "name": "sustainedhit",
+            "animations": [
+                {
+                    "id": "sustainedhit",
+                    "type": "spine",
+                    "source": "sustainedhit",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/sustainedhit.box"
+                }
+            ]
+        },
+        {
+            "name": "takesahit",
+            "animations": [
+                {
+                    "id": "takesahit",
+                    "type": "spine",
+                    "source": "takesahit",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/takesahit.box"
+                }
+            ]
+        },
+        {
+            "name": "toground",
+            "animations": [
+                {
+                    "id": "toground",
+                    "type": "spine",
+                    "source": "toground",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/toground.box"
+                }
+            ]
+        },
+        {
+            "name": "toground2",
+            "animations": [
+                {
+                    "id": "toground2",
+                    "type": "spine",
+                    "source": "toground2",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/toground2.box"
+                }
+            ]
+        },
+        {
+            "name": "炮击",
+            "animations": [
+                {
+                    "id": "炮击",
+                    "type": "spine",
+                    "source": "炮击",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/炮击.box"
+                }
+            ]
+        },
+        {
+            "name": "风刃",
+            "animations": [
+                {
+                    "id": "风刃",
+                    "type": "spine",
+                    "source": "风刃",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/风刃.box"
+                }
+            ]
+        },
+        {
+            "name": "风刃2",
+            "animations": [
+                {
+                    "id": "风刃2",
+                    "type": "spine",
+                    "source": "风刃2",
+                    "box": "mugen/box/monster/gw_boss_siwangshou/风刃2.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_siwangshou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_siwangshou.skel",
+                "select": "animationNames",
+                "count": 38,
+                "hash": "54fd92125a211397"
+            }
+        ],
+        "outputHash": "a81327e103fe71a6"
+    }
+}

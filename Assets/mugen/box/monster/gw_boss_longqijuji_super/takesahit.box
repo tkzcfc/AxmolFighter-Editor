@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_longqijuji_super.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_longqijuji_super.atlas",
+        "animation": "takesahit"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -106,
+                            "y": -66,
+                            "z": 3
+                        },
+                        "size": {
+                            "x": 258,
+                            "y": 133,
+                            "z": 507
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 133,
+            "depthPosY": -66
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_longqijuji_super.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_longqijuji_super.skel",
+                "size": 80329,
+                "hash": "c444e2012ddfd3d3"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_longqijuji_super.atlas",
+                "size": 1789,
+                "hash": "384212a139557a19"
+            }
+        ],
+        "select": {
+            "animation": "takesahit",
+            "index": 23,
+            "count": 25
+        },
+        "outputHash": "2c222979e727faee"
+    }
+}

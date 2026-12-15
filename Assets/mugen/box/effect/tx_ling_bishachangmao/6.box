@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 467,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_ling_bishachangmao.skel",
+        "atlasPath": "mugen/spine/effect/tx_ling_bishachangmao.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 15,
+                            "y": -30,
+                            "z": 16
+                        },
+                        "size": {
+                            "x": 1,
+                            "y": 60,
+                            "z": 1
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 60,
+            "depthPosY": -30
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ling_bishachangmao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_bishachangmao.skel",
+                "size": 11015,
+                "hash": "8e9b6d67b433d938"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_bishachangmao.atlas",
+                "size": 6942,
+                "hash": "0aa30b384c712a9a"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 8
+        },
+        "outputHash": "e4e16b7d04ad52f5"
+    }
+}

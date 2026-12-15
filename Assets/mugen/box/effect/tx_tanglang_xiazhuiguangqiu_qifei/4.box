@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1067,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_tanglang_xiazhuiguangqiu_qifei.skel",
+        "atlasPath": "mugen/spine/effect/tx_tanglang_xiazhuiguangqiu_qifei.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -232,
+                            "y": -66,
+                            "z": -837
+                        },
+                        "size": {
+                            "x": 441,
+                            "y": 133,
+                            "z": 964
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 133,
+            "depthPosY": -66
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_tanglang_xiazhuiguangqiu_qifei.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_tanglang_xiazhuiguangqiu_qifei.skel",
+                "size": 25793,
+                "hash": "1cccda66b1b9fab9"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_tanglang_xiazhuiguangqiu_qifei.atlas",
+                "size": 3588,
+                "hash": "ca876f0f8ab7727d"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 2,
+            "count": 5
+        },
+        "outputHash": "d3cf25e65ee0d5c3"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 100,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_xukong_jiguangpao.skel",
+        "atlasPath": "mugen/spine/effect/tx_xukong_jiguangpao.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -22,
+                            "y": -40,
+                            "z": -15
+                        },
+                        "size": {
+                            "x": 836,
+                            "y": 80,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xukong_jiguangpao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xukong_jiguangpao.skel",
+                "size": 4546,
+                "hash": "2568950cc1a7ec93"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xukong_jiguangpao.atlas",
+                "size": 3677,
+                "hash": "e34a4a7df5ba377a"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 1,
+            "count": 5
+        },
+        "outputHash": "7d6dc18cf00def86"
+    }
+}

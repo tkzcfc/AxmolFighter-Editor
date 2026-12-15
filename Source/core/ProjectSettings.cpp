@@ -1,45 +1,66 @@
 #include "core/ProjectSettings.h"
 
-#include "platform/FileUtils.h"
+#include "workspace/Workspace.h"
 
-#include <filesystem>
+#include <vfs/Path.h>
 
 namespace editor
 {
 namespace
 {
-std::string normalizePath(const std::filesystem::path& path)
+std::string referenceKey(const workspace::Workspace& snapshot, const std::string& reference)
 {
-    return path.lexically_normal().generic_string();
-}
-
-std::string resolveDirectoryPath(const std::string& path)
-{
-    if (path.empty())
+    if (reference.empty() || reference.find('\0') != std::string::npos)
         return {};
-
-    const std::filesystem::path filesystemPath(path);
-    if (filesystemPath.is_absolute())
-        return normalizePath(filesystemPath);
-
-    ax::FileUtils* fileUtils = ax::FileUtils::getInstance();
-    if (fileUtils)
+    const auto path = std::filesystem::u8path(reference);
+    if (path.is_absolute())
     {
-        std::string resolved = fileUtils->fullPathForDirectory(path);
-        if (resolved.empty())
-            resolved = fileUtils->fullPathForFilename(path);
-        if (!resolved.empty())
-            return normalizePath(resolved);
+        const auto key = snapshot.keyFor(path);
+        if (!key.empty())
+            return key;
     }
-
-    return normalizePath(std::filesystem::absolute(filesystemPath));
+    std::string key;
+    if (path.has_root_name() || vfs::Path::normalize(reference, key) != vfs::Error::OK || key == "/")
+        return {};
+    return key;
 }
 }  // namespace
 
+std::string ProjectSettings::previewReference(const std::string& reference)
+{
+    const auto snapshot = workspace::current();
+    if (!snapshot)
+        return reference;
+    const auto key = referenceKey(*snapshot, reference);
+    return key.empty() || snapshot->resolve(key).empty() ? std::string{} : key;
+}
+
+std::filesystem::path ProjectSettings::previewFile(const std::string& reference)
+{
+    const auto snapshot = workspace::current();
+    if (!snapshot)
+        return std::filesystem::u8path(reference);
+    const auto key = referenceKey(*snapshot, reference);
+    return key.empty() ? std::filesystem::path{} : snapshot->resolve(key);
+}
+
 ProjectSettings::ProjectSettings()
 {
-    m_resourceRoot = resolveDirectoryPath("Content");
-    m_configRoot = resolveDirectoryPath("Content");
+    // A context constructed outside the application (e.g. a document test) has no workspace.
+    if (const auto snapshot = workspace::current())
+    {
+        m_anchor = anchorFor(*snapshot);
+        const auto utf8 = m_anchor.generic_u8string();
+        m_resourceRoot.assign(utf8.begin(), utf8.end());
+    }
+}
+
+std::filesystem::path ProjectSettings::anchorFor(const workspace::Workspace& snapshot)
+{
+    for (const auto& mount : snapshot.mounts())
+        if (mount.point == "/")
+            return mount.directory;
+    return {};
 }
 
 const std::string& ProjectSettings::resourceRoot() const
@@ -49,26 +70,16 @@ const std::string& ProjectSettings::resourceRoot() const
 
 const std::string& ProjectSettings::configRoot() const
 {
-    return m_configRoot;
-}
-
-void ProjectSettings::setResourceRoot(std::string path)
-{
-    m_resourceRoot = resolveDirectoryPath(path);
-}
-
-void ProjectSettings::setConfigRoot(std::string path)
-{
-    m_configRoot = resolveDirectoryPath(path);
+    return m_resourceRoot;
 }
 
 std::filesystem::path ProjectSettings::resolvedResourceRoot() const
 {
-    return std::filesystem::path(m_resourceRoot).lexically_normal();
+    return m_anchor;
 }
 
 std::filesystem::path ProjectSettings::resolvedConfigRoot() const
 {
-    return std::filesystem::path(m_configRoot).lexically_normal();
+    return m_anchor;
 }
 }  // namespace editor

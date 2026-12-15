@@ -1,0 +1,599 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "1",
+            "animations": [
+                {
+                    "id": "1",
+                    "type": "spine",
+                    "source": "1",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/1.box"
+                }
+            ]
+        },
+        {
+            "name": "1000",
+            "animations": [
+                {
+                    "id": "1000",
+                    "type": "spine",
+                    "source": "1000",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/1000.box"
+                }
+            ]
+        },
+        {
+            "name": "1002",
+            "animations": [
+                {
+                    "id": "1002",
+                    "type": "spine",
+                    "source": "1002",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/1002.box"
+                }
+            ]
+        },
+        {
+            "name": "1004",
+            "animations": [
+                {
+                    "id": "1004",
+                    "type": "spine",
+                    "source": "1004",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/1004.box"
+                }
+            ]
+        },
+        {
+            "name": "1006",
+            "animations": [
+                {
+                    "id": "1006",
+                    "type": "spine",
+                    "source": "1006",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/1006.box"
+                }
+            ]
+        },
+        {
+            "name": "1008",
+            "animations": [
+                {
+                    "id": "1008",
+                    "type": "spine",
+                    "source": "1008",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/1008.box"
+                }
+            ]
+        },
+        {
+            "name": "1010",
+            "animations": [
+                {
+                    "id": "1010",
+                    "type": "spine",
+                    "source": "1010",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/1010.box"
+                }
+            ]
+        },
+        {
+            "name": "2000",
+            "animations": [
+                {
+                    "id": "2000",
+                    "type": "spine",
+                    "source": "2000",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2000.box"
+                }
+            ]
+        },
+        {
+            "name": "2002",
+            "animations": [
+                {
+                    "id": "2002",
+                    "type": "spine",
+                    "source": "2002",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2002.box"
+                }
+            ]
+        },
+        {
+            "name": "2004",
+            "animations": [
+                {
+                    "id": "2004",
+                    "type": "spine",
+                    "source": "2004",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2004.box"
+                }
+            ]
+        },
+        {
+            "name": "2006",
+            "animations": [
+                {
+                    "id": "2006",
+                    "type": "spine",
+                    "source": "2006",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2006.box"
+                }
+            ]
+        },
+        {
+            "name": "2008",
+            "animations": [
+                {
+                    "id": "2008",
+                    "type": "spine",
+                    "source": "2008",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2008.box"
+                }
+            ]
+        },
+        {
+            "name": "2010",
+            "animations": [
+                {
+                    "id": "2010",
+                    "type": "spine",
+                    "source": "2010",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2010.box"
+                }
+            ]
+        },
+        {
+            "name": "2012",
+            "animations": [
+                {
+                    "id": "2012",
+                    "type": "spine",
+                    "source": "2012",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2012.box"
+                }
+            ]
+        },
+        {
+            "name": "2014",
+            "animations": [
+                {
+                    "id": "2014",
+                    "type": "spine",
+                    "source": "2014",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2014.box"
+                }
+            ]
+        },
+        {
+            "name": "2016",
+            "animations": [
+                {
+                    "id": "2016",
+                    "type": "spine",
+                    "source": "2016",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2016.box"
+                }
+            ]
+        },
+        {
+            "name": "2018",
+            "animations": [
+                {
+                    "id": "2018",
+                    "type": "spine",
+                    "source": "2018",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2018.box"
+                }
+            ]
+        },
+        {
+            "name": "2020",
+            "animations": [
+                {
+                    "id": "2020",
+                    "type": "spine",
+                    "source": "2020",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2020.box"
+                }
+            ]
+        },
+        {
+            "name": "2100",
+            "animations": [
+                {
+                    "id": "2100",
+                    "type": "spine",
+                    "source": "2100",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2100.box"
+                }
+            ]
+        },
+        {
+            "name": "2102",
+            "animations": [
+                {
+                    "id": "2102",
+                    "type": "spine",
+                    "source": "2102",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2102.box"
+                }
+            ]
+        },
+        {
+            "name": "2104",
+            "animations": [
+                {
+                    "id": "2104",
+                    "type": "spine",
+                    "source": "2104",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2104.box"
+                }
+            ]
+        },
+        {
+            "name": "2106",
+            "animations": [
+                {
+                    "id": "2106",
+                    "type": "spine",
+                    "source": "2106",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2106.box"
+                }
+            ]
+        },
+        {
+            "name": "2108",
+            "animations": [
+                {
+                    "id": "2108",
+                    "type": "spine",
+                    "source": "2108",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2108.box"
+                }
+            ]
+        },
+        {
+            "name": "2110",
+            "animations": [
+                {
+                    "id": "2110",
+                    "type": "spine",
+                    "source": "2110",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2110.box"
+                }
+            ]
+        },
+        {
+            "name": "2112",
+            "animations": [
+                {
+                    "id": "2112",
+                    "type": "spine",
+                    "source": "2112",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2112.box"
+                }
+            ]
+        },
+        {
+            "name": "2114",
+            "animations": [
+                {
+                    "id": "2114",
+                    "type": "spine",
+                    "source": "2114",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2114.box"
+                }
+            ]
+        },
+        {
+            "name": "2116",
+            "animations": [
+                {
+                    "id": "2116",
+                    "type": "spine",
+                    "source": "2116",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2116.box"
+                }
+            ]
+        },
+        {
+            "name": "2118",
+            "animations": [
+                {
+                    "id": "2118",
+                    "type": "spine",
+                    "source": "2118",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2118.box"
+                }
+            ]
+        },
+        {
+            "name": "2120",
+            "animations": [
+                {
+                    "id": "2120",
+                    "type": "spine",
+                    "source": "2120",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2120.box"
+                }
+            ]
+        },
+        {
+            "name": "2200",
+            "animations": [
+                {
+                    "id": "2200",
+                    "type": "spine",
+                    "source": "2200",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2200.box"
+                }
+            ]
+        },
+        {
+            "name": "2202",
+            "animations": [
+                {
+                    "id": "2202",
+                    "type": "spine",
+                    "source": "2202",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2202.box"
+                }
+            ]
+        },
+        {
+            "name": "2204",
+            "animations": [
+                {
+                    "id": "2204",
+                    "type": "spine",
+                    "source": "2204",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2204.box"
+                }
+            ]
+        },
+        {
+            "name": "2206",
+            "animations": [
+                {
+                    "id": "2206",
+                    "type": "spine",
+                    "source": "2206",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2206.box"
+                }
+            ]
+        },
+        {
+            "name": "2208",
+            "animations": [
+                {
+                    "id": "2208",
+                    "type": "spine",
+                    "source": "2208",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2208.box"
+                }
+            ]
+        },
+        {
+            "name": "2210",
+            "animations": [
+                {
+                    "id": "2210",
+                    "type": "spine",
+                    "source": "2210",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2210.box"
+                }
+            ]
+        },
+        {
+            "name": "2212",
+            "animations": [
+                {
+                    "id": "2212",
+                    "type": "spine",
+                    "source": "2212",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/2212.box"
+                }
+            ]
+        },
+        {
+            "name": "3000",
+            "animations": [
+                {
+                    "id": "3000",
+                    "type": "spine",
+                    "source": "3000",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/3000.box"
+                }
+            ]
+        },
+        {
+            "name": "3002",
+            "animations": [
+                {
+                    "id": "3002",
+                    "type": "spine",
+                    "source": "3002",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/3002.box"
+                }
+            ]
+        },
+        {
+            "name": "3004",
+            "animations": [
+                {
+                    "id": "3004",
+                    "type": "spine",
+                    "source": "3004",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/3004.box"
+                }
+            ]
+        },
+        {
+            "name": "3006",
+            "animations": [
+                {
+                    "id": "3006",
+                    "type": "spine",
+                    "source": "3006",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/3006.box"
+                }
+            ]
+        },
+        {
+            "name": "3008",
+            "animations": [
+                {
+                    "id": "3008",
+                    "type": "spine",
+                    "source": "3008",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/3008.box"
+                }
+            ]
+        },
+        {
+            "name": "3010",
+            "animations": [
+                {
+                    "id": "3010",
+                    "type": "spine",
+                    "source": "3010",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/3010.box"
+                }
+            ]
+        },
+        {
+            "name": "3104",
+            "animations": [
+                {
+                    "id": "3104",
+                    "type": "spine",
+                    "source": "3104",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/3104.box"
+                }
+            ]
+        },
+        {
+            "name": "3008_45",
+            "animations": [
+                {
+                    "id": "3008_45",
+                    "type": "spine",
+                    "source": "3008_45",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/3008_45.box"
+                }
+            ]
+        },
+        {
+            "name": "3008_90",
+            "animations": [
+                {
+                    "id": "3008_90",
+                    "type": "spine",
+                    "source": "3008_90",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/3008_90.box"
+                }
+            ]
+        },
+        {
+            "name": "3008_180",
+            "animations": [
+                {
+                    "id": "3008_180",
+                    "type": "spine",
+                    "source": "3008_180",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/3008_180.box"
+                }
+            ]
+        },
+        {
+            "name": "3008_225",
+            "animations": [
+                {
+                    "id": "3008_225",
+                    "type": "spine",
+                    "source": "3008_225",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/3008_225.box"
+                }
+            ]
+        },
+        {
+            "name": "3008_270",
+            "animations": [
+                {
+                    "id": "3008_270",
+                    "type": "spine",
+                    "source": "3008_270",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/3008_270.box"
+                }
+            ]
+        },
+        {
+            "name": "4000",
+            "animations": [
+                {
+                    "id": "4000",
+                    "type": "spine",
+                    "source": "4000",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/4000.box"
+                }
+            ]
+        },
+        {
+            "name": "4002",
+            "animations": [
+                {
+                    "id": "4002",
+                    "type": "spine",
+                    "source": "4002",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/4002.box"
+                }
+            ]
+        },
+        {
+            "name": "4004",
+            "animations": [
+                {
+                    "id": "4004",
+                    "type": "spine",
+                    "source": "4004",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/4004.box"
+                }
+            ]
+        },
+        {
+            "name": "4006",
+            "animations": [
+                {
+                    "id": "4006",
+                    "type": "spine",
+                    "source": "4006",
+                    "box": "mugen/box/effect/tx_wuqitexiao_jiabailizhiyu/4006.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqitexiao_jiabailizhiyu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqitexiao_jiabailizhiyu.skel",
+                "select": "animationNames",
+                "count": 52,
+                "hash": "20f9d662bb28d141"
+            }
+        ],
+        "outputHash": "ecc81d5f9f1d2abc"
+    }
+}

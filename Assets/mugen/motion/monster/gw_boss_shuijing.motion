@@ -1,0 +1,247 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "0",
+            "animations": [
+                {
+                    "id": "0",
+                    "type": "spine",
+                    "source": "0",
+                    "box": "mugen/box/monster/gw_boss_shuijing/0.box"
+                }
+            ]
+        },
+        {
+            "name": "airsmash",
+            "animations": [
+                {
+                    "id": "airsmash",
+                    "type": "spine",
+                    "source": "airsmash",
+                    "box": "mugen/box/monster/gw_boss_shuijing/airsmash.box"
+                }
+            ]
+        },
+        {
+            "name": "death",
+            "animations": [
+                {
+                    "id": "death",
+                    "type": "spine",
+                    "source": "death",
+                    "box": "mugen/box/monster/gw_boss_shuijing/death.box"
+                }
+            ]
+        },
+        {
+            "name": "flydown",
+            "animations": [
+                {
+                    "id": "flydown",
+                    "type": "spine",
+                    "source": "flydown",
+                    "box": "mugen/box/monster/gw_boss_shuijing/flydown.box"
+                }
+            ]
+        },
+        {
+            "name": "flyup",
+            "animations": [
+                {
+                    "id": "flyup",
+                    "type": "spine",
+                    "source": "flyup",
+                    "box": "mugen/box/monster/gw_boss_shuijing/flyup.box"
+                }
+            ]
+        },
+        {
+            "name": "getup",
+            "animations": [
+                {
+                    "id": "getup",
+                    "type": "spine",
+                    "source": "getup",
+                    "box": "mugen/box/monster/gw_boss_shuijing/getup.box"
+                }
+            ]
+        },
+        {
+            "name": "ground",
+            "animations": [
+                {
+                    "id": "ground",
+                    "type": "spine",
+                    "source": "ground",
+                    "box": "mugen/box/monster/gw_boss_shuijing/ground.box"
+                }
+            ]
+        },
+        {
+            "name": "groundhit",
+            "animations": [
+                {
+                    "id": "groundhit",
+                    "type": "spine",
+                    "source": "groundhit",
+                    "box": "mugen/box/monster/gw_boss_shuijing/groundhit.box"
+                }
+            ]
+        },
+        {
+            "name": "heavyhit",
+            "animations": [
+                {
+                    "id": "heavyhit",
+                    "type": "spine",
+                    "source": "heavyhit",
+                    "box": "mugen/box/monster/gw_boss_shuijing/heavyhit.box"
+                }
+            ]
+        },
+        {
+            "name": "hit",
+            "animations": [
+                {
+                    "id": "hit",
+                    "type": "spine",
+                    "source": "hit",
+                    "box": "mugen/box/monster/gw_boss_shuijing/hit.box"
+                }
+            ]
+        },
+        {
+            "name": "hitswitch",
+            "animations": [
+                {
+                    "id": "hitswitch",
+                    "type": "spine",
+                    "source": "hitswitch",
+                    "box": "mugen/box/monster/gw_boss_shuijing/hitswitch.box"
+                }
+            ]
+        },
+        {
+            "name": "repel",
+            "animations": [
+                {
+                    "id": "repel",
+                    "type": "spine",
+                    "source": "repel",
+                    "box": "mugen/box/monster/gw_boss_shuijing/repel.box"
+                }
+            ]
+        },
+        {
+            "name": "repelswitch",
+            "animations": [
+                {
+                    "id": "repelswitch",
+                    "type": "spine",
+                    "source": "repelswitch",
+                    "box": "mugen/box/monster/gw_boss_shuijing/repelswitch.box"
+                }
+            ]
+        },
+        {
+            "name": "running",
+            "animations": [
+                {
+                    "id": "running",
+                    "type": "spine",
+                    "source": "running",
+                    "box": "mugen/box/monster/gw_boss_shuijing/running.box"
+                }
+            ]
+        },
+        {
+            "name": "smash",
+            "animations": [
+                {
+                    "id": "smash",
+                    "type": "spine",
+                    "source": "smash",
+                    "box": "mugen/box/monster/gw_boss_shuijing/smash.box"
+                }
+            ]
+        },
+        {
+            "name": "smashup",
+            "animations": [
+                {
+                    "id": "smashup",
+                    "type": "spine",
+                    "source": "smashup",
+                    "box": "mugen/box/monster/gw_boss_shuijing/smashup.box"
+                }
+            ]
+        },
+        {
+            "name": "stand",
+            "animations": [
+                {
+                    "id": "stand",
+                    "type": "spine",
+                    "source": "stand",
+                    "box": "mugen/box/monster/gw_boss_shuijing/stand.box"
+                }
+            ]
+        },
+        {
+            "name": "sustainedhit",
+            "animations": [
+                {
+                    "id": "sustainedhit",
+                    "type": "spine",
+                    "source": "sustainedhit",
+                    "box": "mugen/box/monster/gw_boss_shuijing/sustainedhit.box"
+                }
+            ]
+        },
+        {
+            "name": "takesahit",
+            "animations": [
+                {
+                    "id": "takesahit",
+                    "type": "spine",
+                    "source": "takesahit",
+                    "box": "mugen/box/monster/gw_boss_shuijing/takesahit.box"
+                }
+            ]
+        },
+        {
+            "name": "toground",
+            "animations": [
+                {
+                    "id": "toground",
+                    "type": "spine",
+                    "source": "toground",
+                    "box": "mugen/box/monster/gw_boss_shuijing/toground.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_shuijing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_shuijing.skel",
+                "select": "animationNames",
+                "count": 20,
+                "hash": "58397105990d81a4"
+            }
+        ],
+        "outputHash": "fc57162c54f0ca99"
+    }
+}

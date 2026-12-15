@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_banmei_heianbodong.skel",
+        "atlasPath": "mugen/spine/effect/tx_banmei_heianbodong.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -165,
+                            "y": -20,
+                            "z": -116
+                        },
+                        "size": {
+                            "x": 293,
+                            "y": 40,
+                            "z": 245
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_banmei_heianbodong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_banmei_heianbodong.skel",
+                "size": 1032,
+                "hash": "e1af54786cbecd74"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_banmei_heianbodong.atlas",
+                "size": 549,
+                "hash": "e3b995fa2c6d6249"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "440ae96e1f84a2c3"
+    }
+}

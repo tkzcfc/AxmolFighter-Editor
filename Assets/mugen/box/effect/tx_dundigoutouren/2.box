@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_dundigoutouren.skel",
+        "atlasPath": "mugen/spine/effect/tx_dundigoutouren.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -33,
+                            "y": -4,
+                            "z": 64
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 9,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 9,
+            "depthPosY": -4
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_dundigoutouren.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_dundigoutouren.skel",
+                "size": 2027,
+                "hash": "a12afbc417f1586c"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_dundigoutouren.atlas",
+                "size": 2407,
+                "hash": "79682c102641185f"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "614ddfb70988210b"
+    }
+}

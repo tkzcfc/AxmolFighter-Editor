@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 134,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_boss_leiguangfan.skel",
+        "atlasPath": "mugen/spine/effect/tx_boss_leiguangfan.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -66,
+                            "y": 0,
+                            "z": -60
+                        },
+                        "size": {
+                            "x": 160,
+                            "y": 10,
+                            "z": 128
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_leiguangfan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_leiguangfan.skel",
+                "size": 23830,
+                "hash": "1149f0ebecaaf473"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_leiguangfan.atlas",
+                "size": 7492,
+                "hash": "d5b14e059ffd5eb3"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 4
+        },
+        "outputHash": "b7c1b7ddf029b13f"
+    }
+}

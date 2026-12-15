@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 134,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lilimu_hundunnengliang.skel",
+        "atlasPath": "mugen/spine/effect/tx_lilimu_hundunnengliang.atlas",
+        "animation": "12"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -219,
+                            "y": -20,
+                            "z": -27
+                        },
+                        "size": {
+                            "x": 436,
+                            "y": 40,
+                            "z": 482
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lilimu_hundunnengliang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_hundunnengliang.skel",
+                "size": 30972,
+                "hash": "1f7e4530c618a065"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_hundunnengliang.atlas",
+                "size": 8947,
+                "hash": "eefb8336311c5d99"
+            }
+        ],
+        "select": {
+            "animation": "12",
+            "index": 6,
+            "count": 9
+        },
+        "outputHash": "d475e87edb61995a"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 734,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_duyanxukong.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_duyanxukong.atlas",
+        "animation": "12"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -90,
+                            "y": -66,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 179,
+                            "y": 133,
+                            "z": 381
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 133,
+            "depthPosY": -66
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_duyanxukong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_duyanxukong.skel",
+                "size": 161864,
+                "hash": "78428de4a368fa88"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_duyanxukong.atlas",
+                "size": 1481,
+                "hash": "12886fa1b571d8c3"
+            }
+        ],
+        "select": {
+            "animation": "12",
+            "index": 6,
+            "count": 49
+        },
+        "outputHash": "d75583f4ceadee1a"
+    }
+}

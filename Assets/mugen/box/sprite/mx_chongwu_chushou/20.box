@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/sprite/mx_chongwu_chushou.skel",
+        "atlasPath": "mugen/spine/sprite/mx_chongwu_chushou.atlas",
+        "animation": "20"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1136,
+                            "y": 0,
+                            "z": -119
+                        },
+                        "size": {
+                            "x": 2181,
+                            "y": 10,
+                            "z": 2223
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/sprite/mx_chongwu_chushou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/sprite/mx_chongwu_chushou.skel",
+                "size": 519059,
+                "hash": "6592e80f28ffae4d"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/sprite/mx_chongwu_chushou.atlas",
+                "size": 1036,
+                "hash": "988872dd169bcc4c"
+            }
+        ],
+        "select": {
+            "animation": "20",
+            "index": 10,
+            "count": 46
+        },
+        "outputHash": "5e3849e1736e5bc9"
+    }
+}

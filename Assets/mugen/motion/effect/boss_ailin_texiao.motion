@@ -1,0 +1,214 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "0",
+            "animations": [
+                {
+                    "id": "0",
+                    "type": "spine",
+                    "source": "0",
+                    "box": "mugen/box/effect/boss_ailin_texiao/0.box"
+                }
+            ]
+        },
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/effect/boss_ailin_texiao/2.box"
+                }
+            ]
+        },
+        {
+            "name": "4",
+            "animations": [
+                {
+                    "id": "4",
+                    "type": "spine",
+                    "source": "4",
+                    "box": "mugen/box/effect/boss_ailin_texiao/4.box"
+                }
+            ]
+        },
+        {
+            "name": "6",
+            "animations": [
+                {
+                    "id": "6",
+                    "type": "spine",
+                    "source": "6",
+                    "box": "mugen/box/effect/boss_ailin_texiao/6.box"
+                }
+            ]
+        },
+        {
+            "name": "8",
+            "animations": [
+                {
+                    "id": "8",
+                    "type": "spine",
+                    "source": "8",
+                    "box": "mugen/box/effect/boss_ailin_texiao/8.box"
+                }
+            ]
+        },
+        {
+            "name": "10",
+            "animations": [
+                {
+                    "id": "10",
+                    "type": "spine",
+                    "source": "10",
+                    "box": "mugen/box/effect/boss_ailin_texiao/10.box"
+                }
+            ]
+        },
+        {
+            "name": "12",
+            "animations": [
+                {
+                    "id": "12",
+                    "type": "spine",
+                    "source": "12",
+                    "box": "mugen/box/effect/boss_ailin_texiao/12.box"
+                }
+            ]
+        },
+        {
+            "name": "14",
+            "animations": [
+                {
+                    "id": "14",
+                    "type": "spine",
+                    "source": "14",
+                    "box": "mugen/box/effect/boss_ailin_texiao/14.box"
+                }
+            ]
+        },
+        {
+            "name": "16",
+            "animations": [
+                {
+                    "id": "16",
+                    "type": "spine",
+                    "source": "16",
+                    "box": "mugen/box/effect/boss_ailin_texiao/16.box"
+                }
+            ]
+        },
+        {
+            "name": "18",
+            "animations": [
+                {
+                    "id": "18",
+                    "type": "spine",
+                    "source": "18",
+                    "box": "mugen/box/effect/boss_ailin_texiao/18.box"
+                }
+            ]
+        },
+        {
+            "name": "20",
+            "animations": [
+                {
+                    "id": "20",
+                    "type": "spine",
+                    "source": "20",
+                    "box": "mugen/box/effect/boss_ailin_texiao/20.box"
+                }
+            ]
+        },
+        {
+            "name": "22",
+            "animations": [
+                {
+                    "id": "22",
+                    "type": "spine",
+                    "source": "22",
+                    "box": "mugen/box/effect/boss_ailin_texiao/22.box"
+                }
+            ]
+        },
+        {
+            "name": "24",
+            "animations": [
+                {
+                    "id": "24",
+                    "type": "spine",
+                    "source": "24",
+                    "box": "mugen/box/effect/boss_ailin_texiao/24.box"
+                }
+            ]
+        },
+        {
+            "name": "26",
+            "animations": [
+                {
+                    "id": "26",
+                    "type": "spine",
+                    "source": "26",
+                    "box": "mugen/box/effect/boss_ailin_texiao/26.box"
+                }
+            ]
+        },
+        {
+            "name": "28",
+            "animations": [
+                {
+                    "id": "28",
+                    "type": "spine",
+                    "source": "28",
+                    "box": "mugen/box/effect/boss_ailin_texiao/28.box"
+                }
+            ]
+        },
+        {
+            "name": "all0_2",
+            "animations": [
+                {
+                    "id": "all0_2",
+                    "type": "spine",
+                    "source": "all0_2",
+                    "box": "mugen/box/effect/boss_ailin_texiao/all0_2.box"
+                }
+            ]
+        },
+        {
+            "name": "all12_14",
+            "animations": [
+                {
+                    "id": "all12_14",
+                    "type": "spine",
+                    "source": "all12_14",
+                    "box": "mugen/box/effect/boss_ailin_texiao/all12_14.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/boss_ailin_texiao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/boss_ailin_texiao.skel",
+                "select": "animationNames",
+                "count": 17,
+                "hash": "20f9af2376118083"
+            }
+        ],
+        "outputHash": "884c6875d21b60fb"
+    }
+}

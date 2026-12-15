@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 567,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_shenyue_lanyanshenyi.skel",
+        "atlasPath": "mugen/spine/effect/tx_shenyue_lanyanshenyi.atlas",
+        "animation": "16"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -129,
+                            "y": 0,
+                            "z": -29
+                        },
+                        "size": {
+                            "x": 386,
+                            "y": 10,
+                            "z": 49
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shenyue_lanyanshenyi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenyue_lanyanshenyi.skel",
+                "size": 31964,
+                "hash": "b02aaeba8eadb0ec"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenyue_lanyanshenyi.atlas",
+                "size": 10707,
+                "hash": "803f4ab76191f5c0"
+            }
+        ],
+        "select": {
+            "animation": "16",
+            "index": 8,
+            "count": 10
+        },
+        "outputHash": "b4770e3d8b3cb0f5"
+    }
+}

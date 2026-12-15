@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 67,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_ghostyinglie.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_ghostyinglie.atlas",
+        "animation": "32"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -115,
+                            "y": -120,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 209,
+                            "y": 240,
+                            "z": 851
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 240,
+            "depthPosY": -120
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_ghostyinglie.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_ghostyinglie.skel",
+                "size": 285952,
+                "hash": "587cfda839c385ad"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_ghostyinglie.atlas",
+                "size": 4262,
+                "hash": "d1564c24374a7c21"
+            }
+        ],
+        "select": {
+            "animation": "32",
+            "index": 16,
+            "count": 41
+        },
+        "outputHash": "51ea79c0f99bb50f"
+    }
+}

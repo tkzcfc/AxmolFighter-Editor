@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 3334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_wuqitexiao_buff_langtou.skel",
+        "atlasPath": "mugen/spine/buff/tx_wuqitexiao_buff_langtou.atlas",
+        "animation": "disappear"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_wuqitexiao_buff_langtou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_wuqitexiao_buff_langtou.skel",
+                "size": 39829,
+                "hash": "622e893f55dc3ae2"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_wuqitexiao_buff_langtou.atlas",
+                "size": 1889,
+                "hash": "0d5f88c5835dd503"
+            }
+        ],
+        "select": {
+            "animation": "disappear",
+            "index": 3,
+            "count": 6
+        },
+        "outputHash": "c58bedf3c9a21655"
+    }
+}

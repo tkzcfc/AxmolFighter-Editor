@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_common/zhongyanqishi_shenyue.skel",
+        "atlasPath": "mugen/spine/ui/afy_common/zhongyanqishi_shenyue.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_common/zhongyanqishi_shenyue.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_common/zhongyanqishi_shenyue.skel",
+                "size": 72942,
+                "hash": "f6f2b0ea2027ebc6"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_common/zhongyanqishi_shenyue.atlas",
+                "size": 1704,
+                "hash": "f4102da3f4bbf9b7"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 2,
+            "count": 6
+        },
+        "outputHash": "d0bb700722a66a92"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 67,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/boss_jixiejiaofu_1.skel",
+        "atlasPath": "mugen/spine/monster/boss_jixiejiaofu_1.atlas",
+        "animation": "heavyhit"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -224,
+                            "y": -85,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 467,
+                            "y": 171,
+                            "z": 990
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 171,
+            "depthPosY": -85
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/boss_jixiejiaofu_1.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/boss_jixiejiaofu_1.skel",
+                "size": 178856,
+                "hash": "8a6d2006815ce616"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/boss_jixiejiaofu_1.atlas",
+                "size": 5958,
+                "hash": "6d51b44a0870cabc"
+            }
+        ],
+        "select": {
+            "animation": "heavyhit",
+            "index": 21,
+            "count": 33
+        },
+        "outputHash": "53c6e18efe9f029f"
+    }
+}

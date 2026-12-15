@@ -1,0 +1,236 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "broken_1",
+            "animations": [
+                {
+                    "id": "broken_1",
+                    "type": "spine",
+                    "source": "broken_1",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/broken_1.box"
+                }
+            ]
+        },
+        {
+            "name": "broken_2",
+            "animations": [
+                {
+                    "id": "broken_2",
+                    "type": "spine",
+                    "source": "broken_2",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/broken_2.box"
+                }
+            ]
+        },
+        {
+            "name": "charge_1",
+            "animations": [
+                {
+                    "id": "charge_1",
+                    "type": "spine",
+                    "source": "charge_1",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/charge_1.box"
+                }
+            ]
+        },
+        {
+            "name": "charge_2",
+            "animations": [
+                {
+                    "id": "charge_2",
+                    "type": "spine",
+                    "source": "charge_2",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/charge_2.box"
+                }
+            ]
+        },
+        {
+            "name": "charge_3",
+            "animations": [
+                {
+                    "id": "charge_3",
+                    "type": "spine",
+                    "source": "charge_3",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/charge_3.box"
+                }
+            ]
+        },
+        {
+            "name": "death",
+            "animations": [
+                {
+                    "id": "death",
+                    "type": "spine",
+                    "source": "death",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/death.box"
+                }
+            ]
+        },
+        {
+            "name": "flydown",
+            "animations": [
+                {
+                    "id": "flydown",
+                    "type": "spine",
+                    "source": "flydown",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/flydown.box"
+                }
+            ]
+        },
+        {
+            "name": "flyup",
+            "animations": [
+                {
+                    "id": "flyup",
+                    "type": "spine",
+                    "source": "flyup",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/flyup.box"
+                }
+            ]
+        },
+        {
+            "name": "getup",
+            "animations": [
+                {
+                    "id": "getup",
+                    "type": "spine",
+                    "source": "getup",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/getup.box"
+                }
+            ]
+        },
+        {
+            "name": "hit",
+            "animations": [
+                {
+                    "id": "hit",
+                    "type": "spine",
+                    "source": "hit",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/hit.box"
+                }
+            ]
+        },
+        {
+            "name": "off",
+            "animations": [
+                {
+                    "id": "off",
+                    "type": "spine",
+                    "source": "off",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/off.box"
+                }
+            ]
+        },
+        {
+            "name": "on_1",
+            "animations": [
+                {
+                    "id": "on_1",
+                    "type": "spine",
+                    "source": "on_1",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/on_1.box"
+                }
+            ]
+        },
+        {
+            "name": "on_2",
+            "animations": [
+                {
+                    "id": "on_2",
+                    "type": "spine",
+                    "source": "on_2",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/on_2.box"
+                }
+            ]
+        },
+        {
+            "name": "on_3",
+            "animations": [
+                {
+                    "id": "on_3",
+                    "type": "spine",
+                    "source": "on_3",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/on_3.box"
+                }
+            ]
+        },
+        {
+            "name": "running",
+            "animations": [
+                {
+                    "id": "running",
+                    "type": "spine",
+                    "source": "running",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/running.box"
+                }
+            ]
+        },
+        {
+            "name": "stand",
+            "animations": [
+                {
+                    "id": "stand",
+                    "type": "spine",
+                    "source": "stand",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/stand.box"
+                }
+            ]
+        },
+        {
+            "name": "toground",
+            "animations": [
+                {
+                    "id": "toground",
+                    "type": "spine",
+                    "source": "toground",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/toground.box"
+                }
+            ]
+        },
+        {
+            "name": "walk",
+            "animations": [
+                {
+                    "id": "walk",
+                    "type": "spine",
+                    "source": "walk",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/walk.box"
+                }
+            ]
+        },
+        {
+            "name": "yanshi",
+            "animations": [
+                {
+                    "id": "yanshi",
+                    "type": "spine",
+                    "source": "yanshi",
+                    "box": "mugen/box/monster/tx_ciyuanzhimen/yanshi.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/tx_ciyuanzhimen.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/tx_ciyuanzhimen.skel",
+                "select": "animationNames",
+                "count": 19,
+                "hash": "d36397b802236a10"
+            }
+        ],
+        "outputHash": "87a46372d637683e"
+    }
+}

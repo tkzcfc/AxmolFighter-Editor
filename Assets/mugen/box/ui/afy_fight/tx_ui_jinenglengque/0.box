@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 567,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_fight/tx_ui_jinenglengque.skel",
+        "atlasPath": "mugen/spine/ui/afy_fight/tx_ui_jinenglengque.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_fight/tx_ui_jinenglengque.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_fight/tx_ui_jinenglengque.skel",
+                "size": 2972,
+                "hash": "e6983f1fb0efa4d6"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_fight/tx_ui_jinenglengque.atlas",
+                "size": 715,
+                "hash": "747358242df9f770"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 6
+        },
+        "outputHash": "a667696590250ed8"
+    }
+}

@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/artifact_girl/ui_wuzhuangji_anmietianleijie.skel",
+        "atlasPath": "mugen/spine/artifact_girl/ui_wuzhuangji_anmietianleijie.atlas",
+        "animation": "1"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/artifact_girl/ui_wuzhuangji_anmietianleijie.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/artifact_girl/ui_wuzhuangji_anmietianleijie.skel",
+                "size": 174,
+                "hash": "1d298a9ab9476417"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/artifact_girl/ui_wuzhuangji_anmietianleijie.atlas",
+                "size": 216,
+                "hash": "2028e04101cf2fc8"
+            }
+        ],
+        "select": {
+            "animation": "1",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "470e188e32ae6e59"
+    }
+}

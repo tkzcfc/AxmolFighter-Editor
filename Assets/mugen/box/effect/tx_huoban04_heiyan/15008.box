@@ -1,0 +1,88 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 300,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_huoban04_heiyan.skel",
+        "atlasPath": "mugen/spine/effect/tx_huoban04_heiyan.atlas",
+        "animation": "15008"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -423,
+                            "y": -40,
+                            "z": -272
+                        },
+                        "size": {
+                            "x": 1233,
+                            "y": 80,
+                            "z": 826
+                        }
+                    }
+                },
+                {
+                    "timeMs": 167,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -40,
+                            "z": 1532
+                        },
+                        "size": {
+                            "x": 44,
+                            "y": 80,
+                            "z": 39
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_huoban04_heiyan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban04_heiyan.skel",
+                "size": 134483,
+                "hash": "2c474be0efa88d51"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban04_heiyan.atlas",
+                "size": 34087,
+                "hash": "f92a335f46db5b67"
+            }
+        ],
+        "select": {
+            "animation": "15008",
+            "index": 34,
+            "count": 39
+        },
+        "outputHash": "3dee5d23e3622780"
+    }
+}

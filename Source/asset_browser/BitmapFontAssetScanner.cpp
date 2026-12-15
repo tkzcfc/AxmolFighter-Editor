@@ -1,4 +1,5 @@
 #include "asset_browser/BitmapFontAssetScanner.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include "asset_browser/AssetScanContext.h"
 #include "asset_browser/BitmapFontAsset.h"
@@ -50,7 +51,7 @@ void BitmapFontAssetScanner::scan(const AssetScanContext& context, std::vector<s
         font->absolutePath = file.lexically_normal();
         font->relativePath = context.relativePath(font->absolutePath);
         font->primaryFile = font->relativePath;
-        font->name = file.filename().generic_string();
+        font->name = IEditorDocument::pathText(file.filename());
         font->displayName = font->name;
         font->sizeBytes = std::filesystem::file_size(font->absolutePath, error);
         if (error)
@@ -59,7 +60,7 @@ void BitmapFontAssetScanner::scan(const AssetScanContext& context, std::vector<s
         for (const std::string& page : pages)
         {
             const std::filesystem::path pagePath =
-                context.findSibling(std::filesystem::path(page).filename().generic_string());
+                context.findSibling(IEditorDocument::pathText(std::filesystem::u8path(page).filename()));
             if (pagePath.empty())
                 continue;
 

@@ -24,6 +24,8 @@
  ****************************************************************************/
 
 #include "AppDelegate.h"
+#include "runtime/axmol/WorkspaceFileUtils.h"
+#include "platform/Common.h"
 #include "scene/EditorRootScene.h"
 
 #define USE_AUDIO_ENGINE 0
@@ -63,6 +65,16 @@ bool AppDelegate::applicationDidFinishLaunching()
 #if AX_TARGET_PLATFORM == AX_PLATFORM_WIN32 || AX_TARGET_PLATFORM == AX_PLATFORM_MAC || \
     AX_TARGET_PLATFORM == AX_PLATFORM_LINUX
     ax::setLogFmtFlag(ax::LogFmtFlag::Full);
+#endif
+
+#if !_AX_TESTS
+    std::string error;
+    if (!editor::installWorkspaceFileUtils(error))
+    {
+        AXLOGE("Workspace initialization failed: {}", error);
+        ax::showAlert(error, "Workspace Error", ax::AlertStyle::Ok | ax::AlertStyle::IconError);
+        return false;
+    }
 #endif
 
     // initialize director

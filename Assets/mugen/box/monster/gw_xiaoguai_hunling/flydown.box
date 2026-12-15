@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 200,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_hunling.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_hunling.atlas",
+        "animation": "flydown"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -107,
+                            "y": 0,
+                            "z": 76
+                        },
+                        "size": {
+                            "x": 215,
+                            "y": 10,
+                            "z": 182
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_hunling.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_hunling.skel",
+                "size": 46468,
+                "hash": "4f7a1415ab3e9a25"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_hunling.atlas",
+                "size": 1450,
+                "hash": "cd3f46ef9bd5706a"
+            }
+        ],
+        "select": {
+            "animation": "flydown",
+            "index": 12,
+            "count": 29
+        },
+        "outputHash": "13365e8bc88eb16a"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 4234,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_toumei_chixuweixingpao.skel",
+        "atlasPath": "mugen/spine/effect/tx_toumei_chixuweixingpao.atlas",
+        "animation": "8"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -161,
+                            "y": -12,
+                            "z": -96
+                        },
+                        "size": {
+                            "x": 320,
+                            "y": 25,
+                            "z": 192
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 25,
+            "depthPosY": -12
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_toumei_chixuweixingpao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_toumei_chixuweixingpao.skel",
+                "size": 19717,
+                "hash": "51e779b799b86402"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_toumei_chixuweixingpao.atlas",
+                "size": 2922,
+                "hash": "ce7162329fa47cb3"
+            }
+        ],
+        "select": {
+            "animation": "8",
+            "index": 4,
+            "count": 5
+        },
+        "outputHash": "f20b99213f443463"
+    }
+}

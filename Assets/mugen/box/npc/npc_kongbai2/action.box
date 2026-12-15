@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_kongbai2.skel",
+        "atlasPath": "mugen/spine/npc/npc_kongbai2.atlas",
+        "animation": "action"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -16,
+                            "y": 0,
+                            "z": -1599
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 10,
+                            "z": 3198
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_kongbai2.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_kongbai2.skel",
+                "size": 535,
+                "hash": "9e12e6cce11593fd"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_kongbai2.atlas",
+                "size": 195,
+                "hash": "79f3cd7f4b32ce99"
+            }
+        ],
+        "select": {
+            "animation": "action",
+            "index": 0,
+            "count": 3
+        },
+        "outputHash": "b83c2e5405296a80"
+    }
+}

@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 8334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/aureole/tx_guanghuan_ailin.skel",
+        "atlasPath": "mugen/spine/aureole/tx_guanghuan_ailin.atlas",
+        "animation": "guanghuanqian"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/aureole/tx_guanghuan_ailin.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/aureole/tx_guanghuan_ailin.skel",
+                "size": 20164,
+                "hash": "08a141df21a2c871"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/aureole/tx_guanghuan_ailin.atlas",
+                "size": 14405,
+                "hash": "b8aaa30dd11452c8"
+            }
+        ],
+        "select": {
+            "animation": "guanghuanqian",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "f484fc0d7d47b1fe"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1034,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_jumoduizhang.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_jumoduizhang.atlas",
+        "animation": "26"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -270,
+                            "y": -75,
+                            "z": -18
+                        },
+                        "size": {
+                            "x": 514,
+                            "y": 150,
+                            "z": 693
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 150,
+            "depthPosY": -75
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_jumoduizhang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jumoduizhang.skel",
+                "size": 502732,
+                "hash": "2d83a4ece3136f9c"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jumoduizhang.atlas",
+                "size": 3205,
+                "hash": "737d2d7564e3cc88"
+            }
+        ],
+        "select": {
+            "animation": "26",
+            "index": 13,
+            "count": 40
+        },
+        "outputHash": "eb1aed195143a4ca"
+    }
+}

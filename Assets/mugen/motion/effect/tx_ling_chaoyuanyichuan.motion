@@ -1,0 +1,49 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "0",
+            "animations": [
+                {
+                    "id": "0",
+                    "type": "spine",
+                    "source": "0",
+                    "box": "mugen/box/effect/tx_ling_chaoyuanyichuan/0.box"
+                }
+            ]
+        },
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/effect/tx_ling_chaoyuanyichuan/2.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ling_chaoyuanyichuan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_chaoyuanyichuan.skel",
+                "select": "animationNames",
+                "count": 2,
+                "hash": "a0fc79cd518425c9"
+            }
+        ],
+        "outputHash": "55453dca10b558aa"
+    }
+}

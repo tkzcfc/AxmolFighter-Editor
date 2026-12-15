@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 3334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_wuqitebuff_bingjian.skel",
+        "atlasPath": "mugen/spine/buff/tx_wuqitebuff_bingjian.atlas",
+        "animation": "kaishi"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_wuqitebuff_bingjian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_wuqitebuff_bingjian.skel",
+                "size": 5879,
+                "hash": "f1e2f0a2cc842e88"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_wuqitebuff_bingjian.atlas",
+                "size": 310,
+                "hash": "0d9086caa2253d80"
+            }
+        ],
+        "select": {
+            "animation": "kaishi",
+            "index": 4,
+            "count": 6
+        },
+        "outputHash": "8c2fc23b9115556c"
+    }
+}

@@ -1,0 +1,456 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/2.box"
+                }
+            ]
+        },
+        {
+            "name": "4",
+            "animations": [
+                {
+                    "id": "4",
+                    "type": "spine",
+                    "source": "4",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/4.box"
+                }
+            ]
+        },
+        {
+            "name": "10000",
+            "animations": [
+                {
+                    "id": "10000",
+                    "type": "spine",
+                    "source": "10000",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/10000.box"
+                }
+            ]
+        },
+        {
+            "name": "10002",
+            "animations": [
+                {
+                    "id": "10002",
+                    "type": "spine",
+                    "source": "10002",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/10002.box"
+                }
+            ]
+        },
+        {
+            "name": "10006",
+            "animations": [
+                {
+                    "id": "10006",
+                    "type": "spine",
+                    "source": "10006",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/10006.box"
+                }
+            ]
+        },
+        {
+            "name": "10008",
+            "animations": [
+                {
+                    "id": "10008",
+                    "type": "spine",
+                    "source": "10008",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/10008.box"
+                }
+            ]
+        },
+        {
+            "name": "10009",
+            "animations": [
+                {
+                    "id": "10009",
+                    "type": "spine",
+                    "source": "10009",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/10009.box"
+                }
+            ]
+        },
+        {
+            "name": "11006",
+            "animations": [
+                {
+                    "id": "11006",
+                    "type": "spine",
+                    "source": "11006",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/11006.box"
+                }
+            ]
+        },
+        {
+            "name": "11008",
+            "animations": [
+                {
+                    "id": "11008",
+                    "type": "spine",
+                    "source": "11008",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/11008.box"
+                }
+            ]
+        },
+        {
+            "name": "11012",
+            "animations": [
+                {
+                    "id": "11012",
+                    "type": "spine",
+                    "source": "11012",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/11012.box"
+                }
+            ]
+        },
+        {
+            "name": "12002",
+            "animations": [
+                {
+                    "id": "12002",
+                    "type": "spine",
+                    "source": "12002",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/12002.box"
+                }
+            ]
+        },
+        {
+            "name": "12010",
+            "animations": [
+                {
+                    "id": "12010",
+                    "type": "spine",
+                    "source": "12010",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/12010.box"
+                }
+            ]
+        },
+        {
+            "name": "12012",
+            "animations": [
+                {
+                    "id": "12012",
+                    "type": "spine",
+                    "source": "12012",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/12012.box"
+                }
+            ]
+        },
+        {
+            "name": "12014",
+            "animations": [
+                {
+                    "id": "12014",
+                    "type": "spine",
+                    "source": "12014",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/12014.box"
+                }
+            ]
+        },
+        {
+            "name": "12015",
+            "animations": [
+                {
+                    "id": "12015",
+                    "type": "spine",
+                    "source": "12015",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/12015.box"
+                }
+            ]
+        },
+        {
+            "name": "12016",
+            "animations": [
+                {
+                    "id": "12016",
+                    "type": "spine",
+                    "source": "12016",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/12016.box"
+                }
+            ]
+        },
+        {
+            "name": "12018",
+            "animations": [
+                {
+                    "id": "12018",
+                    "type": "spine",
+                    "source": "12018",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/12018.box"
+                }
+            ]
+        },
+        {
+            "name": "12020",
+            "animations": [
+                {
+                    "id": "12020",
+                    "type": "spine",
+                    "source": "12020",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/12020.box"
+                }
+            ]
+        },
+        {
+            "name": "12022",
+            "animations": [
+                {
+                    "id": "12022",
+                    "type": "spine",
+                    "source": "12022",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/12022.box"
+                }
+            ]
+        },
+        {
+            "name": "12024",
+            "animations": [
+                {
+                    "id": "12024",
+                    "type": "spine",
+                    "source": "12024",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/12024.box"
+                }
+            ]
+        },
+        {
+            "name": "13002",
+            "animations": [
+                {
+                    "id": "13002",
+                    "type": "spine",
+                    "source": "13002",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/13002.box"
+                }
+            ]
+        },
+        {
+            "name": "13003",
+            "animations": [
+                {
+                    "id": "13003",
+                    "type": "spine",
+                    "source": "13003",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/13003.box"
+                }
+            ]
+        },
+        {
+            "name": "13006",
+            "animations": [
+                {
+                    "id": "13006",
+                    "type": "spine",
+                    "source": "13006",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/13006.box"
+                }
+            ]
+        },
+        {
+            "name": "14000",
+            "animations": [
+                {
+                    "id": "14000",
+                    "type": "spine",
+                    "source": "14000",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/14000.box"
+                }
+            ]
+        },
+        {
+            "name": "14002",
+            "animations": [
+                {
+                    "id": "14002",
+                    "type": "spine",
+                    "source": "14002",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/14002.box"
+                }
+            ]
+        },
+        {
+            "name": "14004",
+            "animations": [
+                {
+                    "id": "14004",
+                    "type": "spine",
+                    "source": "14004",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/14004.box"
+                }
+            ]
+        },
+        {
+            "name": "14006",
+            "animations": [
+                {
+                    "id": "14006",
+                    "type": "spine",
+                    "source": "14006",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/14006.box"
+                }
+            ]
+        },
+        {
+            "name": "14008",
+            "animations": [
+                {
+                    "id": "14008",
+                    "type": "spine",
+                    "source": "14008",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/14008.box"
+                }
+            ]
+        },
+        {
+            "name": "14018",
+            "animations": [
+                {
+                    "id": "14018",
+                    "type": "spine",
+                    "source": "14018",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/14018.box"
+                }
+            ]
+        },
+        {
+            "name": "15000",
+            "animations": [
+                {
+                    "id": "15000",
+                    "type": "spine",
+                    "source": "15000",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/15000.box"
+                }
+            ]
+        },
+        {
+            "name": "15002",
+            "animations": [
+                {
+                    "id": "15002",
+                    "type": "spine",
+                    "source": "15002",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/15002.box"
+                }
+            ]
+        },
+        {
+            "name": "15005",
+            "animations": [
+                {
+                    "id": "15005",
+                    "type": "spine",
+                    "source": "15005",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/15005.box"
+                }
+            ]
+        },
+        {
+            "name": "15006",
+            "animations": [
+                {
+                    "id": "15006",
+                    "type": "spine",
+                    "source": "15006",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/15006.box"
+                }
+            ]
+        },
+        {
+            "name": "15007",
+            "animations": [
+                {
+                    "id": "15007",
+                    "type": "spine",
+                    "source": "15007",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/15007.box"
+                }
+            ]
+        },
+        {
+            "name": "15008",
+            "animations": [
+                {
+                    "id": "15008",
+                    "type": "spine",
+                    "source": "15008",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/15008.box"
+                }
+            ]
+        },
+        {
+            "name": "17002",
+            "animations": [
+                {
+                    "id": "17002",
+                    "type": "spine",
+                    "source": "17002",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/17002.box"
+                }
+            ]
+        },
+        {
+            "name": "20000",
+            "animations": [
+                {
+                    "id": "20000",
+                    "type": "spine",
+                    "source": "20000",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/20000.box"
+                }
+            ]
+        },
+        {
+            "name": "all_15000",
+            "animations": [
+                {
+                    "id": "all_15000",
+                    "type": "spine",
+                    "source": "all_15000",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/all_15000.box"
+                }
+            ]
+        },
+        {
+            "name": "all_10000pao",
+            "animations": [
+                {
+                    "id": "all_10000pao",
+                    "type": "spine",
+                    "source": "all_10000pao",
+                    "box": "mugen/box/effect/tx_huoban04_heiyan/all_10000pao.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_huoban04_heiyan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban04_heiyan.skel",
+                "select": "animationNames",
+                "count": 39,
+                "hash": "40059c0c933fe5e0"
+            }
+        ],
+        "outputHash": "783a0379e3389697"
+    }
+}

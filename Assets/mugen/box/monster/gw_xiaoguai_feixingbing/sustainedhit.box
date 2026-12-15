@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_feixingbing.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_feixingbing.atlas",
+        "animation": "sustainedhit"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -83,
+                            "y": -60,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 156,
+                            "y": 120,
+                            "z": 394
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_feixingbing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_feixingbing.skel",
+                "size": 87566,
+                "hash": "f51dba7220653838"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_feixingbing.atlas",
+                "size": 3223,
+                "hash": "f880679753cc67db"
+            }
+        ],
+        "select": {
+            "animation": "sustainedhit",
+            "index": 19,
+            "count": 22
+        },
+        "outputHash": "dbe161da8db2f34a"
+    }
+}

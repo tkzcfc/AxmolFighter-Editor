@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_shenyue_zhuanzhishouji.skel",
+        "atlasPath": "mugen/spine/effect/tx_shenyue_zhuanzhishouji.atlas",
+        "animation": "34"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shenyue_zhuanzhishouji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenyue_zhuanzhishouji.skel",
+                "size": 62769,
+                "hash": "f35db3eacb8cdd2f"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenyue_zhuanzhishouji.atlas",
+                "size": 11671,
+                "hash": "361745e2dd0dcc40"
+            }
+        ],
+        "select": {
+            "animation": "34",
+            "index": 17,
+            "count": 38
+        },
+        "outputHash": "bf52647f30c9c618"
+    }
+}

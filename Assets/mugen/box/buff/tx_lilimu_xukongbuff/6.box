@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1234,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_lilimu_xukongbuff.skel",
+        "atlasPath": "mugen/spine/buff/tx_lilimu_xukongbuff.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_lilimu_xukongbuff.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_lilimu_xukongbuff.skel",
+                "size": 7727,
+                "hash": "5dd2d7e82d52c6b4"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_lilimu_xukongbuff.atlas",
+                "size": 4070,
+                "hash": "ee7fe81a169c8439"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 7
+        },
+        "outputHash": "a671fa04424987fb"
+    }
+}

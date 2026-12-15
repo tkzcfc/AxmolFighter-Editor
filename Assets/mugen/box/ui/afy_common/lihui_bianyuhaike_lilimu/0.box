@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 8000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_common/lihui_bianyuhaike_lilimu.skel",
+        "atlasPath": "mugen/spine/ui/afy_common/lihui_bianyuhaike_lilimu.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_common/lihui_bianyuhaike_lilimu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_common/lihui_bianyuhaike_lilimu.skel",
+                "size": 1404366,
+                "hash": "319ba1a80dd67156"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_common/lihui_bianyuhaike_lilimu.atlas",
+                "size": 5854,
+                "hash": "616c33b59519980b"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 6
+        },
+        "outputHash": "12beb1de0973534d"
+    }
+}

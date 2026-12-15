@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_maincity/ui_tx_renwu_wancheng.skel",
+        "atlasPath": "mugen/spine/ui/afy_maincity/ui_tx_renwu_wancheng.atlas",
+        "animation": "yiwancheng"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_maincity/ui_tx_renwu_wancheng.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/ui_tx_renwu_wancheng.skel",
+                "size": 564,
+                "hash": "72f762a99c2d3a97"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/ui_tx_renwu_wancheng.atlas",
+                "size": 291,
+                "hash": "3110464284511991"
+            }
+        ],
+        "select": {
+            "animation": "yiwancheng",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "49165c669f5101ad"
+    }
+}

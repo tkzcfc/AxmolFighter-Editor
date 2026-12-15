@@ -1,0 +1,71 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "42",
+            "animations": [
+                {
+                    "id": "42",
+                    "type": "spine",
+                    "source": "42",
+                    "box": "mugen/box/effect/tx_wuqitexiao_huimieyanyu/42.box"
+                }
+            ]
+        },
+        {
+            "name": "44",
+            "animations": [
+                {
+                    "id": "44",
+                    "type": "spine",
+                    "source": "44",
+                    "box": "mugen/box/effect/tx_wuqitexiao_huimieyanyu/44.box"
+                }
+            ]
+        },
+        {
+            "name": "46",
+            "animations": [
+                {
+                    "id": "46",
+                    "type": "spine",
+                    "source": "46",
+                    "box": "mugen/box/effect/tx_wuqitexiao_huimieyanyu/46.box"
+                }
+            ]
+        },
+        {
+            "name": "baozha",
+            "animations": [
+                {
+                    "id": "baozha",
+                    "type": "spine",
+                    "source": "baozha",
+                    "box": "mugen/box/effect/tx_wuqitexiao_huimieyanyu/baozha.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqitexiao_huimieyanyu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqitexiao_huimieyanyu.skel",
+                "select": "animationNames",
+                "count": 4,
+                "hash": "e9d97bf1bbbb65fd"
+            }
+        ],
+        "outputHash": "b805df9ebe2a70f3"
+    }
+}

@@ -1,0 +1,71 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 467,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/hero/mx_huoban_01xueshi_city.skel",
+        "atlasPath": "mugen/spine/hero/mx_huoban_01xueshi_city.atlas",
+        "animation": "17002"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -46,
+                            "y": 0,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 92,
+                            "y": 10,
+                            "z": 382
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/hero/mx_huoban_01xueshi_city.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/mx_huoban_01xueshi_city.skel",
+                "size": 300933,
+                "hash": "3791d3982bd5fe5d"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/mx_huoban_01xueshi_city.atlas",
+                "missing": true
+            }
+        ],
+        "select": {
+            "animation": "17002",
+            "index": 40,
+            "count": 73
+        },
+        "outputHash": "454a4a9d2319973a"
+    }
+}

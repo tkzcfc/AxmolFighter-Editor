@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_buff_shiming.skel",
+        "atlasPath": "mugen/spine/buff/tx_buff_shiming.atlas",
+        "animation": "disappear"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_buff_shiming.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_shiming.skel",
+                "size": 1315,
+                "hash": "b75510a76d5bc79c"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_shiming.atlas",
+                "size": 399,
+                "hash": "79c234727b59bbc1"
+            }
+        ],
+        "select": {
+            "animation": "disappear",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "6461093e5e2d0cf7"
+    }
+}

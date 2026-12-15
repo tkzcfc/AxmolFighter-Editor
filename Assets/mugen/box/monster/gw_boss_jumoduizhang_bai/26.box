@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1034,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_jumoduizhang_bai.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_jumoduizhang_bai.atlas",
+        "animation": "26"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -245,
+                            "y": -75,
+                            "z": -18
+                        },
+                        "size": {
+                            "x": 514,
+                            "y": 150,
+                            "z": 693
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 150,
+            "depthPosY": -75
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_jumoduizhang_bai.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jumoduizhang_bai.skel",
+                "size": 516476,
+                "hash": "78363d072cc81e13"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jumoduizhang_bai.atlas",
+                "size": 3214,
+                "hash": "e3c5de32b27625a4"
+            }
+        ],
+        "select": {
+            "animation": "26",
+            "index": 13,
+            "count": 39
+        },
+        "outputHash": "4f51ab370c39e6be"
+    }
+}

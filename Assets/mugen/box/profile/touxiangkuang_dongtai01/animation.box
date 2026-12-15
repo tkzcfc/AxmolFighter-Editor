@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2434,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/profile/touxiangkuang_dongtai01.skel",
+        "atlasPath": "mugen/spine/profile/touxiangkuang_dongtai01.atlas",
+        "animation": "animation"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/profile/touxiangkuang_dongtai01.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/profile/touxiangkuang_dongtai01.skel",
+                "size": 3765,
+                "hash": "7f0d57f3b78c42a2"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/profile/touxiangkuang_dongtai01.atlas",
+                "size": 1748,
+                "hash": "14e89c7b2b7e6b58"
+            }
+        ],
+        "select": {
+            "animation": "animation",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "c16ddc46d775243b"
+    }
+}

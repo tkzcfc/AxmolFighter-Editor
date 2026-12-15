@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/dialogue/rw_duihua_yunjin.skel",
+        "atlasPath": "mugen/spine/dialogue/rw_duihua_yunjin.atlas",
+        "animation": "vedio"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/dialogue/rw_duihua_yunjin.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/dialogue/rw_duihua_yunjin.skel",
+                "size": 2768,
+                "hash": "e3762fc324715b9a"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/dialogue/rw_duihua_yunjin.atlas",
+                "size": 828,
+                "hash": "547e47756c65e1ea"
+            }
+        ],
+        "select": {
+            "animation": "vedio",
+            "index": 9,
+            "count": 10
+        },
+        "outputHash": "d4c342d262a73f4a"
+    }
+}

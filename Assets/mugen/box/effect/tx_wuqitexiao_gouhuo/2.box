@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_wuqitexiao_gouhuo.skel",
+        "atlasPath": "mugen/spine/effect/tx_wuqitexiao_gouhuo.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -99,
+                            "y": -30,
+                            "z": -38
+                        },
+                        "size": {
+                            "x": 198,
+                            "y": 60,
+                            "z": 218
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 60,
+            "depthPosY": -30
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqitexiao_gouhuo.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqitexiao_gouhuo.skel",
+                "size": 18725,
+                "hash": "b2ba9f858c7ba092"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqitexiao_gouhuo.atlas",
+                "size": 2457,
+                "hash": "7e9dd3215b8c29e4"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 6
+        },
+        "outputHash": "91722983932b40a0"
+    }
+}

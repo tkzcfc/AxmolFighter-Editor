@@ -1,7 +1,7 @@
 #pragma once
 
 #include "framework/documents/DocumentEditHistory.h"
-#include "framework/documents/IEditorDocument.h"
+#include "documents/WorkspaceDocument.h"
 
 #include <optional>
 #include <vector>
@@ -36,7 +36,7 @@ struct BehaviorTreeData
     bool operator==(const BehaviorTreeData&) const = default;
 };
 
-class BehaviorTreeDocument final : public IEditorDocument
+class BehaviorTreeDocument final : public WorkspaceDocument
 {
 public:
     bool open(const std::filesystem::path& path) override;

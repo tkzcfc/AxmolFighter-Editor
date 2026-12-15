@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 567,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_liseyu_leidianhuzhao.skel",
+        "atlasPath": "mugen/spine/effect/tx_liseyu_leidianhuzhao.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -145,
+                            "y": -20,
+                            "z": -78
+                        },
+                        "size": {
+                            "x": 288,
+                            "y": 40,
+                            "z": 288
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_liseyu_leidianhuzhao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_liseyu_leidianhuzhao.skel",
+                "size": 21520,
+                "hash": "0e9d7267b299dede"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_liseyu_leidianhuzhao.atlas",
+                "size": 6087,
+                "hash": "004b6360e8710bd2"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 3
+        },
+        "outputHash": "c3534bc95903dd9f"
+    }
+}

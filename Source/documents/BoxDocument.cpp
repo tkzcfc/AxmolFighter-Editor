@@ -259,7 +259,7 @@ bool BoxDocument::open(const std::filesystem::path& path)
     std::ifstream file(path, std::ios::binary);
     if (!file)
     {
-        m_lastError = "Failed to open box file: " + path.generic_string();
+        m_lastError = "Failed to open box file: " + pathText(path);
         return false;
     }
     std::ostringstream buffer;
@@ -275,6 +275,8 @@ bool BoxDocument::open(const std::filesystem::path& path)
 
 bool BoxDocument::save()
 {
+    if (!requireWritable(m_path, m_lastError))
+        return false;
     m_lastError.clear();
     if (!validateData(m_data, m_lastError))
         return false;
@@ -293,23 +295,25 @@ bool BoxDocument::isDirty() const { return m_data != m_savedData; }
 
 std::string BoxDocument::getDisplayName() const
 {
-    return m_path.empty() ? "Untitled.box" : m_path.filename().generic_string();
+    return m_path.empty() ? "Untitled.box" : pathText(m_path.filename());
 }
 
 const std::filesystem::path& BoxDocument::path() const { return m_path; }
 
 std::string BoxDocument::lastError() const { return m_lastError; }
 
-bool BoxDocument::canUndo() const { return m_history.canUndo(); }
+bool BoxDocument::canUndo() const { return !isReadOnly() && m_history.canUndo(); }
 
-bool BoxDocument::undo() { return m_history.undo(m_data); }
+bool BoxDocument::undo() { return !isReadOnly() && m_history.undo(m_data); }
 
-bool BoxDocument::canRedo() const { return m_history.canRedo(); }
+bool BoxDocument::canRedo() const { return !isReadOnly() && m_history.canRedo(); }
 
-bool BoxDocument::redo() { return m_history.redo(m_data); }
+bool BoxDocument::redo() { return !isReadOnly() && m_history.redo(m_data); }
 
 bool BoxDocument::createDefaultFile(const std::filesystem::path& path, std::string& message)
 {
+    if (!requireWritable(path, message))
+        return false;
     if (path.empty())
     {
         message = "Box document path is empty.";
@@ -327,16 +331,30 @@ bool BoxDocument::createDefaultFile(const std::filesystem::path& path, std::stri
 BoxData& BoxDocument::data() { return m_data; }
 const BoxData& BoxDocument::data() const { return m_data; }
 
-bool BoxDocument::beginEditTransaction() { return m_history.beginEditTransaction(m_data); }
+bool BoxDocument::beginEditTransaction() { return !isReadOnly() && m_history.beginEditTransaction(m_data); }
 
-void BoxDocument::commitEditTransaction() { m_history.commitEditTransaction(m_data); }
+void BoxDocument::commitEditTransaction()
+{
+    if (isReadOnly())
+        m_history.rejectEdit(m_data);
+    else
+        m_history.commitEditTransaction(m_data);
+}
 
 void BoxDocument::cancelEditTransaction() { m_history.cancelEditTransaction(m_data); }
 
-void BoxDocument::markDirty() { m_history.markDirty(m_data); }
+void BoxDocument::markDirty()
+{
+    if (isReadOnly())
+        m_history.rejectEdit(m_data);
+    else
+        m_history.markDirty(m_data);
+}
 
 void BoxDocument::normalizeToDuration()
 {
+    if (isReadOnly())
+        return;
     m_data.duration = std::max<std::int32_t>(0, m_data.duration);
     normalizeKeys();
     for (BoxEvent& event : m_data.events)
@@ -345,6 +363,8 @@ void BoxDocument::normalizeToDuration()
 
 void BoxDocument::normalizeKeys()
 {
+    if (isReadOnly())
+        return;
     for (BoxTrack& track : m_data.tracks)
         normalizeTrackKeys(track, m_data.duration);
 }

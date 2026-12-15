@@ -1,0 +1,159 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/effect/tx_boss_shenyulong_ciji/2.box"
+                }
+            ]
+        },
+        {
+            "name": "6",
+            "animations": [
+                {
+                    "id": "6",
+                    "type": "spine",
+                    "source": "6",
+                    "box": "mugen/box/effect/tx_boss_shenyulong_ciji/6.box"
+                }
+            ]
+        },
+        {
+            "name": "10",
+            "animations": [
+                {
+                    "id": "10",
+                    "type": "spine",
+                    "source": "10",
+                    "box": "mugen/box/effect/tx_boss_shenyulong_ciji/10.box"
+                }
+            ]
+        },
+        {
+            "name": "12",
+            "animations": [
+                {
+                    "id": "12",
+                    "type": "spine",
+                    "source": "12",
+                    "box": "mugen/box/effect/tx_boss_shenyulong_ciji/12.box"
+                }
+            ]
+        },
+        {
+            "name": "14",
+            "animations": [
+                {
+                    "id": "14",
+                    "type": "spine",
+                    "source": "14",
+                    "box": "mugen/box/effect/tx_boss_shenyulong_ciji/14.box"
+                }
+            ]
+        },
+        {
+            "name": "18",
+            "animations": [
+                {
+                    "id": "18",
+                    "type": "spine",
+                    "source": "18",
+                    "box": "mugen/box/effect/tx_boss_shenyulong_ciji/18.box"
+                }
+            ]
+        },
+        {
+            "name": "20",
+            "animations": [
+                {
+                    "id": "20",
+                    "type": "spine",
+                    "source": "20",
+                    "box": "mugen/box/effect/tx_boss_shenyulong_ciji/20.box"
+                }
+            ]
+        },
+        {
+            "name": "22",
+            "animations": [
+                {
+                    "id": "22",
+                    "type": "spine",
+                    "source": "22",
+                    "box": "mugen/box/effect/tx_boss_shenyulong_ciji/22.box"
+                }
+            ]
+        },
+        {
+            "name": "24",
+            "animations": [
+                {
+                    "id": "24",
+                    "type": "spine",
+                    "source": "24",
+                    "box": "mugen/box/effect/tx_boss_shenyulong_ciji/24.box"
+                }
+            ]
+        },
+        {
+            "name": "26",
+            "animations": [
+                {
+                    "id": "26",
+                    "type": "spine",
+                    "source": "26",
+                    "box": "mugen/box/effect/tx_boss_shenyulong_ciji/26.box"
+                }
+            ]
+        },
+        {
+            "name": "28",
+            "animations": [
+                {
+                    "id": "28",
+                    "type": "spine",
+                    "source": "28",
+                    "box": "mugen/box/effect/tx_boss_shenyulong_ciji/28.box"
+                }
+            ]
+        },
+        {
+            "name": "30",
+            "animations": [
+                {
+                    "id": "30",
+                    "type": "spine",
+                    "source": "30",
+                    "box": "mugen/box/effect/tx_boss_shenyulong_ciji/30.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_shenyulong_ciji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_shenyulong_ciji.skel",
+                "select": "animationNames",
+                "count": 12,
+                "hash": "dd9a88272f89c2c5"
+            }
+        ],
+        "outputHash": "7fb07aadbed8a2f5"
+    }
+}

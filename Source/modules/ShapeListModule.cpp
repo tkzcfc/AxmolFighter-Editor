@@ -28,6 +28,8 @@ void ShapeListModule::drawContent(EditorContext& context)
         return;
     }
 
+    ImGui::BeginDisabled(layerDocument->isReadOnly());
     shapeEditor->drawList(context, *layerDocument);
+    ImGui::EndDisabled();
 }
 }  // namespace editor

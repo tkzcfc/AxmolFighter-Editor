@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 500,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_yamei_gongjileidian.skel",
+        "atlasPath": "mugen/spine/effect/tx_yamei_gongjileidian.atlas",
+        "animation": "20"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -20,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 40,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_yamei_gongjileidian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_yamei_gongjileidian.skel",
+                "size": 77451,
+                "hash": "acae58a36a600c46"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_yamei_gongjileidian.atlas",
+                "size": 9305,
+                "hash": "3d0d40141fe21829"
+            }
+        ],
+        "select": {
+            "animation": "20",
+            "index": 10,
+            "count": 18
+        },
+        "outputHash": "1c6cd4c00515d21a"
+    }
+}

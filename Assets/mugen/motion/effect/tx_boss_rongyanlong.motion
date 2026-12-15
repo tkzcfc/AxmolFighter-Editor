@@ -1,0 +1,214 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "1000",
+            "animations": [
+                {
+                    "id": "1000",
+                    "type": "spine",
+                    "source": "1000",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/1000.box"
+                }
+            ]
+        },
+        {
+            "name": "1002",
+            "animations": [
+                {
+                    "id": "1002",
+                    "type": "spine",
+                    "source": "1002",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/1002.box"
+                }
+            ]
+        },
+        {
+            "name": "1010",
+            "animations": [
+                {
+                    "id": "1010",
+                    "type": "spine",
+                    "source": "1010",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/1010.box"
+                }
+            ]
+        },
+        {
+            "name": "1012",
+            "animations": [
+                {
+                    "id": "1012",
+                    "type": "spine",
+                    "source": "1012",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/1012.box"
+                }
+            ]
+        },
+        {
+            "name": "2000",
+            "animations": [
+                {
+                    "id": "2000",
+                    "type": "spine",
+                    "source": "2000",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/2000.box"
+                }
+            ]
+        },
+        {
+            "name": "2002",
+            "animations": [
+                {
+                    "id": "2002",
+                    "type": "spine",
+                    "source": "2002",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/2002.box"
+                }
+            ]
+        },
+        {
+            "name": "2004",
+            "animations": [
+                {
+                    "id": "2004",
+                    "type": "spine",
+                    "source": "2004",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/2004.box"
+                }
+            ]
+        },
+        {
+            "name": "2006",
+            "animations": [
+                {
+                    "id": "2006",
+                    "type": "spine",
+                    "source": "2006",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/2006.box"
+                }
+            ]
+        },
+        {
+            "name": "2008",
+            "animations": [
+                {
+                    "id": "2008",
+                    "type": "spine",
+                    "source": "2008",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/2008.box"
+                }
+            ]
+        },
+        {
+            "name": "2010",
+            "animations": [
+                {
+                    "id": "2010",
+                    "type": "spine",
+                    "source": "2010",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/2010.box"
+                }
+            ]
+        },
+        {
+            "name": "2012",
+            "animations": [
+                {
+                    "id": "2012",
+                    "type": "spine",
+                    "source": "2012",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/2012.box"
+                }
+            ]
+        },
+        {
+            "name": "2014",
+            "animations": [
+                {
+                    "id": "2014",
+                    "type": "spine",
+                    "source": "2014",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/2014.box"
+                }
+            ]
+        },
+        {
+            "name": "2016",
+            "animations": [
+                {
+                    "id": "2016",
+                    "type": "spine",
+                    "source": "2016",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/2016.box"
+                }
+            ]
+        },
+        {
+            "name": "2018",
+            "animations": [
+                {
+                    "id": "2018",
+                    "type": "spine",
+                    "source": "2018",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/2018.box"
+                }
+            ]
+        },
+        {
+            "name": "3000",
+            "animations": [
+                {
+                    "id": "3000",
+                    "type": "spine",
+                    "source": "3000",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/3000.box"
+                }
+            ]
+        },
+        {
+            "name": "3002",
+            "animations": [
+                {
+                    "id": "3002",
+                    "type": "spine",
+                    "source": "3002",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/3002.box"
+                }
+            ]
+        },
+        {
+            "name": "zz-wanzheng",
+            "animations": [
+                {
+                    "id": "zz-wanzheng",
+                    "type": "spine",
+                    "source": "zz-wanzheng",
+                    "box": "mugen/box/effect/tx_boss_rongyanlong/zz-wanzheng.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_rongyanlong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_rongyanlong.skel",
+                "select": "animationNames",
+                "count": 17,
+                "hash": "c93014fd41b6f9c8"
+            }
+        ],
+        "outputHash": "c831475b963fa2a4"
+    }
+}

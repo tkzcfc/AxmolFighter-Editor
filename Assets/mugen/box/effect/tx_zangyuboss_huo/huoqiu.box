@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 834,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_zangyuboss_huo.skel",
+        "atlasPath": "mugen/spine/effect/tx_zangyuboss_huo.atlas",
+        "animation": "huoqiu"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -30,
+                            "z": 1024
+                        },
+                        "size": {
+                            "x": 30,
+                            "y": 60,
+                            "z": 31
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 60,
+            "depthPosY": -30
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_zangyuboss_huo.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_zangyuboss_huo.skel",
+                "size": 7966,
+                "hash": "436a95c38b34fc0b"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_zangyuboss_huo.atlas",
+                "size": 1886,
+                "hash": "1c1c57cba02f05d4"
+            }
+        ],
+        "select": {
+            "animation": "huoqiu",
+            "index": 4,
+            "count": 5
+        },
+        "outputHash": "a3c7c373328ba7f2"
+    }
+}

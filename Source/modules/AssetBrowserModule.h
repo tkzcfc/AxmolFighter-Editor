@@ -1,6 +1,7 @@
 #pragma once
 
 #include "asset_browser/AssetKind.h"
+#include "asset_browser/AssetWritePlan.h"
 #include "modules/PanelModule.h"
 
 #include <filesystem>
@@ -22,14 +23,12 @@ public:
 private:
     void drawContent(EditorContext& context) override;
     void drawBrowser(EditorContext& context, AssetBrowserService& browser);
-    void drawAssetNode(EditorContext& context,
-                       AssetBrowserService& browser,
-                       const std::filesystem::path& root,
-                       const Asset& asset);
+    void drawMountView(EditorContext& context, AssetBrowserService& browser);
+    void drawDestinations();
+    void drawAssetNode(EditorContext& context, AssetBrowserService& browser, const Asset& asset);
     void collectVisibleAssetPaths(const Asset& asset);
     void drawAssetContextMenu(EditorContext& context,
                               AssetBrowserService& browser,
-                              const std::filesystem::path& root,
                               const char* popupId,
                               const std::filesystem::path& targetDirectory,
                               bool allowCreate,
@@ -49,8 +48,6 @@ private:
     bool drawDisclosureTriangle(bool open) const;
     void drawModalMessage(EditorContext& context) const;
     void setModalMessage(EditorContext& context, std::string message) const;
-    std::filesystem::path makeUniqueAssetPath(const std::filesystem::path& directory,
-                                              const std::string& fileName) const;
     std::string nextDuplicateLayerFileName(const std::filesystem::path& sourcePath) const;
     bool resolveLayerFileName(const std::string& requestedName,
                               std::filesystem::path& fileName,
@@ -59,6 +56,7 @@ private:
 
     void saveState(EditorContext& context);
 
+    AssetWritePlan m_writePlan;
     std::filesystem::path m_createTargetDirectory;
     std::filesystem::path m_duplicateSourceRelativePath;
     std::filesystem::path m_renameSourceRelativePath;

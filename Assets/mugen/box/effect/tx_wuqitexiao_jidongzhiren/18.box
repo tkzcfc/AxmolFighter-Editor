@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_wuqitexiao_jidongzhiren.skel",
+        "atlasPath": "mugen/spine/effect/tx_wuqitexiao_jidongzhiren.atlas",
+        "animation": "18"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -456,
+                            "y": 0,
+                            "z": -67
+                        },
+                        "size": {
+                            "x": 871,
+                            "y": 10,
+                            "z": 167
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqitexiao_jidongzhiren.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqitexiao_jidongzhiren.skel",
+                "size": 16475,
+                "hash": "01de27b015949fdc"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqitexiao_jidongzhiren.atlas",
+                "size": 10599,
+                "hash": "86a8cfe4e8954ee4"
+            }
+        ],
+        "select": {
+            "animation": "18",
+            "index": 9,
+            "count": 27
+        },
+        "outputHash": "b70ea51a8565a25a"
+    }
+}

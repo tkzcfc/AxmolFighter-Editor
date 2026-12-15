@@ -212,6 +212,8 @@ void FrameAnimationEditor::cancelActiveDrag(EditorContext& context)
 
 bool FrameAnimationEditor::beginFrameDrag(AniDocument& document, const ImVec2& mouseWorld, const SceneVec2& frameOffset)
 {
+    if (document.isReadOnly())
+        return false;
     if (!document.beginEditTransaction())
         return false;
     m_dragOwnerId = document.documentId();
@@ -873,6 +875,8 @@ void FrameAnimationEditor::drawInspector(EditorContext& context, AniDocument& do
 
 bool FrameAnimationEditor::acceptFrameDrop(AniDocument& document, std::size_t insertIndex, bool replace)
 {
+    if (document.isReadOnly())
+        return false;
     if (!ImGui::BeginDragDropTarget())
         return false;
     bool accepted = false;

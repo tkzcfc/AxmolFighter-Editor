@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_keyan1.skel",
+        "atlasPath": "mugen/spine/npc/npc_keyan1.atlas",
+        "animation": "teshu2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -97,
+                            "y": 0,
+                            "z": -33
+                        },
+                        "size": {
+                            "x": 193,
+                            "y": 10,
+                            "z": 833
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_keyan1.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_keyan1.skel",
+                "size": 24578,
+                "hash": "1f10ab18d5da473d"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_keyan1.atlas",
+                "size": 2037,
+                "hash": "3fde3ea2f7423ad7"
+            }
+        ],
+        "select": {
+            "animation": "teshu2",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "d5e10e7c570672ef"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_hechengshou.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_hechengshou.atlas",
+        "animation": "ground"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -288,
+                            "y": -60,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 563,
+                            "y": 120,
+                            "z": 316
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_hechengshou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_hechengshou.skel",
+                "size": 205463,
+                "hash": "9872e1a64004c406"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_hechengshou.atlas",
+                "size": 2103,
+                "hash": "e733d68ffb436188"
+            }
+        ],
+        "select": {
+            "animation": "ground",
+            "index": 14,
+            "count": 28
+        },
+        "outputHash": "14bdf2d6a30dce50"
+    }
+}

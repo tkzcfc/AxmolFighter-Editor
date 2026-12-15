@@ -1,0 +1,137 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "1000",
+            "animations": [
+                {
+                    "id": "1000",
+                    "type": "spine",
+                    "source": "1000",
+                    "box": "mugen/box/effect/tx_xiaoguai_goutouzhang/1000.box"
+                }
+            ]
+        },
+        {
+            "name": "2000",
+            "animations": [
+                {
+                    "id": "2000",
+                    "type": "spine",
+                    "source": "2000",
+                    "box": "mugen/box/effect/tx_xiaoguai_goutouzhang/2000.box"
+                }
+            ]
+        },
+        {
+            "name": "2002",
+            "animations": [
+                {
+                    "id": "2002",
+                    "type": "spine",
+                    "source": "2002",
+                    "box": "mugen/box/effect/tx_xiaoguai_goutouzhang/2002.box"
+                }
+            ]
+        },
+        {
+            "name": "3000",
+            "animations": [
+                {
+                    "id": "3000",
+                    "type": "spine",
+                    "source": "3000",
+                    "box": "mugen/box/effect/tx_xiaoguai_goutouzhang/3000.box"
+                }
+            ]
+        },
+        {
+            "name": "3002",
+            "animations": [
+                {
+                    "id": "3002",
+                    "type": "spine",
+                    "source": "3002",
+                    "box": "mugen/box/effect/tx_xiaoguai_goutouzhang/3002.box"
+                }
+            ]
+        },
+        {
+            "name": "4000",
+            "animations": [
+                {
+                    "id": "4000",
+                    "type": "spine",
+                    "source": "4000",
+                    "box": "mugen/box/effect/tx_xiaoguai_goutouzhang/4000.box"
+                }
+            ]
+        },
+        {
+            "name": "4002",
+            "animations": [
+                {
+                    "id": "4002",
+                    "type": "spine",
+                    "source": "4002",
+                    "box": "mugen/box/effect/tx_xiaoguai_goutouzhang/4002.box"
+                }
+            ]
+        },
+        {
+            "name": "4004",
+            "animations": [
+                {
+                    "id": "4004",
+                    "type": "spine",
+                    "source": "4004",
+                    "box": "mugen/box/effect/tx_xiaoguai_goutouzhang/4004.box"
+                }
+            ]
+        },
+        {
+            "name": "4006",
+            "animations": [
+                {
+                    "id": "4006",
+                    "type": "spine",
+                    "source": "4006",
+                    "box": "mugen/box/effect/tx_xiaoguai_goutouzhang/4006.box"
+                }
+            ]
+        },
+        {
+            "name": "4008",
+            "animations": [
+                {
+                    "id": "4008",
+                    "type": "spine",
+                    "source": "4008",
+                    "box": "mugen/box/effect/tx_xiaoguai_goutouzhang/4008.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguai_goutouzhang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_goutouzhang.skel",
+                "select": "animationNames",
+                "count": 10,
+                "hash": "e3e8603806f71c21"
+            }
+        ],
+        "outputHash": "f97fb031d07515a0"
+    }
+}

@@ -15,7 +15,8 @@ enum class DocumentIntent
     Close,
     Reload,
     Exit,
-    Restart
+    Restart,
+    ApplyWorkspace
 };
 
 enum class UnsavedChoice

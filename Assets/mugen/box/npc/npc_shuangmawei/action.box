@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_shuangmawei.skel",
+        "atlasPath": "mugen/spine/npc/npc_shuangmawei.atlas",
+        "animation": "action"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -289,
+                            "y": 0,
+                            "z": -33
+                        },
+                        "size": {
+                            "x": 640,
+                            "y": 10,
+                            "z": 673
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_shuangmawei.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_shuangmawei.skel",
+                "size": 26358,
+                "hash": "3e5c1e99755ca040"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_shuangmawei.atlas",
+                "size": 3396,
+                "hash": "9ba0287aa2464678"
+            }
+        ],
+        "select": {
+            "animation": "action",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "d80fa7ca7c7ab765"
+    }
+}

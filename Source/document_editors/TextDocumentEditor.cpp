@@ -23,7 +23,7 @@ void TextDocumentEditor::drawContent(EditorContext&, IEditorDocument& document)
         editorSize.y = 120.0f;
 
     if (ImGui::InputTextMultiline("##TextDocumentEditor", &text.content(), editorSize,
-                                  ImGuiInputTextFlags_AllowTabInput))
+                                  text.isReadOnly() ? ImGuiInputTextFlags_ReadOnly : ImGuiInputTextFlags_AllowTabInput))
     {
         text.markDirty();
     }

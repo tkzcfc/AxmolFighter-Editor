@@ -1,0 +1,122 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1500,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_liseyu_guanchuanmao.skel",
+        "atlasPath": "mugen/spine/effect/tx_liseyu_guanchuanmao.atlas",
+        "animation": "18"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -426,
+                            "y": -30,
+                            "z": 245
+                        },
+                        "size": {
+                            "x": 254,
+                            "y": 60,
+                            "z": 224
+                        }
+                    }
+                },
+                {
+                    "timeMs": 34,
+                    "box": {
+                        "pos": {
+                            "x": -385,
+                            "y": -30,
+                            "z": 176
+                        },
+                        "size": {
+                            "x": 259,
+                            "y": 60,
+                            "z": 293
+                        }
+                    }
+                },
+                {
+                    "timeMs": 67,
+                    "box": {
+                        "pos": {
+                            "x": -335,
+                            "y": -30,
+                            "z": 83
+                        },
+                        "size": {
+                            "x": 287,
+                            "y": 60,
+                            "z": 326
+                        }
+                    }
+                },
+                {
+                    "timeMs": 100,
+                    "box": {
+                        "pos": {
+                            "x": -194,
+                            "y": -30,
+                            "z": -1
+                        },
+                        "size": {
+                            "x": 256,
+                            "y": 60,
+                            "z": 298
+                        }
+                    }
+                },
+                {
+                    "timeMs": 167,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 60,
+            "depthPosY": -30
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_liseyu_guanchuanmao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_liseyu_guanchuanmao.skel",
+                "size": 43942,
+                "hash": "8ae6324e8cc1702e"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_liseyu_guanchuanmao.atlas",
+                "size": 8836,
+                "hash": "f14eba391015d8c4"
+            }
+        ],
+        "select": {
+            "animation": "18",
+            "index": 9,
+            "count": 15
+        },
+        "outputHash": "76f93b8b329605d6"
+    }
+}

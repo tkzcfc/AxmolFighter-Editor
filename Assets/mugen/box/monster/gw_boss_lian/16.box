@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 300,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_lian.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_lian.atlas",
+        "animation": "16"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 22,
+                            "y": -176,
+                            "z": 1918
+                        },
+                        "size": {
+                            "x": 1,
+                            "y": 353,
+                            "z": 1
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 353,
+            "depthPosY": -176
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_lian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_lian.skel",
+                "size": 252237,
+                "hash": "20b31a195e2c7e1c"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_lian.atlas",
+                "size": 3228,
+                "hash": "2362699313cc68fc"
+            }
+        ],
+        "select": {
+            "animation": "16",
+            "index": 8,
+            "count": 28
+        },
+        "outputHash": "d5305bdfcd4f3498"
+    }
+}

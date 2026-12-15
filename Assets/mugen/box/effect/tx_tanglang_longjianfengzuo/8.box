@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 100,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_tanglang_longjianfengzuo.skel",
+        "atlasPath": "mugen/spine/effect/tx_tanglang_longjianfengzuo.atlas",
+        "animation": "8"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -3079,
+                            "y": -26,
+                            "z": -202
+                        },
+                        "size": {
+                            "x": 6035,
+                            "y": 53,
+                            "z": 442
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 53,
+            "depthPosY": -26
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_tanglang_longjianfengzuo.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_tanglang_longjianfengzuo.skel",
+                "size": 3678,
+                "hash": "659972c09daba73d"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_tanglang_longjianfengzuo.atlas",
+                "size": 208,
+                "hash": "24c4425eb377c1e5"
+            }
+        ],
+        "select": {
+            "animation": "8",
+            "index": 4,
+            "count": 21
+        },
+        "outputHash": "69d4bb7d5040c1c0"
+    }
+}

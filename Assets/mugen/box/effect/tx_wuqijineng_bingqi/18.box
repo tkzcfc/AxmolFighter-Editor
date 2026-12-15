@@ -1,0 +1,92 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 400,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_wuqijineng_bingqi.skel",
+        "atlasPath": "mugen/spine/effect/tx_wuqijineng_bingqi.atlas",
+        "animation": "18"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 123,
+                            "y": -33,
+                            "z": 68
+                        },
+                        "size": {
+                            "x": 637,
+                            "y": 67,
+                            "z": 561
+                        }
+                    }
+                },
+                {
+                    "timeMs": 67,
+                    "box": {
+                        "pos": {
+                            "x": 46,
+                            "y": -33,
+                            "z": 26
+                        },
+                        "size": {
+                            "x": 1354,
+                            "y": 67,
+                            "z": 903
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 67,
+            "depthPosY": -33
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqijineng_bingqi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqijineng_bingqi.skel",
+                "size": 23286,
+                "hash": "5a934aae750f8f3c"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqijineng_bingqi.atlas",
+                "size": 2980,
+                "hash": "7aca26593410bde9"
+            }
+        ],
+        "select": {
+            "animation": "18",
+            "index": 9,
+            "count": 16
+        },
+        "outputHash": "757f8091b4e6ac46"
+    }
+}

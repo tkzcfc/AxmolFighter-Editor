@@ -27,7 +27,9 @@ void InspectorModule::drawContent(EditorContext& context)
     {
         const std::string documentScope = std::to_string(document->documentId().value);
         ImGui::PushID(documentScope.c_str());
+        ImGui::BeginDisabled(document->isReadOnly());
         editor->drawInspector(context, *document);
+        ImGui::EndDisabled();
         ImGui::PopID();
         return;
     }

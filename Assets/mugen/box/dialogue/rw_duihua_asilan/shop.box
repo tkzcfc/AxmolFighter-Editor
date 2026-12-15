@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/dialogue/rw_duihua_asilan.skel",
+        "atlasPath": "mugen/spine/dialogue/rw_duihua_asilan.atlas",
+        "animation": "shop"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/dialogue/rw_duihua_asilan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/dialogue/rw_duihua_asilan.skel",
+                "size": 595,
+                "hash": "c414410a697b8e0f"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/dialogue/rw_duihua_asilan.atlas",
+                "size": 197,
+                "hash": "7f9ad9674428e894"
+            }
+        ],
+        "select": {
+            "animation": "shop",
+            "index": 5,
+            "count": 6
+        },
+        "outputHash": "7273c916a2e6dc97"
+    }
+}

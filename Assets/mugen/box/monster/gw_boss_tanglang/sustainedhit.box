@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_tanglang.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_tanglang.atlas",
+        "animation": "sustainedhit"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -378,
+                            "y": -50,
+                            "z": -71
+                        },
+                        "size": {
+                            "x": 823,
+                            "y": 100,
+                            "z": 540
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_tanglang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_tanglang.skel",
+                "size": 205405,
+                "hash": "21280512f75dbc18"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_tanglang.atlas",
+                "size": 3147,
+                "hash": "39d93d9f2e15766d"
+            }
+        ],
+        "select": {
+            "animation": "sustainedhit",
+            "index": 34,
+            "count": 37
+        },
+        "outputHash": "db5e86965c495079"
+    }
+}

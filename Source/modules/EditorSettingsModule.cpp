@@ -1,12 +1,13 @@
 #include "modules/EditorSettingsModule.h"
 
-#include "core/ApplicationRestartService.h"
 #include "core/EditorContext.h"
 #include "core/EditorPreferencesService.h"
-#include "core/ProjectSettings.h"
+#include "core/WorkspaceService.h"
 #include "framework/documents/DocumentCloseService.h"
 #include "framework/panels/PanelCatalog.h"
 #include "modules/PanelVisibilityService.h"
+#include "tools/DirectoryPicker.h"
+#include "workspace/Workspace.h"
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
 #include "platform/FileUtils.h"
@@ -14,11 +15,24 @@
 #include <algorithm>
 #include <cctype>
 #include <filesystem>
+#include <utility>
 
 namespace editor
 {
 namespace
 {
+std::filesystem::path workspaceProject()
+{
+    const auto active = workspace::current();
+    return active ? active->project() : std::filesystem::u8path(EDITOR_WORKSPACE_FILE);
+}
+
+std::string directoryText(const std::filesystem::path& directory)
+{
+    const auto utf8 = directory.generic_u8string();
+    return {utf8.begin(), utf8.end()};
+}
+
 std::string normalizedPathString(const std::string& path)
 {
     if (path.empty())
@@ -67,37 +81,210 @@ void EditorSettingsModule::onDetach(EditorContext&) {}
 
 void EditorSettingsModule::onUpdate(EditorContext&, float) {}
 
-void EditorSettingsModule::requestWorkspaceRestart(EditorContext& context, const std::string& directory)
+void EditorSettingsModule::setMounts(const workspace::Workspace& source)
 {
-    std::error_code error;
-    if (!directory.empty() && !std::filesystem::is_directory(directory, error))
+    m_mounts.clear();
+    for (const auto& mount : source.mounts())
+        m_mounts.push_back({mount.id, directoryText(mount.directory), mount.point, mount.writable});
+    m_scrollToNewMount = false;
+    m_workspaceError->clear();
+}
+
+void EditorSettingsModule::resetToProject()
+{
+    m_workspaceError->clear();
+    if (const auto project = workspace::Workspace::load(workspaceProject(), false, *m_workspaceError))
     {
-        *m_workspaceStatusMessage = "Working directory does not exist.";
-        return;
+        setMounts(*project);
+        m_workspaceChanged = true;
     }
+}
+
+void EditorSettingsModule::requestWorkspaceApply(EditorContext& context)
+{
+    m_workspaceError->clear();
+    std::vector<workspace::Mount> mounts;
+    mounts.reserve(m_mounts.size());
+    for (const auto& draft : m_mounts)
+    {
+        auto directory = std::filesystem::u8path(draft.directory);
+        if (!directory.is_absolute())
+        {
+            *m_workspaceError = "Mount " + std::to_string(mounts.size() + 1) + " needs an absolute directory path.";
+            return;
+        }
+        mounts.push_back({draft.id, std::move(directory), draft.point, draft.writable});
+    }
+    auto candidate = workspace::Workspace::create(workspaceProject(), std::move(mounts), *m_workspaceError);
+    if (!candidate)
+        return;
 
     auto closeService = context.services().get<DocumentCloseService>();
-    auto restartService = context.services().get<ApplicationRestartService>();
-    if (!closeService || !restartService)
+    auto workspaceService = context.services().get<WorkspaceService>();
+    if (!closeService || !workspaceService)
     {
-        *m_workspaceStatusMessage = !closeService ? "Document close service is not available."
-                                                  : "Application restart service is not available.";
+        *m_workspaceError = !closeService ? "Document close service is not available."
+                                         : "Workspace service is not available.";
+        return;
+    }
+    if (closeService->hasRequest())
+    {
+        *m_workspaceError = "Finish the pending document action before applying the workspace.";
         return;
     }
 
-    m_workspaceStatusMessage->clear();
-    auto preferences = context.services().get<EditorPreferencesService>();
-    const std::string path = normalizedPathString(directory);
-    closeService->request(context.documents(), DocumentIntent::Restart, DocumentRegistry::npos,
-                          [preferences, restartService, path, status = m_workspaceStatusMessage] {
-                              if (path.empty())
-                                  preferences->clearWorkingDirectoryOverride();
-                              else
-                                  preferences->setWorkingDirectoryOverride(path);
-
-                              if (!restartService->restart(status.get()) && status->empty())
-                                  *status = "Failed to restart editor.";
+    closeService->request(context.documents(), DocumentIntent::ApplyWorkspace, DocumentRegistry::npos,
+                          [&context, workspaceService, candidate, error = m_workspaceError] {
+                              if (!workspaceService->apply(context, candidate, *error) && error->empty())
+                                  *error = "Failed to apply workspace.";
                           });
+}
+
+bool EditorSettingsModule::drawMountList()
+{
+    bool changed = false;
+    std::size_t source = m_mounts.size();
+    std::size_t destination = m_mounts.size();
+    if (m_mounts.empty())
+        ImGui::TextWrapped("Add a mount or reset to the project mounts.");
+
+    for (std::size_t i = 0; i < m_mounts.size(); ++i)
+    {
+        auto& mount = m_mounts[i];
+        ImGui::PushID(static_cast<int>(i));
+        if (i != 0)
+            ImGui::Separator();
+        ImGui::AlignTextToFramePadding();
+        ImGui::Text("#%zu", i + 1);
+        ImGui::SameLine();
+        ImGui::BeginDisabled(i == 0);
+        const bool up = ImGui::ArrowButton("up", ImGuiDir_Up);
+        ImGui::SetItemTooltip("Raise priority");
+        ImGui::EndDisabled();
+        ImGui::SameLine();
+        ImGui::BeginDisabled(i + 1 == m_mounts.size());
+        const bool down = ImGui::ArrowButton("down", ImGuiDir_Down);
+        ImGui::SetItemTooltip("Lower priority");
+        ImGui::EndDisabled();
+        ImGui::SameLine();
+        changed |= ImGui::Checkbox("Writable", &mount.writable);
+        ImGui::SameLine();
+        const bool remove = ImGui::Button("Remove");
+        if (up || down || remove)
+        {
+            source = i;
+            if (!remove)
+                destination = up ? i - 1 : i + 1;
+        }
+
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted("ID");
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x * 0.32f);
+        changed |= ImGui::InputTextWithHint("##id", "Unique ID", &mount.id);
+        ImGui::SameLine();
+        ImGui::TextUnformatted("Mount point");
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(-1.0f);
+        changed |= ImGui::InputTextWithHint("##point", "/", &mount.point);
+
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted("Directory");
+        ImGui::SameLine();
+#if defined(_WIN32)
+        const float browseWidth = ImGui::CalcTextSize("Browse...").x + ImGui::GetStyle().FramePadding.x * 2.0f;
+        ImGui::SetNextItemWidth(-browseWidth - ImGui::GetStyle().ItemSpacing.x);
+#else
+        ImGui::SetNextItemWidth(-1.0f);
+#endif
+        changed |= ImGui::InputTextWithHint("##directory", "Absolute directory path", &mount.directory);
+#if defined(_WIN32)
+        ImGui::SameLine();
+        if (ImGui::Button("Browse..."))
+        {
+            std::filesystem::path selected;
+            if (pickDirectory(selected))
+            {
+                mount.directory = directoryText(selected);
+                changed = true;
+            }
+        }
+#endif
+        if (m_scrollToNewMount && i + 1 == m_mounts.size())
+        {
+            ImGui::SetScrollHereY(1.0f);
+            m_scrollToNewMount = false;
+        }
+        ImGui::PopID();
+    }
+
+    if (source == m_mounts.size())
+        return changed;
+    if (destination == m_mounts.size())
+        m_mounts.erase(m_mounts.begin() + source);
+    else
+        std::swap(m_mounts[source], m_mounts[destination]);
+    return true;
+}
+
+void EditorSettingsModule::drawWorkspace(EditorContext& context)
+{
+    const auto active = workspace::current();
+    if (active && active != m_workspaceSnapshot.lock())
+    {
+        m_workspaceSnapshot = active;
+        setMounts(*active);
+        m_workspaceChanged = false;
+    }
+
+    ImGui::TextUnformatted("Workspace");
+    ImGui::Separator();
+    ImGui::TextWrapped("Mounts are searched from top to bottom. The first match wins.");
+    const float footerHeight = ImGui::GetFrameHeightWithSpacing() + 2.0f * ImGui::GetTextLineHeightWithSpacing();
+    const float listHeight = std::max(4.0f * ImGui::GetFrameHeightWithSpacing(),
+                                      ImGui::GetContentRegionAvail().y - footerHeight);
+    if (ImGui::BeginChild("Mounts", ImVec2(0.0f, listHeight), true) && drawMountList())
+    {
+        m_workspaceChanged = true;
+        m_workspaceError->clear();
+    }
+    ImGui::EndChild();
+
+    if (ImGui::Button("Add Mount"))
+    {
+        m_mounts.push_back({{}, {}, "/", false});
+        m_scrollToNewMount = true;
+        m_workspaceChanged = true;
+        m_workspaceError->clear();
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Reset to Project"))
+        resetToProject();
+    ImGui::SetItemTooltip("Load the mounts from Workspace.json. Click Apply to save them locally.");
+    ImGui::SameLine();
+    ImGui::BeginDisabled(!m_workspaceChanged || !active);
+    if (ImGui::Button("Revert"))
+    {
+        setMounts(*active);
+        m_workspaceChanged = false;
+    }
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    ImGui::BeginDisabled(!m_workspaceChanged);
+    if (ImGui::Button("Apply"))
+        requestWorkspaceApply(context);
+    ImGui::EndDisabled();
+
+    if (!m_workspaceError->empty())
+    {
+        ImGui::PushTextWrapPos();
+        ImGui::TextColored(ImVec4(0.95f, 0.45f, 0.35f, 1.0f), "%s", m_workspaceError->c_str());
+        ImGui::PopTextWrapPos();
+    }
+    else if (m_workspaceChanged)
+        ImGui::TextWrapped("Apply saves these mounts locally and closes all open documents.");
+    else if (active)
+        ImGui::TextWrapped("Project: %s", directoryText(active->project()).c_str());
 }
 
 void EditorSettingsModule::onImGuiRender(EditorContext& context)
@@ -118,12 +305,6 @@ void EditorSettingsModule::onImGuiRender(EditorContext& context)
 
     if (auto preferences = context.services().get<EditorPreferencesService>())
     {
-        if (!m_workingDirectoryInitialized)
-        {
-            const std::string overridePath = preferences->workingDirectoryOverride();
-            m_workingDirectoryInput = overridePath.empty() ? context.settings().resourceRoot() : overridePath;
-            m_workingDirectoryInitialized = true;
-        }
         if (!m_editorFontInitialized)
         {
             m_editorFontPathInput = preferences->editorFontPath();
@@ -161,17 +342,7 @@ void EditorSettingsModule::onImGuiRender(EditorContext& context)
         {
             if (m_selectedCategory == Category::Workspace)
             {
-                ImGui::TextUnformatted("Workspace");
-                ImGui::Separator();
-                ImGui::TextDisabled("Current: %s", context.settings().resourceRoot().c_str());
-                ImGui::InputText("Working Directory", &m_workingDirectoryInput);
-                if (ImGui::Button("Apply and Restart"))
-                    requestWorkspaceRestart(context, m_workingDirectoryInput);
-                ImGui::SameLine();
-                if (ImGui::Button("Reset to Default"))
-                    requestWorkspaceRestart(context, {});
-                if (!m_workspaceStatusMessage->empty())
-                    ImGui::TextDisabled("%s", m_workspaceStatusMessage->c_str());
+                drawWorkspace(context);
             }
             else if (m_selectedCategory == Category::Editor)
             {

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2834,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/hero/mx_huoban05_ailinrobot.skel",
+        "atlasPath": "mugen/spine/hero/mx_huoban05_ailinrobot.atlas",
+        "animation": "all17000"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -488,
+                            "y": -120,
+                            "z": 5
+                        },
+                        "size": {
+                            "x": 628,
+                            "y": 240,
+                            "z": 999
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 240,
+            "depthPosY": -120
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/hero/mx_huoban05_ailinrobot.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/mx_huoban05_ailinrobot.skel",
+                "size": 1050335,
+                "hash": "c5bcb672dc90adb7"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/mx_huoban05_ailinrobot.atlas",
+                "size": 26617,
+                "hash": "97169bbc6f3ca607"
+            }
+        ],
+        "select": {
+            "animation": "all17000",
+            "index": 59,
+            "count": 82
+        },
+        "outputHash": "894063b67950cb85"
+    }
+}

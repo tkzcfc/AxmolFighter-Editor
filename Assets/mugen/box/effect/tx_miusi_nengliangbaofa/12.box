@@ -1,0 +1,81 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1367,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_miusi_nengliangbaofa.skel",
+        "atlasPath": "mugen/spine/effect/tx_miusi_nengliangbaofa.atlas",
+        "animation": "12"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                },
+                {
+                    "timeMs": 67,
+                    "box": {
+                        "pos": {
+                            "x": -250,
+                            "y": -20,
+                            "z": -42
+                        },
+                        "size": {
+                            "x": 499,
+                            "y": 40,
+                            "z": 501
+                        }
+                    }
+                },
+                {
+                    "timeMs": 234,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_miusi_nengliangbaofa.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_miusi_nengliangbaofa.skel",
+                "size": 47589,
+                "hash": "268acfc68e62fdfb"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_miusi_nengliangbaofa.atlas",
+                "size": 8839,
+                "hash": "ee81b5b5b6be6c74"
+            }
+        ],
+        "select": {
+            "animation": "12",
+            "index": 6,
+            "count": 11
+        },
+        "outputHash": "796549c607e51984"
+    }
+}

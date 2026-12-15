@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 534,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_guai_chixuxuli.skel",
+        "atlasPath": "mugen/spine/effect/tx_guai_chixuxuli.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_guai_chixuxuli.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_guai_chixuxuli.skel",
+                "size": 13235,
+                "hash": "b10c938a7a38b105"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_guai_chixuxuli.atlas",
+                "size": 2516,
+                "hash": "c9ff94efe8c7f260"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "cb4b6e272f6116ff"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 234,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_asilan_shanshen_fanshensheji.skel",
+        "atlasPath": "mugen/spine/effect/tx_asilan_shanshen_fanshensheji.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -16,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 33,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 33,
+            "depthPosY": -16
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_asilan_shanshen_fanshensheji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_asilan_shanshen_fanshensheji.skel",
+                "size": 10177,
+                "hash": "664b1649f6411cc2"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_asilan_shanshen_fanshensheji.atlas",
+                "size": 11656,
+                "hash": "880877146b80a6c5"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 15
+        },
+        "outputHash": "3b2375a0f7eb5462"
+    }
+}

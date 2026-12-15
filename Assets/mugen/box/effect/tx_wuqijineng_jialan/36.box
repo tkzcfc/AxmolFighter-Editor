@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_wuqijineng_jialan.skel",
+        "atlasPath": "mugen/spine/effect/tx_wuqijineng_jialan.atlas",
+        "animation": "36"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -155,
+                            "y": -20,
+                            "z": -71
+                        },
+                        "size": {
+                            "x": 249,
+                            "y": 40,
+                            "z": 161
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqijineng_jialan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqijineng_jialan.skel",
+                "size": 43952,
+                "hash": "48176376ce3fe290"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqijineng_jialan.atlas",
+                "size": 6385,
+                "hash": "82a6356652dfab90"
+            }
+        ],
+        "select": {
+            "animation": "36",
+            "index": 18,
+            "count": 24
+        },
+        "outputHash": "6a35e220872fbf8d"
+    }
+}

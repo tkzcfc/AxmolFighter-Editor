@@ -1,0 +1,60 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "15002",
+            "animations": [
+                {
+                    "id": "15002",
+                    "type": "spine",
+                    "source": "15002",
+                    "box": "mugen/box/effect/tx_huoban05_ailinghuanying/15002.box"
+                }
+            ]
+        },
+        {
+            "name": "15004",
+            "animations": [
+                {
+                    "id": "15004",
+                    "type": "spine",
+                    "source": "15004",
+                    "box": "mugen/box/effect/tx_huoban05_ailinghuanying/15004.box"
+                }
+            ]
+        },
+        {
+            "name": "15010",
+            "animations": [
+                {
+                    "id": "15010",
+                    "type": "spine",
+                    "source": "15010",
+                    "box": "mugen/box/effect/tx_huoban05_ailinghuanying/15010.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_huoban05_ailinghuanying.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban05_ailinghuanying.skel",
+                "select": "animationNames",
+                "count": 3,
+                "hash": "3ce4462066b4a391"
+            }
+        ],
+        "outputHash": "784834ebf18e7be7"
+    }
+}

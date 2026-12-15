@@ -1,0 +1,103 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_dog_jinzhan.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_dog_jinzhan.atlas",
+        "animation": "8"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -266,
+                            "y": -75,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 521,
+                            "y": 150,
+                            "z": 328
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": {
+                        "pos": {
+                            "x": -256,
+                            "y": -75,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 521,
+                            "y": 150,
+                            "z": 328
+                        }
+                    }
+                },
+                {
+                    "timeMs": 200,
+                    "box": {
+                        "pos": {
+                            "x": -266,
+                            "y": -75,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 521,
+                            "y": 150,
+                            "z": 328
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 150,
+            "depthPosY": -75
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_dog_jinzhan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_dog_jinzhan.skel",
+                "size": 360552,
+                "hash": "5bce2cd23ef0d92f"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_dog_jinzhan.atlas",
+                "size": 2103,
+                "hash": "3ee7b09c420a4518"
+            }
+        ],
+        "select": {
+            "animation": "8",
+            "index": 4,
+            "count": 37
+        },
+        "outputHash": "874dbe651bc1b28f"
+    }
+}

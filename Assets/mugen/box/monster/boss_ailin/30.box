@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/boss_ailin.skel",
+        "atlasPath": "mugen/spine/monster/boss_ailin.atlas",
+        "animation": "30"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -152,
+                            "y": -113,
+                            "z": -13
+                        },
+                        "size": {
+                            "x": 319,
+                            "y": 226,
+                            "z": 895
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 226,
+            "depthPosY": -113
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/boss_ailin.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/boss_ailin.skel",
+                "size": 848208,
+                "hash": "a98b8bfb02423f4c"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/boss_ailin.atlas",
+                "size": 16346,
+                "hash": "1a557d6b6e88e896"
+            }
+        ],
+        "select": {
+            "animation": "30",
+            "index": 15,
+            "count": 39
+        },
+        "outputHash": "013fd751a56fd107"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 634,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_jujibing.skel",
+        "atlasPath": "mugen/spine/effect/tx_jujibing.atlas",
+        "animation": "20"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -77,
+                            "y": -15,
+                            "z": -52
+                        },
+                        "size": {
+                            "x": 307,
+                            "y": 30,
+                            "z": 103
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 30,
+            "depthPosY": -15
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_jujibing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_jujibing.skel",
+                "size": 8612,
+                "hash": "e95ddffd7eef06d3"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_jujibing.atlas",
+                "size": 7012,
+                "hash": "bf37dc865cf7b147"
+            }
+        ],
+        "select": {
+            "animation": "20",
+            "index": 9,
+            "count": 14
+        },
+        "outputHash": "ba8bc18e5e3a1b10"
+    }
+}

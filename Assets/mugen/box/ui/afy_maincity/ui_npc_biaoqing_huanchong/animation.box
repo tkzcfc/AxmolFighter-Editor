@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 834,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_maincity/ui_npc_biaoqing_huanchong.skel",
+        "atlasPath": "mugen/spine/ui/afy_maincity/ui_npc_biaoqing_huanchong.atlas",
+        "animation": "animation"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_maincity/ui_npc_biaoqing_huanchong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/ui_npc_biaoqing_huanchong.skel",
+                "size": 913,
+                "hash": "644bc793493e1e77"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/ui_npc_biaoqing_huanchong.atlas",
+                "size": 294,
+                "hash": "373e0c4be22b7a7d"
+            }
+        ],
+        "select": {
+            "animation": "animation",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "9261a7283c367c01"
+    }
+}

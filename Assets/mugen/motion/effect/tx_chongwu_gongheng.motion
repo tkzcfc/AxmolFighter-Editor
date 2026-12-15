@@ -1,0 +1,104 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "0",
+            "animations": [
+                {
+                    "id": "0",
+                    "type": "spine",
+                    "source": "0",
+                    "box": "mugen/box/effect/tx_chongwu_gongheng/0.box"
+                }
+            ]
+        },
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/effect/tx_chongwu_gongheng/2.box"
+                }
+            ]
+        },
+        {
+            "name": "appear",
+            "animations": [
+                {
+                    "id": "appear",
+                    "type": "spine",
+                    "source": "appear",
+                    "box": "mugen/box/effect/tx_chongwu_gongheng/appear.box"
+                }
+            ]
+        },
+        {
+            "name": "continue",
+            "animations": [
+                {
+                    "id": "continue",
+                    "type": "spine",
+                    "source": "continue",
+                    "box": "mugen/box/effect/tx_chongwu_gongheng/continue.box"
+                }
+            ]
+        },
+        {
+            "name": "disappear",
+            "animations": [
+                {
+                    "id": "disappear",
+                    "type": "spine",
+                    "source": "disappear",
+                    "box": "mugen/box/effect/tx_chongwu_gongheng/disappear.box"
+                }
+            ]
+        },
+        {
+            "name": "gongzheng_xiaoshi",
+            "animations": [
+                {
+                    "id": "gongzheng_xiaoshi",
+                    "type": "spine",
+                    "source": "gongzheng_xiaoshi",
+                    "box": "mugen/box/effect/tx_chongwu_gongheng/gongzheng_xiaoshi.box"
+                }
+            ]
+        },
+        {
+            "name": "gongzhengchixu",
+            "animations": [
+                {
+                    "id": "gongzhengchixu",
+                    "type": "spine",
+                    "source": "gongzhengchixu",
+                    "box": "mugen/box/effect/tx_chongwu_gongheng/gongzhengchixu.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_chongwu_gongheng.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_chongwu_gongheng.skel",
+                "select": "animationNames",
+                "count": 7,
+                "hash": "ef57fefd09b22e43"
+            }
+        ],
+        "outputHash": "7ba2533ba75a3239"
+    }
+}

@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1300,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/por/tx_ui_yaoshichuansongzhen.skel",
+        "atlasPath": "mugen/spine/por/tx_ui_yaoshichuansongzhen.atlas",
+        "animation": "0b"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -64,
+                            "y": 0,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 10,
+                            "z": 96
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/por/tx_ui_yaoshichuansongzhen.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/por/tx_ui_yaoshichuansongzhen.skel",
+                "size": 14581,
+                "hash": "91d2b2616824ddc1"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/por/tx_ui_yaoshichuansongzhen.atlas",
+                "size": 5327,
+                "hash": "5ce897f436e3de5c"
+            }
+        ],
+        "select": {
+            "animation": "0b",
+            "index": 3,
+            "count": 6
+        },
+        "outputHash": "f55ebecd1a3c9d82"
+    }
+}

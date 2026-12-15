@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_activity_heiyan/ui_tx_heiyanchoujiang.skel",
+        "atlasPath": "mugen/spine/ui/afy_activity_heiyan/ui_tx_heiyanchoujiang.atlas",
+        "animation": "shachnegbao"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_activity_heiyan/ui_tx_heiyanchoujiang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_activity_heiyan/ui_tx_heiyanchoujiang.skel",
+                "size": 16764,
+                "hash": "21fdd004828009b9"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_activity_heiyan/ui_tx_heiyanchoujiang.atlas",
+                "size": 6769,
+                "hash": "3312946ec6b987f0"
+            }
+        ],
+        "select": {
+            "animation": "shachnegbao",
+            "index": 1,
+            "count": 4
+        },
+        "outputHash": "60ee0a7d49406e22"
+    }
+}

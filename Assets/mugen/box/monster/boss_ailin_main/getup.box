@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1034,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/boss_ailin_main.skel",
+        "atlasPath": "mugen/spine/monster/boss_ailin_main.atlas",
+        "animation": "getup"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -104,
+                            "y": -113,
+                            "z": -21
+                        },
+                        "size": {
+                            "x": 215,
+                            "y": 226,
+                            "z": 787
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 226,
+            "depthPosY": -113
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/boss_ailin_main.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/boss_ailin_main.skel",
+                "size": 818574,
+                "hash": "a0b42a0884a1c84c"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/boss_ailin_main.atlas",
+                "size": 7771,
+                "hash": "50a6b8b2b817fa1a"
+            }
+        ],
+        "select": {
+            "animation": "getup",
+            "index": 21,
+            "count": 40
+        },
+        "outputHash": "76146cec93412757"
+    }
+}

@@ -57,6 +57,8 @@ void MainMenuModule::onAfterImGuiRender(EditorContext& context)
     {
         saveAllDocuments(context);
     }
+    else if (auto* active = context.documents().activeDocument(); active && active->isReadOnly())
+        return;
     else if (ImGui::IsKeyPressed(ImGuiKey_Z, false))
     {
         if (io.KeyShift)
@@ -82,7 +84,8 @@ void MainMenuModule::onImGuiRender(EditorContext& context)
     if (ImGui::BeginMenu("File"))
     {
         ShortcutRoutingFrame::capture();
-        if (ImGui::MenuItem("Save", "Ctrl+S"))
+        const auto* active = context.documents().activeDocument();
+        if (ImGui::MenuItem("Save", "Ctrl+S", false, active && !active->isReadOnly()))
             saveActiveDocument(context);
         if (ImGui::MenuItem("Save All", "Ctrl+Shift+S"))
             saveAllDocuments(context);

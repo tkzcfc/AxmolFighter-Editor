@@ -1,0 +1,258 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "1002",
+            "animations": [
+                {
+                    "id": "1002",
+                    "type": "spine",
+                    "source": "1002",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/1002.box"
+                }
+            ]
+        },
+        {
+            "name": "2000",
+            "animations": [
+                {
+                    "id": "2000",
+                    "type": "spine",
+                    "source": "2000",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/2000.box"
+                }
+            ]
+        },
+        {
+            "name": "2002",
+            "animations": [
+                {
+                    "id": "2002",
+                    "type": "spine",
+                    "source": "2002",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/2002.box"
+                }
+            ]
+        },
+        {
+            "name": "3000",
+            "animations": [
+                {
+                    "id": "3000",
+                    "type": "spine",
+                    "source": "3000",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/3000.box"
+                }
+            ]
+        },
+        {
+            "name": "3002",
+            "animations": [
+                {
+                    "id": "3002",
+                    "type": "spine",
+                    "source": "3002",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/3002.box"
+                }
+            ]
+        },
+        {
+            "name": "4000",
+            "animations": [
+                {
+                    "id": "4000",
+                    "type": "spine",
+                    "source": "4000",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/4000.box"
+                }
+            ]
+        },
+        {
+            "name": "4002",
+            "animations": [
+                {
+                    "id": "4002",
+                    "type": "spine",
+                    "source": "4002",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/4002.box"
+                }
+            ]
+        },
+        {
+            "name": "4004",
+            "animations": [
+                {
+                    "id": "4004",
+                    "type": "spine",
+                    "source": "4004",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/4004.box"
+                }
+            ]
+        },
+        {
+            "name": "4100",
+            "animations": [
+                {
+                    "id": "4100",
+                    "type": "spine",
+                    "source": "4100",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/4100.box"
+                }
+            ]
+        },
+        {
+            "name": "4102",
+            "animations": [
+                {
+                    "id": "4102",
+                    "type": "spine",
+                    "source": "4102",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/4102.box"
+                }
+            ]
+        },
+        {
+            "name": "4104",
+            "animations": [
+                {
+                    "id": "4104",
+                    "type": "spine",
+                    "source": "4104",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/4104.box"
+                }
+            ]
+        },
+        {
+            "name": "4200",
+            "animations": [
+                {
+                    "id": "4200",
+                    "type": "spine",
+                    "source": "4200",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/4200.box"
+                }
+            ]
+        },
+        {
+            "name": "4202",
+            "animations": [
+                {
+                    "id": "4202",
+                    "type": "spine",
+                    "source": "4202",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/4202.box"
+                }
+            ]
+        },
+        {
+            "name": "4204",
+            "animations": [
+                {
+                    "id": "4204",
+                    "type": "spine",
+                    "source": "4204",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/4204.box"
+                }
+            ]
+        },
+        {
+            "name": "4300",
+            "animations": [
+                {
+                    "id": "4300",
+                    "type": "spine",
+                    "source": "4300",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/4300.box"
+                }
+            ]
+        },
+        {
+            "name": "4302",
+            "animations": [
+                {
+                    "id": "4302",
+                    "type": "spine",
+                    "source": "4302",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/4302.box"
+                }
+            ]
+        },
+        {
+            "name": "4304",
+            "animations": [
+                {
+                    "id": "4304",
+                    "type": "spine",
+                    "source": "4304",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/4304.box"
+                }
+            ]
+        },
+        {
+            "name": "5000",
+            "animations": [
+                {
+                    "id": "5000",
+                    "type": "spine",
+                    "source": "5000",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/5000.box"
+                }
+            ]
+        },
+        {
+            "name": "5002",
+            "animations": [
+                {
+                    "id": "5002",
+                    "type": "spine",
+                    "source": "5002",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/5002.box"
+                }
+            ]
+        },
+        {
+            "name": "5004",
+            "animations": [
+                {
+                    "id": "5004",
+                    "type": "spine",
+                    "source": "5004",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/5004.box"
+                }
+            ]
+        },
+        {
+            "name": "5006",
+            "animations": [
+                {
+                    "id": "5006",
+                    "type": "spine",
+                    "source": "5006",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuangong1/5006.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguai_shenyuangong1.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_shenyuangong1.skel",
+                "select": "animationNames",
+                "count": 21,
+                "hash": "988e1d48d47fbb9a"
+            }
+        ],
+        "outputHash": "c4656d03db149c42"
+    }
+}

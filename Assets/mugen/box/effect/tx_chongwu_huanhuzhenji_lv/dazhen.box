@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1700,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_chongwu_huanhuzhenji_lv.skel",
+        "atlasPath": "mugen/spine/effect/tx_chongwu_huanhuzhenji_lv.atlas",
+        "animation": "dazhen"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_chongwu_huanhuzhenji_lv.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_chongwu_huanhuzhenji_lv.skel",
+                "size": 2697,
+                "hash": "c56fed33ddb03d8a"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_chongwu_huanhuzhenji_lv.atlas",
+                "size": 627,
+                "hash": "96922d8f5ed8e425"
+            }
+        ],
+        "select": {
+            "animation": "dazhen",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "42da615213e61901"
+    }
+}

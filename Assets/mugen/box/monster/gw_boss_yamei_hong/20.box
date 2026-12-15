@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 367,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_yamei_hong.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_yamei_hong.atlas",
+        "animation": "20"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -51,
+                            "y": -120,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 160,
+                            "y": 240,
+                            "z": 808
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 240,
+            "depthPosY": -120
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_yamei_hong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_yamei_hong.skel",
+                "size": 369118,
+                "hash": "56f010bdf79b2356"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_yamei_hong.atlas",
+                "size": 6588,
+                "hash": "1a18269b0d611fae"
+            }
+        ],
+        "select": {
+            "animation": "20",
+            "index": 10,
+            "count": 37
+        },
+        "outputHash": "730a2e197b10fe52"
+    }
+}

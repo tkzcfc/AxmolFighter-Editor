@@ -1,0 +1,81 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 300,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_xiaoguaidaoguang_chengnianmantuoluo.skel",
+        "atlasPath": "mugen/spine/effect/tx_xiaoguaidaoguang_chengnianmantuoluo.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                },
+                {
+                    "timeMs": 34,
+                    "box": {
+                        "pos": {
+                            "x": -340,
+                            "y": -37,
+                            "z": 3
+                        },
+                        "size": {
+                            "x": 773,
+                            "y": 75,
+                            "z": 264
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 75,
+            "depthPosY": -37
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguaidaoguang_chengnianmantuoluo.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguaidaoguang_chengnianmantuoluo.skel",
+                "size": 2840,
+                "hash": "2bb2da5e5cd4eb7e"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguaidaoguang_chengnianmantuoluo.atlas",
+                "size": 566,
+                "hash": "89a81782434978e4"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 3
+        },
+        "outputHash": "85ea1a7c1158c1db"
+    }
+}

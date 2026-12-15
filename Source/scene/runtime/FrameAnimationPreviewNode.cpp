@@ -1,8 +1,8 @@
 #include "scene/runtime/FrameAnimationPreviewNode.h"
 
 #include "2d/Sprite.h"
+#include "core/ProjectSettings.h"
 #include "documents/AniDocument.h"
-#include "platform/FileUtils.h"
 #include "scene/node_editors/SpriteRenderUtils.h"
 
 #include <algorithm>
@@ -77,9 +77,8 @@ bool FrameAnimationPreviewNode::configure(const std::string& aniPath,
         return true;
     }
 
-    ax::FileUtils* fileUtils          = ax::FileUtils::getInstance();
-    const std::string resolvedAniPath = fileUtils->fullPathForFilename(aniPath);
-    if (resolvedAniPath.empty() || !fileUtils->isFileExist(resolvedAniPath))
+    const auto resolvedAniPath = ProjectSettings::previewFile(aniPath);
+    if (resolvedAniPath.empty())
     {
         error = "Frame animation ANI file was not found: " + aniPath;
         return false;
@@ -115,23 +114,9 @@ bool FrameAnimationPreviewNode::configure(const std::string& aniPath,
             imagePath = frameData.path;
         }
 
-        ax::SpriteFrame* spriteFrame = nullptr;
-        if (frameData.sourceType == AnimationFrameSourceType::SpriteFrame)
-        {
-            const std::string atlasPath = fileUtils->fullPathForFilename(imagePath);
-            if (atlasPath.empty() || !fileUtils->isFileExist(atlasPath))
-            {
-                error = "Frame animation atlas was not found: " + imagePath;
-                return false;
-            }
-            spriteFrame = previewAtlasFrame(atlasPath, frameData.frameName);
-        }
-        else
-        {
-            const std::string texturePath = fileUtils->fullPathForFilename(imagePath);
-            if (fileUtils->isFileExist(texturePath))
-                spriteFrame = previewTextureFrame(texturePath);
-        }
+        auto* spriteFrame = frameData.sourceType == AnimationFrameSourceType::SpriteFrame
+                                ? previewAtlasFrame(imagePath, frameData.frameName)
+                                : previewTextureFrame(imagePath);
 
         if (!spriteFrame)
         {

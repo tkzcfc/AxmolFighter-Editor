@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 67,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gvg_shoumenyuan.skel",
+        "atlasPath": "mugen/spine/monster/gvg_shoumenyuan.atlas",
+        "animation": "hitswitch"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1213,
+                            "y": 0,
+                            "z": -13
+                        },
+                        "size": {
+                            "x": 2478,
+                            "y": 10,
+                            "z": 1648
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gvg_shoumenyuan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gvg_shoumenyuan.skel",
+                "size": 92160,
+                "hash": "ff0d2558b931f516"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gvg_shoumenyuan.atlas",
+                "size": 3130,
+                "hash": "bdfea2bf71bcc94f"
+            }
+        ],
+        "select": {
+            "animation": "hitswitch",
+            "index": 19,
+            "count": 30
+        },
+        "outputHash": "129f27e3350746e2"
+    }
+}

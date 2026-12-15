@@ -1,0 +1,88 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 900,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_buff_motuo.skel",
+        "atlasPath": "mugen/spine/effect/tx_buff_motuo.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -2112,
+                            "y": -120,
+                            "z": -214
+                        },
+                        "size": {
+                            "x": 2703,
+                            "y": 240,
+                            "z": 781
+                        }
+                    }
+                },
+                {
+                    "timeMs": 501,
+                    "box": {
+                        "pos": {
+                            "x": -8,
+                            "y": -120,
+                            "z": 2998
+                        },
+                        "size": {
+                            "x": 64,
+                            "y": 240,
+                            "z": 65
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 240,
+            "depthPosY": -120
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_buff_motuo.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_buff_motuo.skel",
+                "size": 79709,
+                "hash": "84321b1110857ccd"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_buff_motuo.atlas",
+                "size": 3240,
+                "hash": "dffbe6c7aa6aec4a"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 6
+        },
+        "outputHash": "e9b97c04e864f10c"
+    }
+}

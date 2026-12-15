@@ -20,7 +20,8 @@ public:
 private:
     void savePreferences(EditorContext& context);
     void addLocalLog(NpkExportLogLevel level, std::string text);
-    static std::string defaultOutputRoot(EditorContext& context);
+    void prepareExport(EditorContext& context, NpkExportRequest request);
+    void startExport(NpkExportRequest request);
 
     NpkExporterService m_service;
     std::vector<NpkExportLogEntry> m_logs;

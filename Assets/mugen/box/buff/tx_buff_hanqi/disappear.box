@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 600,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_buff_hanqi.skel",
+        "atlasPath": "mugen/spine/buff/tx_buff_hanqi.atlas",
+        "animation": "disappear"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_buff_hanqi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_hanqi.skel",
+                "size": 3647,
+                "hash": "b108372cd4c21807"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_hanqi.atlas",
+                "size": 1351,
+                "hash": "486c877dba229f3d"
+            }
+        ],
+        "select": {
+            "animation": "disappear",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "6f8904047b0324e5"
+    }
+}

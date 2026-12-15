@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 6000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_maincity/fashion_menu/canglanhundun_lilimu_xiongxiang.skel",
+        "atlasPath": "mugen/spine/ui/afy_maincity/fashion_menu/canglanhundun_lilimu_xiongxiang.atlas",
+        "animation": "pvp"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_maincity/fashion_menu/canglanhundun_lilimu_xiongxiang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/fashion_menu/canglanhundun_lilimu_xiongxiang.skel",
+                "size": 46010,
+                "hash": "7dd1e7b382cce8d8"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/fashion_menu/canglanhundun_lilimu_xiongxiang.atlas",
+                "size": 1917,
+                "hash": "7270b179c5972836"
+            }
+        ],
+        "select": {
+            "animation": "pvp",
+            "index": 5,
+            "count": 6
+        },
+        "outputHash": "3b22b8965fefdc70"
+    }
+}

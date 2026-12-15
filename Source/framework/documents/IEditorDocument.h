@@ -28,9 +28,16 @@ public:
 
     DocumentId documentId() const { return m_documentId; }
 
+    static std::string pathText(const std::filesystem::path& physical)
+    {
+        const auto utf8 = physical.generic_u8string();
+        return {utf8.begin(), utf8.end()};
+    }
+
     virtual bool open(const std::filesystem::path& path) = 0;
     virtual bool save()                                  = 0;
     virtual bool isDirty() const                         = 0;
+    virtual bool isReadOnly() const { return false; }
     virtual std::string getDisplayName() const           = 0;
     virtual const std::filesystem::path& path() const    = 0;
     virtual std::string lastError() const                = 0;

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_jumang.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_jumang.atlas",
+        "animation": "flyup"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -190,
+                            "y": -60,
+                            "z": -63
+                        },
+                        "size": {
+                            "x": 319,
+                            "y": 120,
+                            "z": 671
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_jumang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jumang.skel",
+                "size": 291588,
+                "hash": "38b7be9706ec4a86"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jumang.atlas",
+                "size": 1681,
+                "hash": "026d50e4551dd58d"
+            }
+        ],
+        "select": {
+            "animation": "flyup",
+            "index": 13,
+            "count": 29
+        },
+        "outputHash": "5fd74e2c55b09240"
+    }
+}

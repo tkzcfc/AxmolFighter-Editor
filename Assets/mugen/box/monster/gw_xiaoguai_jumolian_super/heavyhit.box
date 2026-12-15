@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_jumolian_super.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_jumolian_super.atlas",
+        "animation": "heavyhit"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -185,
+                            "y": -54,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 356,
+                            "y": 109,
+                            "z": 349
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 109,
+            "depthPosY": -54
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_jumolian_super.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_jumolian_super.skel",
+                "size": 208279,
+                "hash": "380d992f79330305"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_jumolian_super.atlas",
+                "size": 2232,
+                "hash": "30f2a495823f7235"
+            }
+        ],
+        "select": {
+            "animation": "heavyhit",
+            "index": 13,
+            "count": 25
+        },
+        "outputHash": "d768cb14bf1b6d3e"
+    }
+}

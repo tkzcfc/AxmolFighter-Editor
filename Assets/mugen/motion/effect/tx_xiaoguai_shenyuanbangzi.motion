@@ -1,0 +1,71 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "1000",
+            "animations": [
+                {
+                    "id": "1000",
+                    "type": "spine",
+                    "source": "1000",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuanbangzi/1000.box"
+                }
+            ]
+        },
+        {
+            "name": "1002",
+            "animations": [
+                {
+                    "id": "1002",
+                    "type": "spine",
+                    "source": "1002",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuanbangzi/1002.box"
+                }
+            ]
+        },
+        {
+            "name": "2000",
+            "animations": [
+                {
+                    "id": "2000",
+                    "type": "spine",
+                    "source": "2000",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuanbangzi/2000.box"
+                }
+            ]
+        },
+        {
+            "name": "2002",
+            "animations": [
+                {
+                    "id": "2002",
+                    "type": "spine",
+                    "source": "2002",
+                    "box": "mugen/box/effect/tx_xiaoguai_shenyuanbangzi/2002.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguai_shenyuanbangzi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_shenyuanbangzi.skel",
+                "select": "animationNames",
+                "count": 4,
+                "hash": "e27d9ca5f375dba3"
+            }
+        ],
+        "outputHash": "c299ca5b1ada9bee"
+    }
+}

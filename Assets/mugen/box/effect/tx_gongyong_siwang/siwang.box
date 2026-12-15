@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 967,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_gongyong_siwang.skel",
+        "atlasPath": "mugen/spine/effect/tx_gongyong_siwang.atlas",
+        "animation": "siwang"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_gongyong_siwang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_gongyong_siwang.skel",
+                "size": 10546,
+                "hash": "1993c6fa0adf8567"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_gongyong_siwang.atlas",
+                "size": 625,
+                "hash": "d136e348f2ee9216"
+            }
+        ],
+        "select": {
+            "animation": "siwang",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "e148cb041eb02df0"
+    }
+}

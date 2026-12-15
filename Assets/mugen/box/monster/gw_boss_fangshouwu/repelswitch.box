@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_fangshouwu.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_fangshouwu.atlas",
+        "animation": "repelswitch"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -77,
+                            "y": -30,
+                            "z": -18
+                        },
+                        "size": {
+                            "x": 153,
+                            "y": 60,
+                            "z": 289
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 60,
+            "depthPosY": -30
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_fangshouwu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_fangshouwu.skel",
+                "size": 60759,
+                "hash": "06185fda6aa13511"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_fangshouwu.atlas",
+                "size": 9344,
+                "hash": "f919ec2b172d0641"
+            }
+        ],
+        "select": {
+            "animation": "repelswitch",
+            "index": 12,
+            "count": 20
+        },
+        "outputHash": "7a21f6fa10295239"
+    }
+}

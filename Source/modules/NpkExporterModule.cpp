@@ -2,15 +2,19 @@
 
 #include "core/EditorContext.h"
 #include "core/EditorPreferencesService.h"
+#include "core/ModalDialogService.h"
+#include "framework/documents/IEditorDocument.h"
 #include "framework/panels/PanelCatalog.h"
 #include "modules/PanelVisibilityService.h"
 #include "tools/DirectoryPicker.h"
+#include "workspace/Workspace.h"
 
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
 
 #include <filesystem>
 #include <iterator>
+#include <utility>
 
 namespace editor
 {
@@ -56,21 +60,19 @@ void NpkExporterModule::onAttach(EditorContext& context)
         m_outputRoot = preferences->npkExporterOutputRoot();
         m_imgFilter = preferences->npkExporterFilter();
     }
-    if (m_outputRoot.empty())
-        m_outputRoot = defaultOutputRoot(context);
     if (m_whitelistPath.empty())
     {
         const std::filesystem::path candidate =
             context.settings().resolvedResourceRoot() / "npk_export_list.json";
         std::error_code error;
         if (std::filesystem::is_regular_file(candidate, error))
-            m_whitelistPath = candidate.lexically_normal().generic_string();
+            m_whitelistPath = IEditorDocument::pathText(candidate.lexically_normal());
     }
-    if (m_failedListPath.empty())
+    if (m_failedListPath.empty() && !workspace::current())
     {
         const std::filesystem::path candidate =
             context.settings().resolvedResourceRoot() / "npk_export_failed.json";
-        m_failedListPath = candidate.lexically_normal().generic_string();
+        m_failedListPath = IEditorDocument::pathText(candidate.lexically_normal());
     }
     m_initialized = true;
 }
@@ -108,27 +110,58 @@ void NpkExporterModule::addLocalLog(NpkExportLogLevel level, std::string text)
     m_logs.push_back({level, std::move(text)});
 }
 
-std::string NpkExporterModule::defaultOutputRoot(EditorContext& context)
+void NpkExporterModule::prepareExport(EditorContext& context, NpkExportRequest request)
 {
-    const std::filesystem::path resourceRoot = context.settings().resolvedResourceRoot();
-    if (resourceRoot.empty())
-        return {};
-
-    std::error_code error;
-    for (std::filesystem::path candidate = resourceRoot; !candidate.empty(); candidate = candidate.parent_path())
+    const auto snapshot = workspace::current();
+    if (snapshot && !request.failedListPath.empty())
     {
-        error.clear();
-        if (std::filesystem::is_directory(candidate / "AxmolFighter-Client", error))
-            return (candidate / "AxmolFighter-Client" / "Content" / "mugen").lexically_normal().generic_string();
-        if (candidate == candidate.root_path())
-            break;
+        const auto key = snapshot->keyFor(request.failedListPath);
+        const auto targets = snapshot->targets(key);
+        if (targets.size() == 1)
+            request.failedListPath = targets.front().path;
+        else if (targets.size() > 1)
+        {
+            std::vector<ModalDialogService::Button> buttons;
+            for (const auto& target : targets)
+            {
+                buttons.push_back({snapshot->mounts()[target.index].id,
+                    [this, snapshot, request, target](EditorContext&) mutable {
+                        if (snapshot != workspace::current() || !snapshot->canWrite(target.path))
+                            addLocalLog(NpkExportLogLevel::Error, "The workspace target is no longer writable.");
+                        else
+                        {
+                            request.failedListPath = target.path;
+                            startExport(std::move(request));
+                        }
+                        return true;
+                    }});
+            }
+            buttons.push_back({"Cancel", {}});
+            context.services().get<ModalDialogService>()->open("npk.failed-target", "Choose failed-list mount",
+                [key](EditorContext&) { ImGui::TextUnformatted(key.c_str()); }, std::move(buttons));
+            return;
+        }
     }
+    startExport(std::move(request));
+}
 
-    // Fallback for a not-yet-created client directory.
-    const std::filesystem::path repositoryRoot =
-        resourceRoot.filename() == "Content" ? resourceRoot.parent_path().parent_path().parent_path()
-                                               : resourceRoot.parent_path().parent_path();
-    return (repositoryRoot / "AxmolFighter-Client" / "Content" / "mugen").lexically_normal().generic_string();
+void NpkExporterModule::startExport(NpkExportRequest request)
+{
+    if (const auto snapshot = workspace::current())
+    {
+        for (const auto* path : {&request.outputRoot, &request.failedListPath})
+        {
+            if (path->empty())
+                continue;
+            if (!path->is_absolute() || (!snapshot->keyFor(*path).empty() && !snapshot->canWrite(*path)))
+            {
+                addLocalLog(NpkExportLogLevel::Error, "Choose an absolute output path outside read-only mounts.");
+                return;
+            }
+        }
+    }
+    if (!m_service.start(std::move(request)))
+        addLocalLog(NpkExportLogLevel::Error, "Failed to start NPK export or scan.");
 }
 
 void NpkExporterModule::onImGuiRender(EditorContext& context)
@@ -158,7 +191,7 @@ void NpkExporterModule::onImGuiRender(EditorContext& context)
     {
         std::filesystem::path selected;
         if (pickDirectory(selected))
-            m_npkDirectory = selected.generic_string();
+            m_npkDirectory = IEditorDocument::pathText(selected);
     }
     ImGui::PopID();
 
@@ -170,7 +203,7 @@ void NpkExporterModule::onImGuiRender(EditorContext& context)
     {
         std::filesystem::path selected;
         if (pickDirectory(selected))
-            m_outputRoot = selected.generic_string();
+            m_outputRoot = IEditorDocument::pathText(selected);
     }
     ImGui::PopID();
 
@@ -186,10 +219,10 @@ void NpkExporterModule::onImGuiRender(EditorContext& context)
             context.settings().resolvedResourceRoot() / "npk_export_list.json";
         std::error_code error;
         if (std::filesystem::is_regular_file(candidate, error))
-            m_whitelistPath = candidate.lexically_normal().generic_string();
+            m_whitelistPath = IEditorDocument::pathText(candidate.lexically_normal());
         else
             addLocalLog(NpkExportLogLevel::Warning,
-                        "Whitelist not found: " + candidate.lexically_normal().generic_string());
+                        "Whitelist not found: " + IEditorDocument::pathText(candidate.lexically_normal()));
     }
     ImGui::SameLine();
     if (ImGui::Button("Clear"))
@@ -205,7 +238,7 @@ void NpkExporterModule::onImGuiRender(EditorContext& context)
     {
         const std::filesystem::path candidate =
             context.settings().resolvedResourceRoot() / "npk_export_failed.json";
-        m_failedListPath = candidate.lexically_normal().generic_string();
+        m_failedListPath = IEditorDocument::pathText(candidate.lexically_normal());
     }
     ImGui::SameLine();
     if (ImGui::Button("Clear##Failed"))
@@ -215,7 +248,7 @@ void NpkExporterModule::onImGuiRender(EditorContext& context)
     {
         std::error_code error;
         if (m_npkDirectory.empty() ||
-            !std::filesystem::is_directory(std::filesystem::path(m_npkDirectory), error))
+            !std::filesystem::is_directory(std::filesystem::u8path(m_npkDirectory), error))
         {
             addLocalLog(NpkExportLogLevel::Error, "NPK directory does not exist.");
         }
@@ -229,12 +262,11 @@ void NpkExporterModule::onImGuiRender(EditorContext& context)
             m_logs.clear();
             m_progress = {};
             NpkExportRequest request;
-            request.npkDirectory = std::filesystem::path(m_npkDirectory);
-            request.failedListPath = std::filesystem::path(m_failedListPath);
+            request.npkDirectory = std::filesystem::u8path(m_npkDirectory);
+            request.failedListPath = std::filesystem::u8path(m_failedListPath);
             request.scanFailedOnly = true;
             request.mergeFailedList = false;
-            if (!m_service.start(std::move(request)))
-                addLocalLog(NpkExportLogLevel::Error, "Failed to start failed-IMG scan.");
+            prepareExport(context, std::move(request));
         }
     }
     ImGui::PopID();
@@ -250,7 +282,7 @@ void NpkExporterModule::onImGuiRender(EditorContext& context)
         {
             std::error_code error;
             if (m_npkDirectory.empty() ||
-                !std::filesystem::is_directory(std::filesystem::path(m_npkDirectory), error))
+                !std::filesystem::is_directory(std::filesystem::u8path(m_npkDirectory), error))
             {
                 addLocalLog(NpkExportLogLevel::Error, "NPK directory does not exist.");
             }
@@ -259,7 +291,7 @@ void NpkExporterModule::onImGuiRender(EditorContext& context)
                 addLocalLog(NpkExportLogLevel::Error, "Output root is empty.");
             }
             else if (!m_whitelistPath.empty() &&
-                     !std::filesystem::is_regular_file(std::filesystem::path(m_whitelistPath), error))
+                     !std::filesystem::is_regular_file(std::filesystem::u8path(m_whitelistPath), error))
             {
                 addLocalLog(NpkExportLogLevel::Error, "Whitelist file does not exist.");
             }
@@ -269,16 +301,15 @@ void NpkExporterModule::onImGuiRender(EditorContext& context)
                 m_logs.clear();
                 m_progress = {};
                 NpkExportRequest request;
-                request.npkDirectory = std::filesystem::path(m_npkDirectory);
-                request.outputRoot = std::filesystem::path(m_outputRoot);
+                request.npkDirectory = std::filesystem::u8path(m_npkDirectory);
+                request.outputRoot = std::filesystem::u8path(m_outputRoot);
                 request.imgFilter = m_imgFilter;
                 request.overwriteExisting = m_overwriteExisting;
                 if (!m_whitelistPath.empty())
-                    request.whitelistPath = std::filesystem::path(m_whitelistPath);
+                    request.whitelistPath = std::filesystem::u8path(m_whitelistPath);
                 if (!m_failedListPath.empty())
-                    request.failedListPath = std::filesystem::path(m_failedListPath);
-                if (!m_service.start(std::move(request)))
-                    addLocalLog(NpkExportLogLevel::Error, "Failed to start NPK export.");
+                    request.failedListPath = std::filesystem::u8path(m_failedListPath);
+                prepareExport(context, std::move(request));
             }
         }
     }

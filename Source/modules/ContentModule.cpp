@@ -63,6 +63,8 @@ void ContentModule::drawDocumentTabs(EditorContext& context)
         {
             auto& document    = documents[index];
             std::string label = document->getDisplayName();
+            if (document->isReadOnly())
+                label += " [Read-only]";
             if (document->isDirty())
                 label += "*";
             label += "###" + std::to_string(document->documentId().value);
@@ -80,6 +82,8 @@ void ContentModule::drawDocumentTabs(EditorContext& context)
 
             if (!open)
                 pendingClose = index;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", IEditorDocument::pathText(document->path()).c_str());
 
             ImGui::PushID(label.c_str());
             if (ImGui::BeginPopupContextItem("DocumentContextMenu"))

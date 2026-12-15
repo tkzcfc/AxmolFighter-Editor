@@ -1,0 +1,38 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "animation",
+            "animations": [
+                {
+                    "id": "animation",
+                    "type": "spine",
+                    "source": "animation",
+                    "box": "mugen/box/effect/ui_tx_bisha_ling_xiao/animation.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/ui_tx_bisha_ling_xiao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/ui_tx_bisha_ling_xiao.skel",
+                "select": "animationNames",
+                "count": 1,
+                "hash": "badaa68514926931"
+            }
+        ],
+        "outputHash": "8c1bcaf7d262360c"
+    }
+}

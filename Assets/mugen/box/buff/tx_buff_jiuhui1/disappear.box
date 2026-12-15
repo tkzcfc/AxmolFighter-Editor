@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_buff_jiuhui1.skel",
+        "atlasPath": "mugen/spine/buff/tx_buff_jiuhui1.atlas",
+        "animation": "disappear"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_buff_jiuhui1.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_jiuhui1.skel",
+                "size": 1530,
+                "hash": "a491047d4d1dabb7"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_jiuhui1.atlas",
+                "size": 1683,
+                "hash": "ba2c07d37c87c192"
+            }
+        ],
+        "select": {
+            "animation": "disappear",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "78c99562b799f873"
+    }
+}

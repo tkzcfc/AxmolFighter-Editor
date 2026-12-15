@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 467,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_boss_rongyanlong.skel",
+        "atlasPath": "mugen/spine/effect/tx_boss_rongyanlong.atlas",
+        "animation": "2004"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -80,
+                            "z": 2368
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 160,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 160,
+            "depthPosY": -80
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_rongyanlong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_rongyanlong.skel",
+                "size": 18542,
+                "hash": "68c22d048ed7c2f3"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_rongyanlong.atlas",
+                "size": 3625,
+                "hash": "da7cece2ab52ad13"
+            }
+        ],
+        "select": {
+            "animation": "2004",
+            "index": 6,
+            "count": 17
+        },
+        "outputHash": "28798595703ac08d"
+    }
+}

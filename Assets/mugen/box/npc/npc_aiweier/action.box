@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 7334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_aiweier.skel",
+        "atlasPath": "mugen/spine/npc/npc_aiweier.atlas",
+        "animation": "action"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -101,
+                            "y": 0,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 198,
+                            "y": 10,
+                            "z": 830
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_aiweier.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_aiweier.skel",
+                "size": 74162,
+                "hash": "03bd38fcf5d29adc"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_aiweier.atlas",
+                "size": 3512,
+                "hash": "8407831eb7ede8f1"
+            }
+        ],
+        "select": {
+            "animation": "action",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "e932804639883550"
+    }
+}

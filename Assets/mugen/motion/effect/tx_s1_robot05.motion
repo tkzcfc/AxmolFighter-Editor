@@ -1,0 +1,137 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/effect/tx_s1_robot05/2.box"
+                }
+            ]
+        },
+        {
+            "name": "8",
+            "animations": [
+                {
+                    "id": "8",
+                    "type": "spine",
+                    "source": "8",
+                    "box": "mugen/box/effect/tx_s1_robot05/8.box"
+                }
+            ]
+        },
+        {
+            "name": "10",
+            "animations": [
+                {
+                    "id": "10",
+                    "type": "spine",
+                    "source": "10",
+                    "box": "mugen/box/effect/tx_s1_robot05/10.box"
+                }
+            ]
+        },
+        {
+            "name": "12",
+            "animations": [
+                {
+                    "id": "12",
+                    "type": "spine",
+                    "source": "12",
+                    "box": "mugen/box/effect/tx_s1_robot05/12.box"
+                }
+            ]
+        },
+        {
+            "name": "14",
+            "animations": [
+                {
+                    "id": "14",
+                    "type": "spine",
+                    "source": "14",
+                    "box": "mugen/box/effect/tx_s1_robot05/14.box"
+                }
+            ]
+        },
+        {
+            "name": "16",
+            "animations": [
+                {
+                    "id": "16",
+                    "type": "spine",
+                    "source": "16",
+                    "box": "mugen/box/effect/tx_s1_robot05/16.box"
+                }
+            ]
+        },
+        {
+            "name": "140",
+            "animations": [
+                {
+                    "id": "140",
+                    "type": "spine",
+                    "source": "140",
+                    "box": "mugen/box/effect/tx_s1_robot05/140.box"
+                }
+            ]
+        },
+        {
+            "name": "skill",
+            "animations": [
+                {
+                    "id": "skill",
+                    "type": "spine",
+                    "source": "skill",
+                    "box": "mugen/box/effect/tx_s1_robot05/skill.box"
+                }
+            ]
+        },
+        {
+            "name": "skill2",
+            "animations": [
+                {
+                    "id": "skill2",
+                    "type": "spine",
+                    "source": "skill2",
+                    "box": "mugen/box/effect/tx_s1_robot05/skill2.box"
+                }
+            ]
+        },
+        {
+            "name": "skill3",
+            "animations": [
+                {
+                    "id": "skill3",
+                    "type": "spine",
+                    "source": "skill3",
+                    "box": "mugen/box/effect/tx_s1_robot05/skill3.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_s1_robot05.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_s1_robot05.skel",
+                "select": "animationNames",
+                "count": 10,
+                "hash": "edd0baa254336844"
+            }
+        ],
+        "outputHash": "33b80ca06c52ae10"
+    }
+}

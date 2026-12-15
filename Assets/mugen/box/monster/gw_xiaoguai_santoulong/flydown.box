@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_santoulong.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_santoulong.atlas",
+        "animation": "flydown"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -184,
+                            "y": 0,
+                            "z": -24
+                        },
+                        "size": {
+                            "x": 403,
+                            "y": 10,
+                            "z": 395
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_santoulong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_santoulong.skel",
+                "size": 172206,
+                "hash": "72317fa1cd60f34e"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_santoulong.atlas",
+                "size": 3599,
+                "hash": "e383de8c000c6f15"
+            }
+        ],
+        "select": {
+            "animation": "flydown",
+            "index": 10,
+            "count": 27
+        },
+        "outputHash": "0703936df490e3d3"
+    }
+}

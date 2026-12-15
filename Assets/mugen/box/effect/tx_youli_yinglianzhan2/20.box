@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 800,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_youli_yinglianzhan2.skel",
+        "atlasPath": "mugen/spine/effect/tx_youli_yinglianzhan2.atlas",
+        "animation": "20"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -97,
+                            "y": -20,
+                            "z": -96
+                        },
+                        "size": {
+                            "x": 192,
+                            "y": 40,
+                            "z": 192
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_youli_yinglianzhan2.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_yinglianzhan2.skel",
+                "size": 27498,
+                "hash": "4c75e8456249671d"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_yinglianzhan2.atlas",
+                "size": 6076,
+                "hash": "4ada15ce3dfb0106"
+            }
+        ],
+        "select": {
+            "animation": "20",
+            "index": 9,
+            "count": 19
+        },
+        "outputHash": "db9b0cf795155d13"
+    }
+}

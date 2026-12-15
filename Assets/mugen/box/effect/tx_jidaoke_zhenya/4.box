@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 500,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_jidaoke_zhenya.skel",
+        "atlasPath": "mugen/spine/effect/tx_jidaoke_zhenya.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 63,
+                            "y": -66,
+                            "z": 309
+                        },
+                        "size": {
+                            "x": 33,
+                            "y": 133,
+                            "z": 266
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 133,
+            "depthPosY": -66
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_jidaoke_zhenya.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_jidaoke_zhenya.skel",
+                "size": 34952,
+                "hash": "05b9289711965da7"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_jidaoke_zhenya.atlas",
+                "size": 10208,
+                "hash": "a62ace2f537e27ab"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "c5404decb168bac0"
+    }
+}

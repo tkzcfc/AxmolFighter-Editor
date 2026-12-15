@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1067,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_godweapon/new/ui_tx_wuzhuang_zaxiang.skel",
+        "atlasPath": "mugen/spine/ui/afy_godweapon/new/ui_tx_wuzhuang_zaxiang.atlas",
+        "animation": "yijihuo"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_godweapon/new/ui_tx_wuzhuang_zaxiang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_godweapon/new/ui_tx_wuzhuang_zaxiang.skel",
+                "size": 2012,
+                "hash": "6cc2623d18064598"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_godweapon/new/ui_tx_wuzhuang_zaxiang.atlas",
+                "size": 1753,
+                "hash": "55602669ba7b1380"
+            }
+        ],
+        "select": {
+            "animation": "yijihuo",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "f9ee29f9882cbbec"
+    }
+}

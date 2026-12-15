@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_ult_qunxingssr.skel",
+        "atlasPath": "mugen/spine/effect/tx_ult_qunxingssr.atlas",
+        "animation": "animation2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ult_qunxingssr.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ult_qunxingssr.skel",
+                "size": 93977,
+                "hash": "1d590d9f2e6631d8"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ult_qunxingssr.atlas",
+                "size": 5431,
+                "hash": "d158567dcb78b270"
+            }
+        ],
+        "select": {
+            "animation": "animation2",
+            "index": 3,
+            "count": 4
+        },
+        "outputHash": "9c5be9ef988abe28"
+    }
+}

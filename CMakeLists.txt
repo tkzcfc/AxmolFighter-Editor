@@ -133,10 +133,16 @@ if(_AX_TESTS)
 endif()
 
 foreach(EDITOR_TARGET ${EDITOR_TARGETS})
+  target_compile_definitions(${EDITOR_TARGET} PRIVATE VFS_WITH_AXMOL=1
+    EDITOR_WORKSPACE_FILE="${CMAKE_CURRENT_SOURCE_DIR}/Workspace.json")
   target_sources(${EDITOR_TARGET} PRIVATE ${EDITOR_AITREE_SOURCES})
+  if(MSVC)
+    target_compile_options(${EDITOR_TARGET} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/Zc:preprocessor>)
+  endif()
   target_include_directories(${EDITOR_TARGET} BEFORE PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/Source/3rd/spine")
   target_include_directories(${EDITOR_TARGET} PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/Source/3rd"
     "${_AX_ROOT}/extensions/ImGui/src"
     "${_AX_ROOT}/extensions/ImGui/src/ImGui"
     "${_AX_ROOT}/extensions/spine/src"

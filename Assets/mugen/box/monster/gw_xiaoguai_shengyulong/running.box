@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_shengyulong.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_shengyulong.atlas",
+        "animation": "running"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -335,
+                            "y": -120,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 648,
+                            "y": 240,
+                            "z": 1002
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 240,
+            "depthPosY": -120
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_shengyulong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_shengyulong.skel",
+                "size": 205199,
+                "hash": "cfc7436ecb9bd5b2"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_shengyulong.atlas",
+                "size": 2291,
+                "hash": "5d2c76a0b0587c1f"
+            }
+        ],
+        "select": {
+            "animation": "running",
+            "index": 25,
+            "count": 35
+        },
+        "outputHash": "177d7873845990a1"
+    }
+}

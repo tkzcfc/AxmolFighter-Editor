@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/dialogue/rw_duihua_keyan4.skel",
+        "atlasPath": "mugen/spine/dialogue/rw_duihua_keyan4.atlas",
+        "animation": "anger"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/dialogue/rw_duihua_keyan4.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/dialogue/rw_duihua_keyan4.skel",
+                "size": 2235,
+                "hash": "b933711bbefc1b90"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/dialogue/rw_duihua_keyan4.atlas",
+                "size": 843,
+                "hash": "3b900d493ca56b89"
+            }
+        ],
+        "select": {
+            "animation": "anger",
+            "index": 0,
+            "count": 7
+        },
+        "outputHash": "0ad5a77c8008457d"
+    }
+}

@@ -1,0 +1,324 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "1000",
+            "animations": [
+                {
+                    "id": "1000",
+                    "type": "spine",
+                    "source": "1000",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/1000.box"
+                }
+            ]
+        },
+        {
+            "name": "1002",
+            "animations": [
+                {
+                    "id": "1002",
+                    "type": "spine",
+                    "source": "1002",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/1002.box"
+                }
+            ]
+        },
+        {
+            "name": "1004",
+            "animations": [
+                {
+                    "id": "1004",
+                    "type": "spine",
+                    "source": "1004",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/1004.box"
+                }
+            ]
+        },
+        {
+            "name": "2000",
+            "animations": [
+                {
+                    "id": "2000",
+                    "type": "spine",
+                    "source": "2000",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/2000.box"
+                }
+            ]
+        },
+        {
+            "name": "2002",
+            "animations": [
+                {
+                    "id": "2002",
+                    "type": "spine",
+                    "source": "2002",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/2002.box"
+                }
+            ]
+        },
+        {
+            "name": "2004",
+            "animations": [
+                {
+                    "id": "2004",
+                    "type": "spine",
+                    "source": "2004",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/2004.box"
+                }
+            ]
+        },
+        {
+            "name": "arimash",
+            "animations": [
+                {
+                    "id": "arimash",
+                    "type": "spine",
+                    "source": "arimash",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/arimash.box"
+                }
+            ]
+        },
+        {
+            "name": "death",
+            "animations": [
+                {
+                    "id": "death",
+                    "type": "spine",
+                    "source": "death",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/death.box"
+                }
+            ]
+        },
+        {
+            "name": "flydown",
+            "animations": [
+                {
+                    "id": "flydown",
+                    "type": "spine",
+                    "source": "flydown",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/flydown.box"
+                }
+            ]
+        },
+        {
+            "name": "flyup",
+            "animations": [
+                {
+                    "id": "flyup",
+                    "type": "spine",
+                    "source": "flyup",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/flyup.box"
+                }
+            ]
+        },
+        {
+            "name": "getup",
+            "animations": [
+                {
+                    "id": "getup",
+                    "type": "spine",
+                    "source": "getup",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/getup.box"
+                }
+            ]
+        },
+        {
+            "name": "gongji1",
+            "animations": [
+                {
+                    "id": "gongji1",
+                    "type": "spine",
+                    "source": "gongji1",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/gongji1.box"
+                }
+            ]
+        },
+        {
+            "name": "gongji2",
+            "animations": [
+                {
+                    "id": "gongji2",
+                    "type": "spine",
+                    "source": "gongji2",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/gongji2.box"
+                }
+            ]
+        },
+        {
+            "name": "ground",
+            "animations": [
+                {
+                    "id": "ground",
+                    "type": "spine",
+                    "source": "ground",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/ground.box"
+                }
+            ]
+        },
+        {
+            "name": "groundhit",
+            "animations": [
+                {
+                    "id": "groundhit",
+                    "type": "spine",
+                    "source": "groundhit",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/groundhit.box"
+                }
+            ]
+        },
+        {
+            "name": "heavyhit",
+            "animations": [
+                {
+                    "id": "heavyhit",
+                    "type": "spine",
+                    "source": "heavyhit",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/heavyhit.box"
+                }
+            ]
+        },
+        {
+            "name": "hit",
+            "animations": [
+                {
+                    "id": "hit",
+                    "type": "spine",
+                    "source": "hit",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/hit.box"
+                }
+            ]
+        },
+        {
+            "name": "hitswitch",
+            "animations": [
+                {
+                    "id": "hitswitch",
+                    "type": "spine",
+                    "source": "hitswitch",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/hitswitch.box"
+                }
+            ]
+        },
+        {
+            "name": "repel",
+            "animations": [
+                {
+                    "id": "repel",
+                    "type": "spine",
+                    "source": "repel",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/repel.box"
+                }
+            ]
+        },
+        {
+            "name": "repelswitch",
+            "animations": [
+                {
+                    "id": "repelswitch",
+                    "type": "spine",
+                    "source": "repelswitch",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/repelswitch.box"
+                }
+            ]
+        },
+        {
+            "name": "running",
+            "animations": [
+                {
+                    "id": "running",
+                    "type": "spine",
+                    "source": "running",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/running.box"
+                }
+            ]
+        },
+        {
+            "name": "smash",
+            "animations": [
+                {
+                    "id": "smash",
+                    "type": "spine",
+                    "source": "smash",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/smash.box"
+                }
+            ]
+        },
+        {
+            "name": "smashup",
+            "animations": [
+                {
+                    "id": "smashup",
+                    "type": "spine",
+                    "source": "smashup",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/smashup.box"
+                }
+            ]
+        },
+        {
+            "name": "stand",
+            "animations": [
+                {
+                    "id": "stand",
+                    "type": "spine",
+                    "source": "stand",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/stand.box"
+                }
+            ]
+        },
+        {
+            "name": "sustainedhit",
+            "animations": [
+                {
+                    "id": "sustainedhit",
+                    "type": "spine",
+                    "source": "sustainedhit",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/sustainedhit.box"
+                }
+            ]
+        },
+        {
+            "name": "takesahit",
+            "animations": [
+                {
+                    "id": "takesahit",
+                    "type": "spine",
+                    "source": "takesahit",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/takesahit.box"
+                }
+            ]
+        },
+        {
+            "name": "toground",
+            "animations": [
+                {
+                    "id": "toground",
+                    "type": "spine",
+                    "source": "toground",
+                    "box": "mugen/box/monster/gw_xiaoguai_shenyuanjiduokagong/toground.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_shenyuanjiduokagong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_shenyuanjiduokagong.skel",
+                "select": "animationNames",
+                "count": 27,
+                "hash": "51c60d14b1db1d6e"
+            }
+        ],
+        "outputHash": "f0e9a3200a990c42"
+    }
+}

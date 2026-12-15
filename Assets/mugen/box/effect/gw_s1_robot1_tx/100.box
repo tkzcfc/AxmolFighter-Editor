@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 967,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/gw_s1_robot1_tx.skel",
+        "atlasPath": "mugen/spine/effect/gw_s1_robot1_tx.atlas",
+        "animation": "100"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -40,
+                            "z": 4736
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 80,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/gw_s1_robot1_tx.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/gw_s1_robot1_tx.skel",
+                "size": 16741,
+                "hash": "3d5b0102ce52b834"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/gw_s1_robot1_tx.atlas",
+                "size": 12050,
+                "hash": "106fedf0ebba8a0c"
+            }
+        ],
+        "select": {
+            "animation": "100",
+            "index": 4,
+            "count": 7
+        },
+        "outputHash": "9dc84ce24e392c3d"
+    }
+}

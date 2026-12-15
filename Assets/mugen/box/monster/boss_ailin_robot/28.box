@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 534,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/boss_ailin_robot.skel",
+        "atlasPath": "mugen/spine/monster/boss_ailin_robot.atlas",
+        "animation": "28"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -151,
+                            "z": 2321
+                        },
+                        "size": {
+                            "x": 31,
+                            "y": 302,
+                            "z": 33
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 302,
+            "depthPosY": -151
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/boss_ailin_robot.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/boss_ailin_robot.skel",
+                "size": 237400,
+                "hash": "883adb339098593f"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/boss_ailin_robot.atlas",
+                "size": 10890,
+                "hash": "0275b3c50201cbc5"
+            }
+        ],
+        "select": {
+            "animation": "28",
+            "index": 14,
+            "count": 41
+        },
+        "outputHash": "e3b3365ec1304fcf"
+    }
+}

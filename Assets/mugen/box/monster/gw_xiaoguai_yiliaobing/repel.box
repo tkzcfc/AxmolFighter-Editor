@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_yiliaobing.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_yiliaobing.atlas",
+        "animation": "repel"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -79,
+                            "y": -60,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 124,
+                            "y": 120,
+                            "z": 391
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_yiliaobing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_yiliaobing.skel",
+                "size": 119153,
+                "hash": "10805af768067c03"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_yiliaobing.atlas",
+                "size": 3769,
+                "hash": "8a0f01e57c4261d0"
+            }
+        ],
+        "select": {
+            "animation": "repel",
+            "index": 13,
+            "count": 22
+        },
+        "outputHash": "ebea696b2a60ae40"
+    }
+}

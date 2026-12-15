@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/dialogue/rw_duihua_luren.skel",
+        "atlasPath": "mugen/spine/dialogue/rw_duihua_luren.atlas",
+        "animation": "fuweng"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/dialogue/rw_duihua_luren.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/dialogue/rw_duihua_luren.skel",
+                "size": 760,
+                "hash": "3916e411740a3904"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/dialogue/rw_duihua_luren.atlas",
+                "size": 895,
+                "hash": "b83b0473af75ee44"
+            }
+        ],
+        "select": {
+            "animation": "fuweng",
+            "index": 0,
+            "count": 8
+        },
+        "outputHash": "047d8fef6decc24a"
+    }
+}

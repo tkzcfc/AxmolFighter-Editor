@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/hero/mx_huoban05_ailin.skel",
+        "atlasPath": "mugen/spine/hero/mx_huoban05_ailin.atlas",
+        "animation": "smashup"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -137,
+                            "y": -120,
+                            "z": -1
+                        },
+                        "size": {
+                            "x": 274,
+                            "y": 240,
+                            "z": 717
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 240,
+            "depthPosY": -120
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/hero/mx_huoban05_ailin.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/mx_huoban05_ailin.skel",
+                "size": 1171809,
+                "hash": "2518d5952866d328"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/mx_huoban05_ailin.atlas",
+                "size": 30838,
+                "hash": "6df333ad24ab32d0"
+            }
+        ],
+        "select": {
+            "animation": "smashup",
+            "index": 80,
+            "count": 84
+        },
+        "outputHash": "3740ca4acc0f6380"
+    }
+}

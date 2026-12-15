@@ -27,7 +27,7 @@ bool BoxEditActions::hasKey(int trackIndex, int keyIndex) const
 
 bool BoxEditActions::canAddKey() const
 {
-    return hasTrack(m_session.selectedTrack) && m_document.data().duration > 0;
+    return !m_document.isReadOnly() && hasTrack(m_session.selectedTrack) && m_document.data().duration > 0;
 }
 
 void BoxEditActions::addKey()
@@ -41,7 +41,7 @@ void BoxEditActions::addKey()
 
 void BoxEditActions::pasteKey(int trackIndex)
 {
-    if (!hasTrack(trackIndex) || m_document.data().duration <= 0 || !m_session.hasKeyClipboard())
+    if (m_document.isReadOnly() || !hasTrack(trackIndex) || m_document.data().duration <= 0 || !m_session.hasKeyClipboard())
         return;
     BoxTrack& track = m_document.data().tracks[trackIndex];
     BoxKey key = m_session.keyClipboard();
@@ -53,7 +53,7 @@ void BoxEditActions::pasteKey(int trackIndex)
 
 void BoxEditActions::moveKey(int trackIndex, int keyIndex, BoxKey key)
 {
-    if (!hasKey(trackIndex, keyIndex))
+    if (m_document.isReadOnly() || !hasKey(trackIndex, keyIndex))
         return;
     BoxTrack& track = m_document.data().tracks[trackIndex];
     key.timeMs = std::clamp(key.timeMs, 0, std::max(0, m_document.data().duration - 1));
@@ -66,7 +66,7 @@ void BoxEditActions::moveKey(int trackIndex, int keyIndex, BoxKey key)
 
 void BoxEditActions::clearKey(int trackIndex, int keyIndex)
 {
-    if (!hasKey(trackIndex, keyIndex))
+    if (m_document.isReadOnly() || !hasKey(trackIndex, keyIndex))
         return;
     m_document.data().tracks[trackIndex].keys[keyIndex].box.reset();
     m_document.markDirty();
@@ -74,7 +74,7 @@ void BoxEditActions::clearKey(int trackIndex, int keyIndex)
 
 void BoxEditActions::deleteKey(int trackIndex, int keyIndex)
 {
-    if (!hasKey(trackIndex, keyIndex))
+    if (m_document.isReadOnly() || !hasKey(trackIndex, keyIndex))
         return;
     auto& keys = m_document.data().tracks[trackIndex].keys;
     keys.erase(keys.begin() + keyIndex);
@@ -85,7 +85,7 @@ void BoxEditActions::deleteKey(int trackIndex, int keyIndex)
 
 void BoxEditActions::createKeyBox(int trackIndex, int keyIndex)
 {
-    if (!hasKey(trackIndex, keyIndex))
+    if (m_document.isReadOnly() || !hasKey(trackIndex, keyIndex))
         return;
     BoxKey& key = m_document.data().tracks[trackIndex].keys[keyIndex];
     if (key.box)
@@ -96,7 +96,7 @@ void BoxEditActions::createKeyBox(int trackIndex, int keyIndex)
 
 void BoxEditActions::shiftKeys(int delta)
 {
-    if (!hasTrack(m_session.selectedTrack))
+    if (m_document.isReadOnly() || !hasTrack(m_session.selectedTrack))
         return;
     auto& keys = m_document.data().tracks[m_session.selectedTrack].keys;
     if (keys.empty())
@@ -115,6 +115,8 @@ void BoxEditActions::shiftKeys(int delta)
 
 void BoxEditActions::addTrack()
 {
+    if (m_document.isReadOnly())
+        return;
     auto& tracks = m_document.data().tracks;
     tracks.push_back({"track" + std::to_string(tracks.size() + 1), "hitbox", {}});
     m_document.markDirty();
@@ -124,7 +126,7 @@ void BoxEditActions::addTrack()
 
 void BoxEditActions::duplicateTrack()
 {
-    if (!hasTrack(m_session.selectedTrack))
+    if (m_document.isReadOnly() || !hasTrack(m_session.selectedTrack))
         return;
     auto& tracks = m_document.data().tracks;
     BoxTrack copy = tracks[m_session.selectedTrack];
@@ -136,7 +138,7 @@ void BoxEditActions::duplicateTrack()
 
 void BoxEditActions::pasteTrack()
 {
-    if (!hasTrack(m_session.selectedTrack) || !m_session.hasTrackClipboard())
+    if (m_document.isReadOnly() || !hasTrack(m_session.selectedTrack) || !m_session.hasTrackClipboard())
         return;
     BoxTrack copy = m_session.trackClipboard();
     copy.name += " Copy";
@@ -147,6 +149,8 @@ void BoxEditActions::pasteTrack()
 
 void BoxEditActions::addEvent()
 {
+    if (m_document.isReadOnly())
+        return;
     auto& events = m_document.data().events;
     events.push_back({m_session.playheadMs(), "event", ""});
     m_document.markDirty();
@@ -155,6 +159,8 @@ void BoxEditActions::addEvent()
 
 void BoxEditActions::setEventTime(int timeMs)
 {
+    if (m_document.isReadOnly())
+        return;
     auto& data = m_document.data();
     if (m_session.selectedEvent < 0 || m_session.selectedEvent >= static_cast<int>(data.events.size()))
         return;
@@ -164,6 +170,8 @@ void BoxEditActions::setEventTime(int timeMs)
 
 void BoxEditActions::setDuration(int durationMs)
 {
+    if (m_document.isReadOnly())
+        return;
     m_document.data().duration = std::max(0, durationMs);
     m_document.normalizeToDuration();
     m_document.markDirty();

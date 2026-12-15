@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_kaboke.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_kaboke.atlas",
+        "animation": "takesahit"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -97,
+                            "y": -60,
+                            "z": 94
+                        },
+                        "size": {
+                            "x": 225,
+                            "y": 120,
+                            "z": 419
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_kaboke.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_kaboke.skel",
+                "size": 343851,
+                "hash": "eebdecd444437c82"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_kaboke.atlas",
+                "size": 3767,
+                "hash": "0feff78a365ec030"
+            }
+        ],
+        "select": {
+            "animation": "takesahit",
+            "index": 32,
+            "count": 34
+        },
+        "outputHash": "c180ab53f2c82b8b"
+    }
+}

@@ -1,0 +1,88 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 500,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_wuqi_liujimiezhiyan.skel",
+        "atlasPath": "mugen/spine/effect/tx_wuqi_liujimiezhiyan.atlas",
+        "animation": "2010"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 51,
+                            "y": -20,
+                            "z": -113
+                        },
+                        "size": {
+                            "x": 131,
+                            "y": 40,
+                            "z": 287
+                        }
+                    }
+                },
+                {
+                    "timeMs": 367,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -20,
+                            "z": 1376
+                        },
+                        "size": {
+                            "x": 96,
+                            "y": 40,
+                            "z": 65
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqi_liujimiezhiyan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqi_liujimiezhiyan.skel",
+                "size": 81920,
+                "hash": "5bdf3367c7caa9cb"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqi_liujimiezhiyan.atlas",
+                "size": 4791,
+                "hash": "20d65829e5469157"
+            }
+        ],
+        "select": {
+            "animation": "2010",
+            "index": 16,
+            "count": 23
+        },
+        "outputHash": "2f75e0d7f76558ef"
+    }
+}

@@ -1,0 +1,77 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 400,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_youli_houshan.skel",
+        "atlasPath": "mugen/spine/effect/tx_youli_houshan.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -3,
+                            "y": -20,
+                            "z": -4
+                        },
+                        "size": {
+                            "x": 680,
+                            "y": 40,
+                            "z": 263
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_youli_houshan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_houshan.skel",
+                "size": 11313,
+                "hash": "16b65b8511f113cb"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_houshan.atlas",
+                "size": 4298,
+                "hash": "da67fa752d67bbf9"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 6
+        },
+        "outputHash": "714fbbdfcad63dd4"
+    }
+}

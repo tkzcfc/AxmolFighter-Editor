@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 300,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_youli_houtiaozhan.skel",
+        "atlasPath": "mugen/spine/effect/tx_youli_houtiaozhan.atlas",
+        "animation": "16"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -96,
+                            "y": -20,
+                            "z": -96
+                        },
+                        "size": {
+                            "x": 192,
+                            "y": 40,
+                            "z": 192
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_youli_houtiaozhan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_houtiaozhan.skel",
+                "size": 8619,
+                "hash": "f9913be96b304d8f"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_houtiaozhan.atlas",
+                "size": 6866,
+                "hash": "f13fa24778141019"
+            }
+        ],
+        "select": {
+            "animation": "16",
+            "index": 8,
+            "count": 12
+        },
+        "outputHash": "0fb8e74b7d2e19b1"
+    }
+}

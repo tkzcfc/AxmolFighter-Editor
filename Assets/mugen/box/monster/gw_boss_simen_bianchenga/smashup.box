@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_simen_bianchenga.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_simen_bianchenga.atlas",
+        "animation": "smashup"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -130,
+                            "y": -30,
+                            "z": 50
+                        },
+                        "size": {
+                            "x": 259,
+                            "y": 60,
+                            "z": 321
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 60,
+            "depthPosY": -30
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_simen_bianchenga.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_simen_bianchenga.skel",
+                "size": 117630,
+                "hash": "f1d51ec597a23c71"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_simen_bianchenga.atlas",
+                "size": 5778,
+                "hash": "99e7caafcf715ca6"
+            }
+        ],
+        "select": {
+            "animation": "smashup",
+            "index": 17,
+            "count": 22
+        },
+        "outputHash": "705a0972d48f43ee"
+    }
+}

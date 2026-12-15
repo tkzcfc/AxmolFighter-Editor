@@ -1,0 +1,122 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 534,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_tiaopi.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_tiaopi.atlas",
+        "animation": "10"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -158,
+                            "y": -20,
+                            "z": -13
+                        },
+                        "size": {
+                            "x": 291,
+                            "y": 40,
+                            "z": 260
+                        }
+                    }
+                },
+                {
+                    "timeMs": 34,
+                    "box": {
+                        "pos": {
+                            "x": -197,
+                            "y": -20,
+                            "z": -16
+                        },
+                        "size": {
+                            "x": 326,
+                            "y": 40,
+                            "z": 300
+                        }
+                    }
+                },
+                {
+                    "timeMs": 67,
+                    "box": {
+                        "pos": {
+                            "x": -239,
+                            "y": -20,
+                            "z": -16
+                        },
+                        "size": {
+                            "x": 399,
+                            "y": 40,
+                            "z": 348
+                        }
+                    }
+                },
+                {
+                    "timeMs": 100,
+                    "box": {
+                        "pos": {
+                            "x": -263,
+                            "y": -20,
+                            "z": -24
+                        },
+                        "size": {
+                            "x": 468,
+                            "y": 40,
+                            "z": 389
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_tiaopi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_tiaopi.skel",
+                "size": 81677,
+                "hash": "1e37f308bc5bca09"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_tiaopi.atlas",
+                "size": 6594,
+                "hash": "2bad6b8ee7d459f1"
+            }
+        ],
+        "select": {
+            "animation": "10",
+            "index": 5,
+            "count": 24
+        },
+        "outputHash": "07c122ad0e6311f9"
+    }
+}

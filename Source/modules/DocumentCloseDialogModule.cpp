@@ -37,6 +37,9 @@ void drawPrompt(EditorContext& context)
         case DocumentIntent::Restart:
             ImGui::TextUnformatted("Save changes to all modified documents before restarting?");
             break;
+        case DocumentIntent::ApplyWorkspace:
+            ImGui::TextUnformatted("Save changes to all modified documents before applying workspace changes?");
+            break;
         }
     }
 

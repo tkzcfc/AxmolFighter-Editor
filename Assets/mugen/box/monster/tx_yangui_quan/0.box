@@ -1,0 +1,163 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 767,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/tx_yangui_quan.skel",
+        "atlasPath": "mugen/spine/monster/tx_yangui_quan.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -110,
+                            "y": -20,
+                            "z": 766
+                        },
+                        "size": {
+                            "x": 224,
+                            "y": 40,
+                            "z": 294
+                        }
+                    }
+                },
+                {
+                    "timeMs": 34,
+                    "box": {
+                        "pos": {
+                            "x": -110,
+                            "y": -20,
+                            "z": 481
+                        },
+                        "size": {
+                            "x": 224,
+                            "y": 40,
+                            "z": 294
+                        }
+                    }
+                },
+                {
+                    "timeMs": 67,
+                    "box": {
+                        "pos": {
+                            "x": -110,
+                            "y": -20,
+                            "z": 222
+                        },
+                        "size": {
+                            "x": 224,
+                            "y": 40,
+                            "z": 294
+                        }
+                    }
+                },
+                {
+                    "timeMs": 100,
+                    "box": {
+                        "pos": {
+                            "x": -129,
+                            "y": -20,
+                            "z": -33
+                        },
+                        "size": {
+                            "x": 260,
+                            "y": 40,
+                            "z": 322
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": {
+                        "pos": {
+                            "x": -162,
+                            "y": -20,
+                            "z": -33
+                        },
+                        "size": {
+                            "x": 353,
+                            "y": 40,
+                            "z": 320
+                        }
+                    }
+                },
+                {
+                    "timeMs": 167,
+                    "box": {
+                        "pos": {
+                            "x": -162,
+                            "y": -20,
+                            "z": -33
+                        },
+                        "size": {
+                            "x": 353,
+                            "y": 40,
+                            "z": 354
+                        }
+                    }
+                },
+                {
+                    "timeMs": 301,
+                    "box": {
+                        "pos": {
+                            "x": -33,
+                            "y": -20,
+                            "z": 1148
+                        },
+                        "size": {
+                            "x": 67,
+                            "y": 40,
+                            "z": 36
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/tx_yangui_quan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/tx_yangui_quan.skel",
+                "size": 24679,
+                "hash": "3f2a0d023c5182ed"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/tx_yangui_quan.atlas",
+                "size": 10348,
+                "hash": "5167dd5f43800597"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 3
+        },
+        "outputHash": "67147a066367b07c"
+    }
+}

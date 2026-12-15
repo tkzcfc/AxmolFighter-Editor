@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 834,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_chognwu_shishi01.skel",
+        "atlasPath": "mugen/spine/effect/tx_chognwu_shishi01.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -2,
+                            "y": -20,
+                            "z": 298
+                        },
+                        "size": {
+                            "x": 3,
+                            "y": 40,
+                            "z": 3
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_chognwu_shishi01.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_chognwu_shishi01.skel",
+                "size": 6150,
+                "hash": "b0045135339eefc2"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_chognwu_shishi01.atlas",
+                "size": 2204,
+                "hash": "5e3666846e4ac148"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "aea5546fd7a9be85"
+    }
+}

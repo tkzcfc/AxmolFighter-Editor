@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_jumodun.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_jumodun.atlas",
+        "animation": "smashup"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -188,
+                            "y": -60,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 319,
+                            "y": 120,
+                            "z": 406
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_jumodun.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jumodun.skel",
+                "size": 105783,
+                "hash": "93f020290537456b"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jumodun.atlas",
+                "size": 2229,
+                "hash": "56fa6f143c4b768a"
+            }
+        ],
+        "select": {
+            "animation": "smashup",
+            "index": 21,
+            "count": 26
+        },
+        "outputHash": "4645c77b2e58482c"
+    }
+}

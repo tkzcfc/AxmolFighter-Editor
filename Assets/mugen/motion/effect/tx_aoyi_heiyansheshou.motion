@@ -1,0 +1,115 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "1000",
+            "animations": [
+                {
+                    "id": "1000",
+                    "type": "spine",
+                    "source": "1000",
+                    "box": "mugen/box/effect/tx_aoyi_heiyansheshou/1000.box"
+                }
+            ]
+        },
+        {
+            "name": "2000",
+            "animations": [
+                {
+                    "id": "2000",
+                    "type": "spine",
+                    "source": "2000",
+                    "box": "mugen/box/effect/tx_aoyi_heiyansheshou/2000.box"
+                }
+            ]
+        },
+        {
+            "name": "2100",
+            "animations": [
+                {
+                    "id": "2100",
+                    "type": "spine",
+                    "source": "2100",
+                    "box": "mugen/box/effect/tx_aoyi_heiyansheshou/2100.box"
+                }
+            ]
+        },
+        {
+            "name": "2200",
+            "animations": [
+                {
+                    "id": "2200",
+                    "type": "spine",
+                    "source": "2200",
+                    "box": "mugen/box/effect/tx_aoyi_heiyansheshou/2200.box"
+                }
+            ]
+        },
+        {
+            "name": "3000",
+            "animations": [
+                {
+                    "id": "3000",
+                    "type": "spine",
+                    "source": "3000",
+                    "box": "mugen/box/effect/tx_aoyi_heiyansheshou/3000.box"
+                }
+            ]
+        },
+        {
+            "name": "4000",
+            "animations": [
+                {
+                    "id": "4000",
+                    "type": "spine",
+                    "source": "4000",
+                    "box": "mugen/box/effect/tx_aoyi_heiyansheshou/4000.box"
+                }
+            ]
+        },
+        {
+            "name": "5000",
+            "animations": [
+                {
+                    "id": "5000",
+                    "type": "spine",
+                    "source": "5000",
+                    "box": "mugen/box/effect/tx_aoyi_heiyansheshou/5000.box"
+                }
+            ]
+        },
+        {
+            "name": "6000",
+            "animations": [
+                {
+                    "id": "6000",
+                    "type": "spine",
+                    "source": "6000",
+                    "box": "mugen/box/effect/tx_aoyi_heiyansheshou/6000.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_aoyi_heiyansheshou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_aoyi_heiyansheshou.skel",
+                "select": "animationNames",
+                "count": 8,
+                "hash": "84471b48e981b1ce"
+            }
+        ],
+        "outputHash": "1e142775d74e7ddc"
+    }
+}

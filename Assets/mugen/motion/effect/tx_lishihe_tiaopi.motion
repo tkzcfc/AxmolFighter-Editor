@@ -1,0 +1,291 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "0",
+            "animations": [
+                {
+                    "id": "0",
+                    "type": "spine",
+                    "source": "0",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/0.box"
+                }
+            ]
+        },
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/2.box"
+                }
+            ]
+        },
+        {
+            "name": "4",
+            "animations": [
+                {
+                    "id": "4",
+                    "type": "spine",
+                    "source": "4",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/4.box"
+                }
+            ]
+        },
+        {
+            "name": "6",
+            "animations": [
+                {
+                    "id": "6",
+                    "type": "spine",
+                    "source": "6",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/6.box"
+                }
+            ]
+        },
+        {
+            "name": "8",
+            "animations": [
+                {
+                    "id": "8",
+                    "type": "spine",
+                    "source": "8",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/8.box"
+                }
+            ]
+        },
+        {
+            "name": "10",
+            "animations": [
+                {
+                    "id": "10",
+                    "type": "spine",
+                    "source": "10",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/10.box"
+                }
+            ]
+        },
+        {
+            "name": "12",
+            "animations": [
+                {
+                    "id": "12",
+                    "type": "spine",
+                    "source": "12",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/12.box"
+                }
+            ]
+        },
+        {
+            "name": "14",
+            "animations": [
+                {
+                    "id": "14",
+                    "type": "spine",
+                    "source": "14",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/14.box"
+                }
+            ]
+        },
+        {
+            "name": "16",
+            "animations": [
+                {
+                    "id": "16",
+                    "type": "spine",
+                    "source": "16",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/16.box"
+                }
+            ]
+        },
+        {
+            "name": "18",
+            "animations": [
+                {
+                    "id": "18",
+                    "type": "spine",
+                    "source": "18",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/18.box"
+                }
+            ]
+        },
+        {
+            "name": "20",
+            "animations": [
+                {
+                    "id": "20",
+                    "type": "spine",
+                    "source": "20",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/20.box"
+                }
+            ]
+        },
+        {
+            "name": "22",
+            "animations": [
+                {
+                    "id": "22",
+                    "type": "spine",
+                    "source": "22",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/22.box"
+                }
+            ]
+        },
+        {
+            "name": "24",
+            "animations": [
+                {
+                    "id": "24",
+                    "type": "spine",
+                    "source": "24",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/24.box"
+                }
+            ]
+        },
+        {
+            "name": "26",
+            "animations": [
+                {
+                    "id": "26",
+                    "type": "spine",
+                    "source": "26",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/26.box"
+                }
+            ]
+        },
+        {
+            "name": "28",
+            "animations": [
+                {
+                    "id": "28",
+                    "type": "spine",
+                    "source": "28",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/28.box"
+                }
+            ]
+        },
+        {
+            "name": "555",
+            "animations": [
+                {
+                    "id": "555",
+                    "type": "spine",
+                    "source": "555",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/555.box"
+                }
+            ]
+        },
+        {
+            "name": "666",
+            "animations": [
+                {
+                    "id": "666",
+                    "type": "spine",
+                    "source": "666",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/666.box"
+                }
+            ]
+        },
+        {
+            "name": "777",
+            "animations": [
+                {
+                    "id": "777",
+                    "type": "spine",
+                    "source": "777",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/777.box"
+                }
+            ]
+        },
+        {
+            "name": "tianfen",
+            "animations": [
+                {
+                    "id": "tianfen",
+                    "type": "spine",
+                    "source": "tianfen",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/tianfen.box"
+                }
+            ]
+        },
+        {
+            "name": "tianfenA1",
+            "animations": [
+                {
+                    "id": "tianfenA1",
+                    "type": "spine",
+                    "source": "tianfenA1",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/tianfenA1.box"
+                }
+            ]
+        },
+        {
+            "name": "tianfenA2",
+            "animations": [
+                {
+                    "id": "tianfenA2",
+                    "type": "spine",
+                    "source": "tianfenA2",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/tianfenA2.box"
+                }
+            ]
+        },
+        {
+            "name": "tianfenA3",
+            "animations": [
+                {
+                    "id": "tianfenA3",
+                    "type": "spine",
+                    "source": "tianfenA3",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/tianfenA3.box"
+                }
+            ]
+        },
+        {
+            "name": "tianfenA4",
+            "animations": [
+                {
+                    "id": "tianfenA4",
+                    "type": "spine",
+                    "source": "tianfenA4",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/tianfenA4.box"
+                }
+            ]
+        },
+        {
+            "name": "xiugai",
+            "animations": [
+                {
+                    "id": "xiugai",
+                    "type": "spine",
+                    "source": "xiugai",
+                    "box": "mugen/box/effect/tx_lishihe_tiaopi/xiugai.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_tiaopi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_tiaopi.skel",
+                "select": "animationNames",
+                "count": 24,
+                "hash": "9d0011937935b5c5"
+            }
+        ],
+        "outputHash": "e876b7d10940b61a"
+    }
+}

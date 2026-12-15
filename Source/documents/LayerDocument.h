@@ -1,7 +1,7 @@
 #pragma once
 
 #include "framework/documents/DocumentGenMeta.h"
-#include "framework/documents/IEditorDocument.h"
+#include "documents/WorkspaceDocument.h"
 #include "layer/ShapePluginData.h"
 #include "scene/SceneDocument.h"
 
@@ -11,7 +11,7 @@
 
 namespace editor
 {
-class LayerDocument final : public IEditorDocument, public SceneDocument
+class LayerDocument final : public WorkspaceDocument, public SceneDocument
 {
 public:
     static constexpr int kCurrentVersion = 2;
@@ -43,6 +43,7 @@ public:
     std::uint64_t loadRevision() const;
 
 private:
+    bool sceneReadOnly() const override { return isReadOnly(); }
     bool loadFromJson(const std::string& json);
     std::string toJson() const;
     void resetToDefault();

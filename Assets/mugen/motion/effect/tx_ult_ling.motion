@@ -1,0 +1,49 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "animation",
+            "animations": [
+                {
+                    "id": "animation",
+                    "type": "spine",
+                    "source": "animation",
+                    "box": "/mugen/box/effect/tx_ult_ling/animation.box"
+                }
+            ]
+        },
+        {
+            "name": "animation2",
+            "animations": [
+                {
+                    "id": "animation2",
+                    "type": "spine",
+                    "source": "animation2",
+                    "box": "/mugen/box/effect/tx_ult_ling/animation2.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ult_ling.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ult_ling.skel",
+                "select": "animationNames",
+                "count": 2,
+                "hash": "87d8f6594afea5c0"
+            }
+        ],
+        "outputHash": "ecea2750c8fd27cb"
+    }
+}

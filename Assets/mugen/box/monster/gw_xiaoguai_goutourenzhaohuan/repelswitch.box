@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_goutourenzhaohuan.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_goutourenzhaohuan.atlas",
+        "animation": "repelswitch"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -69,
+                            "y": -50,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 185,
+                            "y": 100,
+                            "z": 247
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_goutourenzhaohuan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_goutourenzhaohuan.skel",
+                "size": 92969,
+                "hash": "ea9dc59d83ca3496"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_goutourenzhaohuan.atlas",
+                "size": 2091,
+                "hash": "a086d2768a9aa45f"
+            }
+        ],
+        "select": {
+            "animation": "repelswitch",
+            "index": 17,
+            "count": 25
+        },
+        "outputHash": "bf56749895feb6eb"
+    }
+}

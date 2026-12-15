@@ -8,15 +8,8 @@
 
 namespace editor
 {
-class ProjectSettings;
-
 struct EditorPreferences
 {
-    struct Workspace
-    {
-        std::string workingDirectoryOverride;
-    };
-
     struct NpkExporter
     {
         std::string npkDirectory;
@@ -57,7 +50,6 @@ struct EditorPreferences
         ShapeDefaults shape;
     };
 
-    Workspace workspace;
     NpkExporter npkExporter;
     Editor editor;
     ContentView contentView;
@@ -116,11 +108,6 @@ public:
     SceneColor shapeStrokeColor() const;
     void setShapeStrokeColor(const SceneColor& value);
     void clearShapeStrokeColor();
-
-    std::string workingDirectoryOverride() const;
-    void setWorkingDirectoryOverride(const std::string& path);
-    void clearWorkingDirectoryOverride();
-    void applyWorkingDirectory(ProjectSettings& settings) const;
 
     std::string npkExporterDirectory() const;
     void setNpkExporterDirectory(const std::string& path);

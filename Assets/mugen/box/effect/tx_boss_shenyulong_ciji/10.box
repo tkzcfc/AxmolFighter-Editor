@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 234,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_boss_shenyulong_ciji.skel",
+        "atlasPath": "mugen/spine/effect/tx_boss_shenyulong_ciji.atlas",
+        "animation": "10"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -80,
+                            "z": 1983
+                        },
+                        "size": {
+                            "x": 4,
+                            "y": 160,
+                            "z": 6
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 160,
+            "depthPosY": -80
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_shenyulong_ciji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_shenyulong_ciji.skel",
+                "size": 9104,
+                "hash": "808fc7825dfb2682"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_shenyulong_ciji.atlas",
+                "size": 873,
+                "hash": "75071e8d41c06396"
+            }
+        ],
+        "select": {
+            "animation": "10",
+            "index": 2,
+            "count": 12
+        },
+        "outputHash": "f840bec0c430dc09"
+    }
+}

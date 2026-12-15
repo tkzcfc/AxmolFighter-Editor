@@ -1,0 +1,269 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "0",
+            "animations": [
+                {
+                    "id": "0",
+                    "type": "spine",
+                    "source": "0",
+                    "box": "mugen/box/effect/tx_ling_dici/0.box"
+                }
+            ]
+        },
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/effect/tx_ling_dici/2.box"
+                }
+            ]
+        },
+        {
+            "name": "4",
+            "animations": [
+                {
+                    "id": "4",
+                    "type": "spine",
+                    "source": "4",
+                    "box": "mugen/box/effect/tx_ling_dici/4.box"
+                }
+            ]
+        },
+        {
+            "name": "6",
+            "animations": [
+                {
+                    "id": "6",
+                    "type": "spine",
+                    "source": "6",
+                    "box": "mugen/box/effect/tx_ling_dici/6.box"
+                }
+            ]
+        },
+        {
+            "name": "8",
+            "animations": [
+                {
+                    "id": "8",
+                    "type": "spine",
+                    "source": "8",
+                    "box": "mugen/box/effect/tx_ling_dici/8.box"
+                }
+            ]
+        },
+        {
+            "name": "10",
+            "animations": [
+                {
+                    "id": "10",
+                    "type": "spine",
+                    "source": "10",
+                    "box": "mugen/box/effect/tx_ling_dici/10.box"
+                }
+            ]
+        },
+        {
+            "name": "12",
+            "animations": [
+                {
+                    "id": "12",
+                    "type": "spine",
+                    "source": "12",
+                    "box": "mugen/box/effect/tx_ling_dici/12.box"
+                }
+            ]
+        },
+        {
+            "name": "14",
+            "animations": [
+                {
+                    "id": "14",
+                    "type": "spine",
+                    "source": "14",
+                    "box": "mugen/box/effect/tx_ling_dici/14.box"
+                }
+            ]
+        },
+        {
+            "name": "16",
+            "animations": [
+                {
+                    "id": "16",
+                    "type": "spine",
+                    "source": "16",
+                    "box": "mugen/box/effect/tx_ling_dici/16.box"
+                }
+            ]
+        },
+        {
+            "name": "18",
+            "animations": [
+                {
+                    "id": "18",
+                    "type": "spine",
+                    "source": "18",
+                    "box": "mugen/box/effect/tx_ling_dici/18.box"
+                }
+            ]
+        },
+        {
+            "name": "20",
+            "animations": [
+                {
+                    "id": "20",
+                    "type": "spine",
+                    "source": "20",
+                    "box": "mugen/box/effect/tx_ling_dici/20.box"
+                }
+            ]
+        },
+        {
+            "name": "22",
+            "animations": [
+                {
+                    "id": "22",
+                    "type": "spine",
+                    "source": "22",
+                    "box": "mugen/box/effect/tx_ling_dici/22.box"
+                }
+            ]
+        },
+        {
+            "name": "24",
+            "animations": [
+                {
+                    "id": "24",
+                    "type": "spine",
+                    "source": "24",
+                    "box": "mugen/box/effect/tx_ling_dici/24.box"
+                }
+            ]
+        },
+        {
+            "name": "26",
+            "animations": [
+                {
+                    "id": "26",
+                    "type": "spine",
+                    "source": "26",
+                    "box": "mugen/box/effect/tx_ling_dici/26.box"
+                }
+            ]
+        },
+        {
+            "name": "28",
+            "animations": [
+                {
+                    "id": "28",
+                    "type": "spine",
+                    "source": "28",
+                    "box": "mugen/box/effect/tx_ling_dici/28.box"
+                }
+            ]
+        },
+        {
+            "name": "30",
+            "animations": [
+                {
+                    "id": "30",
+                    "type": "spine",
+                    "source": "30",
+                    "box": "mugen/box/effect/tx_ling_dici/30.box"
+                }
+            ]
+        },
+        {
+            "name": "32",
+            "animations": [
+                {
+                    "id": "32",
+                    "type": "spine",
+                    "source": "32",
+                    "box": "mugen/box/effect/tx_ling_dici/32.box"
+                }
+            ]
+        },
+        {
+            "name": "34",
+            "animations": [
+                {
+                    "id": "34",
+                    "type": "spine",
+                    "source": "34",
+                    "box": "mugen/box/effect/tx_ling_dici/34.box"
+                }
+            ]
+        },
+        {
+            "name": "36",
+            "animations": [
+                {
+                    "id": "36",
+                    "type": "spine",
+                    "source": "36",
+                    "box": "mugen/box/effect/tx_ling_dici/36.box"
+                }
+            ]
+        },
+        {
+            "name": "38",
+            "animations": [
+                {
+                    "id": "38",
+                    "type": "spine",
+                    "source": "38",
+                    "box": "mugen/box/effect/tx_ling_dici/38.box"
+                }
+            ]
+        },
+        {
+            "name": "40",
+            "animations": [
+                {
+                    "id": "40",
+                    "type": "spine",
+                    "source": "40",
+                    "box": "mugen/box/effect/tx_ling_dici/40.box"
+                }
+            ]
+        },
+        {
+            "name": "tiaobengshanmao",
+            "animations": [
+                {
+                    "id": "tiaobengshanmao",
+                    "type": "spine",
+                    "source": "tiaobengshanmao",
+                    "box": "mugen/box/effect/tx_ling_dici/tiaobengshanmao.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ling_dici.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_dici.skel",
+                "select": "animationNames",
+                "count": 22,
+                "hash": "71d48f17affce28c"
+            }
+        ],
+        "outputHash": "f9b6b3f63c741a0a"
+    }
+}

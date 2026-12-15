@@ -149,6 +149,8 @@ SceneNode* SceneDocument::addChildSprite(const std::string& parentId)
 
 bool SceneDocument::canAddChild(const std::string& parentId) const
 {
+    if (sceneReadOnly())
+        return false;
     const SceneNode* parent = findNode(parentId);
     if (!parent)
         return false;
@@ -197,7 +199,7 @@ bool SceneDocument::reparentNode(const std::string& nodeId, const std::string& n
 
 bool SceneDocument::canMoveNodeSiblingOrder(const std::string& nodeId, SceneNodeSiblingMove move) const
 {
-    if (nodeId.empty() || nodeId == "root")
+    if (sceneReadOnly() || nodeId.empty() || nodeId == "root")
         return false;
 
     const SceneNode* parent = findParent(nodeId);
@@ -270,13 +272,13 @@ bool SceneDocument::moveNodeSiblingOrder(const std::string& nodeId, SceneNodeSib
 bool SceneDocument::canAlignSelectedNodeToParent() const
 {
     const SceneNode* node = selectedNode();
-    return node && node->id != "root" && !node->locked && findParent(node->id);
+    return !sceneReadOnly() && node && node->id != "root" && !node->locked && findParent(node->id);
 }
 
 bool SceneDocument::alignSelectedNodeToParent(SceneNodeParentAlignment alignment)
 {
     SceneNode* node = selectedNode();
-    if (!node || node->id == "root" || node->locked)
+    if (sceneReadOnly() || !node || node->id == "root" || node->locked)
         return false;
 
     const SceneNode* parent = findParent(node->id);
@@ -323,7 +325,7 @@ bool SceneDocument::alignSelectedNodeToParent(SceneNodeParentAlignment alignment
 
 bool SceneDocument::canDeleteNode(const std::string& nodeId) const
 {
-    if (nodeId.empty() || nodeId == "root")
+    if (sceneReadOnly() || nodeId.empty() || nodeId == "root")
         return false;
 
     const SceneNode* node = findNode(nodeId);
@@ -419,6 +421,8 @@ int SceneDocument::nodeCount() const
 
 bool SceneDocument::canUndo() const
 {
+    if (sceneReadOnly())
+        return false;
     if (!m_undoStack.empty())
         return true;
     return m_undoTransactionActive && sceneSnapshotKey(captureSceneSnapshot()) != m_undoTransactionKey;
@@ -426,6 +430,8 @@ bool SceneDocument::canUndo() const
 
 bool SceneDocument::undo()
 {
+    if (sceneReadOnly())
+        return false;
     ++m_transactionGeneration;
     if (m_undoTransactionActive)
         commitUndoTransaction();
@@ -445,7 +451,7 @@ bool SceneDocument::undo()
 
 bool SceneDocument::beginUndoTransaction()
 {
-    if (m_undoTransactionActive)
+    if (sceneReadOnly() || m_undoTransactionActive)
         return false;
 
     m_undoTransactionSnapshot = captureSceneSnapshot();

@@ -1,4 +1,5 @@
 #include "modules/AssetPreviewModule.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include "asset_browser/Asset.h"
 #include "asset_browser/AssetBrowserService.h"
@@ -30,22 +31,28 @@ void AssetPreviewModule::drawContent(EditorContext& context)
 
     const std::filesystem::path root = assetRoot(context);
     browser->rootAsset(root);
+    if (browser->isScanning())
+    {
+        ImGui::TextDisabled("Scanning assets...");
+        return;
+    }
     const Asset* asset = browser->findAsset(selection->selectedAssetPath());
     if (!asset)
     {
         ImGui::TextDisabled("Selected asset is no longer available.");
-        ImGui::TextWrapped("%s", selection->selectedAssetPath().generic_string().c_str());
+        ImGui::TextWrapped("%s", IEditorDocument::pathText(selection->selectedAssetPath()).c_str());
         return;
     }
 
     ImGui::TextUnformatted(asset->displayName.c_str());
-    ImGui::TextDisabled("%s", asset->relativePath.generic_string().c_str());
+    ImGui::TextDisabled("%s", IEditorDocument::pathText(asset->relativePath).c_str());
+    drawAssetOrigins(*asset);
     ImGui::Separator();
     asset->drawPreview(context, ImGui::GetContentRegionAvail());
 }
 
 std::filesystem::path AssetPreviewModule::assetRoot(EditorContext& context) const
 {
-    return std::filesystem::path(context.settings().resourceRoot()).lexically_normal();
+    return context.settings().resolvedResourceRoot();
 }
 }  // namespace editor

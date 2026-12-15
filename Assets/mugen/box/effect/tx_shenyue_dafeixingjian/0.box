@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 67,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_shenyue_dafeixingjian.skel",
+        "atlasPath": "mugen/spine/effect/tx_shenyue_dafeixingjian.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 31,
+                            "y": -15,
+                            "z": 33
+                        },
+                        "size": {
+                            "x": 31,
+                            "y": 31,
+                            "z": 31
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 31,
+            "depthPosY": -15
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shenyue_dafeixingjian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenyue_dafeixingjian.skel",
+                "size": 5815,
+                "hash": "b045b93b7c5ef498"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenyue_dafeixingjian.atlas",
+                "size": 2472,
+                "hash": "2a80dd1c6db078aa"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 4
+        },
+        "outputHash": "379ee6c18effd658"
+    }
+}

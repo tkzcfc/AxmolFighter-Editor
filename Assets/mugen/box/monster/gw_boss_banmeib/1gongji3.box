@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1034,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_banmeib.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_banmeib.atlas",
+        "animation": "1gongji3"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -69,
+                            "y": -60,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 174,
+                            "y": 120,
+                            "z": 441
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_banmeib.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_banmeib.skel",
+                "size": 256866,
+                "hash": "eae44b045186ce53"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_banmeib.atlas",
+                "size": 2867,
+                "hash": "2c3326fa4579809a"
+            }
+        ],
+        "select": {
+            "animation": "1gongji3",
+            "index": 12,
+            "count": 32
+        },
+        "outputHash": "0844598468255367"
+    }
+}

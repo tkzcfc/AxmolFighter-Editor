@@ -1,0 +1,103 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/hero/rw_newzhujue_lishihe.skel",
+        "atlasPath": "mugen/spine/hero/rw_newzhujue_lishihe.atlas",
+        "animation": "11016"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -63,
+                            "y": -80,
+                            "z": 3
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 160,
+                            "z": 704
+                        }
+                    }
+                },
+                {
+                    "timeMs": 100,
+                    "box": {
+                        "pos": {
+                            "x": -65,
+                            "y": -80,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 160,
+                            "z": 704
+                        }
+                    }
+                },
+                {
+                    "timeMs": 166,
+                    "box": {
+                        "pos": {
+                            "x": -65,
+                            "y": -80,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 160,
+                            "z": 704
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 160,
+            "depthPosY": -80
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/hero/rw_newzhujue_lishihe.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/rw_newzhujue_lishihe.skel",
+                "size": 7212409,
+                "hash": "14681b63dfd847bb"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/rw_newzhujue_lishihe.atlas",
+                "size": 17530,
+                "hash": "9b6f035664a5963f"
+            }
+        ],
+        "select": {
+            "animation": "11016",
+            "index": 137,
+            "count": 338
+        },
+        "outputHash": "8cd6d621b3d65818"
+    }
+}

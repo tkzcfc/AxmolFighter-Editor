@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1634,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_buff_jiasulingyu.skel",
+        "atlasPath": "mugen/spine/buff/tx_buff_jiasulingyu.atlas",
+        "animation": "continue"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_buff_jiasulingyu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_jiasulingyu.skel",
+                "size": 25526,
+                "hash": "35120cab430a5f79"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_jiasulingyu.atlas",
+                "size": 5299,
+                "hash": "305b8b7f50a6b0ae"
+            }
+        ],
+        "select": {
+            "animation": "continue",
+            "index": 1,
+            "count": 3
+        },
+        "outputHash": "b323800e4ffe6ec4"
+    }
+}

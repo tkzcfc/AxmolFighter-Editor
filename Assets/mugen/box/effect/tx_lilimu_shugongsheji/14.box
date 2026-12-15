@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 134,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lilimu_shugongsheji.skel",
+        "atlasPath": "mugen/spine/effect/tx_lilimu_shugongsheji.atlas",
+        "animation": "14"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -20,
+                            "z": 416
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 40,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lilimu_shugongsheji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_shugongsheji.skel",
+                "size": 19165,
+                "hash": "bb85d2b0e12b9577"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_shugongsheji.atlas",
+                "size": 12748,
+                "hash": "6a6442f423c0225d"
+            }
+        ],
+        "select": {
+            "animation": "14",
+            "index": 7,
+            "count": 15
+        },
+        "outputHash": "2ccfbc90f12f8f29"
+    }
+}

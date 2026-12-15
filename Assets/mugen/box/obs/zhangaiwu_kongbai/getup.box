@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/obs/zhangaiwu_kongbai.skel",
+        "atlasPath": "mugen/spine/obs/zhangaiwu_kongbai.atlas",
+        "animation": "getup"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -151,
+                            "y": 0,
+                            "z": -20
+                        },
+                        "size": {
+                            "x": 300,
+                            "y": 10,
+                            "z": 41
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/obs/zhangaiwu_kongbai.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/obs/zhangaiwu_kongbai.skel",
+                "size": 2175,
+                "hash": "c012eb5e031f9a3c"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/obs/zhangaiwu_kongbai.atlas",
+                "size": 197,
+                "hash": "a2d2a2eeb592b3ba"
+            }
+        ],
+        "select": {
+            "animation": "getup",
+            "index": 6,
+            "count": 21
+        },
+        "outputHash": "d5ba00e93068218d"
+    }
+}

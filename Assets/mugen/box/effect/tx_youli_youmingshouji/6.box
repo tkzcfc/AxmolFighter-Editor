@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 400,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_youli_youmingshouji.skel",
+        "atlasPath": "mugen/spine/effect/tx_youli_youmingshouji.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_youli_youmingshouji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_youmingshouji.skel",
+                "size": 11510,
+                "hash": "dd1f745f3c165033"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_youmingshouji.atlas",
+                "size": 2356,
+                "hash": "65b9248481a1b4d3"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 4
+        },
+        "outputHash": "8ca840f4a440c679"
+    }
+}

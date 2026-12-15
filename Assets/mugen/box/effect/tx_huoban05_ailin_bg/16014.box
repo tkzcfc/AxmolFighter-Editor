@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 534,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_huoban05_ailin_bg.skel",
+        "atlasPath": "mugen/spine/effect/tx_huoban05_ailin_bg.atlas",
+        "animation": "16014"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -669,
+                            "y": -80,
+                            "z": -461
+                        },
+                        "size": {
+                            "x": 2398,
+                            "y": 160,
+                            "z": 714
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 160,
+            "depthPosY": -80
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_huoban05_ailin_bg.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban05_ailin_bg.skel",
+                "size": 11063,
+                "hash": "37ccfb59fd173fe4"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban05_ailin_bg.atlas",
+                "size": 9597,
+                "hash": "78021340691949db"
+            }
+        ],
+        "select": {
+            "animation": "16014",
+            "index": 6,
+            "count": 16
+        },
+        "outputHash": "385f3f485b3e4251"
+    }
+}

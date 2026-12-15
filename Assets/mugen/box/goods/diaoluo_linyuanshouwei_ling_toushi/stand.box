@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/goods/diaoluo_linyuanshouwei_ling_toushi.skel",
+        "atlasPath": "mugen/spine/goods/diaoluo_linyuanshouwei_ling_toushi.atlas",
+        "animation": "stand"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -67,
+                            "y": 0,
+                            "z": -64
+                        },
+                        "size": {
+                            "x": 131,
+                            "y": 10,
+                            "z": 130
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/goods/diaoluo_linyuanshouwei_ling_toushi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/goods/diaoluo_linyuanshouwei_ling_toushi.skel",
+                "size": 509,
+                "hash": "fa0e74f76aa0cf9d"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/goods/diaoluo_linyuanshouwei_ling_toushi.atlas",
+                "size": 209,
+                "hash": "b9aa913dce6a061f"
+            }
+        ],
+        "select": {
+            "animation": "stand",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "500d19c44cb99362"
+    }
+}

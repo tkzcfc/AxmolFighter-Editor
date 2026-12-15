@@ -1,0 +1,7 @@
+{
+    "mounts": [
+        { "id": "box", "directory": "Assets/mugen/box", "point": "/mugen/box", "writable": true },
+        { "id": "motion", "directory": "Assets/mugen/motion", "point": "/mugen/motion", "writable": true },
+        { "id": "content", "directory": "../AxmolFighter-Client/Content", "point": "/", "writable": false }
+    ]
+}

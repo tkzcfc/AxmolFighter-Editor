@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 567,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_buff_xixue_demo.skel",
+        "atlasPath": "mugen/spine/buff/tx_buff_xixue_demo.atlas",
+        "animation": "xixue"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_buff_xixue_demo.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_xixue_demo.skel",
+                "size": 2124,
+                "hash": "568a4396670ed35d"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_xixue_demo.atlas",
+                "size": 3608,
+                "hash": "564fafa72d4f7599"
+            }
+        ],
+        "select": {
+            "animation": "xixue",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "f1489a8b25c63b9b"
+    }
+}

@@ -1,0 +1,96 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 467,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_bishabaolingjian.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_bishabaolingjian.atlas",
+        "animation": "14"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                },
+                {
+                    "timeMs": 100,
+                    "box": {
+                        "pos": {
+                            "x": -52,
+                            "y": -40,
+                            "z": -6
+                        },
+                        "size": {
+                            "x": 686,
+                            "y": 80,
+                            "z": 518
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": {
+                        "pos": {
+                            "x": -52,
+                            "y": -40,
+                            "z": -6
+                        },
+                        "size": {
+                            "x": 685,
+                            "y": 80,
+                            "z": 518
+                        }
+                    }
+                },
+                {
+                    "timeMs": 167,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_bishabaolingjian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_bishabaolingjian.skel",
+                "size": 14596,
+                "hash": "edd59913e2d1b5ef"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_bishabaolingjian.atlas",
+                "size": 2371,
+                "hash": "8ab9a8039ad67e16"
+            }
+        ],
+        "select": {
+            "animation": "14",
+            "index": 7,
+            "count": 12
+        },
+        "outputHash": "88d43b915de61aa0"
+    }
+}

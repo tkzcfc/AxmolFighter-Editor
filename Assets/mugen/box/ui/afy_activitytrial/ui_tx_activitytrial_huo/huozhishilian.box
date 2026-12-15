@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_activitytrial/ui_tx_activitytrial_huo.skel",
+        "atlasPath": "mugen/spine/ui/afy_activitytrial/ui_tx_activitytrial_huo.atlas",
+        "animation": "huozhishilian"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_activitytrial/ui_tx_activitytrial_huo.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_activitytrial/ui_tx_activitytrial_huo.skel",
+                "size": 1979,
+                "hash": "b0d0ed42b07a61f7"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_activitytrial/ui_tx_activitytrial_huo.atlas",
+                "size": 3357,
+                "hash": "e7c8f6c8559dcbc4"
+            }
+        ],
+        "select": {
+            "animation": "huozhishilian",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "e915e1a92eb31da2"
+    }
+}

@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1234,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_zhandou_ko.json",
+        "atlasPath": "mugen/spine/effect/tx_zhandou_ko.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 30,
+            "depthPosY": -15
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_zhandou_ko.json"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_zhandou_ko.json",
+                "size": 28174,
+                "hash": "16b3d6ecf5b91c82"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_zhandou_ko.atlas",
+                "size": 1212,
+                "hash": "84e94870bb66d927"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "d109173797e2d6e1"
+    }
+}

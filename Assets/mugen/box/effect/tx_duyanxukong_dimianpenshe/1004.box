@@ -1,0 +1,103 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 500,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_duyanxukong_dimianpenshe.skel",
+        "atlasPath": "mugen/spine/effect/tx_duyanxukong_dimianpenshe.atlas",
+        "animation": "1004"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -10,
+                            "z": 1535
+                        },
+                        "size": {
+                            "x": 96,
+                            "y": 20,
+                            "z": 65
+                        }
+                    }
+                },
+                {
+                    "timeMs": 34,
+                    "box": {
+                        "pos": {
+                            "x": -98,
+                            "y": -10,
+                            "z": -65
+                        },
+                        "size": {
+                            "x": 194,
+                            "y": 20,
+                            "z": 385
+                        }
+                    }
+                },
+                {
+                    "timeMs": 200,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -10,
+                            "z": 1535
+                        },
+                        "size": {
+                            "x": 96,
+                            "y": 20,
+                            "z": 65
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 20,
+            "depthPosY": -10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_duyanxukong_dimianpenshe.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_duyanxukong_dimianpenshe.skel",
+                "size": 11022,
+                "hash": "140c3a8044d64f55"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_duyanxukong_dimianpenshe.atlas",
+                "size": 7736,
+                "hash": "0403d2fec6dfc546"
+            }
+        ],
+        "select": {
+            "animation": "1004",
+            "index": 6,
+            "count": 8
+        },
+        "outputHash": "f87fe276726c8114"
+    }
+}

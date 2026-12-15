@@ -1,0 +1,111 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 900,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_pugong.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_pugong.atlas",
+        "animation": "8"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                },
+                {
+                    "timeMs": 67,
+                    "box": {
+                        "pos": {
+                            "x": -65,
+                            "y": -50,
+                            "z": -71
+                        },
+                        "size": {
+                            "x": 867,
+                            "y": 100,
+                            "z": 679
+                        }
+                    }
+                },
+                {
+                    "timeMs": 100,
+                    "box": {
+                        "pos": {
+                            "x": -80,
+                            "y": -50,
+                            "z": -73
+                        },
+                        "size": {
+                            "x": 948,
+                            "y": 100,
+                            "z": 692
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": {
+                        "pos": {
+                            "x": -104,
+                            "y": -50,
+                            "z": -52
+                        },
+                        "size": {
+                            "x": 1042,
+                            "y": 100,
+                            "z": 717
+                        }
+                    }
+                },
+                {
+                    "timeMs": 200,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_pugong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_pugong.skel",
+                "size": 10522,
+                "hash": "ba79d5ffdd2cd4f7"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_pugong.atlas",
+                "size": 1782,
+                "hash": "8cb72510045121df"
+            }
+        ],
+        "select": {
+            "animation": "8",
+            "index": 4,
+            "count": 6
+        },
+        "outputHash": "73ff0c14a04b43a1"
+    }
+}

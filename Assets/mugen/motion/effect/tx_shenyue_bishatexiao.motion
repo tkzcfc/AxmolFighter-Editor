@@ -1,0 +1,38 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "animation",
+            "animations": [
+                {
+                    "id": "animation",
+                    "type": "spine",
+                    "source": "animation",
+                    "box": "mugen/box/effect/tx_shenyue_bishatexiao/animation.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shenyue_bishatexiao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenyue_bishatexiao.skel",
+                "select": "animationNames",
+                "count": 1,
+                "hash": "badaa68514926931"
+            }
+        ],
+        "outputHash": "6c4a66201e6df7c7"
+    }
+}

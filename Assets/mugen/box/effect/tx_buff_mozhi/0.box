@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 134,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_buff_mozhi.skel",
+        "atlasPath": "mugen/spine/effect/tx_buff_mozhi.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -776,
+                            "y": -500,
+                            "z": -185
+                        },
+                        "size": {
+                            "x": 1440,
+                            "y": 1000,
+                            "z": 644
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 1000,
+            "depthPosY": -500
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_buff_mozhi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_buff_mozhi.skel",
+                "size": 81331,
+                "hash": "8969498309e24124"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_buff_mozhi.atlas",
+                "size": 11272,
+                "hash": "1852089e3b40f32f"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "99700a04636127e2"
+    }
+}

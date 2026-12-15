@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 767,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/por/tx_ui_sizhongchuansongmen.skel",
+        "atlasPath": "mugen/spine/por/tx_ui_sizhongchuansongmen.atlas",
+        "animation": "28"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -123,
+                            "y": 0,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 246,
+                            "y": 10,
+                            "z": 96
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/por/tx_ui_sizhongchuansongmen.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/por/tx_ui_sizhongchuansongmen.skel",
+                "size": 57055,
+                "hash": "aed19061296b5727"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/por/tx_ui_sizhongchuansongmen.atlas",
+                "size": 7865,
+                "hash": "02d142b215e37bb4"
+            }
+        ],
+        "select": {
+            "animation": "28",
+            "index": 28,
+            "count": 58
+        },
+        "outputHash": "4d0e5ea6e6a76eb9"
+    }
+}

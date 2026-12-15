@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_pengzhuang_zhiyuan.skel",
+        "atlasPath": "mugen/spine/effect/tx_pengzhuang_zhiyuan.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -65,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 199,
+                            "y": 130,
+                            "z": 38
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 130,
+            "depthPosY": -65
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_pengzhuang_zhiyuan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_pengzhuang_zhiyuan.skel",
+                "size": 3721,
+                "hash": "1d816e3027f215fd"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_pengzhuang_zhiyuan.atlas",
+                "size": 422,
+                "hash": "bd9e0e107653dfe7"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 8
+        },
+        "outputHash": "92d5a36f70f3b5a2"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 734,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_yangui_danmu.skel",
+        "atlasPath": "mugen/spine/effect/tx_yangui_danmu.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -95,
+                            "y": -28,
+                            "z": -80
+                        },
+                        "size": {
+                            "x": 175,
+                            "y": 57,
+                            "z": 163
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 57,
+            "depthPosY": -28
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_yangui_danmu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_yangui_danmu.skel",
+                "size": 8633,
+                "hash": "02f8b4facf656cbf"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_yangui_danmu.atlas",
+                "size": 4747,
+                "hash": "c549c9aa452f5af9"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "87fc68ce176b16e1"
+    }
+}

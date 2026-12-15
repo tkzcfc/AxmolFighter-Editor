@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 3334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_xiaoge.skel",
+        "atlasPath": "mugen/spine/npc/npc_xiaoge.atlas",
+        "animation": "stand"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -180,
+                            "y": 0,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 352,
+                            "y": 10,
+                            "z": 736
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_xiaoge.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_xiaoge.skel",
+                "size": 23311,
+                "hash": "110233e24b4fc314"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_xiaoge.atlas",
+                "size": 2945,
+                "hash": "8593905c036153ad"
+            }
+        ],
+        "select": {
+            "animation": "stand",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "887ce01c7f773b75"
+    }
+}

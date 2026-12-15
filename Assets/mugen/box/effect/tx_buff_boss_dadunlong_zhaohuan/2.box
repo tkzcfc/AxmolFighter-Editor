@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 867,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_buff_boss_dadunlong_zhaohuan.skel",
+        "atlasPath": "mugen/spine/effect/tx_buff_boss_dadunlong_zhaohuan.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 19,
+            "depthPosY": -9
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_buff_boss_dadunlong_zhaohuan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_buff_boss_dadunlong_zhaohuan.skel",
+                "size": 5552,
+                "hash": "8a217d4c5c482e67"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_buff_boss_dadunlong_zhaohuan.atlas",
+                "size": 2771,
+                "hash": "00850e6c090f87fc"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 3
+        },
+        "outputHash": "c75d23effa3c25ff"
+    }
+}

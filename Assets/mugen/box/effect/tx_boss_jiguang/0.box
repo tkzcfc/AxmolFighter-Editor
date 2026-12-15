@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1500,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_boss_jiguang.skel",
+        "atlasPath": "mugen/spine/effect/tx_boss_jiguang.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -65,
+                            "y": -15,
+                            "z": -64
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 30,
+                            "z": 128
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 30,
+            "depthPosY": -15
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_jiguang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_jiguang.skel",
+                "size": 19684,
+                "hash": "9d25c7582a1b9177"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_jiguang.atlas",
+                "size": 2912,
+                "hash": "628d7fe3a8b5d08f"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 5
+        },
+        "outputHash": "9d7f41ed195d95b5"
+    }
+}

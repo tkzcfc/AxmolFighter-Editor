@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_shenyuanjiduokazhang.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_shenyuanjiduokazhang.atlas",
+        "animation": "repel"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -55,
+                            "y": -50,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 108,
+                            "y": 100,
+                            "z": 286
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_shenyuanjiduokazhang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_shenyuanjiduokazhang.skel",
+                "size": 196320,
+                "hash": "086790213fd6484b"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_shenyuanjiduokazhang.atlas",
+                "size": 2654,
+                "hash": "9400d508831930dc"
+            }
+        ],
+        "select": {
+            "animation": "repel",
+            "index": 26,
+            "count": 35
+        },
+        "outputHash": "b60c07075874ce41"
+    }
+}

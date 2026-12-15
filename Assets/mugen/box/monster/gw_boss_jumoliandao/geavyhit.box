@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_jumoliandao.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_jumoliandao.atlas",
+        "animation": "geavyhit"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -187,
+                            "y": -50,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 356,
+                            "y": 100,
+                            "z": 349
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_jumoliandao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jumoliandao.skel",
+                "size": 210750,
+                "hash": "1fbb2be5ec1e4588"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jumoliandao.atlas",
+                "size": 2211,
+                "hash": "ac178126edd1cca4"
+            }
+        ],
+        "select": {
+            "animation": "geavyhit",
+            "index": 9,
+            "count": 25
+        },
+        "outputHash": "2d45f87890ee05a4"
+    }
+}

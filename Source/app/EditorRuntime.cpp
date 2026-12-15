@@ -12,6 +12,7 @@
 #include "core/LayoutService.h"
 #include "core/ModalDialogService.h"
 #include "core/ShortcutRouting.h"
+#include "core/WorkspaceService.h"
 #include "document_editors/DocumentEditorRegistry.h"
 #include "framework/documents/DocumentCloseService.h"
 #include "framework/panels/PanelCatalog.h"
@@ -31,9 +32,8 @@ void EditorRuntime::initialize()
     auto panelVisibility = std::make_shared<PanelVisibilityService>();
     m_context.services().add(panelVisibility);
     m_context.services().add(std::make_shared<ApplicationRestartService>());
-    auto preferences = std::make_shared<EditorPreferencesService>();
-    m_context.services().add(preferences);
-    preferences->applyWorkingDirectory(m_context.settings());
+    m_context.services().add(std::make_shared<EditorPreferencesService>());
+    m_context.services().add(std::make_shared<WorkspaceService>());
     m_context.services().add(std::make_shared<EditorLogService>());
     m_context.services().add(std::make_shared<DocumentCloseService>());
     m_context.services().add(std::make_shared<ModalDialogService>());

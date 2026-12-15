@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 5334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_wuqijineng_judu.skel",
+        "atlasPath": "mugen/spine/effect/tx_wuqijineng_judu.atlas",
+        "animation": "18"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -453,
+                            "y": -133,
+                            "z": -192
+                        },
+                        "size": {
+                            "x": 924,
+                            "y": 267,
+                            "z": 405
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 267,
+            "depthPosY": -133
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqijineng_judu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqijineng_judu.skel",
+                "size": 23774,
+                "hash": "846fc61381c69d18"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqijineng_judu.atlas",
+                "size": 200,
+                "hash": "6304ed9f6f9573dd"
+            }
+        ],
+        "select": {
+            "animation": "18",
+            "index": 9,
+            "count": 11
+        },
+        "outputHash": "b60732cf41b0d0cf"
+    }
+}

@@ -24,7 +24,7 @@ std::filesystem::path normalizedPath(const std::filesystem::path& path)
 
 std::string comparablePathKey(const std::filesystem::path& path)
 {
-    std::string key = normalizedPath(path).generic_string();
+    std::string key = IEditorDocument::pathText(normalizedPath(path));
 #ifdef _WIN32
     std::transform(key.begin(), key.end(), key.begin(), [](unsigned char value) {
         return static_cast<char>(std::tolower(value));

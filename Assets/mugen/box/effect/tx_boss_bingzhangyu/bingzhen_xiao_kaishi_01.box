@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 534,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_boss_bingzhangyu.skel",
+        "atlasPath": "mugen/spine/effect/tx_boss_bingzhangyu.atlas",
+        "animation": "bingzhen_xiao_kaishi_01"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": 0,
+                            "z": 1793
+                        },
+                        "size": {
+                            "x": 31,
+                            "y": 10,
+                            "z": 30
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_bingzhangyu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_bingzhangyu.skel",
+                "size": 17883,
+                "hash": "dcb0389151cf89c4"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_bingzhangyu.atlas",
+                "size": 6542,
+                "hash": "a91835e2f17d6727"
+            }
+        ],
+        "select": {
+            "animation": "bingzhen_xiao_kaishi_01",
+            "index": 31,
+            "count": 39
+        },
+        "outputHash": "320ca5af0fbfc677"
+    }
+}

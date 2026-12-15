@@ -1,4 +1,5 @@
 #include "asset_browser/TextureAsset.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include "ImGui/ImGuiPresenter.h"
 #include "base/Director.h"
@@ -64,11 +65,11 @@ void TextureAsset::drawTooltip() const
 
 void TextureAsset::drawPreview(EditorContext&, ImVec2 availableSize) const
 {
-    ax::Texture2D* texture = ax::Director::getInstance()->getTextureCache()->addImage(relativePath.generic_string());
+    ax::Texture2D* texture = ax::Director::getInstance()->getTextureCache()->addImage(IEditorDocument::pathText(absolutePath));
     if (!texture)
     {
         ImGui::TextDisabled("Unable to load texture.");
-        ImGui::TextWrapped("%s", relativePath.generic_string().c_str());
+        ImGui::TextWrapped("%s", IEditorDocument::pathText(relativePath).c_str());
         return;
     }
 

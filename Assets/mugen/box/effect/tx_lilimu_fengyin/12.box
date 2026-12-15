@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 134,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lilimu_fengyin.skel",
+        "atlasPath": "mugen/spine/effect/tx_lilimu_fengyin.atlas",
+        "animation": "12"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -360,
+                            "y": -30,
+                            "z": -47
+                        },
+                        "size": {
+                            "x": 741,
+                            "y": 60,
+                            "z": 621
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 60,
+            "depthPosY": -30
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lilimu_fengyin.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_fengyin.skel",
+                "size": 11495,
+                "hash": "0342549093c1a352"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_fengyin.atlas",
+                "size": 9807,
+                "hash": "3fb5b18a7085bef5"
+            }
+        ],
+        "select": {
+            "animation": "12",
+            "index": 6,
+            "count": 8
+        },
+        "outputHash": "0c055c24868ef3ce"
+    }
+}

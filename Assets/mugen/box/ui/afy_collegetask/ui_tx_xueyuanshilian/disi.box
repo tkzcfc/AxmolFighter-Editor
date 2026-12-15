@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 6667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_collegetask/ui_tx_xueyuanshilian.skel",
+        "atlasPath": "mugen/spine/ui/afy_collegetask/ui_tx_xueyuanshilian.atlas",
+        "animation": "disi"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_collegetask/ui_tx_xueyuanshilian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_collegetask/ui_tx_xueyuanshilian.skel",
+                "size": 10713,
+                "hash": "f0e0a2af20c574a4"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_collegetask/ui_tx_xueyuanshilian.atlas",
+                "size": 2666,
+                "hash": "8700e2b11304065e"
+            }
+        ],
+        "select": {
+            "animation": "disi",
+            "index": 2,
+            "count": 4
+        },
+        "outputHash": "5371890b966e400d"
+    }
+}

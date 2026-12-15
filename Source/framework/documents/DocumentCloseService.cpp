@@ -21,6 +21,7 @@ void DocumentCloseService::request(DocumentRegistry& registry, DocumentIntent in
         break;
     case DocumentIntent::Exit:
     case DocumentIntent::Restart:
+    case DocumentIntent::ApplyWorkspace:
         m_onConfirmed = std::move(onConfirmed);
         break;
     }

@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 6000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_lilimu_leijingling_chui.skel",
+        "atlasPath": "mugen/spine/buff/tx_lilimu_leijingling_chui.atlas",
+        "animation": "continue"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_lilimu_leijingling_chui.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_lilimu_leijingling_chui.skel",
+                "size": 83881,
+                "hash": "045f51e835e4e206"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_lilimu_leijingling_chui.atlas",
+                "size": 4389,
+                "hash": "1c471a992bc406ce"
+            }
+        ],
+        "select": {
+            "animation": "continue",
+            "index": 1,
+            "count": 6
+        },
+        "outputHash": "e71df357c472cb9d"
+    }
+}

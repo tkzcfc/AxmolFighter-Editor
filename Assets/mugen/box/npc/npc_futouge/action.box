@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 5934,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_futouge.skel",
+        "atlasPath": "mugen/spine/npc/npc_futouge.atlas",
+        "animation": "action"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -161,
+                            "y": 0,
+                            "z": -32
+                        },
+                        "size": {
+                            "x": 320,
+                            "y": 10,
+                            "z": 832
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_futouge.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_futouge.skel",
+                "size": 65664,
+                "hash": "cce0eeafa159ce24"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_futouge.atlas",
+                "size": 2928,
+                "hash": "e826cf7011b2bba1"
+            }
+        ],
+        "select": {
+            "animation": "action",
+            "index": 1,
+            "count": 3
+        },
+        "outputHash": "ef43df5366e846d9"
+    }
+}

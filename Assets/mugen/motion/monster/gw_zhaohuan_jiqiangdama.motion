@@ -1,0 +1,379 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "0",
+            "animations": [
+                {
+                    "id": "0",
+                    "type": "spine",
+                    "source": "0",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/0.box"
+                }
+            ]
+        },
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/2.box"
+                }
+            ]
+        },
+        {
+            "name": "4",
+            "animations": [
+                {
+                    "id": "4",
+                    "type": "spine",
+                    "source": "4",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/4.box"
+                }
+            ]
+        },
+        {
+            "name": "6",
+            "animations": [
+                {
+                    "id": "6",
+                    "type": "spine",
+                    "source": "6",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/6.box"
+                }
+            ]
+        },
+        {
+            "name": "8",
+            "animations": [
+                {
+                    "id": "8",
+                    "type": "spine",
+                    "source": "8",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/8.box"
+                }
+            ]
+        },
+        {
+            "name": "10",
+            "animations": [
+                {
+                    "id": "10",
+                    "type": "spine",
+                    "source": "10",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/10.box"
+                }
+            ]
+        },
+        {
+            "name": "12",
+            "animations": [
+                {
+                    "id": "12",
+                    "type": "spine",
+                    "source": "12",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/12.box"
+                }
+            ]
+        },
+        {
+            "name": "14",
+            "animations": [
+                {
+                    "id": "14",
+                    "type": "spine",
+                    "source": "14",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/14.box"
+                }
+            ]
+        },
+        {
+            "name": "16",
+            "animations": [
+                {
+                    "id": "16",
+                    "type": "spine",
+                    "source": "16",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/16.box"
+                }
+            ]
+        },
+        {
+            "name": "18",
+            "animations": [
+                {
+                    "id": "18",
+                    "type": "spine",
+                    "source": "18",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/18.box"
+                }
+            ]
+        },
+        {
+            "name": "20",
+            "animations": [
+                {
+                    "id": "20",
+                    "type": "spine",
+                    "source": "20",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/20.box"
+                }
+            ]
+        },
+        {
+            "name": "22",
+            "animations": [
+                {
+                    "id": "22",
+                    "type": "spine",
+                    "source": "22",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/22.box"
+                }
+            ]
+        },
+        {
+            "name": "24",
+            "animations": [
+                {
+                    "id": "24",
+                    "type": "spine",
+                    "source": "24",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/24.box"
+                }
+            ]
+        },
+        {
+            "name": "airmash",
+            "animations": [
+                {
+                    "id": "airmash",
+                    "type": "spine",
+                    "source": "airmash",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/airmash.box"
+                }
+            ]
+        },
+        {
+            "name": "death",
+            "animations": [
+                {
+                    "id": "death",
+                    "type": "spine",
+                    "source": "death",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/death.box"
+                }
+            ]
+        },
+        {
+            "name": "flydown",
+            "animations": [
+                {
+                    "id": "flydown",
+                    "type": "spine",
+                    "source": "flydown",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/flydown.box"
+                }
+            ]
+        },
+        {
+            "name": "flyup",
+            "animations": [
+                {
+                    "id": "flyup",
+                    "type": "spine",
+                    "source": "flyup",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/flyup.box"
+                }
+            ]
+        },
+        {
+            "name": "geoundhit",
+            "animations": [
+                {
+                    "id": "geoundhit",
+                    "type": "spine",
+                    "source": "geoundhit",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/geoundhit.box"
+                }
+            ]
+        },
+        {
+            "name": "getup",
+            "animations": [
+                {
+                    "id": "getup",
+                    "type": "spine",
+                    "source": "getup",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/getup.box"
+                }
+            ]
+        },
+        {
+            "name": "ground",
+            "animations": [
+                {
+                    "id": "ground",
+                    "type": "spine",
+                    "source": "ground",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/ground.box"
+                }
+            ]
+        },
+        {
+            "name": "heavyhit",
+            "animations": [
+                {
+                    "id": "heavyhit",
+                    "type": "spine",
+                    "source": "heavyhit",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/heavyhit.box"
+                }
+            ]
+        },
+        {
+            "name": "hit",
+            "animations": [
+                {
+                    "id": "hit",
+                    "type": "spine",
+                    "source": "hit",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/hit.box"
+                }
+            ]
+        },
+        {
+            "name": "hitswitch",
+            "animations": [
+                {
+                    "id": "hitswitch",
+                    "type": "spine",
+                    "source": "hitswitch",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/hitswitch.box"
+                }
+            ]
+        },
+        {
+            "name": "repel",
+            "animations": [
+                {
+                    "id": "repel",
+                    "type": "spine",
+                    "source": "repel",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/repel.box"
+                }
+            ]
+        },
+        {
+            "name": "repelswitch",
+            "animations": [
+                {
+                    "id": "repelswitch",
+                    "type": "spine",
+                    "source": "repelswitch",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/repelswitch.box"
+                }
+            ]
+        },
+        {
+            "name": "running",
+            "animations": [
+                {
+                    "id": "running",
+                    "type": "spine",
+                    "source": "running",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/running.box"
+                }
+            ]
+        },
+        {
+            "name": "samsh",
+            "animations": [
+                {
+                    "id": "samsh",
+                    "type": "spine",
+                    "source": "samsh",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/samsh.box"
+                }
+            ]
+        },
+        {
+            "name": "shamsup",
+            "animations": [
+                {
+                    "id": "shamsup",
+                    "type": "spine",
+                    "source": "shamsup",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/shamsup.box"
+                }
+            ]
+        },
+        {
+            "name": "stand",
+            "animations": [
+                {
+                    "id": "stand",
+                    "type": "spine",
+                    "source": "stand",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/stand.box"
+                }
+            ]
+        },
+        {
+            "name": "sustainedhit",
+            "animations": [
+                {
+                    "id": "sustainedhit",
+                    "type": "spine",
+                    "source": "sustainedhit",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/sustainedhit.box"
+                }
+            ]
+        },
+        {
+            "name": "takesahit",
+            "animations": [
+                {
+                    "id": "takesahit",
+                    "type": "spine",
+                    "source": "takesahit",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/takesahit.box"
+                }
+            ]
+        },
+        {
+            "name": "toground",
+            "animations": [
+                {
+                    "id": "toground",
+                    "type": "spine",
+                    "source": "toground",
+                    "box": "mugen/box/monster/gw_zhaohuan_jiqiangdama/toground.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_zhaohuan_jiqiangdama.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_zhaohuan_jiqiangdama.skel",
+                "select": "animationNames",
+                "count": 32,
+                "hash": "294f477ea463ad73"
+            }
+        ],
+        "outputHash": "75ab716a1baa19d4"
+    }
+}

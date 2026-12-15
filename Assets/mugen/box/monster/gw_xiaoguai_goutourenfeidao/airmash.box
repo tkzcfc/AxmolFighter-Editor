@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_goutourenfeidao.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_goutourenfeidao.atlas",
+        "animation": "airmash"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -68,
+                            "y": -50,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 176,
+                            "y": 100,
+                            "z": 205
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_goutourenfeidao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_goutourenfeidao.skel",
+                "size": 81499,
+                "hash": "852f2f1d20970992"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_goutourenfeidao.atlas",
+                "size": 1988,
+                "hash": "cbdea106ee0e70f0"
+            }
+        ],
+        "select": {
+            "animation": "airmash",
+            "index": 3,
+            "count": 24
+        },
+        "outputHash": "81ae865db57e80db"
+    }
+}

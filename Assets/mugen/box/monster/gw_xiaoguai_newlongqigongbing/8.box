@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 234,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_newlongqigongbing.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_newlongqigongbing.atlas",
+        "animation": "8"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -80,
+                            "y": -66,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 220,
+                            "y": 133,
+                            "z": 352
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 133,
+            "depthPosY": -66
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_newlongqigongbing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_newlongqigongbing.skel",
+                "size": 202751,
+                "hash": "c93e42469599ee27"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_newlongqigongbing.atlas",
+                "size": 2335,
+                "hash": "5463b049cc0f7f63"
+            }
+        ],
+        "select": {
+            "animation": "8",
+            "index": 4,
+            "count": 33
+        },
+        "outputHash": "b37d416c2da6ac84"
+    }
+}

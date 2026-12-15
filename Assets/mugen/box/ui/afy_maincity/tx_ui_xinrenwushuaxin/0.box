@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1134,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_maincity/tx_ui_xinrenwushuaxin.skel",
+        "atlasPath": "mugen/spine/ui/afy_maincity/tx_ui_xinrenwushuaxin.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_maincity/tx_ui_xinrenwushuaxin.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/tx_ui_xinrenwushuaxin.skel",
+                "size": 14677,
+                "hash": "0c0f34bde7f66915"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/tx_ui_xinrenwushuaxin.atlas",
+                "size": 3781,
+                "hash": "c8be39758eee045d"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "abc739cc48efdc50"
+    }
+}

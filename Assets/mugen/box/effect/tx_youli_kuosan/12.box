@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_youli_kuosan.skel",
+        "atlasPath": "mugen/spine/effect/tx_youli_kuosan.atlas",
+        "animation": "12"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -161,
+                            "y": -25,
+                            "z": -64
+                        },
+                        "size": {
+                            "x": 256,
+                            "y": 50,
+                            "z": 128
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 50,
+            "depthPosY": -25
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_youli_kuosan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_kuosan.skel",
+                "size": 3844,
+                "hash": "19e659a707fac75f"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_kuosan.atlas",
+                "size": 2165,
+                "hash": "8b547b065ad60c33"
+            }
+        ],
+        "select": {
+            "animation": "12",
+            "index": 6,
+            "count": 8
+        },
+        "outputHash": "eb5bf7ba9892031b"
+    }
+}

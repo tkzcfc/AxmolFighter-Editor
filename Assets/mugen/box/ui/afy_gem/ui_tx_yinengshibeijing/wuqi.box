@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_gem/ui_tx_yinengshibeijing.skel",
+        "atlasPath": "mugen/spine/ui/afy_gem/ui_tx_yinengshibeijing.atlas",
+        "animation": "wuqi"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_gem/ui_tx_yinengshibeijing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_gem/ui_tx_yinengshibeijing.skel",
+                "size": 1900,
+                "hash": "6f9458dcd077827d"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_gem/ui_tx_yinengshibeijing.atlas",
+                "size": 3256,
+                "hash": "2b6495c2b508c753"
+            }
+        ],
+        "select": {
+            "animation": "wuqi",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "cbff538ec049caa0"
+    }
+}

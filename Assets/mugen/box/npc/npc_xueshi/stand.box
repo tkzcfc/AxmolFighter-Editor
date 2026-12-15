@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 3334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_xueshi.skel",
+        "atlasPath": "mugen/spine/npc/npc_xueshi.atlas",
+        "animation": "stand"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -160,
+                            "y": 0,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 320,
+                            "y": 10,
+                            "z": 1152
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_xueshi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_xueshi.skel",
+                "size": 33981,
+                "hash": "989db337e0253ee4"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_xueshi.atlas",
+                "size": 2763,
+                "hash": "6b1bc75b6bc02376"
+            }
+        ],
+        "select": {
+            "animation": "stand",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "0e83757752d9f7dd"
+    }
+}

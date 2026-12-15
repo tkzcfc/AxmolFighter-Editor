@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 400,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_kulizhalide.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_kulizhalide.atlas",
+        "animation": "12"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -66,
+                            "y": -60,
+                            "z": -3
+                        },
+                        "size": {
+                            "x": 160,
+                            "y": 120,
+                            "z": 385
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_kulizhalide.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_kulizhalide.skel",
+                "size": 134953,
+                "hash": "1dda4e7ad5433051"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_kulizhalide.atlas",
+                "size": 1563,
+                "hash": "ea148817be7b6d2e"
+            }
+        ],
+        "select": {
+            "animation": "12",
+            "index": 6,
+            "count": 35
+        },
+        "outputHash": "22924d6deb8a7825"
+    }
+}

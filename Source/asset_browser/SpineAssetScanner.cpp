@@ -1,4 +1,5 @@
 #include "asset_browser/SpineAssetScanner.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include "asset_browser/AssetScanContext.h"
 #include "asset_browser/SpineAsset.h"
@@ -15,18 +16,18 @@ void SpineAssetScanner::scan(const AssetScanContext& context, std::vector<std::u
         if ((extension != ".json" && extension != ".skel") || context.isConsumed(file))
             continue;
 
-        const std::filesystem::path atlasPath = context.findSibling(file.stem().generic_string() + ".atlas");
+        const std::filesystem::path atlasPath = context.findSibling(IEditorDocument::pathText(file.stem()) + ".atlas");
         if (atlasPath.empty())
             continue;
 
-        const std::filesystem::path texturePath = context.findSibling(file.stem().generic_string() + ".png");
+        const std::filesystem::path texturePath = context.findSibling(IEditorDocument::pathText(file.stem()) + ".png");
 
         std::error_code error;
         auto spine          = std::make_unique<SpineAsset>();
         spine->absolutePath = file.lexically_normal();
         spine->relativePath = context.relativePath(spine->absolutePath);
         spine->primaryFile  = spine->relativePath;
-        spine->name         = file.filename().generic_string();
+        spine->name         = IEditorDocument::pathText(file.filename());
         spine->displayName  = spine->name;
         spine->atlasPath    = context.relativePath(atlasPath);
         spine->sizeBytes    = std::filesystem::file_size(spine->absolutePath, error);

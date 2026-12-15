@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_longqidajian.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_longqidajian.atlas",
+        "animation": "smash"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -102,
+                            "y": -60,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 230,
+                            "y": 120,
+                            "z": 417
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_longqidajian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_longqidajian.skel",
+                "size": 457785,
+                "hash": "eab3aba6c45a7d87"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_longqidajian.atlas",
+                "size": 3240,
+                "hash": "01f18366df8ac114"
+            }
+        ],
+        "select": {
+            "animation": "smash",
+            "index": 30,
+            "count": 37
+        },
+        "outputHash": "298a522d6f295c6b"
+    }
+}

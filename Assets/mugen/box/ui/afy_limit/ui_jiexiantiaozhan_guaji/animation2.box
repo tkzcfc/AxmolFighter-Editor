@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 13834,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_limit/ui_jiexiantiaozhan_guaji.skel",
+        "atlasPath": "mugen/spine/ui/afy_limit/ui_jiexiantiaozhan_guaji.atlas",
+        "animation": "animation2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_limit/ui_jiexiantiaozhan_guaji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_limit/ui_jiexiantiaozhan_guaji.skel",
+                "size": 299152,
+                "hash": "8c054e64f76c2f93"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_limit/ui_jiexiantiaozhan_guaji.atlas",
+                "size": 30967,
+                "hash": "cb43fd7ab91ecc9a"
+            }
+        ],
+        "select": {
+            "animation": "animation2",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "a4cfe9afa4619288"
+    }
+}

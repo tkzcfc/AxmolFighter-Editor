@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 67,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_canci.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_canci.atlas",
+        "animation": "flydown"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -66,
+                            "y": -46,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 129,
+                            "y": 92,
+                            "z": 350
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 92,
+            "depthPosY": -46
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_canci.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_canci.skel",
+                "size": 67938,
+                "hash": "2b3c2019b7c3f217"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_canci.atlas",
+                "size": 1865,
+                "hash": "0b7ecc2418b0d8f0"
+            }
+        ],
+        "select": {
+            "animation": "flydown",
+            "index": 4,
+            "count": 14
+        },
+        "outputHash": "15bbcd586e6c50de"
+    }
+}

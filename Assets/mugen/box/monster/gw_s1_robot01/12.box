@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_s1_robot01.skel",
+        "atlasPath": "mugen/spine/monster/gw_s1_robot01.atlas",
+        "animation": "12"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -96,
+                            "y": -60,
+                            "z": -25
+                        },
+                        "size": {
+                            "x": 174,
+                            "y": 120,
+                            "z": 302
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_s1_robot01.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_s1_robot01.skel",
+                "size": 36905,
+                "hash": "84d30988e2e117b4"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_s1_robot01.atlas",
+                "size": 6512,
+                "hash": "9315fcf86a606a5d"
+            }
+        ],
+        "select": {
+            "animation": "12",
+            "index": 6,
+            "count": 29
+        },
+        "outputHash": "da5fcef6358151ad"
+    }
+}

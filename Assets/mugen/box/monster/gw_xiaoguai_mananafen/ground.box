@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_mananafen.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_mananafen.atlas",
+        "animation": "ground"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -166,
+                            "y": 0,
+                            "z": -40
+                        },
+                        "size": {
+                            "x": 307,
+                            "y": 10,
+                            "z": 136
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_mananafen.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_mananafen.skel",
+                "size": 363994,
+                "hash": "3cea759683ff352e"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_mananafen.atlas",
+                "size": 3650,
+                "hash": "cecab0e0a359e555"
+            }
+        ],
+        "select": {
+            "animation": "ground",
+            "index": 14,
+            "count": 28
+        },
+        "outputHash": "e659538be2a18524"
+    }
+}

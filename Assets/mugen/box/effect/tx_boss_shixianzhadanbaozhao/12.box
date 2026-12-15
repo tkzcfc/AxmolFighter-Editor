@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_boss_shixianzhadanbaozhao.skel",
+        "atlasPath": "mugen/spine/effect/tx_boss_shixianzhadanbaozhao.atlas",
+        "animation": "12"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -115,
+                            "y": -13,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 196,
+                            "y": 27,
+                            "z": 228
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 27,
+            "depthPosY": -13
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_shixianzhadanbaozhao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_shixianzhadanbaozhao.skel",
+                "size": 9034,
+                "hash": "dd63da13a42893ad"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_shixianzhadanbaozhao.atlas",
+                "size": 7950,
+                "hash": "0aad11107313b980"
+            }
+        ],
+        "select": {
+            "animation": "12",
+            "index": 6,
+            "count": 8
+        },
+        "outputHash": "8f7878f0887a0186"
+    }
+}

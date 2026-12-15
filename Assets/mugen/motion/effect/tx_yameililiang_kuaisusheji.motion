@@ -1,0 +1,126 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "0",
+            "animations": [
+                {
+                    "id": "0",
+                    "type": "spine",
+                    "source": "0",
+                    "box": "mugen/box/effect/tx_yameililiang_kuaisusheji/0.box"
+                }
+            ]
+        },
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/effect/tx_yameililiang_kuaisusheji/2.box"
+                }
+            ]
+        },
+        {
+            "name": "4",
+            "animations": [
+                {
+                    "id": "4",
+                    "type": "spine",
+                    "source": "4",
+                    "box": "mugen/box/effect/tx_yameililiang_kuaisusheji/4.box"
+                }
+            ]
+        },
+        {
+            "name": "6",
+            "animations": [
+                {
+                    "id": "6",
+                    "type": "spine",
+                    "source": "6",
+                    "box": "mugen/box/effect/tx_yameililiang_kuaisusheji/6.box"
+                }
+            ]
+        },
+        {
+            "name": "8",
+            "animations": [
+                {
+                    "id": "8",
+                    "type": "spine",
+                    "source": "8",
+                    "box": "mugen/box/effect/tx_yameililiang_kuaisusheji/8.box"
+                }
+            ]
+        },
+        {
+            "name": "qiangti",
+            "animations": [
+                {
+                    "id": "qiangti",
+                    "type": "spine",
+                    "source": "qiangti",
+                    "box": "mugen/box/effect/tx_yameililiang_kuaisusheji/qiangti.box"
+                }
+            ]
+        },
+        {
+            "name": "shouji",
+            "animations": [
+                {
+                    "id": "shouji",
+                    "type": "spine",
+                    "source": "shouji",
+                    "box": "mugen/box/effect/tx_yameililiang_kuaisusheji/shouji.box"
+                }
+            ]
+        },
+        {
+            "name": "xiaoshi",
+            "animations": [
+                {
+                    "id": "xiaoshi",
+                    "type": "spine",
+                    "source": "xiaoshi",
+                    "box": "mugen/box/effect/tx_yameililiang_kuaisusheji/xiaoshi.box"
+                }
+            ]
+        },
+        {
+            "name": "xunhuan",
+            "animations": [
+                {
+                    "id": "xunhuan",
+                    "type": "spine",
+                    "source": "xunhuan",
+                    "box": "mugen/box/effect/tx_yameililiang_kuaisusheji/xunhuan.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_yameililiang_kuaisusheji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_yameililiang_kuaisusheji.skel",
+                "select": "animationNames",
+                "count": 9,
+                "hash": "07196b4fd4e83d03"
+            }
+        ],
+        "outputHash": "bfcbfb5bee1c05a6"
+    }
+}

@@ -1,0 +1,107 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 434,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_lingjulipaoji.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_lingjulipaoji.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 52,
+                            "y": -40,
+                            "z": 160
+                        },
+                        "size": {
+                            "x": 897,
+                            "y": 80,
+                            "z": 822
+                        }
+                    }
+                },
+                {
+                    "timeMs": 34,
+                    "box": {
+                        "pos": {
+                            "x": 56,
+                            "y": -40,
+                            "z": 172
+                        },
+                        "size": {
+                            "x": 961,
+                            "y": 80,
+                            "z": 881
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": {
+                        "pos": {
+                            "x": 56,
+                            "y": -40,
+                            "z": 171
+                        },
+                        "size": {
+                            "x": 962,
+                            "y": 80,
+                            "z": 882
+                        }
+                    }
+                },
+                {
+                    "timeMs": 167,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_lingjulipaoji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_lingjulipaoji.skel",
+                "size": 11887,
+                "hash": "7e393e605f0b9a3e"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_lingjulipaoji.atlas",
+                "size": 2278,
+                "hash": "4f354b747da915fb"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "f35b144bfdb73ab2"
+    }
+}

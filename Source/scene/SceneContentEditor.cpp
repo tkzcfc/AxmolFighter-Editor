@@ -376,7 +376,7 @@ SceneCanvasContext SceneContentEditor::handleCanvasInput(EditorContext& context,
     else
     {
         session.nodeSelectTool.reset();
-        if (extensionHooks.handleCanvasInteraction)
+        if (document.canEditScene() && extensionHooks.handleCanvasInteraction)
             extensionHooks.handleCanvasInteraction(context, document, canvasContext);
     }
     session.canvasGestureTransactionGeneration =
@@ -629,7 +629,7 @@ void SceneContentEditor::handleKeyboardInput(EditorContext& context,
     const bool blockedByOtherTransaction = document.hasActiveUndoTransaction() && !session.keyboardMoveTransactionActive;
     if (blockedByOtherTransaction && held)
         session.blockHeldKeys = true;
-    if (keyboardFocused && !blockedByOtherTransaction)
+    if (keyboardFocused && !blockedByOtherTransaction && document.canEditScene())
     {
         if (!document.hasActiveUndoTransaction() && consumeSceneDeletePress())
         {

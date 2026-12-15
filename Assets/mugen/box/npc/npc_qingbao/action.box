@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_qingbao.skel",
+        "atlasPath": "mugen/spine/npc/npc_qingbao.atlas",
+        "animation": "action"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -113,
+                            "y": 0,
+                            "z": -3
+                        },
+                        "size": {
+                            "x": 225,
+                            "y": 10,
+                            "z": 595
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_qingbao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_qingbao.skel",
+                "size": 30759,
+                "hash": "dceeaea8cc23e0b9"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_qingbao.atlas",
+                "size": 3500,
+                "hash": "7e4bbc5879d65e9e"
+            }
+        ],
+        "select": {
+            "animation": "action",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "61af3278d18ac9a5"
+    }
+}

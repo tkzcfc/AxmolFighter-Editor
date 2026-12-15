@@ -1,0 +1,81 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 200,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_ling_yinglianjiaodaoguang.skel",
+        "atlasPath": "mugen/spine/effect/tx_ling_yinglianjiaodaoguang.atlas",
+        "animation": "36"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                },
+                {
+                    "timeMs": 34,
+                    "box": {
+                        "pos": {
+                            "x": -137,
+                            "y": -20,
+                            "z": -24
+                        },
+                        "size": {
+                            "x": 672,
+                            "y": 40,
+                            "z": 768
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ling_yinglianjiaodaoguang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_yinglianjiaodaoguang.skel",
+                "size": 3682,
+                "hash": "aad939631b1edfcf"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_yinglianjiaodaoguang.atlas",
+                "size": 2824,
+                "hash": "de54bf67c5f1ab4c"
+            }
+        ],
+        "select": {
+            "animation": "36",
+            "index": 1,
+            "count": 3
+        },
+        "outputHash": "1178926336b3eda4"
+    }
+}

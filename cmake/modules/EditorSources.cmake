@@ -18,6 +18,13 @@ editor_collect_sources(EDITOR_FRAMEWORK Source/framework)
 editor_collect_sources(EDITOR_INFRASTRUCTURE Source/infrastructure)
 editor_collect_sources(EDITOR_RUNTIME Source/runtime)
 editor_collect_sources(EDITOR_FEATURES Source/features)
+editor_collect_sources(EDITOR_WORKSPACE Source/3rd/vfs Source/workspace)
+# Axmol disables char8_t globally. Native VFS paths require C++20 UTF-8 strings.
+if(MSVC)
+  set_source_files_properties(${EDITOR_WORKSPACE_SOURCES} PROPERTIES COMPILE_OPTIONS "/Zc:char8_t")
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  set_source_files_properties(${EDITOR_WORKSPACE_SOURCES} PROPERTIES COMPILE_OPTIONS "-fchar8_t")
+endif()
 editor_collect_sources(EDITOR_REMAINING
   Source/animation
   Source/app
@@ -47,7 +54,7 @@ set_source_files_properties(${SPINE34_C_SOURCES} PROPERTIES LANGUAGE C)
 # AXGameSourceSetup appends platform entry points and resources to these lists.
 set(GAME_HEADER "${CMAKE_CURRENT_SOURCE_DIR}/Source/AppDelegate.h" ${SPINE34_HEADERS})
 set(GAME_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/Source/AppDelegate.cpp" ${SPINE34_C_SOURCES} ${SPINE34_CPP_SOURCES})
-foreach(group IN ITEMS FOUNDATION FRAMEWORK INFRASTRUCTURE RUNTIME FEATURES REMAINING)
+foreach(group IN ITEMS FOUNDATION FRAMEWORK INFRASTRUCTURE RUNTIME FEATURES WORKSPACE REMAINING)
   list(APPEND GAME_HEADER ${EDITOR_${group}_HEADERS})
   list(APPEND GAME_SOURCE ${EDITOR_${group}_SOURCES})
 endforeach()

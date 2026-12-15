@@ -1,0 +1,49 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "appear",
+            "animations": [
+                {
+                    "id": "appear",
+                    "type": "spine",
+                    "source": "appear",
+                    "box": "mugen/box/effect/tx_chongwu_huanhuzhenji_lv/appear.box"
+                }
+            ]
+        },
+        {
+            "name": "dazhen",
+            "animations": [
+                {
+                    "id": "dazhen",
+                    "type": "spine",
+                    "source": "dazhen",
+                    "box": "mugen/box/effect/tx_chongwu_huanhuzhenji_lv/dazhen.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_chongwu_huanhuzhenji_lv.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_chongwu_huanhuzhenji_lv.skel",
+                "select": "animationNames",
+                "count": 2,
+                "hash": "f4f48137cfd6528b"
+            }
+        ],
+        "outputHash": "8b1ce58942b6fc78"
+    }
+}

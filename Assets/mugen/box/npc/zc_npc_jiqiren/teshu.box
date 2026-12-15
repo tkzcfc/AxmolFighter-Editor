@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 4334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/zc_npc_jiqiren.skel",
+        "atlasPath": "mugen/spine/npc/zc_npc_jiqiren.atlas",
+        "animation": "teshu"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -146,
+                            "y": 0,
+                            "z": -9
+                        },
+                        "size": {
+                            "x": 309,
+                            "y": 10,
+                            "z": 528
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/zc_npc_jiqiren.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/zc_npc_jiqiren.skel",
+                "size": 41203,
+                "hash": "1cf3f9eae2ab1bd3"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/zc_npc_jiqiren.atlas",
+                "size": 1603,
+                "hash": "4bacf47165d29a2b"
+            }
+        ],
+        "select": {
+            "animation": "teshu",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "8b8ac3c235c44a9f"
+    }
+}

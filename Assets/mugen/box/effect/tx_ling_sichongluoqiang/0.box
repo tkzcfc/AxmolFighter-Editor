@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 600,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_ling_sichongluoqiang.skel",
+        "atlasPath": "mugen/spine/effect/tx_ling_sichongluoqiang.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -63,
+                            "y": -40,
+                            "z": 32
+                        },
+                        "size": {
+                            "x": 30,
+                            "y": 80,
+                            "z": 31
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ling_sichongluoqiang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_sichongluoqiang.skel",
+                "size": 5326,
+                "hash": "a174f55190ff8471"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_sichongluoqiang.atlas",
+                "size": 5250,
+                "hash": "488dfed9ec814478"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 7
+        },
+        "outputHash": "ca3b118036f08d54"
+    }
+}

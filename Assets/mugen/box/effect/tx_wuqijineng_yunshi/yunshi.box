@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_wuqijineng_yunshi.skel",
+        "atlasPath": "mugen/spine/effect/tx_wuqijineng_yunshi.atlas",
+        "animation": "yunshi"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -14,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 29,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 29,
+            "depthPosY": -14
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqijineng_yunshi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqijineng_yunshi.skel",
+                "size": 252283,
+                "hash": "38a29d49ac63e964"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqijineng_yunshi.atlas",
+                "size": 21659,
+                "hash": "99f4bb04a5fa2031"
+            }
+        ],
+        "select": {
+            "animation": "yunshi",
+            "index": 39,
+            "count": 40
+        },
+        "outputHash": "7eb1b932e860e70c"
+    }
+}

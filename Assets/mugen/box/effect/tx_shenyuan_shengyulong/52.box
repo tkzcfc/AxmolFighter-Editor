@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_shenyuan_shengyulong.skel",
+        "atlasPath": "mugen/spine/effect/tx_shenyuan_shengyulong.atlas",
+        "animation": "52"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -896,
+                            "y": -40,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 56,
+                            "y": 80,
+                            "z": 56
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shenyuan_shengyulong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenyuan_shengyulong.skel",
+                "size": 85197,
+                "hash": "bfeecf2361db5939"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenyuan_shengyulong.atlas",
+                "size": 8142,
+                "hash": "d72f40f9d1178ce3"
+            }
+        ],
+        "select": {
+            "animation": "52",
+            "index": 24,
+            "count": 29
+        },
+        "outputHash": "bac7c5606032f677"
+    }
+}

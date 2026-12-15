@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 500,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_shenyue_lanhuoqiu.skel",
+        "atlasPath": "mugen/spine/effect/tx_shenyue_lanhuoqiu.atlas",
+        "animation": "8"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -222,
+                            "y": -20,
+                            "z": -66
+                        },
+                        "size": {
+                            "x": 300,
+                            "y": 40,
+                            "z": 191
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shenyue_lanhuoqiu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenyue_lanhuoqiu.skel",
+                "size": 39851,
+                "hash": "283e504b1d19d8ee"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenyue_lanhuoqiu.atlas",
+                "size": 14906,
+                "hash": "261cd07ec749d36d"
+            }
+        ],
+        "select": {
+            "animation": "8",
+            "index": 4,
+            "count": 9
+        },
+        "outputHash": "f17e6a3b26d4889e"
+    }
+}

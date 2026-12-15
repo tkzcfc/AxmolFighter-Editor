@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 3334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_dashu_shop.skel",
+        "atlasPath": "mugen/spine/npc/npc_dashu_shop.atlas",
+        "animation": "stand"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -160,
+                            "y": 0,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 320,
+                            "y": 10,
+                            "z": 800
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_dashu_shop.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_dashu_shop.skel",
+                "size": 68469,
+                "hash": "f149d32ab86d0e14"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_dashu_shop.atlas",
+                "size": 3383,
+                "hash": "8127983848725e8c"
+            }
+        ],
+        "select": {
+            "animation": "stand",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "736ee052fcb817bb"
+    }
+}

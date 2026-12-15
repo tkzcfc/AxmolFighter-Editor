@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/dialogue/rw_duihua_mengluo.skel",
+        "atlasPath": "mugen/spine/dialogue/rw_duihua_mengluo.atlas",
+        "animation": "anger"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/dialogue/rw_duihua_mengluo.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/dialogue/rw_duihua_mengluo.skel",
+                "size": 1439,
+                "hash": "c90f9ac90d31eb2f"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/dialogue/rw_duihua_mengluo.atlas",
+                "size": 722,
+                "hash": "ba4474046bb5d0d8"
+            }
+        ],
+        "select": {
+            "animation": "anger",
+            "index": 0,
+            "count": 7
+        },
+        "outputHash": "ae7b15241d9bc955"
+    }
+}

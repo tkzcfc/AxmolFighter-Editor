@@ -1,0 +1,77 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 534,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_youli_xiejiaodu.skel",
+        "atlasPath": "mugen/spine/effect/tx_youli_xiejiaodu.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -160,
+                            "y": -20,
+                            "z": -9
+                        },
+                        "size": {
+                            "x": 256,
+                            "y": 40,
+                            "z": 190
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_youli_xiejiaodu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_xiejiaodu.skel",
+                "size": 6959,
+                "hash": "ef61273da6d95ee2"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_xiejiaodu.atlas",
+                "size": 2161,
+                "hash": "422433578ef9ac46"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 5
+        },
+        "outputHash": "9c778c313c69cc05"
+    }
+}

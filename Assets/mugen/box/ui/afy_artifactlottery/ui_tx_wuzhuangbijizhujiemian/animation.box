@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_artifactlottery/ui_tx_wuzhuangbijizhujiemian.skel",
+        "atlasPath": "mugen/spine/ui/afy_artifactlottery/ui_tx_wuzhuangbijizhujiemian.atlas",
+        "animation": "animation"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_artifactlottery/ui_tx_wuzhuangbijizhujiemian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_artifactlottery/ui_tx_wuzhuangbijizhujiemian.skel",
+                "size": 21340,
+                "hash": "b5bf2f39bced9fbc"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_artifactlottery/ui_tx_wuzhuangbijizhujiemian.atlas",
+                "size": 18140,
+                "hash": "82f3f5c3ea233beb"
+            }
+        ],
+        "select": {
+            "animation": "animation",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "f69738f9cdcee793"
+    }
+}

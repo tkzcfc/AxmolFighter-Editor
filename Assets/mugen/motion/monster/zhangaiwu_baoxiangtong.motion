@@ -1,0 +1,269 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "0",
+            "animations": [
+                {
+                    "id": "0",
+                    "type": "spine",
+                    "source": "0",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/0.box"
+                }
+            ]
+        },
+        {
+            "name": "11111111dongzuo",
+            "animations": [
+                {
+                    "id": "11111111dongzuo",
+                    "type": "spine",
+                    "source": "11111111dongzuo",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/11111111dongzuo.box"
+                }
+            ]
+        },
+        {
+            "name": "1111111death(texiao)",
+            "animations": [
+                {
+                    "id": "1111111death(texiao)",
+                    "type": "spine",
+                    "source": "1111111death(texiao)",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/1111111death(texiao).box"
+                }
+            ]
+        },
+        {
+            "name": "airmash",
+            "animations": [
+                {
+                    "id": "airmash",
+                    "type": "spine",
+                    "source": "airmash",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/airmash.box"
+                }
+            ]
+        },
+        {
+            "name": "death",
+            "animations": [
+                {
+                    "id": "death",
+                    "type": "spine",
+                    "source": "death",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/death.box"
+                }
+            ]
+        },
+        {
+            "name": "flydown",
+            "animations": [
+                {
+                    "id": "flydown",
+                    "type": "spine",
+                    "source": "flydown",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/flydown.box"
+                }
+            ]
+        },
+        {
+            "name": "flyup",
+            "animations": [
+                {
+                    "id": "flyup",
+                    "type": "spine",
+                    "source": "flyup",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/flyup.box"
+                }
+            ]
+        },
+        {
+            "name": "getup",
+            "animations": [
+                {
+                    "id": "getup",
+                    "type": "spine",
+                    "source": "getup",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/getup.box"
+                }
+            ]
+        },
+        {
+            "name": "ground",
+            "animations": [
+                {
+                    "id": "ground",
+                    "type": "spine",
+                    "source": "ground",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/ground.box"
+                }
+            ]
+        },
+        {
+            "name": "groundhit",
+            "animations": [
+                {
+                    "id": "groundhit",
+                    "type": "spine",
+                    "source": "groundhit",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/groundhit.box"
+                }
+            ]
+        },
+        {
+            "name": "heavyhit",
+            "animations": [
+                {
+                    "id": "heavyhit",
+                    "type": "spine",
+                    "source": "heavyhit",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/heavyhit.box"
+                }
+            ]
+        },
+        {
+            "name": "hit",
+            "animations": [
+                {
+                    "id": "hit",
+                    "type": "spine",
+                    "source": "hit",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/hit.box"
+                }
+            ]
+        },
+        {
+            "name": "hitswitch",
+            "animations": [
+                {
+                    "id": "hitswitch",
+                    "type": "spine",
+                    "source": "hitswitch",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/hitswitch.box"
+                }
+            ]
+        },
+        {
+            "name": "repel",
+            "animations": [
+                {
+                    "id": "repel",
+                    "type": "spine",
+                    "source": "repel",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/repel.box"
+                }
+            ]
+        },
+        {
+            "name": "repelswitch",
+            "animations": [
+                {
+                    "id": "repelswitch",
+                    "type": "spine",
+                    "source": "repelswitch",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/repelswitch.box"
+                }
+            ]
+        },
+        {
+            "name": "running",
+            "animations": [
+                {
+                    "id": "running",
+                    "type": "spine",
+                    "source": "running",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/running.box"
+                }
+            ]
+        },
+        {
+            "name": "smash",
+            "animations": [
+                {
+                    "id": "smash",
+                    "type": "spine",
+                    "source": "smash",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/smash.box"
+                }
+            ]
+        },
+        {
+            "name": "smashup",
+            "animations": [
+                {
+                    "id": "smashup",
+                    "type": "spine",
+                    "source": "smashup",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/smashup.box"
+                }
+            ]
+        },
+        {
+            "name": "stand",
+            "animations": [
+                {
+                    "id": "stand",
+                    "type": "spine",
+                    "source": "stand",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/stand.box"
+                }
+            ]
+        },
+        {
+            "name": "sustainedhit",
+            "animations": [
+                {
+                    "id": "sustainedhit",
+                    "type": "spine",
+                    "source": "sustainedhit",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/sustainedhit.box"
+                }
+            ]
+        },
+        {
+            "name": "takesahit",
+            "animations": [
+                {
+                    "id": "takesahit",
+                    "type": "spine",
+                    "source": "takesahit",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/takesahit.box"
+                }
+            ]
+        },
+        {
+            "name": "toground",
+            "animations": [
+                {
+                    "id": "toground",
+                    "type": "spine",
+                    "source": "toground",
+                    "box": "mugen/box/monster/zhangaiwu_baoxiangtong/toground.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/zhangaiwu_baoxiangtong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/zhangaiwu_baoxiangtong.skel",
+                "select": "animationNames",
+                "count": 22,
+                "hash": "a517b4fd1f474df0"
+            }
+        ],
+        "outputHash": "d9c7634838511c1e"
+    }
+}

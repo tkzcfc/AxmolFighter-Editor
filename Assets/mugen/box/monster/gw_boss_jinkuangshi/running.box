@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_jinkuangshi.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_jinkuangshi.atlas",
+        "animation": "running"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -98,
+                            "y": -60,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 193,
+                            "y": 120,
+                            "z": 315
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_jinkuangshi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jinkuangshi.skel",
+                "size": 30361,
+                "hash": "e5046dea35dec2fa"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jinkuangshi.atlas",
+                "size": 1257,
+                "hash": "dacf41185451c83e"
+            }
+        ],
+        "select": {
+            "animation": "running",
+            "index": 13,
+            "count": 20
+        },
+        "outputHash": "a036889a269be0bb"
+    }
+}

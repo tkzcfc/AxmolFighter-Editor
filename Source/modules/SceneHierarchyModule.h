@@ -23,6 +23,7 @@ private:
                        DocumentId documentId,
                        SceneNode& node,
                        bool isRoot,
+                       bool editable,
                        std::string& pendingDeleteNodeId,
                        std::string& pendingReparentNodeId,
                        std::string& pendingReparentParentId,

@@ -5,6 +5,12 @@
 
 #include <memory>
 #include <string>
+#include <vector>
+
+namespace workspace
+{
+class Workspace;
+}
 
 namespace editor
 {
@@ -25,11 +31,24 @@ private:
         SceneDefaults,
     };
 
-    void requestWorkspaceRestart(EditorContext& context, const std::string& directory);
+    struct MountDraft
+    {
+        std::string id;
+        std::string directory;
+        std::string point;
+        bool writable = false;
+    };
 
-    std::string m_workingDirectoryInput;
+    void drawWorkspace(EditorContext& context);
+    bool drawMountList();
+    void setMounts(const workspace::Workspace& source);
+    void resetToProject();
+    void requestWorkspaceApply(EditorContext& context);
+
+    std::weak_ptr<const workspace::Workspace> m_workspaceSnapshot;
+    std::vector<MountDraft> m_mounts;
     std::string m_editorFontPathInput;
-    std::shared_ptr<std::string> m_workspaceStatusMessage = std::make_shared<std::string>();
+    std::shared_ptr<std::string> m_workspaceError = std::make_shared<std::string>();
     std::string m_editorStatusMessage;
     std::string m_contentViewStatusMessage;
     std::string m_sceneDefaultsStatusMessage;
@@ -41,7 +60,8 @@ private:
     float m_objectNoteFontSizeInput = 16.0f;
     float m_objectNoteOutlineSizeInput = 2.0f;
     bool m_objectNoteOutlineEnabledInput = true;
-    bool m_workingDirectoryInitialized = false;
+    bool m_workspaceChanged = false;
+    bool m_scrollToNewMount = false;
     bool m_editorFontInitialized = false;
     bool m_sceneDefaultsInitialized = false;
     Category m_selectedCategory = Category::Workspace;

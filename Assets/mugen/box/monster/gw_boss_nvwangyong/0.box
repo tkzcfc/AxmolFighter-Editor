@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 867,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_nvwangyong.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_nvwangyong.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -228,
+                            "y": -60,
+                            "z": 144
+                        },
+                        "size": {
+                            "x": 488,
+                            "y": 120,
+                            "z": 942
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_nvwangyong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_nvwangyong.skel",
+                "size": 201792,
+                "hash": "d146e8dc01274e51"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_nvwangyong.atlas",
+                "size": 2718,
+                "hash": "63bf476844da1f0c"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 22
+        },
+        "outputHash": "3cc796c8c507a66e"
+    }
+}

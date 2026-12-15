@@ -3,14 +3,14 @@
 #include "features/combat/domain/CombatBoxTypes.h"
 #include "framework/documents/DocumentEditHistory.h"
 #include "framework/documents/DocumentGenMeta.h"
-#include "framework/documents/IEditorDocument.h"
+#include "documents/WorkspaceDocument.h"
 
 #include <filesystem>
 #include <string>
 
 namespace editor
 {
-class BoxDocument final : public IEditorDocument
+class BoxDocument final : public WorkspaceDocument
 {
 public:
     bool open(const std::filesystem::path& path) override;

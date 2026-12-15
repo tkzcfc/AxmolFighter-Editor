@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 534,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_xuli.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_xuli.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -143,
+                            "y": -40,
+                            "z": -314
+                        },
+                        "size": {
+                            "x": 336,
+                            "y": 80,
+                            "z": 562
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_xuli.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_xuli.skel",
+                "size": 7290,
+                "hash": "655ad72eb60335c0"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_xuli.atlas",
+                "size": 741,
+                "hash": "408e7afd68a79e25"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "162851489471fda0"
+    }
+}

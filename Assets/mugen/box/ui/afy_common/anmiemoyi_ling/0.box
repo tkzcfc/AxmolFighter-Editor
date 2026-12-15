@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 5334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_common/anmiemoyi_ling.skel",
+        "atlasPath": "mugen/spine/ui/afy_common/anmiemoyi_ling.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_common/anmiemoyi_ling.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_common/anmiemoyi_ling.skel",
+                "size": 296380,
+                "hash": "76767c136e6d7baf"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_common/anmiemoyi_ling.atlas",
+                "size": 4720,
+                "hash": "30dd12c0145a2ac1"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 6
+        },
+        "outputHash": "499c038dae99f446"
+    }
+}

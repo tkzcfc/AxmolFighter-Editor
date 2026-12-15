@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_jumodun_super.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_jumodun_super.atlas",
+        "animation": "8"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -188,
+                            "y": -54,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 319,
+                            "y": 109,
+                            "z": 406
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 109,
+            "depthPosY": -54
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_jumodun_super.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_jumodun_super.skel",
+                "size": 107241,
+                "hash": "3911cad54ef352c8"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_jumodun_super.atlas",
+                "size": 2250,
+                "hash": "2559cf39865b570a"
+            }
+        ],
+        "select": {
+            "animation": "8",
+            "index": 4,
+            "count": 26
+        },
+        "outputHash": "d538859a390fd266"
+    }
+}

@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/story/storycg_zhiliao.skel",
+        "atlasPath": "mugen/spine/story/storycg_zhiliao.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/story/storycg_zhiliao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/story/storycg_zhiliao.skel",
+                "size": 1112,
+                "hash": "88ca937c57387ab6"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/story/storycg_zhiliao.atlas",
+                "size": 293,
+                "hash": "caa140e607361254"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 3,
+            "count": 4
+        },
+        "outputHash": "da777c68366b2314"
+    }
+}

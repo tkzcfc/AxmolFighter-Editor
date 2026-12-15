@@ -1,0 +1,115 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "1000",
+            "animations": [
+                {
+                    "id": "1000",
+                    "type": "spine",
+                    "source": "1000",
+                    "box": "mugen/box/effect/tx_shenyue_lanyanshenyi_rongyan/1000.box"
+                }
+            ]
+        },
+        {
+            "name": "12",
+            "animations": [
+                {
+                    "id": "12",
+                    "type": "spine",
+                    "source": "12",
+                    "box": "mugen/box/effect/tx_shenyue_lanyanshenyi_rongyan/12.box"
+                }
+            ]
+        },
+        {
+            "name": "1002",
+            "animations": [
+                {
+                    "id": "1002",
+                    "type": "spine",
+                    "source": "1002",
+                    "box": "mugen/box/effect/tx_shenyue_lanyanshenyi_rongyan/1002.box"
+                }
+            ]
+        },
+        {
+            "name": "14",
+            "animations": [
+                {
+                    "id": "14",
+                    "type": "spine",
+                    "source": "14",
+                    "box": "mugen/box/effect/tx_shenyue_lanyanshenyi_rongyan/14.box"
+                }
+            ]
+        },
+        {
+            "name": "1004",
+            "animations": [
+                {
+                    "id": "1004",
+                    "type": "spine",
+                    "source": "1004",
+                    "box": "mugen/box/effect/tx_shenyue_lanyanshenyi_rongyan/1004.box"
+                }
+            ]
+        },
+        {
+            "name": "16",
+            "animations": [
+                {
+                    "id": "16",
+                    "type": "spine",
+                    "source": "16",
+                    "box": "mugen/box/effect/tx_shenyue_lanyanshenyi_rongyan/16.box"
+                }
+            ]
+        },
+        {
+            "name": "1006",
+            "animations": [
+                {
+                    "id": "1006",
+                    "type": "spine",
+                    "source": "1006",
+                    "box": "mugen/box/effect/tx_shenyue_lanyanshenyi_rongyan/1006.box"
+                }
+            ]
+        },
+        {
+            "name": "18",
+            "animations": [
+                {
+                    "id": "18",
+                    "type": "spine",
+                    "source": "18",
+                    "box": "mugen/box/effect/tx_shenyue_lanyanshenyi_rongyan/18.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shenyue_lanyanshenyi_rongyan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenyue_lanyanshenyi_rongyan.skel",
+                "select": "animationNames",
+                "count": 8,
+                "hash": "04b15f6b58053132"
+            }
+        ],
+        "outputHash": "5bf6471049e796e0"
+    }
+}

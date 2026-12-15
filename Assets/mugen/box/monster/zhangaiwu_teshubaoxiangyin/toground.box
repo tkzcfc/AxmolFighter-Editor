@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/zhangaiwu_teshubaoxiangyin.skel",
+        "atlasPath": "mugen/spine/monster/zhangaiwu_teshubaoxiangyin.atlas",
+        "animation": "toground"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -161,
+                            "y": 0,
+                            "z": -32
+                        },
+                        "size": {
+                            "x": 320,
+                            "y": 10,
+                            "z": 192
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/zhangaiwu_teshubaoxiangyin.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/zhangaiwu_teshubaoxiangyin.skel",
+                "size": 16524,
+                "hash": "668edfb99a481605"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/zhangaiwu_teshubaoxiangyin.atlas",
+                "size": 9029,
+                "hash": "059bfc68e96b9a02"
+            }
+        ],
+        "select": {
+            "animation": "toground",
+            "index": 21,
+            "count": 22
+        },
+        "outputHash": "0952b5532788e79e"
+    }
+}

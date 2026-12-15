@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_ling_zhuizongdici.skel",
+        "atlasPath": "mugen/spine/effect/tx_ling_zhuizongdici.atlas",
+        "animation": "24"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -32,
+                            "y": -20,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 253,
+                            "y": 40,
+                            "z": 355
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ling_zhuizongdici.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_zhuizongdici.skel",
+                "size": 13530,
+                "hash": "70487b0a947f95a7"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_zhuizongdici.atlas",
+                "size": 7796,
+                "hash": "431e5540367d27f4"
+            }
+        ],
+        "select": {
+            "animation": "24",
+            "index": 12,
+            "count": 18
+        },
+        "outputHash": "e5c53fff8f38cc1c"
+    }
+}

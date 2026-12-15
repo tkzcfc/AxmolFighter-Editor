@@ -1,0 +1,71 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/hero/mx_huoban04_heiyan_city.skel",
+        "atlasPath": "mugen/spine/hero/mx_huoban04_heiyan_city.atlas",
+        "animation": "smash"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -54,
+                            "y": 0,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 105,
+                            "y": 10,
+                            "z": 344
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/hero/mx_huoban04_heiyan_city.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/mx_huoban04_heiyan_city.skel",
+                "size": 544105,
+                "hash": "cacfae98f9d662f4"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/mx_huoban04_heiyan_city.atlas",
+                "missing": true
+            }
+        ],
+        "select": {
+            "animation": "smash",
+            "index": 70,
+            "count": 75
+        },
+        "outputHash": "82f799862b463c50"
+    }
+}

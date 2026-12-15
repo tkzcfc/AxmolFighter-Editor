@@ -1,5 +1,6 @@
 #include "spine/SafeSkeletonAnimation.h"
 
+#include "core/ProjectSettings.h"
 #include "platform/FileUtils.h"
 #include "spine/Animation.h"
 #include "spine/AnimationState.h"
@@ -151,14 +152,16 @@ bool spine38IsValid(ax::Node* node)
 }  // namespace
 
 std::tuple<std::string, ax::Node*> createSafeSkeletonAnimation(
-    const std::string& jsonPath,
-    const std::string& atlasPath,
+    const std::string& jsonReference,
+    const std::string& atlasReference,
     float scale)
 {
+    const auto jsonPath = ProjectSettings::previewReference(jsonReference);
+    const auto atlasPath = ProjectSettings::previewReference(atlasReference);
     if (jsonPath.empty())
-        return {"Spine skeleton path is empty", nullptr};
+        return {"Spine skeleton was not found: " + jsonReference, nullptr};
     if (atlasPath.empty())
-        return {"Spine atlas path is empty", nullptr};
+        return {"Spine atlas was not found: " + atlasReference, nullptr};
 
     ax::Data skelData = ax::FileUtils::getInstance()->getDataFromFile(jsonPath);
     if (skelData.isNull() || skelData.getSize() <= 0)

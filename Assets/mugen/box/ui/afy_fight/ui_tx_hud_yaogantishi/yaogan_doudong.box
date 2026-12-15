@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_fight/ui_tx_hud_yaogantishi.skel",
+        "atlasPath": "mugen/spine/ui/afy_fight/ui_tx_hud_yaogantishi.atlas",
+        "animation": "yaogan_doudong"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_fight/ui_tx_hud_yaogantishi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_fight/ui_tx_hud_yaogantishi.skel",
+                "size": 679,
+                "hash": "75a5d8fe5af04b96"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_fight/ui_tx_hud_yaogantishi.atlas",
+                "size": 202,
+                "hash": "7371605b3f822774"
+            }
+        ],
+        "select": {
+            "animation": "yaogan_doudong",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "e7c7c89214bd1628"
+    }
+}

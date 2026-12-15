@@ -1,0 +1,96 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 367,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_qiangjianbing_shizipikan.skel",
+        "atlasPath": "mugen/spine/effect/tx_qiangjianbing_shizipikan.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -64,
+                            "y": -20,
+                            "z": -64
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 40,
+                            "z": 128
+                        }
+                    }
+                },
+                {
+                    "timeMs": 34,
+                    "box": null
+                },
+                {
+                    "timeMs": 67,
+                    "box": {
+                        "pos": {
+                            "x": -155,
+                            "y": -20,
+                            "z": -39
+                        },
+                        "size": {
+                            "x": 640,
+                            "y": 40,
+                            "z": 384
+                        }
+                    }
+                },
+                {
+                    "timeMs": 234,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_qiangjianbing_shizipikan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_qiangjianbing_shizipikan.skel",
+                "size": 29331,
+                "hash": "7b2d6f44e94e27a6"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_qiangjianbing_shizipikan.atlas",
+                "size": 7534,
+                "hash": "3fd011e45c2b33a2"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 11
+        },
+        "outputHash": "af3a26468c785c14"
+    }
+}

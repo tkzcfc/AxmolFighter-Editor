@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/obs/zhangaiwu_baoxiangjin.skel",
+        "atlasPath": "mugen/spine/obs/zhangaiwu_baoxiangjin.atlas",
+        "animation": "hit"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -161,
+                            "y": -40,
+                            "z": -32
+                        },
+                        "size": {
+                            "x": 352,
+                            "y": 80,
+                            "z": 224
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/obs/zhangaiwu_baoxiangjin.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/obs/zhangaiwu_baoxiangjin.skel",
+                "size": 16721,
+                "hash": "a786fe0ef65c6fee"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/obs/zhangaiwu_baoxiangjin.atlas",
+                "size": 9124,
+                "hash": "90ca83f8fd093369"
+            }
+        ],
+        "select": {
+            "animation": "hit",
+            "index": 11,
+            "count": 23
+        },
+        "outputHash": "15c52a83c03e71e0"
+    }
+}

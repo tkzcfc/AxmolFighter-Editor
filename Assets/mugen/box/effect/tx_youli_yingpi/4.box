@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1400,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_youli_yingpi.skel",
+        "atlasPath": "mugen/spine/effect/tx_youli_yingpi.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -97,
+                            "y": -20,
+                            "z": -96
+                        },
+                        "size": {
+                            "x": 192,
+                            "y": 40,
+                            "z": 192
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_youli_yingpi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_yingpi.skel",
+                "size": 8994,
+                "hash": "402beb65f6862690"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_yingpi.atlas",
+                "size": 5205,
+                "hash": "8cf597f8243a2f5c"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "8c76e46b42ef01db"
+    }
+}

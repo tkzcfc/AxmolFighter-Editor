@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_ggoutoubangzi.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_ggoutoubangzi.atlas",
+        "animation": "death"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -63,
+                            "y": -50,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 173,
+                            "y": 100,
+                            "z": 208
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_ggoutoubangzi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_ggoutoubangzi.skel",
+                "size": 66641,
+                "hash": "d8dfa151a02f7643"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_ggoutoubangzi.atlas",
+                "size": 1982,
+                "hash": "76b29183c47bdcae"
+            }
+        ],
+        "select": {
+            "animation": "death",
+            "index": 4,
+            "count": 22
+        },
+        "outputHash": "1223c842d566fa7a"
+    }
+}

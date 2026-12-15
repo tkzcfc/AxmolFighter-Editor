@@ -388,6 +388,7 @@ void drawAddMenu(BehaviorTreeDocument& doc, View& view, Node& parent)
 
 void drawToolbar(BehaviorTreeDocument& doc, View& view)
 {
+    ImGui::BeginDisabled(doc.isReadOnly());
     auto& tree = doc.data();
     auto* selected = findNode(tree, view.selected);
     auto* parent = selected && composite(*selected) ? selected : parentOf(tree, view.selected);
@@ -425,6 +426,7 @@ void drawToolbar(BehaviorTreeDocument& doc, View& view)
         doc.markDirty();
         view.fit = true;
     }
+    ImGui::EndDisabled();
     ImGui::SetItemTooltip("按执行顺序重新排列全部节点并保存坐标，可撤销。");
     ImGui::SameLine();
     if (ImGui::Button("全览"))
@@ -690,7 +692,7 @@ void drawCanvas(BehaviorTreeDocument& doc, View& view)
         finishEdit(doc, view);
         view.feedback.clear();
         view.selected = hit ? hit : tree.rootId;
-        if (output)
+        if (output && !doc.isReadOnly())
             view.linkFrom = hit;
         else if (hit && doc.beginEditTransaction())
         {
@@ -699,7 +701,7 @@ void drawCanvas(BehaviorTreeDocument& doc, View& view)
             view.grabOffset = {mouse.x - p.x, mouse.y - p.y};
         }
     }
-    if ((view.linkFrom || view.dragging) && canRouteGestureCancel())
+    if ((view.linkFrom || view.dragging) && (doc.isReadOnly() || canRouteGestureCancel()))
     {
         if (view.dragging)
             doc.cancelEditTransaction();
@@ -731,7 +733,7 @@ void drawCanvas(BehaviorTreeDocument& doc, View& view)
     {
         if (!io.KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_F, false))
             view.focus = true;
-        if (view.selected != tree.rootId)
+        if (!doc.isReadOnly() && view.selected != tree.rootId)
         {
             if (!io.KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_Delete, false))
                 removeSelection(doc, view);

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 434,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_huoban_01xueshi.skel",
+        "atlasPath": "mugen/spine/effect/tx_huoban_01xueshi.atlas",
+        "animation": "18014"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -40,
+                            "z": 1650
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 80,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_huoban_01xueshi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban_01xueshi.skel",
+                "size": 132382,
+                "hash": "87e455dda2240245"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban_01xueshi.atlas",
+                "size": 39889,
+                "hash": "60c3a313a848893b"
+            }
+        ],
+        "select": {
+            "animation": "18014",
+            "index": 37,
+            "count": 61
+        },
+        "outputHash": "3afabf59e7083675"
+    }
+}

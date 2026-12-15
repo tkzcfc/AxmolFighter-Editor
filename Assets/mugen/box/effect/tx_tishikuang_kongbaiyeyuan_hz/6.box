@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_tishikuang_kongbaiyeyuan_hz.skel",
+        "atlasPath": "mugen/spine/effect/tx_tishikuang_kongbaiyeyuan_hz.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": 0,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 64,
+                            "y": 10,
+                            "z": 16
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_tishikuang_kongbaiyeyuan_hz.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_tishikuang_kongbaiyeyuan_hz.skel",
+                "size": 3721,
+                "hash": "1d816e3027f215fd"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_tishikuang_kongbaiyeyuan_hz.atlas",
+                "size": 431,
+                "hash": "e5453a705e9659a6"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 8
+        },
+        "outputHash": "e4cede7c262544cf"
+    }
+}

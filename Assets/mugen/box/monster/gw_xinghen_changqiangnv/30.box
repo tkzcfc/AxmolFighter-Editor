@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 134,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xinghen_changqiangnv.skel",
+        "atlasPath": "mugen/spine/monster/gw_xinghen_changqiangnv.atlas",
+        "animation": "30"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -167,
+                            "y": -113,
+                            "z": -9
+                        },
+                        "size": {
+                            "x": 297,
+                            "y": 226,
+                            "z": 809
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 226,
+            "depthPosY": -113
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xinghen_changqiangnv.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xinghen_changqiangnv.skel",
+                "size": 292293,
+                "hash": "d1a141366bc7bf09"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xinghen_changqiangnv.atlas",
+                "size": 1881,
+                "hash": "ad59942e01399c53"
+            }
+        ],
+        "select": {
+            "animation": "30",
+            "index": 15,
+            "count": 43
+        },
+        "outputHash": "4a23b26dadfabda0"
+    }
+}

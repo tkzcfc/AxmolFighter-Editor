@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_longqiqiangbing.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_longqiqiangbing.atlas",
+        "animation": "12"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -132,
+                            "y": -60,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 230,
+                            "y": 120,
+                            "z": 417
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_longqiqiangbing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_longqiqiangbing.skel",
+                "size": 355860,
+                "hash": "f31d8afbd500e786"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_longqiqiangbing.atlas",
+                "size": 3031,
+                "hash": "c3627d4ad3bcdf2b"
+            }
+        ],
+        "select": {
+            "animation": "12",
+            "index": 6,
+            "count": 40
+        },
+        "outputHash": "049f48dcdb38eb0c"
+    }
+}

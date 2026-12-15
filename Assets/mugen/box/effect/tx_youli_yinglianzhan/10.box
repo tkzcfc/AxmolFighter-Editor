@@ -1,0 +1,81 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 434,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_youli_yinglianzhan.skel",
+        "atlasPath": "mugen/spine/effect/tx_youli_yinglianzhan.atlas",
+        "animation": "10"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                },
+                {
+                    "timeMs": 34,
+                    "box": {
+                        "pos": {
+                            "x": -233,
+                            "y": -20,
+                            "z": -199
+                        },
+                        "size": {
+                            "x": 639,
+                            "y": 40,
+                            "z": 449
+                        }
+                    }
+                },
+                {
+                    "timeMs": 200,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_youli_yinglianzhan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_yinglianzhan.skel",
+                "size": 56896,
+                "hash": "8b939ddda7b2f68e"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_yinglianzhan.atlas",
+                "size": 6075,
+                "hash": "af3f4bd8aaedb70b"
+            }
+        ],
+        "select": {
+            "animation": "10",
+            "index": 5,
+            "count": 35
+        },
+        "outputHash": "7300e485f2c11bb8"
+    }
+}

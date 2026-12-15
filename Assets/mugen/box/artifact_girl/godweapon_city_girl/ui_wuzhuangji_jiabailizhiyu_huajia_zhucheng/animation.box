@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 4000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/artifact_girl/godweapon_city_girl/ui_wuzhuangji_jiabailizhiyu_huajia_zhucheng.skel",
+        "atlasPath": "mugen/spine/artifact_girl/godweapon_city_girl/ui_wuzhuangji_jiabailizhiyu_huajia_zhucheng.atlas",
+        "animation": "animation"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/artifact_girl/godweapon_city_girl/ui_wuzhuangji_jiabailizhiyu_huajia_zhucheng.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/artifact_girl/godweapon_city_girl/ui_wuzhuangji_jiabailizhiyu_huajia_zhucheng.skel",
+                "size": 15600,
+                "hash": "9eeb30820f130401"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/artifact_girl/godweapon_city_girl/ui_wuzhuangji_jiabailizhiyu_huajia_zhucheng.atlas",
+                "size": 995,
+                "hash": "807231743dc3eb35"
+            }
+        ],
+        "select": {
+            "animation": "animation",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "3b74c6bdd5656f99"
+    }
+}

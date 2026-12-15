@@ -1,0 +1,81 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 234,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_liseyu_pugong.skel",
+        "atlasPath": "mugen/spine/effect/tx_liseyu_pugong.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                },
+                {
+                    "timeMs": 100,
+                    "box": {
+                        "pos": {
+                            "x": -77,
+                            "y": -20,
+                            "z": 47
+                        },
+                        "size": {
+                            "x": 525,
+                            "y": 40,
+                            "z": 228
+                        }
+                    }
+                },
+                {
+                    "timeMs": 167,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_liseyu_pugong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_liseyu_pugong.skel",
+                "size": 43341,
+                "hash": "58c6b79da8653905"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_liseyu_pugong.atlas",
+                "size": 7908,
+                "hash": "a8d4760e38c82923"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 7
+        },
+        "outputHash": "ffae1778c5948e47"
+    }
+}

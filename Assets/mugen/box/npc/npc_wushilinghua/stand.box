@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 3000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_wushilinghua.skel",
+        "atlasPath": "mugen/spine/npc/npc_wushilinghua.atlas",
+        "animation": "stand"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -122,
+                            "y": 0,
+                            "z": -1
+                        },
+                        "size": {
+                            "x": 226,
+                            "y": 10,
+                            "z": 1024
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_wushilinghua.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_wushilinghua.skel",
+                "size": 41832,
+                "hash": "abd856a023403921"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_wushilinghua.atlas",
+                "size": 3024,
+                "hash": "1b37b8695c17cdca"
+            }
+        ],
+        "select": {
+            "animation": "stand",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "00cf91b34e7fc7d9"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 434,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_ling_yuanquanzhan.skel",
+        "atlasPath": "mugen/spine/effect/tx_ling_yuanquanzhan.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 32,
+                            "y": -16,
+                            "z": 32
+                        },
+                        "size": {
+                            "x": 31,
+                            "y": 33,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 33,
+            "depthPosY": -16
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ling_yuanquanzhan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_yuanquanzhan.skel",
+                "size": 16639,
+                "hash": "0b9a69d108a6f8f8"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_yuanquanzhan.atlas",
+                "size": 7057,
+                "hash": "326a5f251623a46a"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 7
+        },
+        "outputHash": "8dfc9f78b0ecad2a"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 200,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_xiaoguai_junmoshoulinrendazhao.skel",
+        "atlasPath": "mugen/spine/effect/tx_xiaoguai_junmoshoulinrendazhao.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -493,
+                            "y": -37,
+                            "z": -55
+                        },
+                        "size": {
+                            "x": 968,
+                            "y": 75,
+                            "z": 392
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 75,
+            "depthPosY": -37
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguai_junmoshoulinrendazhao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_junmoshoulinrendazhao.skel",
+                "size": 3112,
+                "hash": "08a82d8c49d36c34"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_junmoshoulinrendazhao.atlas",
+                "size": 894,
+                "hash": "c8cb5066f9c4d645"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "ce613e927af36168"
+    }
+}

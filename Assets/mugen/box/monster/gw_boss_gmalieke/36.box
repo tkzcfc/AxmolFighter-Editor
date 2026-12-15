@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 767,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_gmalieke.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_gmalieke.atlas",
+        "animation": "36"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -301,
+                            "y": -46,
+                            "z": -18
+                        },
+                        "size": {
+                            "x": 602,
+                            "y": 92,
+                            "z": 571
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 92,
+            "depthPosY": -46
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_gmalieke.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_gmalieke.skel",
+                "size": 777055,
+                "hash": "0b5a454eeda1b9e0"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_gmalieke.atlas",
+                "size": 3184,
+                "hash": "c09145855f0b4e73"
+            }
+        ],
+        "select": {
+            "animation": "36",
+            "index": 18,
+            "count": 46
+        },
+        "outputHash": "96f2ce15dca6464b"
+    }
+}

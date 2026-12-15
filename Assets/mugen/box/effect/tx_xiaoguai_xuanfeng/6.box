@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 200,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_xiaoguai_xuanfeng.skel",
+        "atlasPath": "mugen/spine/effect/tx_xiaoguai_xuanfeng.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -254,
+                            "y": -15,
+                            "z": -120
+                        },
+                        "size": {
+                            "x": 520,
+                            "y": 30,
+                            "z": 248
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 30,
+            "depthPosY": -15
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguai_xuanfeng.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_xuanfeng.skel",
+                "size": 3451,
+                "hash": "e7da9503ec891f81"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_xuanfeng.atlas",
+                "size": 2337,
+                "hash": "68efd1e047998c3f"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 4
+        },
+        "outputHash": "4b591f2b14545728"
+    }
+}

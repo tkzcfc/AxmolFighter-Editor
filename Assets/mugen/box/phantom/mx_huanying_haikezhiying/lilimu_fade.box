@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/phantom/mx_huanying_haikezhiying.skel",
+        "atlasPath": "mugen/spine/phantom/mx_huanying_haikezhiying.atlas",
+        "animation": "lilimu_fade"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/phantom/mx_huanying_haikezhiying.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/phantom/mx_huanying_haikezhiying.skel",
+                "size": 17289,
+                "hash": "35cc5a6ce67293ca"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/phantom/mx_huanying_haikezhiying.atlas",
+                "size": 10935,
+                "hash": "06f178ff126f8648"
+            }
+        ],
+        "select": {
+            "animation": "lilimu_fade",
+            "index": 0,
+            "count": 9
+        },
+        "outputHash": "1b624e7db127c232"
+    }
+}

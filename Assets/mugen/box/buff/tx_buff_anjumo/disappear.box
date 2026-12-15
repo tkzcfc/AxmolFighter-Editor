@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 900,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_buff_anjumo.skel",
+        "atlasPath": "mugen/spine/buff/tx_buff_anjumo.atlas",
+        "animation": "disappear"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_buff_anjumo.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_anjumo.skel",
+                "size": 22727,
+                "hash": "41d4896cb3b90585"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_anjumo.atlas",
+                "size": 1593,
+                "hash": "096ccd706e7c078d"
+            }
+        ],
+        "select": {
+            "animation": "disappear",
+            "index": 2,
+            "count": 6
+        },
+        "outputHash": "636ae4452d5577e3"
+    }
+}

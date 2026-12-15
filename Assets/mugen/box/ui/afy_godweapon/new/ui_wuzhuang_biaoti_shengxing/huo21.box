@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1567,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_godweapon/new/ui_wuzhuang_biaoti_shengxing.skel",
+        "atlasPath": "mugen/spine/ui/afy_godweapon/new/ui_wuzhuang_biaoti_shengxing.atlas",
+        "animation": "huo21"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_godweapon/new/ui_wuzhuang_biaoti_shengxing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_godweapon/new/ui_wuzhuang_biaoti_shengxing.skel",
+                "size": 186851,
+                "hash": "fa3ab29f9c6bbe05"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_godweapon/new/ui_wuzhuang_biaoti_shengxing.atlas",
+                "size": 2690,
+                "hash": "9241c68ab89455a5"
+            }
+        ],
+        "select": {
+            "animation": "huo21",
+            "index": 20,
+            "count": 70
+        },
+        "outputHash": "0f7f1aad21fce5fe"
+    }
+}

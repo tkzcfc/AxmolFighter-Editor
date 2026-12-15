@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1200,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_guai_gongbing.skel",
+        "atlasPath": "mugen/spine/effect/tx_guai_gongbing.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -130,
+                            "y": -25,
+                            "z": -33
+                        },
+                        "size": {
+                            "x": 290,
+                            "y": 50,
+                            "z": 97
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 50,
+            "depthPosY": -25
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_guai_gongbing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_guai_gongbing.skel",
+                "size": 6702,
+                "hash": "04e88c7160b264fa"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_guai_gongbing.atlas",
+                "size": 2274,
+                "hash": "09f24a9c3a878c90"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "62db8b315730cbe8"
+    }
+}

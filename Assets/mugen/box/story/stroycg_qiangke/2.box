@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1500,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/story/stroycg_qiangke.skel",
+        "atlasPath": "mugen/spine/story/stroycg_qiangke.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/story/stroycg_qiangke.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/story/stroycg_qiangke.skel",
+                "size": 788,
+                "hash": "04f0a2e0aa0e342e"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/story/stroycg_qiangke.atlas",
+                "size": 297,
+                "hash": "9e459c8f151c5f7c"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 4
+        },
+        "outputHash": "ef5ba35765b1c2a7"
+    }
+}

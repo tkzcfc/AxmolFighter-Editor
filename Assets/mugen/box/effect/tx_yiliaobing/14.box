@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_yiliaobing.skel",
+        "atlasPath": "mugen/spine/effect/tx_yiliaobing.atlas",
+        "animation": "14"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -10,
+                            "y": -25,
+                            "z": 736
+                        },
+                        "size": {
+                            "x": 10,
+                            "y": 50,
+                            "z": 10
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 50,
+            "depthPosY": -25
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_yiliaobing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_yiliaobing.skel",
+                "size": 16332,
+                "hash": "4bef61840c717b65"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_yiliaobing.atlas",
+                "size": 4695,
+                "hash": "64e9d98be94f4a8f"
+            }
+        ],
+        "select": {
+            "animation": "14",
+            "index": 7,
+            "count": 9
+        },
+        "outputHash": "3d49a1a7729055f0"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_yangui_tantiaotiequan.skel",
+        "atlasPath": "mugen/spine/effect/tx_yangui_tantiaotiequan.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -510,
+                            "y": -66,
+                            "z": -213
+                        },
+                        "size": {
+                            "x": 802,
+                            "y": 133,
+                            "z": 445
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 133,
+            "depthPosY": -66
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_yangui_tantiaotiequan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_yangui_tantiaotiequan.skel",
+                "size": 24650,
+                "hash": "f7af45bb4cfdd6c6"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_yangui_tantiaotiequan.atlas",
+                "size": 4756,
+                "hash": "cb3b02db25338c26"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "6d1ed4ef997eb892"
+    }
+}

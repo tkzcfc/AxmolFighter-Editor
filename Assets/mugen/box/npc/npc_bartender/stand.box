@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_bartender.skel",
+        "atlasPath": "mugen/spine/npc/npc_bartender.atlas",
+        "animation": "stand"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -126,
+                            "y": 0,
+                            "z": 5
+                        },
+                        "size": {
+                            "x": 243,
+                            "y": 10,
+                            "z": 1006
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_bartender.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_bartender.skel",
+                "size": 25894,
+                "hash": "8cd687605106c323"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_bartender.atlas",
+                "size": 2245,
+                "hash": "c2791adbb6b65c44"
+            }
+        ],
+        "select": {
+            "animation": "stand",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "8ab0adc2ab2ae259"
+    }
+}

@@ -1,0 +1,88 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 267,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_xiaoguai_goutouzhang.skel",
+        "atlasPath": "mugen/spine/effect/tx_xiaoguai_goutouzhang.atlas",
+        "animation": "4000"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -50,
+                            "z": 1008
+                        },
+                        "size": {
+                            "x": 48,
+                            "y": 100,
+                            "z": 48
+                        }
+                    }
+                },
+                {
+                    "timeMs": 167,
+                    "box": {
+                        "pos": {
+                            "x": -138,
+                            "y": -50,
+                            "z": -1
+                        },
+                        "size": {
+                            "x": 280,
+                            "y": 100,
+                            "z": 276
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguai_goutouzhang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_goutouzhang.skel",
+                "size": 13656,
+                "hash": "56cc2102c05ea2f2"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_goutouzhang.atlas",
+                "size": 5690,
+                "hash": "ab360b90d2327c77"
+            }
+        ],
+        "select": {
+            "animation": "4000",
+            "index": 5,
+            "count": 10
+        },
+        "outputHash": "ed5190bec1d87df0"
+    }
+}

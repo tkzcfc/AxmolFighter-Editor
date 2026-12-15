@@ -1,10 +1,10 @@
 #pragma once
 
-#include "framework/documents/IEditorDocument.h"
+#include "documents/WorkspaceDocument.h"
 
 namespace editor
 {
-class TextDocument final : public IEditorDocument
+class TextDocument final : public WorkspaceDocument
 {
 public:
     bool open(const std::filesystem::path& path) override;

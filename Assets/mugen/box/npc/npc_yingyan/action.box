@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 3334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_yingyan.skel",
+        "atlasPath": "mugen/spine/npc/npc_yingyan.atlas",
+        "animation": "action"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -156,
+                            "y": 0,
+                            "z": 4
+                        },
+                        "size": {
+                            "x": 313,
+                            "y": 10,
+                            "z": 797
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_yingyan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_yingyan.skel",
+                "size": 26659,
+                "hash": "36eca96ac0eae344"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_yingyan.atlas",
+                "size": 2626,
+                "hash": "32ce201d8f65f1ee"
+            }
+        ],
+        "select": {
+            "animation": "action",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "45093647c1f7e4c7"
+    }
+}

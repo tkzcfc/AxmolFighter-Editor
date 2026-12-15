@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 700,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_shaye_mingyunchangmao.skel",
+        "atlasPath": "mugen/spine/effect/tx_shaye_mingyunchangmao.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -66,
+                            "y": -10,
+                            "z": -2
+                        },
+                        "size": {
+                            "x": 127,
+                            "y": 20,
+                            "z": 289
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 20,
+            "depthPosY": -10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shaye_mingyunchangmao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shaye_mingyunchangmao.skel",
+                "size": 9728,
+                "hash": "a161823383199392"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shaye_mingyunchangmao.atlas",
+                "size": 8041,
+                "hash": "9cc4ad7c39033618"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 3
+        },
+        "outputHash": "99985aef1b208f4b"
+    }
+}

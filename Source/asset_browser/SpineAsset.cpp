@@ -1,4 +1,5 @@
 #include "asset_browser/SpineAsset.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include <cstdio>
 
@@ -19,7 +20,7 @@ const char* SpineAsset::icon(bool) const
 void SpineAsset::fillDragPayload(AssetDragPayload& payload) const
 {
     Asset::fillDragPayload(payload);
-    const std::string atlas = atlasPath.generic_string();
+    const std::string atlas = IEditorDocument::pathText(atlasPath);
     std::snprintf(payload.atlasPath, sizeof(payload.atlasPath), "%s", atlas.c_str());
 }
 }  // namespace editor

@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/sprite/mx_chongwu_huawei.skel",
+        "atlasPath": "mugen/spine/sprite/mx_chongwu_huawei.atlas",
+        "animation": "stand1"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/sprite/mx_chongwu_huawei.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/sprite/mx_chongwu_huawei.skel",
+                "size": 96908,
+                "hash": "d23c148ed1800744"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/sprite/mx_chongwu_huawei.atlas",
+                "size": 3069,
+                "hash": "082db07b621a822b"
+            }
+        ],
+        "select": {
+            "animation": "stand1",
+            "index": 3,
+            "count": 8
+        },
+        "outputHash": "73784781c885d961"
+    }
+}

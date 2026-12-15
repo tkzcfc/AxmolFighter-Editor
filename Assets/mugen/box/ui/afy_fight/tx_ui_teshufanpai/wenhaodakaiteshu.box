@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 967,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_fight/tx_ui_teshufanpai.skel",
+        "atlasPath": "mugen/spine/ui/afy_fight/tx_ui_teshufanpai.atlas",
+        "animation": "wenhaodakaiteshu"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_fight/tx_ui_teshufanpai.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_fight/tx_ui_teshufanpai.skel",
+                "size": 7033,
+                "hash": "18e9bdc2ccbb7f11"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_fight/tx_ui_teshufanpai.atlas",
+                "size": 4386,
+                "hash": "ccdef2147eed276a"
+            }
+        ],
+        "select": {
+            "animation": "wenhaodakaiteshu",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "d54a616cda3def1c"
+    }
+}

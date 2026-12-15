@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 5334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_maincity/fashion_menu/anmiemoyi_shenyue_xiongxiang.skel",
+        "atlasPath": "mugen/spine/ui/afy_maincity/fashion_menu/anmiemoyi_shenyue_xiongxiang.atlas",
+        "animation": "pvp"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_maincity/fashion_menu/anmiemoyi_shenyue_xiongxiang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/fashion_menu/anmiemoyi_shenyue_xiongxiang.skel",
+                "size": 150433,
+                "hash": "f4a84f6595090a15"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/fashion_menu/anmiemoyi_shenyue_xiongxiang.atlas",
+                "size": 3896,
+                "hash": "a1ecf23f8ad7b70d"
+            }
+        ],
+        "select": {
+            "animation": "pvp",
+            "index": 5,
+            "count": 6
+        },
+        "outputHash": "47ec9c62ed5f83cc"
+    }
+}

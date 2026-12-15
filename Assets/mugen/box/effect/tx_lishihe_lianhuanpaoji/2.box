@@ -1,0 +1,77 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 467,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_lianhuanpaoji.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_lianhuanpaoji.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -125,
+                            "y": -20,
+                            "z": -21
+                        },
+                        "size": {
+                            "x": 415,
+                            "y": 40,
+                            "z": 395
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_lianhuanpaoji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_lianhuanpaoji.skel",
+                "size": 19634,
+                "hash": "34cccfdfdea3e80a"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_lianhuanpaoji.atlas",
+                "size": 4811,
+                "hash": "a54c4a070682f986"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 6
+        },
+        "outputHash": "7799f5ebb3a996ec"
+    }
+}

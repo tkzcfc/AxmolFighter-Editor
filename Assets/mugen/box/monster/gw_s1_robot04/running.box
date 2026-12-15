@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_s1_robot04.skel",
+        "atlasPath": "mugen/spine/monster/gw_s1_robot04.atlas",
+        "animation": "running"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -16,
+                            "y": -66,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 172,
+                            "y": 133,
+                            "z": 433
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 133,
+            "depthPosY": -66
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_s1_robot04.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_s1_robot04.skel",
+                "size": 43124,
+                "hash": "e32c8fbd880a4980"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_s1_robot04.atlas",
+                "size": 2131,
+                "hash": "3ccc5132310c1e9c"
+            }
+        ],
+        "select": {
+            "animation": "running",
+            "index": 18,
+            "count": 25
+        },
+        "outputHash": "723db6d5396d2e42"
+    }
+}

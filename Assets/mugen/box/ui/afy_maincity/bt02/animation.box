@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1834,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_maincity/bt02.skel",
+        "atlasPath": "mugen/spine/ui/afy_maincity/bt02.atlas",
+        "animation": "animation"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_maincity/bt02.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/bt02.skel",
+                "size": 1352,
+                "hash": "a17af499b7290336"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/bt02.atlas",
+                "size": 1538,
+                "hash": "6768472c849f7b76"
+            }
+        ],
+        "select": {
+            "animation": "animation",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "865dad716c933b08"
+    }
+}

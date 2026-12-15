@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 634,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_bossrush/tx_ui_guaizhouweiguanghuang.json",
+        "atlasPath": "mugen/spine/ui/afy_bossrush/tx_ui_guaizhouweiguanghuang.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_bossrush/tx_ui_guaizhouweiguanghuang.json"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_bossrush/tx_ui_guaizhouweiguanghuang.json",
+                "size": 33141,
+                "hash": "0bb6fccb4a82ec01"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_bossrush/tx_ui_guaizhouweiguanghuang.atlas",
+                "size": 2218,
+                "hash": "f7a38d28516ad44a"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "345aa3fb9c9783a8"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 134,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/hero/rw_newzhujue_liseyu.skel",
+        "atlasPath": "mugen/spine/hero/rw_newzhujue_liseyu.atlas",
+        "animation": "30110"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -51,
+                            "y": -80,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 145,
+                            "y": 160,
+                            "z": 682
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 160,
+            "depthPosY": -80
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/hero/rw_newzhujue_liseyu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/rw_newzhujue_liseyu.skel",
+                "size": 5806703,
+                "hash": "f2af73b5f4557cba"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/rw_newzhujue_liseyu.atlas",
+                "size": 14596,
+                "hash": "0218be0bd8dfce23"
+            }
+        ],
+        "select": {
+            "animation": "30110",
+            "index": 172,
+            "count": 229
+        },
+        "outputHash": "5dc370d4d9362823"
+    }
+}

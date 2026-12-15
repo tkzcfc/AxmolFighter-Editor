@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_gjumozhanshi.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_gjumozhanshi.atlas",
+        "animation": "death"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -129,
+                            "y": -60,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 238,
+                            "y": 120,
+                            "z": 417
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_gjumozhanshi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_gjumozhanshi.skel",
+                "size": 100678,
+                "hash": "e451bade0fd5b64c"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_gjumozhanshi.atlas",
+                "size": 2150,
+                "hash": "2db85a0b77d1c9f8"
+            }
+        ],
+        "select": {
+            "animation": "death",
+            "index": 7,
+            "count": 26
+        },
+        "outputHash": "87773df1cbf9e4f4"
+    }
+}

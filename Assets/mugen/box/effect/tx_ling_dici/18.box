@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_ling_dici.skel",
+        "atlasPath": "mugen/spine/effect/tx_ling_dici.atlas",
+        "animation": "18"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -32,
+                            "y": -16,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 185,
+                            "y": 32,
+                            "z": 324
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 32,
+            "depthPosY": -16
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ling_dici.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_dici.skel",
+                "size": 37817,
+                "hash": "71320d462a2e657b"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_dici.atlas",
+                "size": 8089,
+                "hash": "d617fc52e62d37b7"
+            }
+        ],
+        "select": {
+            "animation": "18",
+            "index": 9,
+            "count": 22
+        },
+        "outputHash": "ee033a47b589f3d7"
+    }
+}

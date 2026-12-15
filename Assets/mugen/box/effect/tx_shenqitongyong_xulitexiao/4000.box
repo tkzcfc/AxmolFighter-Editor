@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 467,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_shenqitongyong_xulitexiao.skel",
+        "atlasPath": "mugen/spine/effect/tx_shenqitongyong_xulitexiao.atlas",
+        "animation": "4000"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shenqitongyong_xulitexiao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenqitongyong_xulitexiao.skel",
+                "size": 10965,
+                "hash": "1d253b209b4699d4"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shenqitongyong_xulitexiao.atlas",
+                "size": 1191,
+                "hash": "81da1c1c2db5bf6b"
+            }
+        ],
+        "select": {
+            "animation": "4000",
+            "index": 5,
+            "count": 10
+        },
+        "outputHash": "adcf5d075228f047"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 234,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_jujishou.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_jujishou.atlas",
+        "animation": "toground"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -164,
+                            "y": -75,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 269,
+                            "y": 150,
+                            "z": 487
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 150,
+            "depthPosY": -75
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_jujishou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jujishou.skel",
+                "size": 84750,
+                "hash": "e1b7821248362243"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jujishou.atlas",
+                "size": 1774,
+                "hash": "205f9c3bbda05175"
+            }
+        ],
+        "select": {
+            "animation": "toground",
+            "index": 25,
+            "count": 26
+        },
+        "outputHash": "6450327dee724450"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 900,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_gjumoqiegezhe.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_gjumoqiegezhe.atlas",
+        "animation": "10"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -185,
+                            "y": -60,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 356,
+                            "y": 120,
+                            "z": 349
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_gjumoqiegezhe.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_gjumoqiegezhe.skel",
+                "size": 174661,
+                "hash": "7c04f80639619f17"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_gjumoqiegezhe.atlas",
+                "size": 1816,
+                "hash": "18308eb4b817a589"
+            }
+        ],
+        "select": {
+            "animation": "10",
+            "index": 5,
+            "count": 32
+        },
+        "outputHash": "13cf26d5d4dbbdb6"
+    }
+}

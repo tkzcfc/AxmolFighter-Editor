@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 267,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_feilong_gaokongxiazabaozha.skel",
+        "atlasPath": "mugen/spine/effect/tx_feilong_gaokongxiazabaozha.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -33,
+                            "y": -25,
+                            "z": 32
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 50,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 50,
+            "depthPosY": -25
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_feilong_gaokongxiazabaozha.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_feilong_gaokongxiazabaozha.skel",
+                "size": 40888,
+                "hash": "34b34ebfbd3cdf52"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_feilong_gaokongxiazabaozha.atlas",
+                "size": 12778,
+                "hash": "d393de9f870cbfa5"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 9
+        },
+        "outputHash": "21884b1cca9fd7c3"
+    }
+}

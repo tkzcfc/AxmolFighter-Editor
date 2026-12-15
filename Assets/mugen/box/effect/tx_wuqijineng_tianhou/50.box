@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1934,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_wuqijineng_tianhou.skel",
+        "atlasPath": "mugen/spine/effect/tx_wuqijineng_tianhou.atlas",
+        "animation": "50"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 1,
+                            "y": -20,
+                            "z": 6082
+                        },
+                        "size": {
+                            "x": 159,
+                            "y": 40,
+                            "z": 158
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqijineng_tianhou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqijineng_tianhou.skel",
+                "size": 22742,
+                "hash": "0ec264e0f5035a69"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqijineng_tianhou.atlas",
+                "size": 8231,
+                "hash": "14b8e86a847c1cea"
+            }
+        ],
+        "select": {
+            "animation": "50",
+            "index": 22,
+            "count": 37
+        },
+        "outputHash": "4e74cba28885622d"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 200,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_xiaoguai_wanglingsheshouan.skel",
+        "atlasPath": "mugen/spine/effect/tx_xiaoguai_wanglingsheshouan.atlas",
+        "animation": "10"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -65,
+                            "y": -20,
+                            "z": -65
+                        },
+                        "size": {
+                            "x": 129,
+                            "y": 40,
+                            "z": 130
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguai_wanglingsheshouan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_wanglingsheshouan.skel",
+                "size": 8366,
+                "hash": "5d9d0300ccde8405"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_wanglingsheshouan.atlas",
+                "size": 4402,
+                "hash": "e5cb9e6a7f321c08"
+            }
+        ],
+        "select": {
+            "animation": "10",
+            "index": 5,
+            "count": 8
+        },
+        "outputHash": "e22132a89467ad4c"
+    }
+}

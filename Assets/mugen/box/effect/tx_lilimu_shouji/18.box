@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 267,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lilimu_shouji.skel",
+        "atlasPath": "mugen/spine/effect/tx_lilimu_shouji.atlas",
+        "animation": "18"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -20,
+                            "z": 993
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 40,
+                            "z": 31
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lilimu_shouji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_shouji.skel",
+                "size": 33316,
+                "hash": "a46de74b3eb38d43"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_shouji.atlas",
+                "size": 14362,
+                "hash": "bf82c3790b48b618"
+            }
+        ],
+        "select": {
+            "animation": "18",
+            "index": 9,
+            "count": 17
+        },
+        "outputHash": "abaef1f7aeb30572"
+    }
+}

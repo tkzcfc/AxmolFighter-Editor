@@ -1,0 +1,81 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 534,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_tianfen.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_tianfen.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                },
+                {
+                    "timeMs": 100,
+                    "box": {
+                        "pos": {
+                            "x": -306,
+                            "y": -20,
+                            "z": -161
+                        },
+                        "size": {
+                            "x": 1053,
+                            "y": 40,
+                            "z": 651
+                        }
+                    }
+                },
+                {
+                    "timeMs": 234,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_tianfen.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_tianfen.skel",
+                "size": 29342,
+                "hash": "0a560ead19319f25"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_tianfen.atlas",
+                "size": 3958,
+                "hash": "0603e2895c8640fb"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 5
+        },
+        "outputHash": "05d115bfd671ce0e"
+    }
+}

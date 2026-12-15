@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 234,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_youli_pugong.skel",
+        "atlasPath": "mugen/spine/effect/tx_youli_pugong.atlas",
+        "animation": "20"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -65,
+                            "y": -20,
+                            "z": -64
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 40,
+                            "z": 128
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_youli_pugong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_pugong.skel",
+                "size": 19858,
+                "hash": "3b6985e27310c329"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_pugong.atlas",
+                "size": 4888,
+                "hash": "16aa5453f57a23db"
+            }
+        ],
+        "select": {
+            "animation": "20",
+            "index": 10,
+            "count": 17
+        },
+        "outputHash": "a42bd16c0370c644"
+    }
+}

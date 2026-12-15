@@ -54,7 +54,7 @@ void BoxCanvasDrag::update(DocumentRegistry& registry, BoxDocument& activeDocume
 {
     if (!active())
         return;
-    if (activeDocument.documentId() != m_documentId)
+    if (activeDocument.documentId() != m_documentId || activeDocument.isReadOnly())
     {
         cancel(registry);
         return;

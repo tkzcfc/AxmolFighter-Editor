@@ -1,0 +1,71 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "1",
+            "animations": [
+                {
+                    "id": "1",
+                    "type": "spine",
+                    "source": "1",
+                    "box": "/mugen/box/effect/tx_ult_zhihuiguan/1.box"
+                }
+            ]
+        },
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "/mugen/box/effect/tx_ult_zhihuiguan/2.box"
+                }
+            ]
+        },
+        {
+            "name": "animation",
+            "animations": [
+                {
+                    "id": "animation",
+                    "type": "spine",
+                    "source": "animation",
+                    "box": "/mugen/box/effect/tx_ult_zhihuiguan/animation.box"
+                }
+            ]
+        },
+        {
+            "name": "animation2",
+            "animations": [
+                {
+                    "id": "animation2",
+                    "type": "spine",
+                    "source": "animation2",
+                    "box": "/mugen/box/effect/tx_ult_zhihuiguan/animation2.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ult_zhihuiguan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ult_zhihuiguan.skel",
+                "select": "animationNames",
+                "count": 4,
+                "hash": "f69dfd8ff8df6a02"
+            }
+        ],
+        "outputHash": "8fef91e56a9e761b"
+    }
+}

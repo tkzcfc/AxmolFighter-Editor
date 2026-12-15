@@ -1,0 +1,115 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "10006",
+            "animations": [
+                {
+                    "id": "10006",
+                    "type": "spine",
+                    "source": "10006",
+                    "box": "mugen/box/effect/tx_huoban05_ailinrobot_bg/10006.box"
+                }
+            ]
+        },
+        {
+            "name": "12002",
+            "animations": [
+                {
+                    "id": "12002",
+                    "type": "spine",
+                    "source": "12002",
+                    "box": "mugen/box/effect/tx_huoban05_ailinrobot_bg/12002.box"
+                }
+            ]
+        },
+        {
+            "name": "12004",
+            "animations": [
+                {
+                    "id": "12004",
+                    "type": "spine",
+                    "source": "12004",
+                    "box": "mugen/box/effect/tx_huoban05_ailinrobot_bg/12004.box"
+                }
+            ]
+        },
+        {
+            "name": "12008",
+            "animations": [
+                {
+                    "id": "12008",
+                    "type": "spine",
+                    "source": "12008",
+                    "box": "mugen/box/effect/tx_huoban05_ailinrobot_bg/12008.box"
+                }
+            ]
+        },
+        {
+            "name": "12010",
+            "animations": [
+                {
+                    "id": "12010",
+                    "type": "spine",
+                    "source": "12010",
+                    "box": "mugen/box/effect/tx_huoban05_ailinrobot_bg/12010.box"
+                }
+            ]
+        },
+        {
+            "name": "13000",
+            "animations": [
+                {
+                    "id": "13000",
+                    "type": "spine",
+                    "source": "13000",
+                    "box": "mugen/box/effect/tx_huoban05_ailinrobot_bg/13000.box"
+                }
+            ]
+        },
+        {
+            "name": "16004",
+            "animations": [
+                {
+                    "id": "16004",
+                    "type": "spine",
+                    "source": "16004",
+                    "box": "mugen/box/effect/tx_huoban05_ailinrobot_bg/16004.box"
+                }
+            ]
+        },
+        {
+            "name": "19002",
+            "animations": [
+                {
+                    "id": "19002",
+                    "type": "spine",
+                    "source": "19002",
+                    "box": "mugen/box/effect/tx_huoban05_ailinrobot_bg/19002.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_huoban05_ailinrobot_bg.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban05_ailinrobot_bg.skel",
+                "select": "animationNames",
+                "count": 8,
+                "hash": "8c973b4b3887708f"
+            }
+        ],
+        "outputHash": "ff7a0c888e42d1c5"
+    }
+}

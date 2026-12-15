@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_common/zhongyanqishi_ling.skel",
+        "atlasPath": "mugen/spine/ui/afy_common/zhongyanqishi_ling.atlas",
+        "animation": "pvp"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_common/zhongyanqishi_ling.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_common/zhongyanqishi_ling.skel",
+                "size": 509572,
+                "hash": "9961aff2bd230fb6"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_common/zhongyanqishi_ling.atlas",
+                "size": 3528,
+                "hash": "36fa94d9467e11cb"
+            }
+        ],
+        "select": {
+            "animation": "pvp",
+            "index": 5,
+            "count": 6
+        },
+        "outputHash": "36c5d3061d5aaeec"
+    }
+}

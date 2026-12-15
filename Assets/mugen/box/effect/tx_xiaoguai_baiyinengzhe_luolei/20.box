@@ -1,0 +1,81 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_xiaoguai_baiyinengzhe_luolei.skel",
+        "atlasPath": "mugen/spine/effect/tx_xiaoguai_baiyinengzhe_luolei.atlas",
+        "animation": "20"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                },
+                {
+                    "timeMs": 234,
+                    "box": {
+                        "pos": {
+                            "x": -225,
+                            "y": -32,
+                            "z": -64
+                        },
+                        "size": {
+                            "x": 448,
+                            "y": 65,
+                            "z": 702
+                        }
+                    }
+                },
+                {
+                    "timeMs": 434,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 65,
+            "depthPosY": -32
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguai_baiyinengzhe_luolei.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_baiyinengzhe_luolei.skel",
+                "size": 84124,
+                "hash": "f6556ca4fae8c5fc"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_baiyinengzhe_luolei.atlas",
+                "size": 9200,
+                "hash": "e5d72135144e8991"
+            }
+        ],
+        "select": {
+            "animation": "20",
+            "index": 10,
+            "count": 20
+        },
+        "outputHash": "48eb3e887833fd80"
+    }
+}

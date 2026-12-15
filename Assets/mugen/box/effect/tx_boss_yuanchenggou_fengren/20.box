@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 600,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_boss_yuanchenggou_fengren.skel",
+        "atlasPath": "mugen/spine/effect/tx_boss_yuanchenggou_fengren.atlas",
+        "animation": "20"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 25,
+                            "y": -20,
+                            "z": 25
+                        },
+                        "size": {
+                            "x": 25,
+                            "y": 40,
+                            "z": 26
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_yuanchenggou_fengren.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_yuanchenggou_fengren.skel",
+                "size": 14631,
+                "hash": "a97b81a8258bcf33"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_yuanchenggou_fengren.atlas",
+                "size": 4420,
+                "hash": "3ace5e45a2f23a2c"
+            }
+        ],
+        "select": {
+            "animation": "20",
+            "index": 7,
+            "count": 8
+        },
+        "outputHash": "c72378e676d61c38"
+    }
+}

@@ -49,6 +49,9 @@ bin/
 obj/
 gen/
 assets/
+!/Assets/
+/Workspace.local.json
+/Workspace.local.json.tmp-*
 local.properties
 
 /core/axmolver.h

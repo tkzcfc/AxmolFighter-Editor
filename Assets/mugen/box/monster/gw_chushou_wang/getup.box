@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_chushou_wang.skel",
+        "atlasPath": "mugen/spine/monster/gw_chushou_wang.atlas",
+        "animation": "getup"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1136,
+                            "y": -113,
+                            "z": -119
+                        },
+                        "size": {
+                            "x": 2181,
+                            "y": 226,
+                            "z": 2223
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 226,
+            "depthPosY": -113
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_chushou_wang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_chushou_wang.skel",
+                "size": 433128,
+                "hash": "c0d7a69be8cfa479"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_chushou_wang.atlas",
+                "size": 1030,
+                "hash": "03bb4089dcb314ba"
+            }
+        ],
+        "select": {
+            "animation": "getup",
+            "index": 20,
+            "count": 40
+        },
+        "outputHash": "a75eddff1e6f017d"
+    }
+}

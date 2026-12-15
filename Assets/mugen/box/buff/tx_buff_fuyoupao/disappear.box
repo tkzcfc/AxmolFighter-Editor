@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 267,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_buff_fuyoupao.skel",
+        "atlasPath": "mugen/spine/buff/tx_buff_fuyoupao.atlas",
+        "animation": "disappear"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_buff_fuyoupao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_fuyoupao.skel",
+                "size": 4575,
+                "hash": "67f924c0c2646c2a"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_fuyoupao.atlas",
+                "size": 2434,
+                "hash": "e38ec46b7031792a"
+            }
+        ],
+        "select": {
+            "animation": "disappear",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "865ba88c6e856bcf"
+    }
+}

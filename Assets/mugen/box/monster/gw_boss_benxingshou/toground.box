@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_benxingshou.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_benxingshou.atlas",
+        "animation": "toground"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -288,
+                            "y": 0,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 563,
+                            "y": 10,
+                            "z": 316
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_benxingshou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_benxingshou.skel",
+                "size": 362542,
+                "hash": "e85b9cd06b1de38c"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_benxingshou.atlas",
+                "size": 2109,
+                "hash": "48c97fb7112f7585"
+            }
+        ],
+        "select": {
+            "animation": "toground",
+            "index": 31,
+            "count": 37
+        },
+        "outputHash": "ed8a815cf98f8a06"
+    }
+}

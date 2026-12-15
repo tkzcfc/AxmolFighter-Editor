@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_ult_daizuiyan.skel",
+        "atlasPath": "mugen/spine/effect/tx_ult_daizuiyan.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ult_daizuiyan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ult_daizuiyan.skel",
+                "size": 94661,
+                "hash": "c3554a3cfdeba7dd"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ult_daizuiyan.atlas",
+                "size": 8355,
+                "hash": "8ea160e933e0ae0b"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 4
+        },
+        "outputHash": "75310f4062489279"
+    }
+}

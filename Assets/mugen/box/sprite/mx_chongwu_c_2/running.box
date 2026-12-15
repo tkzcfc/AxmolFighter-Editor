@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 500,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/sprite/mx_chongwu_c_2.skel",
+        "atlasPath": "mugen/spine/sprite/mx_chongwu_c_2.atlas",
+        "animation": "running"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/sprite/mx_chongwu_c_2.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/sprite/mx_chongwu_c_2.skel",
+                "size": 2220,
+                "hash": "2dfed0c7312788ca"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/sprite/mx_chongwu_c_2.atlas",
+                "size": 187,
+                "hash": "7293139ffb34fc80"
+            }
+        ],
+        "select": {
+            "animation": "running",
+            "index": 0,
+            "count": 8
+        },
+        "outputHash": "09a0bec8f3e553f2"
+    }
+}

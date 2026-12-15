@@ -391,7 +391,7 @@ bool MotionEditor::acceptAniDrop(MotionDocument& document, MotionAnimationEntry&
             document.beginEditTransaction())
         {
             entry.type   = MotionAnimationType::Ani;
-            entry.source = std::filesystem::path(asset->relativePath).filename().generic_string();
+            entry.source = IEditorDocument::pathText(std::filesystem::u8path(asset->relativePath).filename());
             document.markDirty();
             document.commitEditTransaction();
             changed = true;

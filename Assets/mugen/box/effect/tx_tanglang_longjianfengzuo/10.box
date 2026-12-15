@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_tanglang_longjianfengzuo.skel",
+        "atlasPath": "mugen/spine/effect/tx_tanglang_longjianfengzuo.atlas",
+        "animation": "10"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 53,
+            "depthPosY": -26
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_tanglang_longjianfengzuo.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_tanglang_longjianfengzuo.skel",
+                "size": 3678,
+                "hash": "659972c09daba73d"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_tanglang_longjianfengzuo.atlas",
+                "size": 208,
+                "hash": "24c4425eb377c1e5"
+            }
+        ],
+        "select": {
+            "animation": "10",
+            "index": 5,
+            "count": 21
+        },
+        "outputHash": "3ebbe2c606353d1b"
+    }
+}

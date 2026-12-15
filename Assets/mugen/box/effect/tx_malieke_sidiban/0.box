@@ -1,0 +1,88 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2600,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_malieke_sidiban.skel",
+        "atlasPath": "mugen/spine/effect/tx_malieke_sidiban.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -197,
+                            "y": -40,
+                            "z": -33
+                        },
+                        "size": {
+                            "x": 377,
+                            "y": 80,
+                            "z": 108
+                        }
+                    }
+                },
+                {
+                    "timeMs": 334,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -40,
+                            "z": 1247
+                        },
+                        "size": {
+                            "x": 35,
+                            "y": 80,
+                            "z": 34
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_malieke_sidiban.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_malieke_sidiban.skel",
+                "size": 4413,
+                "hash": "b860ba050d5d2ed7"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_malieke_sidiban.atlas",
+                "size": 4681,
+                "hash": "d58f979dba305d69"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "496a92eb5000a043"
+    }
+}

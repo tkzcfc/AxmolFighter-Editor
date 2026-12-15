@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_chongwu_zhansha.skel",
+        "atlasPath": "mugen/spine/effect/tx_chongwu_zhansha.atlas",
+        "animation": "liandaozhani-xiaoshi"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 479,
+                            "y": -20,
+                            "z": 419
+                        },
+                        "size": {
+                            "x": 34,
+                            "y": 40,
+                            "z": 33
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_chongwu_zhansha.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_chongwu_zhansha.skel",
+                "size": 2862,
+                "hash": "fcb4d21136061ddb"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_chongwu_zhansha.atlas",
+                "size": 1475,
+                "hash": "37afefce56f292c3"
+            }
+        ],
+        "select": {
+            "animation": "liandaozhani-xiaoshi",
+            "index": 7,
+            "count": 8
+        },
+        "outputHash": "bd15d9559bbcc90e"
+    }
+}

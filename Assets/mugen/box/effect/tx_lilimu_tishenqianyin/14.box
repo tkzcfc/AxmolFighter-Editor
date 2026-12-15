@@ -1,0 +1,88 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 234,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lilimu_tishenqianyin.skel",
+        "atlasPath": "mugen/spine/effect/tx_lilimu_tishenqianyin.atlas",
+        "animation": "14"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -20,
+                            "z": 480
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 40,
+                            "z": 32
+                        }
+                    }
+                },
+                {
+                    "timeMs": 67,
+                    "box": {
+                        "pos": {
+                            "x": -90,
+                            "y": -20,
+                            "z": -2
+                        },
+                        "size": {
+                            "x": 184,
+                            "y": 40,
+                            "z": 198
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lilimu_tishenqianyin.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_tishenqianyin.skel",
+                "size": 10137,
+                "hash": "fdb89dec49ec73a5"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_tishenqianyin.atlas",
+                "size": 5369,
+                "hash": "58e9c74e2a89d10d"
+            }
+        ],
+        "select": {
+            "animation": "14",
+            "index": 7,
+            "count": 8
+        },
+        "outputHash": "ff54055794333d27"
+    }
+}

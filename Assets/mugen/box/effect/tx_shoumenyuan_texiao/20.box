@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 500,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_shoumenyuan_texiao.skel",
+        "atlasPath": "mugen/spine/effect/tx_shoumenyuan_texiao.atlas",
+        "animation": "20"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -98,
+                            "y": -226,
+                            "z": 6
+                        },
+                        "size": {
+                            "x": 230,
+                            "y": 453,
+                            "z": 417
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 453,
+            "depthPosY": -226
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shoumenyuan_texiao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shoumenyuan_texiao.skel",
+                "size": 4480,
+                "hash": "1eb5912dc8bdae8a"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shoumenyuan_texiao.atlas",
+                "size": 313,
+                "hash": "a18856093ec65f44"
+            }
+        ],
+        "select": {
+            "animation": "20",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "ac77552a50830391"
+    }
+}

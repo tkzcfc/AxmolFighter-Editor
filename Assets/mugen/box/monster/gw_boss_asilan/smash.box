@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_asilan.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_asilan.atlas",
+        "animation": "smash"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -129,
+                            "y": -120,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 268,
+                            "y": 240,
+                            "z": 803
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 240,
+            "depthPosY": -120
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_asilan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_asilan.skel",
+                "size": 634357,
+                "hash": "7314d7068ddfbe76"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_asilan.atlas",
+                "size": 3649,
+                "hash": "e6d60643d71651e9"
+            }
+        ],
+        "select": {
+            "animation": "smash",
+            "index": 55,
+            "count": 61
+        },
+        "outputHash": "96b42dad3ba52014"
+    }
+}

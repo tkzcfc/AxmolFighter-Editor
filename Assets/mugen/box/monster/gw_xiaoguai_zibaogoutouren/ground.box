@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_zibaogoutouren.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_zibaogoutouren.atlas",
+        "animation": "ground"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -65,
+                            "y": -60,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 160,
+                            "y": 120,
+                            "z": 241
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_zibaogoutouren.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_zibaogoutouren.skel",
+                "size": 85125,
+                "hash": "9dd54628e25ab055"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_zibaogoutouren.atlas",
+                "size": 2481,
+                "hash": "b39defb649a6a1a3"
+            }
+        ],
+        "select": {
+            "animation": "ground",
+            "index": 8,
+            "count": 22
+        },
+        "outputHash": "37caaa66f81b0819"
+    }
+}

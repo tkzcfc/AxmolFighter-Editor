@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/sprite/mx_chongwu_cldc_lilimu.skel",
+        "atlasPath": "mugen/spine/sprite/mx_chongwu_cldc_lilimu.atlas",
+        "animation": "stand5"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/sprite/mx_chongwu_cldc_lilimu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/sprite/mx_chongwu_cldc_lilimu.skel",
+                "size": 173724,
+                "hash": "2cfaa8135c0c7c06"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/sprite/mx_chongwu_cldc_lilimu.atlas",
+                "size": 2343,
+                "hash": "d6d1ddccb6375a25"
+            }
+        ],
+        "select": {
+            "animation": "stand5",
+            "index": 8,
+            "count": 9
+        },
+        "outputHash": "c94f7b2219c71892"
+    }
+}

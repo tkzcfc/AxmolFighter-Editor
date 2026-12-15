@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 400,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_asilan_tishusanlian.skel",
+        "atlasPath": "mugen/spine/effect/tx_asilan_tishusanlian.atlas",
+        "animation": "10"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -30,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 60,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 60,
+            "depthPosY": -30
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_asilan_tishusanlian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_asilan_tishusanlian.skel",
+                "size": 8423,
+                "hash": "a2a658bdf9f56f1a"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_asilan_tishusanlian.atlas",
+                "size": 10027,
+                "hash": "6ed4d3ef6964108e"
+            }
+        ],
+        "select": {
+            "animation": "10",
+            "index": 5,
+            "count": 8
+        },
+        "outputHash": "66adb159bb7da030"
+    }
+}

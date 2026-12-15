@@ -1,0 +1,88 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 467,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_xiaoguai_jixieduyan_heiqiu.skel",
+        "atlasPath": "mugen/spine/effect/tx_xiaoguai_jixieduyan_heiqiu.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -97,
+                            "y": -34,
+                            "z": -95
+                        },
+                        "size": {
+                            "x": 194,
+                            "y": 68,
+                            "z": 192
+                        }
+                    }
+                },
+                {
+                    "timeMs": 466,
+                    "box": {
+                        "pos": {
+                            "x": -128,
+                            "y": -34,
+                            "z": -130
+                        },
+                        "size": {
+                            "x": 256,
+                            "y": 68,
+                            "z": 260
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 68,
+            "depthPosY": -34
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguai_jixieduyan_heiqiu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_jixieduyan_heiqiu.skel",
+                "size": 28118,
+                "hash": "ce12888848f6a863"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_jixieduyan_heiqiu.atlas",
+                "size": 4174,
+                "hash": "574d742b8cecec8f"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 5
+        },
+        "outputHash": "56d62d7a0cd7c7c4"
+    }
+}

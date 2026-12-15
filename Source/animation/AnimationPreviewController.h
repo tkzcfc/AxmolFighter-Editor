@@ -7,7 +7,6 @@
 
 #include <array>
 #include <cstdint>
-#include <filesystem>
 #include <string>
 #include <vector>
 
@@ -51,9 +50,9 @@ public:
     const std::string& error() const;
 
 private:
-    bool loadAni(const std::filesystem::path& path);
-    bool loadSpine(const std::filesystem::path& jsonPath,
-                   const std::filesystem::path& atlasPath,
+    bool loadAni(const std::string& path);
+    bool loadSpine(const std::string& jsonPath,
+                   const std::string& atlasPath,
                    const std::string& animationName);
     /** 同骨骼资源下切换动画，不销毁 RenderTexture / Skeleton */
     bool setSpineAnimation(const std::string& animationName);
@@ -61,8 +60,8 @@ private:
     void updateFrameFromTime();
 
     BoxPreviewKind m_kind = BoxPreviewKind::None;
-    std::filesystem::path m_path;
-    std::filesystem::path m_atlasPath;
+    std::string m_path;
+    std::string m_atlasPath;
     std::string m_spineAnimation;
     PreviewFrames m_frames;
     std::vector<std::int32_t> m_boundaries;

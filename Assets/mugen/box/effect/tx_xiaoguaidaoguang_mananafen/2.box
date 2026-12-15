@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 134,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_xiaoguaidaoguang_mananafen.skel",
+        "atlasPath": "mugen/spine/effect/tx_xiaoguaidaoguang_mananafen.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -55,
+                            "y": -50,
+                            "z": -10
+                        },
+                        "size": {
+                            "x": 392,
+                            "y": 100,
+                            "z": 405
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguaidaoguang_mananafen.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguaidaoguang_mananafen.skel",
+                "size": 2484,
+                "hash": "ecb5be258d13c5bc"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguaidaoguang_mananafen.atlas",
+                "size": 1128,
+                "hash": "e6c5400e2aac9151"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 3
+        },
+        "outputHash": "935f112a845d4503"
+    }
+}

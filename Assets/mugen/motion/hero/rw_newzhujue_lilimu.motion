@@ -1,0 +1,2128 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "101",
+            "animations": [
+                {
+                    "id": "101",
+                    "type": "spine",
+                    "source": "101",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/101.box"
+                }
+            ]
+        },
+        {
+            "name": "102",
+            "animations": [
+                {
+                    "id": "102",
+                    "type": "spine",
+                    "source": "102",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/102.box"
+                }
+            ]
+        },
+        {
+            "name": "103",
+            "animations": [
+                {
+                    "id": "103",
+                    "type": "spine",
+                    "source": "103",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/103.box"
+                }
+            ]
+        },
+        {
+            "name": "104",
+            "animations": [
+                {
+                    "id": "104",
+                    "type": "spine",
+                    "source": "104",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/104.box"
+                }
+            ]
+        },
+        {
+            "name": "105",
+            "animations": [
+                {
+                    "id": "105",
+                    "type": "spine",
+                    "source": "105",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/105.box"
+                }
+            ]
+        },
+        {
+            "name": "106",
+            "animations": [
+                {
+                    "id": "106",
+                    "type": "spine",
+                    "source": "106",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/106.box"
+                }
+            ]
+        },
+        {
+            "name": "107",
+            "animations": [
+                {
+                    "id": "107",
+                    "type": "spine",
+                    "source": "107",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/107.box"
+                }
+            ]
+        },
+        {
+            "name": "108",
+            "animations": [
+                {
+                    "id": "108",
+                    "type": "spine",
+                    "source": "108",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/108.box"
+                }
+            ]
+        },
+        {
+            "name": "109",
+            "animations": [
+                {
+                    "id": "109",
+                    "type": "spine",
+                    "source": "109",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/109.box"
+                }
+            ]
+        },
+        {
+            "name": "111",
+            "animations": [
+                {
+                    "id": "111",
+                    "type": "spine",
+                    "source": "111",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/111.box"
+                }
+            ]
+        },
+        {
+            "name": "1011",
+            "animations": [
+                {
+                    "id": "1011",
+                    "type": "spine",
+                    "source": "1011",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/1011.box"
+                }
+            ]
+        },
+        {
+            "name": "1012",
+            "animations": [
+                {
+                    "id": "1012",
+                    "type": "spine",
+                    "source": "1012",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/1012.box"
+                }
+            ]
+        },
+        {
+            "name": "112",
+            "animations": [
+                {
+                    "id": "112",
+                    "type": "spine",
+                    "source": "112",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/112.box"
+                }
+            ]
+        },
+        {
+            "name": "113",
+            "animations": [
+                {
+                    "id": "113",
+                    "type": "spine",
+                    "source": "113",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/113.box"
+                }
+            ]
+        },
+        {
+            "name": "10100",
+            "animations": [
+                {
+                    "id": "10100",
+                    "type": "spine",
+                    "source": "10100",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10100.box"
+                }
+            ]
+        },
+        {
+            "name": "10102",
+            "animations": [
+                {
+                    "id": "10102",
+                    "type": "spine",
+                    "source": "10102",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10102.box"
+                }
+            ]
+        },
+        {
+            "name": "10104",
+            "animations": [
+                {
+                    "id": "10104",
+                    "type": "spine",
+                    "source": "10104",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10104.box"
+                }
+            ]
+        },
+        {
+            "name": "10106",
+            "animations": [
+                {
+                    "id": "10106",
+                    "type": "spine",
+                    "source": "10106",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10106.box"
+                }
+            ]
+        },
+        {
+            "name": "10108",
+            "animations": [
+                {
+                    "id": "10108",
+                    "type": "spine",
+                    "source": "10108",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10108.box"
+                }
+            ]
+        },
+        {
+            "name": "10110",
+            "animations": [
+                {
+                    "id": "10110",
+                    "type": "spine",
+                    "source": "10110",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10110.box"
+                }
+            ]
+        },
+        {
+            "name": "10112",
+            "animations": [
+                {
+                    "id": "10112",
+                    "type": "spine",
+                    "source": "10112",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10112.box"
+                }
+            ]
+        },
+        {
+            "name": "10114",
+            "animations": [
+                {
+                    "id": "10114",
+                    "type": "spine",
+                    "source": "10114",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10114.box"
+                }
+            ]
+        },
+        {
+            "name": "10116",
+            "animations": [
+                {
+                    "id": "10116",
+                    "type": "spine",
+                    "source": "10116",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10116.box"
+                }
+            ]
+        },
+        {
+            "name": "10118",
+            "animations": [
+                {
+                    "id": "10118",
+                    "type": "spine",
+                    "source": "10118",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10118.box"
+                }
+            ]
+        },
+        {
+            "name": "10120",
+            "animations": [
+                {
+                    "id": "10120",
+                    "type": "spine",
+                    "source": "10120",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10120.box"
+                }
+            ]
+        },
+        {
+            "name": "10122",
+            "animations": [
+                {
+                    "id": "10122",
+                    "type": "spine",
+                    "source": "10122",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10122.box"
+                }
+            ]
+        },
+        {
+            "name": "10124",
+            "animations": [
+                {
+                    "id": "10124",
+                    "type": "spine",
+                    "source": "10124",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10124.box"
+                }
+            ]
+        },
+        {
+            "name": "10126",
+            "animations": [
+                {
+                    "id": "10126",
+                    "type": "spine",
+                    "source": "10126",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10126.box"
+                }
+            ]
+        },
+        {
+            "name": "10128",
+            "animations": [
+                {
+                    "id": "10128",
+                    "type": "spine",
+                    "source": "10128",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10128.box"
+                }
+            ]
+        },
+        {
+            "name": "10130",
+            "animations": [
+                {
+                    "id": "10130",
+                    "type": "spine",
+                    "source": "10130",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10130.box"
+                }
+            ]
+        },
+        {
+            "name": "10132",
+            "animations": [
+                {
+                    "id": "10132",
+                    "type": "spine",
+                    "source": "10132",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10132.box"
+                }
+            ]
+        },
+        {
+            "name": "10134",
+            "animations": [
+                {
+                    "id": "10134",
+                    "type": "spine",
+                    "source": "10134",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10134.box"
+                }
+            ]
+        },
+        {
+            "name": "10136",
+            "animations": [
+                {
+                    "id": "10136",
+                    "type": "spine",
+                    "source": "10136",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10136.box"
+                }
+            ]
+        },
+        {
+            "name": "10138",
+            "animations": [
+                {
+                    "id": "10138",
+                    "type": "spine",
+                    "source": "10138",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10138.box"
+                }
+            ]
+        },
+        {
+            "name": "10140",
+            "animations": [
+                {
+                    "id": "10140",
+                    "type": "spine",
+                    "source": "10140",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10140.box"
+                }
+            ]
+        },
+        {
+            "name": "10142",
+            "animations": [
+                {
+                    "id": "10142",
+                    "type": "spine",
+                    "source": "10142",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10142.box"
+                }
+            ]
+        },
+        {
+            "name": "10144",
+            "animations": [
+                {
+                    "id": "10144",
+                    "type": "spine",
+                    "source": "10144",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10144.box"
+                }
+            ]
+        },
+        {
+            "name": "10146",
+            "animations": [
+                {
+                    "id": "10146",
+                    "type": "spine",
+                    "source": "10146",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10146.box"
+                }
+            ]
+        },
+        {
+            "name": "10200",
+            "animations": [
+                {
+                    "id": "10200",
+                    "type": "spine",
+                    "source": "10200",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10200.box"
+                }
+            ]
+        },
+        {
+            "name": "10202",
+            "animations": [
+                {
+                    "id": "10202",
+                    "type": "spine",
+                    "source": "10202",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10202.box"
+                }
+            ]
+        },
+        {
+            "name": "10204",
+            "animations": [
+                {
+                    "id": "10204",
+                    "type": "spine",
+                    "source": "10204",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10204.box"
+                }
+            ]
+        },
+        {
+            "name": "10300",
+            "animations": [
+                {
+                    "id": "10300",
+                    "type": "spine",
+                    "source": "10300",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10300.box"
+                }
+            ]
+        },
+        {
+            "name": "10302",
+            "animations": [
+                {
+                    "id": "10302",
+                    "type": "spine",
+                    "source": "10302",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10302.box"
+                }
+            ]
+        },
+        {
+            "name": "10304",
+            "animations": [
+                {
+                    "id": "10304",
+                    "type": "spine",
+                    "source": "10304",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10304.box"
+                }
+            ]
+        },
+        {
+            "name": "10400",
+            "animations": [
+                {
+                    "id": "10400",
+                    "type": "spine",
+                    "source": "10400",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10400.box"
+                }
+            ]
+        },
+        {
+            "name": "10402",
+            "animations": [
+                {
+                    "id": "10402",
+                    "type": "spine",
+                    "source": "10402",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10402.box"
+                }
+            ]
+        },
+        {
+            "name": "10404",
+            "animations": [
+                {
+                    "id": "10404",
+                    "type": "spine",
+                    "source": "10404",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10404.box"
+                }
+            ]
+        },
+        {
+            "name": "10500",
+            "animations": [
+                {
+                    "id": "10500",
+                    "type": "spine",
+                    "source": "10500",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10500.box"
+                }
+            ]
+        },
+        {
+            "name": "10502",
+            "animations": [
+                {
+                    "id": "10502",
+                    "type": "spine",
+                    "source": "10502",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10502.box"
+                }
+            ]
+        },
+        {
+            "name": "10504",
+            "animations": [
+                {
+                    "id": "10504",
+                    "type": "spine",
+                    "source": "10504",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10504.box"
+                }
+            ]
+        },
+        {
+            "name": "10520",
+            "animations": [
+                {
+                    "id": "10520",
+                    "type": "spine",
+                    "source": "10520",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10520.box"
+                }
+            ]
+        },
+        {
+            "name": "10522",
+            "animations": [
+                {
+                    "id": "10522",
+                    "type": "spine",
+                    "source": "10522",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10522.box"
+                }
+            ]
+        },
+        {
+            "name": "10524",
+            "animations": [
+                {
+                    "id": "10524",
+                    "type": "spine",
+                    "source": "10524",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10524.box"
+                }
+            ]
+        },
+        {
+            "name": "10526",
+            "animations": [
+                {
+                    "id": "10526",
+                    "type": "spine",
+                    "source": "10526",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10526.box"
+                }
+            ]
+        },
+        {
+            "name": "10600",
+            "animations": [
+                {
+                    "id": "10600",
+                    "type": "spine",
+                    "source": "10600",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10600.box"
+                }
+            ]
+        },
+        {
+            "name": "10602",
+            "animations": [
+                {
+                    "id": "10602",
+                    "type": "spine",
+                    "source": "10602",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10602.box"
+                }
+            ]
+        },
+        {
+            "name": "10604",
+            "animations": [
+                {
+                    "id": "10604",
+                    "type": "spine",
+                    "source": "10604",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10604.box"
+                }
+            ]
+        },
+        {
+            "name": "10606",
+            "animations": [
+                {
+                    "id": "10606",
+                    "type": "spine",
+                    "source": "10606",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10606.box"
+                }
+            ]
+        },
+        {
+            "name": "10608",
+            "animations": [
+                {
+                    "id": "10608",
+                    "type": "spine",
+                    "source": "10608",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10608.box"
+                }
+            ]
+        },
+        {
+            "name": "10610",
+            "animations": [
+                {
+                    "id": "10610",
+                    "type": "spine",
+                    "source": "10610",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10610.box"
+                }
+            ]
+        },
+        {
+            "name": "10612",
+            "animations": [
+                {
+                    "id": "10612",
+                    "type": "spine",
+                    "source": "10612",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10612.box"
+                }
+            ]
+        },
+        {
+            "name": "10614",
+            "animations": [
+                {
+                    "id": "10614",
+                    "type": "spine",
+                    "source": "10614",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10614.box"
+                }
+            ]
+        },
+        {
+            "name": "10616",
+            "animations": [
+                {
+                    "id": "10616",
+                    "type": "spine",
+                    "source": "10616",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10616.box"
+                }
+            ]
+        },
+        {
+            "name": "10618",
+            "animations": [
+                {
+                    "id": "10618",
+                    "type": "spine",
+                    "source": "10618",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10618.box"
+                }
+            ]
+        },
+        {
+            "name": "10620",
+            "animations": [
+                {
+                    "id": "10620",
+                    "type": "spine",
+                    "source": "10620",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10620.box"
+                }
+            ]
+        },
+        {
+            "name": "10700",
+            "animations": [
+                {
+                    "id": "10700",
+                    "type": "spine",
+                    "source": "10700",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10700.box"
+                }
+            ]
+        },
+        {
+            "name": "10702",
+            "animations": [
+                {
+                    "id": "10702",
+                    "type": "spine",
+                    "source": "10702",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10702.box"
+                }
+            ]
+        },
+        {
+            "name": "10704",
+            "animations": [
+                {
+                    "id": "10704",
+                    "type": "spine",
+                    "source": "10704",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10704.box"
+                }
+            ]
+        },
+        {
+            "name": "10706",
+            "animations": [
+                {
+                    "id": "10706",
+                    "type": "spine",
+                    "source": "10706",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10706.box"
+                }
+            ]
+        },
+        {
+            "name": "10708",
+            "animations": [
+                {
+                    "id": "10708",
+                    "type": "spine",
+                    "source": "10708",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10708.box"
+                }
+            ]
+        },
+        {
+            "name": "10710",
+            "animations": [
+                {
+                    "id": "10710",
+                    "type": "spine",
+                    "source": "10710",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10710.box"
+                }
+            ]
+        },
+        {
+            "name": "10712",
+            "animations": [
+                {
+                    "id": "10712",
+                    "type": "spine",
+                    "source": "10712",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10712.box"
+                }
+            ]
+        },
+        {
+            "name": "10714",
+            "animations": [
+                {
+                    "id": "10714",
+                    "type": "spine",
+                    "source": "10714",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10714.box"
+                }
+            ]
+        },
+        {
+            "name": "10716",
+            "animations": [
+                {
+                    "id": "10716",
+                    "type": "spine",
+                    "source": "10716",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10716.box"
+                }
+            ]
+        },
+        {
+            "name": "10800",
+            "animations": [
+                {
+                    "id": "10800",
+                    "type": "spine",
+                    "source": "10800",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10800.box"
+                }
+            ]
+        },
+        {
+            "name": "10802",
+            "animations": [
+                {
+                    "id": "10802",
+                    "type": "spine",
+                    "source": "10802",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10802.box"
+                }
+            ]
+        },
+        {
+            "name": "10804",
+            "animations": [
+                {
+                    "id": "10804",
+                    "type": "spine",
+                    "source": "10804",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10804.box"
+                }
+            ]
+        },
+        {
+            "name": "10806",
+            "animations": [
+                {
+                    "id": "10806",
+                    "type": "spine",
+                    "source": "10806",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10806.box"
+                }
+            ]
+        },
+        {
+            "name": "10808",
+            "animations": [
+                {
+                    "id": "10808",
+                    "type": "spine",
+                    "source": "10808",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10808.box"
+                }
+            ]
+        },
+        {
+            "name": "10810",
+            "animations": [
+                {
+                    "id": "10810",
+                    "type": "spine",
+                    "source": "10810",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10810.box"
+                }
+            ]
+        },
+        {
+            "name": "10812",
+            "animations": [
+                {
+                    "id": "10812",
+                    "type": "spine",
+                    "source": "10812",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10812.box"
+                }
+            ]
+        },
+        {
+            "name": "10814",
+            "animations": [
+                {
+                    "id": "10814",
+                    "type": "spine",
+                    "source": "10814",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10814.box"
+                }
+            ]
+        },
+        {
+            "name": "10816",
+            "animations": [
+                {
+                    "id": "10816",
+                    "type": "spine",
+                    "source": "10816",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10816.box"
+                }
+            ]
+        },
+        {
+            "name": "10900",
+            "animations": [
+                {
+                    "id": "10900",
+                    "type": "spine",
+                    "source": "10900",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10900.box"
+                }
+            ]
+        },
+        {
+            "name": "10902",
+            "animations": [
+                {
+                    "id": "10902",
+                    "type": "spine",
+                    "source": "10902",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10902.box"
+                }
+            ]
+        },
+        {
+            "name": "10904",
+            "animations": [
+                {
+                    "id": "10904",
+                    "type": "spine",
+                    "source": "10904",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10904.box"
+                }
+            ]
+        },
+        {
+            "name": "10916",
+            "animations": [
+                {
+                    "id": "10916",
+                    "type": "spine",
+                    "source": "10916",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10916.box"
+                }
+            ]
+        },
+        {
+            "name": "10918",
+            "animations": [
+                {
+                    "id": "10918",
+                    "type": "spine",
+                    "source": "10918",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10918.box"
+                }
+            ]
+        },
+        {
+            "name": "10920",
+            "animations": [
+                {
+                    "id": "10920",
+                    "type": "spine",
+                    "source": "10920",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10920.box"
+                }
+            ]
+        },
+        {
+            "name": "10922",
+            "animations": [
+                {
+                    "id": "10922",
+                    "type": "spine",
+                    "source": "10922",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10922.box"
+                }
+            ]
+        },
+        {
+            "name": "11000",
+            "animations": [
+                {
+                    "id": "11000",
+                    "type": "spine",
+                    "source": "11000",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11000.box"
+                }
+            ]
+        },
+        {
+            "name": "11002",
+            "animations": [
+                {
+                    "id": "11002",
+                    "type": "spine",
+                    "source": "11002",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11002.box"
+                }
+            ]
+        },
+        {
+            "name": "11004",
+            "animations": [
+                {
+                    "id": "11004",
+                    "type": "spine",
+                    "source": "11004",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11004.box"
+                }
+            ]
+        },
+        {
+            "name": "11006",
+            "animations": [
+                {
+                    "id": "11006",
+                    "type": "spine",
+                    "source": "11006",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11006.box"
+                }
+            ]
+        },
+        {
+            "name": "11100",
+            "animations": [
+                {
+                    "id": "11100",
+                    "type": "spine",
+                    "source": "11100",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11100.box"
+                }
+            ]
+        },
+        {
+            "name": "11102",
+            "animations": [
+                {
+                    "id": "11102",
+                    "type": "spine",
+                    "source": "11102",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11102.box"
+                }
+            ]
+        },
+        {
+            "name": "11104",
+            "animations": [
+                {
+                    "id": "11104",
+                    "type": "spine",
+                    "source": "11104",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11104.box"
+                }
+            ]
+        },
+        {
+            "name": "11106",
+            "animations": [
+                {
+                    "id": "11106",
+                    "type": "spine",
+                    "source": "11106",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11106.box"
+                }
+            ]
+        },
+        {
+            "name": "11108",
+            "animations": [
+                {
+                    "id": "11108",
+                    "type": "spine",
+                    "source": "11108",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11108.box"
+                }
+            ]
+        },
+        {
+            "name": "11110",
+            "animations": [
+                {
+                    "id": "11110",
+                    "type": "spine",
+                    "source": "11110",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11110.box"
+                }
+            ]
+        },
+        {
+            "name": "11112",
+            "animations": [
+                {
+                    "id": "11112",
+                    "type": "spine",
+                    "source": "11112",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11112.box"
+                }
+            ]
+        },
+        {
+            "name": "11114",
+            "animations": [
+                {
+                    "id": "11114",
+                    "type": "spine",
+                    "source": "11114",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11114.box"
+                }
+            ]
+        },
+        {
+            "name": "10800_",
+            "animations": [
+                {
+                    "id": "10800_",
+                    "type": "spine",
+                    "source": "10800_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10800_.box"
+                }
+            ]
+        },
+        {
+            "name": "10802_",
+            "animations": [
+                {
+                    "id": "10802_",
+                    "type": "spine",
+                    "source": "10802_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10802_.box"
+                }
+            ]
+        },
+        {
+            "name": "10900_",
+            "animations": [
+                {
+                    "id": "10900_",
+                    "type": "spine",
+                    "source": "10900_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10900_.box"
+                }
+            ]
+        },
+        {
+            "name": "10902_",
+            "animations": [
+                {
+                    "id": "10902_",
+                    "type": "spine",
+                    "source": "10902_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10902_.box"
+                }
+            ]
+        },
+        {
+            "name": "10904_",
+            "animations": [
+                {
+                    "id": "10904_",
+                    "type": "spine",
+                    "source": "10904_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10904_.box"
+                }
+            ]
+        },
+        {
+            "name": "10906_",
+            "animations": [
+                {
+                    "id": "10906_",
+                    "type": "spine",
+                    "source": "10906_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/10906_.box"
+                }
+            ]
+        },
+        {
+            "name": "11000_",
+            "animations": [
+                {
+                    "id": "11000_",
+                    "type": "spine",
+                    "source": "11000_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11000_.box"
+                }
+            ]
+        },
+        {
+            "name": "11002_",
+            "animations": [
+                {
+                    "id": "11002_",
+                    "type": "spine",
+                    "source": "11002_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11002_.box"
+                }
+            ]
+        },
+        {
+            "name": "11004_",
+            "animations": [
+                {
+                    "id": "11004_",
+                    "type": "spine",
+                    "source": "11004_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11004_.box"
+                }
+            ]
+        },
+        {
+            "name": "11006_",
+            "animations": [
+                {
+                    "id": "11006_",
+                    "type": "spine",
+                    "source": "11006_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11006_.box"
+                }
+            ]
+        },
+        {
+            "name": "11100_",
+            "animations": [
+                {
+                    "id": "11100_",
+                    "type": "spine",
+                    "source": "11100_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11100_.box"
+                }
+            ]
+        },
+        {
+            "name": "11104_",
+            "animations": [
+                {
+                    "id": "11104_",
+                    "type": "spine",
+                    "source": "11104_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11104_.box"
+                }
+            ]
+        },
+        {
+            "name": "11106_",
+            "animations": [
+                {
+                    "id": "11106_",
+                    "type": "spine",
+                    "source": "11106_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11106_.box"
+                }
+            ]
+        },
+        {
+            "name": "11108_",
+            "animations": [
+                {
+                    "id": "11108_",
+                    "type": "spine",
+                    "source": "11108_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11108_.box"
+                }
+            ]
+        },
+        {
+            "name": "11110_",
+            "animations": [
+                {
+                    "id": "11110_",
+                    "type": "spine",
+                    "source": "11110_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11110_.box"
+                }
+            ]
+        },
+        {
+            "name": "11112_",
+            "animations": [
+                {
+                    "id": "11112_",
+                    "type": "spine",
+                    "source": "11112_",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/11112_.box"
+                }
+            ]
+        },
+        {
+            "name": "20100",
+            "animations": [
+                {
+                    "id": "20100",
+                    "type": "spine",
+                    "source": "20100",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20100.box"
+                }
+            ]
+        },
+        {
+            "name": "20102",
+            "animations": [
+                {
+                    "id": "20102",
+                    "type": "spine",
+                    "source": "20102",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20102.box"
+                }
+            ]
+        },
+        {
+            "name": "20103",
+            "animations": [
+                {
+                    "id": "20103",
+                    "type": "spine",
+                    "source": "20103",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20103.box"
+                }
+            ]
+        },
+        {
+            "name": "20104",
+            "animations": [
+                {
+                    "id": "20104",
+                    "type": "spine",
+                    "source": "20104",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20104.box"
+                }
+            ]
+        },
+        {
+            "name": "20200",
+            "animations": [
+                {
+                    "id": "20200",
+                    "type": "spine",
+                    "source": "20200",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20200.box"
+                }
+            ]
+        },
+        {
+            "name": "20202",
+            "animations": [
+                {
+                    "id": "20202",
+                    "type": "spine",
+                    "source": "20202",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20202.box"
+                }
+            ]
+        },
+        {
+            "name": "20204",
+            "animations": [
+                {
+                    "id": "20204",
+                    "type": "spine",
+                    "source": "20204",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20204.box"
+                }
+            ]
+        },
+        {
+            "name": "20206",
+            "animations": [
+                {
+                    "id": "20206",
+                    "type": "spine",
+                    "source": "20206",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20206.box"
+                }
+            ]
+        },
+        {
+            "name": "20300",
+            "animations": [
+                {
+                    "id": "20300",
+                    "type": "spine",
+                    "source": "20300",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20300.box"
+                }
+            ]
+        },
+        {
+            "name": "20302",
+            "animations": [
+                {
+                    "id": "20302",
+                    "type": "spine",
+                    "source": "20302",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20302.box"
+                }
+            ]
+        },
+        {
+            "name": "20304",
+            "animations": [
+                {
+                    "id": "20304",
+                    "type": "spine",
+                    "source": "20304",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20304.box"
+                }
+            ]
+        },
+        {
+            "name": "20306",
+            "animations": [
+                {
+                    "id": "20306",
+                    "type": "spine",
+                    "source": "20306",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20306.box"
+                }
+            ]
+        },
+        {
+            "name": "20308",
+            "animations": [
+                {
+                    "id": "20308",
+                    "type": "spine",
+                    "source": "20308",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20308.box"
+                }
+            ]
+        },
+        {
+            "name": "20310",
+            "animations": [
+                {
+                    "id": "20310",
+                    "type": "spine",
+                    "source": "20310",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20310.box"
+                }
+            ]
+        },
+        {
+            "name": "20312",
+            "animations": [
+                {
+                    "id": "20312",
+                    "type": "spine",
+                    "source": "20312",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20312.box"
+                }
+            ]
+        },
+        {
+            "name": "20400",
+            "animations": [
+                {
+                    "id": "20400",
+                    "type": "spine",
+                    "source": "20400",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20400.box"
+                }
+            ]
+        },
+        {
+            "name": "20402",
+            "animations": [
+                {
+                    "id": "20402",
+                    "type": "spine",
+                    "source": "20402",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20402.box"
+                }
+            ]
+        },
+        {
+            "name": "20404",
+            "animations": [
+                {
+                    "id": "20404",
+                    "type": "spine",
+                    "source": "20404",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20404.box"
+                }
+            ]
+        },
+        {
+            "name": "20500",
+            "animations": [
+                {
+                    "id": "20500",
+                    "type": "spine",
+                    "source": "20500",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20500.box"
+                }
+            ]
+        },
+        {
+            "name": "20502",
+            "animations": [
+                {
+                    "id": "20502",
+                    "type": "spine",
+                    "source": "20502",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20502.box"
+                }
+            ]
+        },
+        {
+            "name": "20504",
+            "animations": [
+                {
+                    "id": "20504",
+                    "type": "spine",
+                    "source": "20504",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20504.box"
+                }
+            ]
+        },
+        {
+            "name": "20600",
+            "animations": [
+                {
+                    "id": "20600",
+                    "type": "spine",
+                    "source": "20600",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20600.box"
+                }
+            ]
+        },
+        {
+            "name": "20602",
+            "animations": [
+                {
+                    "id": "20602",
+                    "type": "spine",
+                    "source": "20602",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20602.box"
+                }
+            ]
+        },
+        {
+            "name": "20604",
+            "animations": [
+                {
+                    "id": "20604",
+                    "type": "spine",
+                    "source": "20604",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20604.box"
+                }
+            ]
+        },
+        {
+            "name": "20606",
+            "animations": [
+                {
+                    "id": "20606",
+                    "type": "spine",
+                    "source": "20606",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20606.box"
+                }
+            ]
+        },
+        {
+            "name": "20608",
+            "animations": [
+                {
+                    "id": "20608",
+                    "type": "spine",
+                    "source": "20608",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20608.box"
+                }
+            ]
+        },
+        {
+            "name": "20610",
+            "animations": [
+                {
+                    "id": "20610",
+                    "type": "spine",
+                    "source": "20610",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/20610.box"
+                }
+            ]
+        },
+        {
+            "name": "30100",
+            "animations": [
+                {
+                    "id": "30100",
+                    "type": "spine",
+                    "source": "30100",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30100.box"
+                }
+            ]
+        },
+        {
+            "name": "30102",
+            "animations": [
+                {
+                    "id": "30102",
+                    "type": "spine",
+                    "source": "30102",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30102.box"
+                }
+            ]
+        },
+        {
+            "name": "30104",
+            "animations": [
+                {
+                    "id": "30104",
+                    "type": "spine",
+                    "source": "30104",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30104.box"
+                }
+            ]
+        },
+        {
+            "name": "30200",
+            "animations": [
+                {
+                    "id": "30200",
+                    "type": "spine",
+                    "source": "30200",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30200.box"
+                }
+            ]
+        },
+        {
+            "name": "30202",
+            "animations": [
+                {
+                    "id": "30202",
+                    "type": "spine",
+                    "source": "30202",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30202.box"
+                }
+            ]
+        },
+        {
+            "name": "30204",
+            "animations": [
+                {
+                    "id": "30204",
+                    "type": "spine",
+                    "source": "30204",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30204.box"
+                }
+            ]
+        },
+        {
+            "name": "30300",
+            "animations": [
+                {
+                    "id": "30300",
+                    "type": "spine",
+                    "source": "30300",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30300.box"
+                }
+            ]
+        },
+        {
+            "name": "30302",
+            "animations": [
+                {
+                    "id": "30302",
+                    "type": "spine",
+                    "source": "30302",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30302.box"
+                }
+            ]
+        },
+        {
+            "name": "30304",
+            "animations": [
+                {
+                    "id": "30304",
+                    "type": "spine",
+                    "source": "30304",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30304.box"
+                }
+            ]
+        },
+        {
+            "name": "30400",
+            "animations": [
+                {
+                    "id": "30400",
+                    "type": "spine",
+                    "source": "30400",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30400.box"
+                }
+            ]
+        },
+        {
+            "name": "30402",
+            "animations": [
+                {
+                    "id": "30402",
+                    "type": "spine",
+                    "source": "30402",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30402.box"
+                }
+            ]
+        },
+        {
+            "name": "30404",
+            "animations": [
+                {
+                    "id": "30404",
+                    "type": "spine",
+                    "source": "30404",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30404.box"
+                }
+            ]
+        },
+        {
+            "name": "30500",
+            "animations": [
+                {
+                    "id": "30500",
+                    "type": "spine",
+                    "source": "30500",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30500.box"
+                }
+            ]
+        },
+        {
+            "name": "30502",
+            "animations": [
+                {
+                    "id": "30502",
+                    "type": "spine",
+                    "source": "30502",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30502.box"
+                }
+            ]
+        },
+        {
+            "name": "30504",
+            "animations": [
+                {
+                    "id": "30504",
+                    "type": "spine",
+                    "source": "30504",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30504.box"
+                }
+            ]
+        },
+        {
+            "name": "30600",
+            "animations": [
+                {
+                    "id": "30600",
+                    "type": "spine",
+                    "source": "30600",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30600.box"
+                }
+            ]
+        },
+        {
+            "name": "30602",
+            "animations": [
+                {
+                    "id": "30602",
+                    "type": "spine",
+                    "source": "30602",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30602.box"
+                }
+            ]
+        },
+        {
+            "name": "30604",
+            "animations": [
+                {
+                    "id": "30604",
+                    "type": "spine",
+                    "source": "30604",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/30604.box"
+                }
+            ]
+        },
+        {
+            "name": "airmash",
+            "animations": [
+                {
+                    "id": "airmash",
+                    "type": "spine",
+                    "source": "airmash",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/airmash.box"
+                }
+            ]
+        },
+        {
+            "name": "death",
+            "animations": [
+                {
+                    "id": "death",
+                    "type": "spine",
+                    "source": "death",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/death.box"
+                }
+            ]
+        },
+        {
+            "name": "flydown",
+            "animations": [
+                {
+                    "id": "flydown",
+                    "type": "spine",
+                    "source": "flydown",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/flydown.box"
+                }
+            ]
+        },
+        {
+            "name": "flyup",
+            "animations": [
+                {
+                    "id": "flyup",
+                    "type": "spine",
+                    "source": "flyup",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/flyup.box"
+                }
+            ]
+        },
+        {
+            "name": "getup",
+            "animations": [
+                {
+                    "id": "getup",
+                    "type": "spine",
+                    "source": "getup",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/getup.box"
+                }
+            ]
+        },
+        {
+            "name": "ground",
+            "animations": [
+                {
+                    "id": "ground",
+                    "type": "spine",
+                    "source": "ground",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/ground.box"
+                }
+            ]
+        },
+        {
+            "name": "groundhit",
+            "animations": [
+                {
+                    "id": "groundhit",
+                    "type": "spine",
+                    "source": "groundhit",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/groundhit.box"
+                }
+            ]
+        },
+        {
+            "name": "heavyhit",
+            "animations": [
+                {
+                    "id": "heavyhit",
+                    "type": "spine",
+                    "source": "heavyhit",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/heavyhit.box"
+                }
+            ]
+        },
+        {
+            "name": "hit",
+            "animations": [
+                {
+                    "id": "hit",
+                    "type": "spine",
+                    "source": "hit",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/hit.box"
+                }
+            ]
+        },
+        {
+            "name": "hitswitch",
+            "animations": [
+                {
+                    "id": "hitswitch",
+                    "type": "spine",
+                    "source": "hitswitch",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/hitswitch.box"
+                }
+            ]
+        },
+        {
+            "name": "repel",
+            "animations": [
+                {
+                    "id": "repel",
+                    "type": "spine",
+                    "source": "repel",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/repel.box"
+                }
+            ]
+        },
+        {
+            "name": "repelswitch",
+            "animations": [
+                {
+                    "id": "repelswitch",
+                    "type": "spine",
+                    "source": "repelswitch",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/repelswitch.box"
+                }
+            ]
+        },
+        {
+            "name": "running",
+            "animations": [
+                {
+                    "id": "running",
+                    "type": "spine",
+                    "source": "running",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/running.box"
+                }
+            ]
+        },
+        {
+            "name": "running1",
+            "animations": [
+                {
+                    "id": "running1",
+                    "type": "spine",
+                    "source": "running1",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/running1.box"
+                }
+            ]
+        },
+        {
+            "name": "running41",
+            "animations": [
+                {
+                    "id": "running41",
+                    "type": "spine",
+                    "source": "running41",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/running41.box"
+                }
+            ]
+        },
+        {
+            "name": "running42",
+            "animations": [
+                {
+                    "id": "running42",
+                    "type": "spine",
+                    "source": "running42",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/running42.box"
+                }
+            ]
+        },
+        {
+            "name": "smash",
+            "animations": [
+                {
+                    "id": "smash",
+                    "type": "spine",
+                    "source": "smash",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/smash.box"
+                }
+            ]
+        },
+        {
+            "name": "smashup",
+            "animations": [
+                {
+                    "id": "smashup",
+                    "type": "spine",
+                    "source": "smashup",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/smashup.box"
+                }
+            ]
+        },
+        {
+            "name": "stand",
+            "animations": [
+                {
+                    "id": "stand",
+                    "type": "spine",
+                    "source": "stand",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/stand.box"
+                }
+            ]
+        },
+        {
+            "name": "stand41",
+            "animations": [
+                {
+                    "id": "stand41",
+                    "type": "spine",
+                    "source": "stand41",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/stand41.box"
+                }
+            ]
+        },
+        {
+            "name": "stand42",
+            "animations": [
+                {
+                    "id": "stand42",
+                    "type": "spine",
+                    "source": "stand42",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/stand42.box"
+                }
+            ]
+        },
+        {
+            "name": "sustainedhit",
+            "animations": [
+                {
+                    "id": "sustainedhit",
+                    "type": "spine",
+                    "source": "sustainedhit",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/sustainedhit.box"
+                }
+            ]
+        },
+        {
+            "name": "takesahit",
+            "animations": [
+                {
+                    "id": "takesahit",
+                    "type": "spine",
+                    "source": "takesahit",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/takesahit.box"
+                }
+            ]
+        },
+        {
+            "name": "toground",
+            "animations": [
+                {
+                    "id": "toground",
+                    "type": "spine",
+                    "source": "toground",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/toground.box"
+                }
+            ]
+        },
+        {
+            "name": "walk",
+            "animations": [
+                {
+                    "id": "walk",
+                    "type": "spine",
+                    "source": "walk",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/walk.box"
+                }
+            ]
+        },
+        {
+            "name": "walk2",
+            "animations": [
+                {
+                    "id": "walk2",
+                    "type": "spine",
+                    "source": "walk2",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/walk2.box"
+                }
+            ]
+        },
+        {
+            "name": "walk41",
+            "animations": [
+                {
+                    "id": "walk41",
+                    "type": "spine",
+                    "source": "walk41",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/walk41.box"
+                }
+            ]
+        },
+        {
+            "name": "walk42",
+            "animations": [
+                {
+                    "id": "walk42",
+                    "type": "spine",
+                    "source": "walk42",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu/walk42.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/hero/rw_newzhujue_lilimu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/rw_newzhujue_lilimu.skel",
+                "select": "animationNames",
+                "count": 191,
+                "hash": "b602276506ee22c5"
+            }
+        ],
+        "outputHash": "0e5128b6a01b5ed9"
+    }
+}

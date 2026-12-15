@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 400,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_xiaoguai_xulifusao.skel",
+        "atlasPath": "mugen/spine/effect/tx_xiaoguai_xulifusao.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -65,
+                            "y": -21,
+                            "z": -64
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 43,
+                            "z": 128
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 43,
+            "depthPosY": -21
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguai_xulifusao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_xulifusao.skel",
+                "size": 41749,
+                "hash": "1d06a6b1c4f93b7a"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_xulifusao.atlas",
+                "size": 12851,
+                "hash": "7b325a3ab78cc28b"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 2,
+            "count": 9
+        },
+        "outputHash": "48717692352f51fc"
+    }
+}

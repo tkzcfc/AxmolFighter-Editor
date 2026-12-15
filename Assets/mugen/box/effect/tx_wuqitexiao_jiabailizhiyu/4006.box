@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1700,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_wuqitexiao_jiabailizhiyu.skel",
+        "atlasPath": "mugen/spine/effect/tx_wuqitexiao_jiabailizhiyu.atlas",
+        "animation": "4006"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -179,
+                            "y": -20,
+                            "z": 3
+                        },
+                        "size": {
+                            "x": 239,
+                            "y": 40,
+                            "z": 263
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqitexiao_jiabailizhiyu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqitexiao_jiabailizhiyu.skel",
+                "size": 55067,
+                "hash": "18988237e32ad0e9"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqitexiao_jiabailizhiyu.atlas",
+                "size": 6190,
+                "hash": "85b0e1fc1a047158"
+            }
+        ],
+        "select": {
+            "animation": "4006",
+            "index": 51,
+            "count": 52
+        },
+        "outputHash": "e50d7dec1404c6b4"
+    }
+}

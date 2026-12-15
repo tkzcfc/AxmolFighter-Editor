@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2134,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_godweapon/new/ui_wuzhuang_pinzhiguang.skel",
+        "atlasPath": "mugen/spine/ui/afy_godweapon/new/ui_wuzhuang_pinzhiguang.atlas",
+        "animation": "04_caise_baishen"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_godweapon/new/ui_wuzhuang_pinzhiguang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_godweapon/new/ui_wuzhuang_pinzhiguang.skel",
+                "size": 18714,
+                "hash": "842167dbd39b6645"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_godweapon/new/ui_wuzhuang_pinzhiguang.atlas",
+                "size": 18134,
+                "hash": "b6dca30f840fb144"
+            }
+        ],
+        "select": {
+            "animation": "04_caise_baishen",
+            "index": 3,
+            "count": 8
+        },
+        "outputHash": "bc3e123eb1077f41"
+    }
+}

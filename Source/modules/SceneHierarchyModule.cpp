@@ -25,7 +25,7 @@ SceneHierarchyModule::SceneHierarchyModule() : PanelModule(panel_id::SceneHierar
 
 void SceneHierarchyModule::handleKeyboardInput(EditorContext& context, SceneDocument& document, DocumentId documentId)
 {
-    if (!canRouteFocusedPanelShortcut())
+    if (!canRouteFocusedPanelShortcut() || !document.canEditScene())
         return;
 
     if (!document.hasActiveUndoTransaction() && consumeSceneDeletePress())
@@ -83,7 +83,8 @@ void SceneHierarchyModule::drawSceneDocument(EditorContext& context,
     std::string pendingPasteParentId;
     SceneNodeSiblingMove pendingMove = SceneNodeSiblingMove::Up;
     handleKeyboardInput(context, document, documentId);
-    drawSceneNode(context, document, documentId, document.root(), true, pendingDeleteNodeId, pendingReparentNodeId,
+    drawSceneNode(context, document, documentId, document.root(), true, document.canEditScene(),
+                  pendingDeleteNodeId, pendingReparentNodeId,
                   pendingReparentParentId, pendingMoveNodeId, pendingMove, pendingPasteParentId);
     if (!pendingReparentNodeId.empty())
         document.reparentNode(pendingReparentNodeId, pendingReparentParentId);
@@ -103,6 +104,7 @@ void SceneHierarchyModule::drawSceneNode(EditorContext& context,
                                          DocumentId documentId,
                                          SceneNode& node,
                                          bool isRoot,
+                                         bool editable,
                                          std::string& pendingDeleteNodeId,
                                          std::string& pendingReparentNodeId,
                                          std::string& pendingReparentParentId,
@@ -112,11 +114,11 @@ void SceneHierarchyModule::drawSceneNode(EditorContext& context,
 {
     ImGui::PushID(node.id.c_str());
 
+    ImGui::BeginDisabled(!editable);
     bool visible = node.visible;
     drawEditorIconToggle(visible ? kEditorIconEye : kEditorIconEyeSlash, visible ? "Visible" : "Hidden", visible);
-    if (visible != node.visible)
+    if (visible != node.visible && document.beginUndoTransaction())
     {
-        document.beginUndoTransaction();
         node.visible = visible;
         document.markDirty();
         document.commitUndoTransaction();
@@ -125,15 +127,15 @@ void SceneHierarchyModule::drawSceneNode(EditorContext& context,
 
     bool locked = node.locked;
     drawEditorIconToggle(locked ? kEditorIconLock : kEditorIconUnlock, locked ? "Locked" : "Unlocked", locked);
-    if (locked != node.locked)
+    if (locked != node.locked && document.beginUndoTransaction())
     {
-        document.beginUndoTransaction();
         node.locked = locked;
         document.markDirty();
         document.commitUndoTransaction();
     }
     ImGui::SameLine(0.0f, 4.0f);
 
+    ImGui::EndDisabled();
     const bool hadChildren = !node.children.empty();
     ImGuiTreeNodeFlags flags =
         ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_OpenOnDoubleClick | ImGuiTreeNodeFlags_SpanAvailWidth;
@@ -162,7 +164,7 @@ void SceneHierarchyModule::drawSceneNode(EditorContext& context,
     if (ImGui::IsItemClicked(ImGuiMouseButton_Right))
         document.selectNode(node.id);
 
-    if (!isRoot && ImGui::BeginDragDropSource())
+    if (editable && !isRoot && ImGui::BeginDragDropSource())
     {
         const std::vector<char> dragPayload = encodeSceneHierarchyNodeDragPayload(documentId, node.id);
         ImGui::SetDragDropPayload("LAYER_NODE", dragPayload.data(), dragPayload.size());
@@ -175,7 +177,7 @@ void SceneHierarchyModule::drawSceneNode(EditorContext& context,
         ImGui::EndDragDropSource();
     }
 
-    if (ImGui::BeginDragDropTarget())
+    if (editable && ImGui::BeginDragDropTarget())
     {
         const ImGuiPayload* payload =
             ImGui::AcceptDragDropPayload("LAYER_NODE", ImGuiDragDropFlags_AcceptBeforeDelivery);
@@ -200,7 +202,7 @@ void SceneHierarchyModule::drawSceneNode(EditorContext& context,
         ImGui::EndDragDropTarget();
     }
 
-    if (ImGui::BeginPopupContextItem("NodeContextMenu"))
+    if (editable && ImGui::BeginPopupContextItem("NodeContextMenu"))
     {
         auto clipboard = context.services().get<SceneNodeClipboardService>();
 
@@ -255,7 +257,7 @@ void SceneHierarchyModule::drawSceneNode(EditorContext& context,
     {
         for (SceneNode& child : node.children)
         {
-            drawSceneNode(context, document, documentId, child, false, pendingDeleteNodeId, pendingReparentNodeId,
+            drawSceneNode(context, document, documentId, child, false, editable, pendingDeleteNodeId, pendingReparentNodeId,
                           pendingReparentParentId, pendingMoveNodeId, pendingMove, pendingPasteParentId);
         }
         ImGui::TreePop();

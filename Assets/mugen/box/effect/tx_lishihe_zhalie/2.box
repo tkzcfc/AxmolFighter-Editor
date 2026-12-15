@@ -1,0 +1,197 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1034,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_zhalie.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_zhalie.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -224,
+                            "y": -20,
+                            "z": -66
+                        },
+                        "size": {
+                            "x": 439,
+                            "y": 40,
+                            "z": 249
+                        }
+                    }
+                },
+                {
+                    "timeMs": 134,
+                    "box": {
+                        "pos": {
+                            "x": -225,
+                            "y": -20,
+                            "z": -66
+                        },
+                        "size": {
+                            "x": 654,
+                            "y": 40,
+                            "z": 249
+                        }
+                    }
+                },
+                {
+                    "timeMs": 200,
+                    "box": {
+                        "pos": {
+                            "x": -225,
+                            "y": -20,
+                            "z": -66
+                        },
+                        "size": {
+                            "x": 844,
+                            "y": 40,
+                            "z": 249
+                        }
+                    }
+                },
+                {
+                    "timeMs": 234,
+                    "box": {
+                        "pos": {
+                            "x": 31,
+                            "y": -20,
+                            "z": -66
+                        },
+                        "size": {
+                            "x": 582,
+                            "y": 40,
+                            "z": 249
+                        }
+                    }
+                },
+                {
+                    "timeMs": 334,
+                    "box": {
+                        "pos": {
+                            "x": 31,
+                            "y": -20,
+                            "z": -66
+                        },
+                        "size": {
+                            "x": 963,
+                            "y": 40,
+                            "z": 249
+                        }
+                    }
+                },
+                {
+                    "timeMs": 401,
+                    "box": {
+                        "pos": {
+                            "x": 29,
+                            "y": -20,
+                            "z": -66
+                        },
+                        "size": {
+                            "x": 991,
+                            "y": 40,
+                            "z": 249
+                        }
+                    }
+                },
+                {
+                    "timeMs": 434,
+                    "box": {
+                        "pos": {
+                            "x": 477,
+                            "y": -20,
+                            "z": -100
+                        },
+                        "size": {
+                            "x": 864,
+                            "y": 40,
+                            "z": 393
+                        }
+                    }
+                },
+                {
+                    "timeMs": 501,
+                    "box": {
+                        "pos": {
+                            "x": 735,
+                            "y": -20,
+                            "z": -100
+                        },
+                        "size": {
+                            "x": 606,
+                            "y": 40,
+                            "z": 392
+                        }
+                    }
+                },
+                {
+                    "timeMs": 601,
+                    "box": {
+                        "pos": {
+                            "x": 734,
+                            "y": -20,
+                            "z": -100
+                        },
+                        "size": {
+                            "x": 613,
+                            "y": 40,
+                            "z": 393
+                        }
+                    }
+                },
+                {
+                    "timeMs": 634,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_zhalie.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_zhalie.skel",
+                "size": 87550,
+                "hash": "af487e3b5bd109b5"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_zhalie.atlas",
+                "size": 5382,
+                "hash": "49615b1febe54181"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 4
+        },
+        "outputHash": "7189c2f70226d233"
+    }
+}

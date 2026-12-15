@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_zuandilong_dundifanteng.skel",
+        "atlasPath": "mugen/spine/effect/tx_zuandilong_dundifanteng.atlas",
+        "animation": "airsmash"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -215,
+                            "y": -44,
+                            "z": 52
+                        },
+                        "size": {
+                            "x": 367,
+                            "y": 89,
+                            "z": 739
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 89,
+            "depthPosY": -44
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_zuandilong_dundifanteng.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_zuandilong_dundifanteng.skel",
+                "size": 410080,
+                "hash": "8b9900471b78e3bf"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_zuandilong_dundifanteng.atlas",
+                "size": 1975,
+                "hash": "1bc309484b02c968"
+            }
+        ],
+        "select": {
+            "animation": "airsmash",
+            "index": 20,
+            "count": 39
+        },
+        "outputHash": "ee75ca332bc59d66"
+    }
+}

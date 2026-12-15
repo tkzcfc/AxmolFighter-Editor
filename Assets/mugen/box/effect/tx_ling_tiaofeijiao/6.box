@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 834,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_ling_tiaofeijiao.skel",
+        "atlasPath": "mugen/spine/effect/tx_ling_tiaofeijiao.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 15,
+                            "y": -13,
+                            "z": 16
+                        },
+                        "size": {
+                            "x": 1,
+                            "y": 27,
+                            "z": 1
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 27,
+            "depthPosY": -13
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ling_tiaofeijiao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_tiaofeijiao.skel",
+                "size": 13954,
+                "hash": "78e351dba20f3ee0"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ling_tiaofeijiao.atlas",
+                "size": 8710,
+                "hash": "403ba5c4b1fa3d29"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 12
+        },
+        "outputHash": "160af41ead2e8e7b"
+    }
+}

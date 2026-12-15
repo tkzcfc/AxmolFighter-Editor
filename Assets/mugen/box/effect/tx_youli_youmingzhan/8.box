@@ -1,0 +1,81 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_youli_youmingzhan.skel",
+        "atlasPath": "mugen/spine/effect/tx_youli_youmingzhan.atlas",
+        "animation": "8"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                },
+                {
+                    "timeMs": 67,
+                    "box": {
+                        "pos": {
+                            "x": -155,
+                            "y": -20,
+                            "z": -39
+                        },
+                        "size": {
+                            "x": 640,
+                            "y": 40,
+                            "z": 384
+                        }
+                    }
+                },
+                {
+                    "timeMs": 234,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_youli_youmingzhan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_youmingzhan.skel",
+                "size": 33822,
+                "hash": "f7a4452615ca1e17"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_youmingzhan.atlas",
+                "size": 5204,
+                "hash": "c20046b15a56a48e"
+            }
+        ],
+        "select": {
+            "animation": "8",
+            "index": 4,
+            "count": 12
+        },
+        "outputHash": "08cd28898c3a73f1"
+    }
+}

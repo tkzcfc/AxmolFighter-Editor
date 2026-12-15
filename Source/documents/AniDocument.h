@@ -3,13 +3,13 @@
 #include "animation/AnimationTypes.h"
 #include "framework/documents/DocumentEditHistory.h"
 #include "framework/documents/DocumentGenMeta.h"
-#include "framework/documents/IEditorDocument.h"
+#include "documents/WorkspaceDocument.h"
 
 #include <string>
 
 namespace editor
 {
-class AniDocument final : public IEditorDocument
+class AniDocument final : public WorkspaceDocument
 {
 public:
     bool open(const std::filesystem::path& path) override;

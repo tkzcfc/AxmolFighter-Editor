@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/story/storycg_cisha.skel",
+        "atlasPath": "mugen/spine/story/storycg_cisha.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/story/storycg_cisha.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/story/storycg_cisha.skel",
+                "size": 6616,
+                "hash": "977416def856cd6f"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/story/storycg_cisha.atlas",
+                "size": 1349,
+                "hash": "429c7a74fb2829ec"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 5
+        },
+        "outputHash": "fad72239e9df3e81"
+    }
+}

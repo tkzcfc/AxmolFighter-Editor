@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 134,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_guimeitezhongbing.skel",
+        "atlasPath": "mugen/spine/effect/tx_guimeitezhongbing.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -32,
+                            "y": -20,
+                            "z": -33
+                        },
+                        "size": {
+                            "x": 98,
+                            "y": 40,
+                            "z": 131
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_guimeitezhongbing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_guimeitezhongbing.skel",
+                "size": 3101,
+                "hash": "a077bd063979c74b"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_guimeitezhongbing.atlas",
+                "size": 3219,
+                "hash": "dda3cc5d4ffae737"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 5
+        },
+        "outputHash": "40af926287ceefc0"
+    }
+}

@@ -38,7 +38,7 @@ const AssetFileTypeDescriptor* AssetFileTypeRegistry::findByKind(AssetKind kind)
 
 const AssetFileTypeDescriptor* AssetFileTypeRegistry::findByExtension(const std::filesystem::path& path) const
 {
-    const std::string extension = lowerString(path.extension().generic_string());
+    const std::string extension = lowerString(IEditorDocument::pathText(path.extension()));
     for (const AssetFileTypeDescriptor& type : m_types)
     {
         if (std::find(type.extensions.begin(), type.extensions.end(), extension) != type.extensions.end())
@@ -108,12 +108,12 @@ bool AssetFileTypeRegistry::resolveCreateFileName(const AssetFileTypeDescriptor&
     }
 
     std::string normalizedName = requestedName;
-    const std::filesystem::path requestedPath(requestedName);
-    if (lowerString(requestedPath.extension().generic_string()) != type.extensions.front())
+    const auto requestedPath = std::filesystem::u8path(requestedName);
+    if (lowerString(IEditorDocument::pathText(requestedPath.extension())) != type.extensions.front())
         normalizedName += type.extensions.front();
     else if (type.kind == AssetKind::BehaviorTree)
-        normalizedName = requestedPath.stem().generic_string() + type.extensions.front();
-    fileName = std::filesystem::path(normalizedName).filename();
+        normalizedName = IEditorDocument::pathText(requestedPath.stem()) + type.extensions.front();
+    fileName = std::filesystem::u8path(normalizedName).filename();
     if (fileName.empty() || fileName == "." || fileName == ".." || fileName.stem().empty())
     {
         message = "File name is invalid.";

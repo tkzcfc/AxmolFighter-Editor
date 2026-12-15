@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_longqishuangdao.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_longqishuangdao.atlas",
+        "animation": "repelswitch"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -86,
+                            "y": -75,
+                            "z": 11
+                        },
+                        "size": {
+                            "x": 158,
+                            "y": 150,
+                            "z": 398
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 150,
+            "depthPosY": -75
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_longqishuangdao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_longqishuangdao.skel",
+                "size": 198658,
+                "hash": "10fc89e113a1f209"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_longqishuangdao.atlas",
+                "size": 2365,
+                "hash": "163141886155ca2f"
+            }
+        ],
+        "select": {
+            "animation": "repelswitch",
+            "index": 21,
+            "count": 31
+        },
+        "outputHash": "1e0e953023915324"
+    }
+}

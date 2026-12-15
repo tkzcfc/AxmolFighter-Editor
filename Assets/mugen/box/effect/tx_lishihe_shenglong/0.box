@@ -1,0 +1,121 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 534,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_shenglong.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_shenglong.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -248,
+                            "y": 0,
+                            "z": -66
+                        },
+                        "size": {
+                            "x": 477,
+                            "y": 10,
+                            "z": 278
+                        }
+                    }
+                },
+                {
+                    "timeMs": 100,
+                    "box": {
+                        "pos": {
+                            "x": -248,
+                            "y": 0,
+                            "z": 31
+                        },
+                        "size": {
+                            "x": 477,
+                            "y": 10,
+                            "z": 280
+                        }
+                    }
+                },
+                {
+                    "timeMs": 200,
+                    "box": {
+                        "pos": {
+                            "x": -248,
+                            "y": 0,
+                            "z": 145
+                        },
+                        "size": {
+                            "x": 477,
+                            "y": 10,
+                            "z": 266
+                        }
+                    }
+                },
+                {
+                    "timeMs": 301,
+                    "box": {
+                        "pos": {
+                            "x": -248,
+                            "y": 0,
+                            "z": 209
+                        },
+                        "size": {
+                            "x": 477,
+                            "y": 10,
+                            "z": 303
+                        }
+                    }
+                },
+                {
+                    "timeMs": 467,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_shenglong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_shenglong.skel",
+                "size": 8003,
+                "hash": "86143f888a35bd7d"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_shenglong.atlas",
+                "size": 4562,
+                "hash": "cbf7324742ed2409"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "496283368e740f99"
+    }
+}

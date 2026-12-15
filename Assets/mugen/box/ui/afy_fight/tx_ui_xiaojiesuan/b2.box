@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_fight/tx_ui_xiaojiesuan.skel",
+        "atlasPath": "mugen/spine/ui/afy_fight/tx_ui_xiaojiesuan.atlas",
+        "animation": "b2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_fight/tx_ui_xiaojiesuan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_fight/tx_ui_xiaojiesuan.skel",
+                "size": 3303,
+                "hash": "dc9ba3ea3851c4cc"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_fight/tx_ui_xiaojiesuan.atlas",
+                "size": 1437,
+                "hash": "902aba4f787e951d"
+            }
+        ],
+        "select": {
+            "animation": "b2",
+            "index": 3,
+            "count": 10
+        },
+        "outputHash": "20879fba07580eb5"
+    }
+}

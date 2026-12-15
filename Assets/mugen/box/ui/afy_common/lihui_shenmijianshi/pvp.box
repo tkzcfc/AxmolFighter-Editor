@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_common/lihui_shenmijianshi.skel",
+        "atlasPath": "mugen/spine/ui/afy_common/lihui_shenmijianshi.atlas",
+        "animation": "pvp"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_common/lihui_shenmijianshi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_common/lihui_shenmijianshi.skel",
+                "size": 149818,
+                "hash": "c8ab41ff733fd816"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_common/lihui_shenmijianshi.atlas",
+                "size": 3616,
+                "hash": "5f8ae58b2839bc5a"
+            }
+        ],
+        "select": {
+            "animation": "pvp",
+            "index": 5,
+            "count": 6
+        },
+        "outputHash": "7fe33a63abbc8387"
+    }
+}

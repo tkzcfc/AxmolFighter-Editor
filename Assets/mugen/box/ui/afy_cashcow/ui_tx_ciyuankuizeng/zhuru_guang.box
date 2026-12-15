@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 5100,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_cashcow/ui_tx_ciyuankuizeng.skel",
+        "atlasPath": "mugen/spine/ui/afy_cashcow/ui_tx_ciyuankuizeng.atlas",
+        "animation": "zhuru_guang"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_cashcow/ui_tx_ciyuankuizeng.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_cashcow/ui_tx_ciyuankuizeng.skel",
+                "size": 50661,
+                "hash": "ec4cb9c18f614634"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_cashcow/ui_tx_ciyuankuizeng.atlas",
+                "size": 12070,
+                "hash": "588bdad71b1d05e2"
+            }
+        ],
+        "select": {
+            "animation": "zhuru_guang",
+            "index": 4,
+            "count": 5
+        },
+        "outputHash": "adf91f6a436daa90"
+    }
+}

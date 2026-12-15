@@ -1,6 +1,7 @@
 #include "document_editors/FrameAnimationDocumentEditor.h"
 
 #include "documents/AniDocument.h"
+#include "imgui.h"
 
 namespace editor
 {
@@ -52,7 +53,11 @@ void FrameAnimationDocumentEditor::drawBottomPanel(EditorContext& context,
                                                     std::string_view panelId)
 {
     if (panelId == kAnimationTimelinePanelId)
+    {
+        ImGui::BeginDisabled(document.isReadOnly());
         m_editor.drawTimeline(context, static_cast<AniDocument&>(document));
+        ImGui::EndDisabled();
+    }
     else
         m_editor.prepare(context, static_cast<AniDocument&>(document));
 }

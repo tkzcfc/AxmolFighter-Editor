@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 300,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_youli_paopaodun.skel",
+        "atlasPath": "mugen/spine/effect/tx_youli_paopaodun.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -65,
+                            "y": -20,
+                            "z": 56
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 40,
+                            "z": 128
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_youli_paopaodun.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_paopaodun.skel",
+                "size": 7851,
+                "hash": "0ac331506d6c0e44"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_paopaodun.atlas",
+                "size": 4319,
+                "hash": "e9cef5b65c8dac19"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 15
+        },
+        "outputHash": "e96b41b87dca6459"
+    }
+}

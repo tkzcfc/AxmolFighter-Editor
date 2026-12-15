@@ -14,7 +14,7 @@ bool TextDocument::open(const std::filesystem::path& path)
     std::ifstream file(path, std::ios::binary);
     if (!file)
     {
-        m_lastError = "Failed to open text file: " + path.generic_string();
+        m_lastError = "Failed to open text file: " + pathText(path);
         return false;
     }
 
@@ -24,14 +24,14 @@ bool TextDocument::open(const std::filesystem::path& path)
     std::string content;
     if (ec || size > content.max_size() || size > (std::numeric_limits<std::streamsize>::max)())
     {
-        m_lastError = "Failed to determine text file size: " + path.generic_string();
+        m_lastError = "Failed to determine text file size: " + pathText(path);
         return false;
     }
     content.resize(static_cast<std::size_t>(size));
     if (!file.read(content.data(), static_cast<std::streamsize>(size)) ||
         file.peek() != std::char_traits<char>::eof() || file.bad())
     {
-        m_lastError = "Failed to read text file: " + path.generic_string();
+        m_lastError = "Failed to read text file: " + pathText(path);
         return false;
     }
     m_content.swap(content);
@@ -42,6 +42,8 @@ bool TextDocument::open(const std::filesystem::path& path)
 
 bool TextDocument::save()
 {
+    if (!requireWritable(m_path, m_lastError))
+        return false;
     m_lastError.clear();
     if (m_path.empty())
     {
@@ -63,7 +65,7 @@ bool TextDocument::isDirty() const
 
 std::string TextDocument::getDisplayName() const
 {
-    return m_path.empty() ? "Untitled" : m_path.filename().generic_string();
+    return m_path.empty() ? "Untitled" : pathText(m_path.filename());
 }
 
 const std::filesystem::path& TextDocument::path() const
@@ -88,6 +90,8 @@ const std::string& TextDocument::content() const
 
 void TextDocument::markDirty()
 {
+    if (isReadOnly())
+        return;
     m_dirty = true;
 }
 }  // namespace editor

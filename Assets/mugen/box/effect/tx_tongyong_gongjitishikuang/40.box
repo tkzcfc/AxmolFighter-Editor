@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_tongyong_gongjitishikuang.skel",
+        "atlasPath": "mugen/spine/effect/tx_tongyong_gongjitishikuang.atlas",
+        "animation": "40"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_tongyong_gongjitishikuang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_tongyong_gongjitishikuang.skel",
+                "size": 6003,
+                "hash": "54b72ffb743d3767"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_tongyong_gongjitishikuang.atlas",
+                "size": 432,
+                "hash": "7cb0503428300d5e"
+            }
+        ],
+        "select": {
+            "animation": "40",
+            "index": 12,
+            "count": 15
+        },
+        "outputHash": "801c4950a13251e2"
+    }
+}

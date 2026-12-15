@@ -1,6 +1,5 @@
 #include "core/EditorPreferencesService.h"
 
-#include "core/ProjectSettings.h"
 #include "platform/Common.h"
 #include "platform/FileUtils.h"
 #include "base/UserDefault.h"
@@ -95,16 +94,6 @@ SceneColor clampSceneColor(const SceneColor& value)
     return {clampColor(value.r), clampColor(value.g), clampColor(value.b), clampColor(value.a)};
 }
 
-void addSearchPathToFront(const std::string& path)
-{
-    ax::FileUtils* fileUtils = ax::FileUtils::getInstance();
-    if (!fileUtils || path.empty())
-        return;
-
-    const std::string normalized = normalizedPathString(path);
-    fileUtils->addSearchPath(normalized, true);
-}
-
 const rapidjson::Value* objectMember(const rapidjson::Value& object, const char* key)
 {
     if (!object.IsObject() || !object.HasMember(key))
@@ -150,7 +139,6 @@ SceneColor jsonColorOr(const rapidjson::Value& object, const char* key, SceneCol
 
 EditorPreferences clampPreferences(EditorPreferences value)
 {
-    value.workspace.workingDirectoryOverride = normalizedPathString(value.workspace.workingDirectoryOverride);
     value.npkExporter.npkDirectory = normalizedPathString(value.npkExporter.npkDirectory);
     value.npkExporter.outputRoot   = normalizedPathString(value.npkExporter.outputRoot);
     value.editor.fontPath = existingEditorFontPathOrDefault(value.editor.fontPath);
@@ -198,12 +186,6 @@ std::string preferencesToJson(const EditorPreferences& raw)
     writer.StartObject();
     writer.Key("version");
     writer.Int(1);
-
-    writer.Key("workspace");
-    writer.StartObject();
-    writer.Key("workingDirectoryOverride");
-    writer.String(preferences.workspace.workingDirectoryOverride.c_str());
-    writer.EndObject();
 
     writer.Key("npkExporter");
     writer.StartObject();
@@ -263,7 +245,6 @@ std::string preferencesToJson(const EditorPreferences& raw)
 EditorPreferences defaultEditorPreferences()
 {
     EditorPreferences preferences;
-    preferences.workspace.workingDirectoryOverride = "";
     preferences.npkExporter.npkDirectory = "";
     preferences.npkExporter.outputRoot   = "";
     preferences.npkExporter.imgFilter    = "";
@@ -298,12 +279,6 @@ EditorPreferences EditorPreferencesService::loadPreferences() const
     document.Parse(json.c_str());
     if (document.HasParseError() || !document.IsObject())
         return preferences;
-
-    if (const rapidjson::Value* workspace = objectMember(document, "workspace"))
-    {
-        preferences.workspace.workingDirectoryOverride =
-            jsonStringOr(*workspace, "workingDirectoryOverride", preferences.workspace.workingDirectoryOverride);
-    }
 
     if (const rapidjson::Value* npkExporter = objectMember(document, "npkExporter"))
     {
@@ -651,34 +626,6 @@ void EditorPreferencesService::clearShapeStrokeColor()
     EditorPreferences next = preferences();
     next.sceneDefaults.shape.strokeColor = defaultEditorPreferences().sceneDefaults.shape.strokeColor;
     savePreferences(next);
-}
-
-std::string EditorPreferencesService::workingDirectoryOverride() const
-{
-    return preferences().workspace.workingDirectoryOverride;
-}
-
-void EditorPreferencesService::setWorkingDirectoryOverride(const std::string& path)
-{
-    EditorPreferences next = preferences();
-    next.workspace.workingDirectoryOverride = normalizedPathString(path);
-    savePreferences(next);
-}
-
-void EditorPreferencesService::clearWorkingDirectoryOverride()
-{
-    EditorPreferences next = preferences();
-    next.workspace.workingDirectoryOverride = defaultEditorPreferences().workspace.workingDirectoryOverride;
-    savePreferences(next);
-}
-
-void EditorPreferencesService::applyWorkingDirectory(ProjectSettings& settings) const
-{
-    const std::string overridePath = workingDirectoryOverride();
-    const std::string root = overridePath.empty() ? "Content" : overridePath;
-    settings.setResourceRoot(root);
-    settings.setConfigRoot(root);
-    addSearchPathToFront(settings.resourceRoot());
 }
 
 std::string EditorPreferencesService::npkExporterDirectory() const

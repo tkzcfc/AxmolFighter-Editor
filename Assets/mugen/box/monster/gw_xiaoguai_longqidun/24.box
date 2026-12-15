@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 834,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_longqidun.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_longqidun.atlas",
+        "animation": "24"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -98,
+                            "y": -60,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 230,
+                            "y": 120,
+                            "z": 417
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_longqidun.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_longqidun.skel",
+                "size": 341697,
+                "hash": "b5924963a24255f6"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_longqidun.atlas",
+                "size": 3082,
+                "hash": "fd7747722bdb2dd7"
+            }
+        ],
+        "select": {
+            "animation": "24",
+            "index": 12,
+            "count": 33
+        },
+        "outputHash": "d1050a634afae7e2"
+    }
+}

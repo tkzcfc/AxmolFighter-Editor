@@ -1,4 +1,5 @@
 #include "asset_browser/AssetScanContext.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include "asset_browser/AssetFileTypeRegistry.h"
 
@@ -17,23 +18,17 @@ std::string assetLowerString(std::string value)
 
 std::string assetLowerExtension(const std::filesystem::path& path)
 {
-    return assetLowerString(path.extension().generic_string());
+    return assetLowerString(IEditorDocument::pathText(path.extension()));
 }
 
 std::string assetLowerFilename(const std::filesystem::path& path)
 {
-    return assetLowerString(path.filename().generic_string());
+    return assetLowerString(IEditorDocument::pathText(path.filename()));
 }
 
 std::string assetNormalizedPathKey(const std::filesystem::path& path)
 {
-    return assetLowerString(path.lexically_normal().generic_string());
-}
-
-std::filesystem::path assetRelativePath(const std::filesystem::path& root, const std::filesystem::path& path)
-{
-    std::error_code error;
-    return std::filesystem::relative(path.lexically_normal(), root, error).lexically_normal();
+    return assetLowerString(IEditorDocument::pathText(path.lexically_normal()));
 }
 
 bool sortAssets(const std::unique_ptr<Asset>& lhs, const std::unique_ptr<Asset>& rhs)
@@ -51,17 +46,12 @@ bool sortAssets(const std::unique_ptr<Asset>& lhs, const std::unique_ptr<Asset>&
     return assetLowerString(lhsName) < assetLowerString(rhsName);
 }
 
-AssetScanContext::AssetScanContext(const std::filesystem::path& root,
+AssetScanContext::AssetScanContext(const std::filesystem::path& logicalDirectory,
                                    const std::vector<std::filesystem::path>& files,
                                    const std::unordered_map<std::string, std::filesystem::path>& filesByName,
                                    std::set<std::string>& consumed)
-    : m_root(root), m_files(files), m_filesByName(filesByName), m_consumed(consumed)
+    : m_logicalDirectory(logicalDirectory), m_files(files), m_filesByName(filesByName), m_consumed(consumed)
 {}
-
-const std::filesystem::path& AssetScanContext::root() const
-{
-    return m_root;
-}
 
 const std::vector<std::filesystem::path>& AssetScanContext::files() const
 {
@@ -88,7 +78,8 @@ std::filesystem::path AssetScanContext::findSibling(const std::string& fileName)
 
 std::filesystem::path AssetScanContext::relativePath(const std::filesystem::path& path) const
 {
-    return assetRelativePath(m_root, path);
+    // Siblings in a merged directory can live on different physical volumes.
+    return m_logicalDirectory / path.filename();
 }
 
 std::unique_ptr<Asset> AssetScanContext::createFileAsset(const std::filesystem::path& path) const
@@ -98,7 +89,7 @@ std::unique_ptr<Asset> AssetScanContext::createFileAsset(const std::filesystem::
     result->absolutePath          = path.lexically_normal();
     result->relativePath          = relativePath(result->absolutePath);
     result->primaryFile           = result->relativePath;
-    result->name                  = result->absolutePath.filename().generic_string();
+    result->name                  = IEditorDocument::pathText(result->absolutePath.filename());
     result->displayName           = result->name;
     result->sizeBytes             = std::filesystem::file_size(result->absolutePath, error);
     if (error)

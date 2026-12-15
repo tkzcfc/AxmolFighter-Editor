@@ -1,4 +1,5 @@
 #include "asset_browser/SpriteAtlasAssetScanner.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include "asset_browser/AssetScanContext.h"
 #include "asset_browser/SpriteAtlasAsset.h"
@@ -138,12 +139,12 @@ void SpriteAtlasAssetScanner::scan(const AssetScanContext& context, std::vector<
             continue;
 
         const std::filesystem::path texturePath =
-            context.findSibling(std::filesystem::path(textureFileName).filename().generic_string());
+            context.findSibling(IEditorDocument::pathText(std::filesystem::u8path(textureFileName).filename()));
         if (texturePath.empty())
             continue;
 
         auto atlas = std::make_unique<SpriteAtlasAsset>();
-        atlas->name = file.filename().generic_string();
+        atlas->name = IEditorDocument::pathText(file.filename());
         atlas->displayName = atlas->name;
         atlas->relativePath = context.relativePath(file);
         atlas->primaryFile = atlas->relativePath;
@@ -157,9 +158,9 @@ void SpriteAtlasAssetScanner::scan(const AssetScanContext& context, std::vector<
         for (const ParsedSpriteFrame& parsedFrame : frames)
         {
             auto frame = std::make_unique<SpriteFrameAsset>();
-            frame->name = std::filesystem::path(parsedFrame.name).filename().generic_string();
+            frame->name = IEditorDocument::pathText(std::filesystem::u8path(parsedFrame.name).filename());
             frame->displayName = parsedFrame.name;
-            frame->relativePath = std::filesystem::path(atlas->relativePath.generic_string() + "#" + parsedFrame.name);
+            frame->relativePath = std::filesystem::u8path(IEditorDocument::pathText(atlas->relativePath) + "#" + parsedFrame.name);
             frame->primaryFile = atlas->relativePath;
             frame->absolutePath = file;
             frame->atlasPath = atlas->relativePath;

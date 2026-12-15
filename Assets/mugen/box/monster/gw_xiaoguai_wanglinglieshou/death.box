@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_wanglinglieshou.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_wanglinglieshou.atlas",
+        "animation": "death"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -157,
+                            "y": 0,
+                            "z": 6
+                        },
+                        "size": {
+                            "x": 287,
+                            "y": 10,
+                            "z": 78
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_wanglinglieshou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_wanglinglieshou.skel",
+                "size": 68691,
+                "hash": "6c96765177178090"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_wanglinglieshou.atlas",
+                "size": 917,
+                "hash": "53d7c1e48aee0a52"
+            }
+        ],
+        "select": {
+            "animation": "death",
+            "index": 9,
+            "count": 27
+        },
+        "outputHash": "b4cef940b14a1ddb"
+    }
+}

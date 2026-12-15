@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_ghostyamei.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_ghostyamei.atlas",
+        "animation": "getup"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -51,
+                            "y": -120,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 160,
+                            "y": 240,
+                            "z": 808
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 240,
+            "depthPosY": -120
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_ghostyamei.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_ghostyamei.skel",
+                "size": 369118,
+                "hash": "4d6781c872b1b0b4"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_ghostyamei.atlas",
+                "size": 6524,
+                "hash": "8f9a5d3cfe1da7aa"
+            }
+        ],
+        "select": {
+            "animation": "getup",
+            "index": 22,
+            "count": 37
+        },
+        "outputHash": "79159316fd2693e9"
+    }
+}

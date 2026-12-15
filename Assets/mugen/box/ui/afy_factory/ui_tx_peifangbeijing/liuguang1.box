@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_factory/ui_tx_peifangbeijing.skel",
+        "atlasPath": "mugen/spine/ui/afy_factory/ui_tx_peifangbeijing.atlas",
+        "animation": "liuguang1"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_factory/ui_tx_peifangbeijing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_factory/ui_tx_peifangbeijing.skel",
+                "size": 1982,
+                "hash": "d2ce95e7d34dacf6"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_factory/ui_tx_peifangbeijing.atlas",
+                "size": 3436,
+                "hash": "f9fb6ff95d7092fd"
+            }
+        ],
+        "select": {
+            "animation": "liuguang1",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "7b4a7d2eb0bf33ec"
+    }
+}

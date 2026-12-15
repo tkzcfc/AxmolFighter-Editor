@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1467,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_chushou.skel",
+        "atlasPath": "mugen/spine/effect/tx_chushou.atlas",
+        "animation": "26"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -8,
+                            "y": -151,
+                            "z": 1305
+                        },
+                        "size": {
+                            "x": 21,
+                            "y": 302,
+                            "z": 17
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 302,
+            "depthPosY": -151
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_chushou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_chushou.skel",
+                "size": 24543,
+                "hash": "cb75a2cb7786a459"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_chushou.atlas",
+                "size": 2887,
+                "hash": "4c3e6fb5120aceb1"
+            }
+        ],
+        "select": {
+            "animation": "26",
+            "index": 8,
+            "count": 12
+        },
+        "outputHash": "b4f412d3359b70c5"
+    }
+}

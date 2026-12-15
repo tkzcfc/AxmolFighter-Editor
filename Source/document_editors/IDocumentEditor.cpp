@@ -10,7 +10,7 @@ void drawDocumentInfoInspector(const IEditorDocument& document)
     ImGui::Text("Document");
     ImGui::Separator();
     ImGui::Text("Name: %s", document.getDisplayName().c_str());
-    ImGui::TextWrapped("Path: %s", document.path().generic_string().c_str());
+    ImGui::TextWrapped("Path: %s", IEditorDocument::pathText(document.path()).c_str());
     ImGui::Text("Dirty: %s", document.isDirty() ? "Yes" : "No");
 }
 

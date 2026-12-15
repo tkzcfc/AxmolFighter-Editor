@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/obs/zhangaiwu_jinengshuijing.skel",
+        "atlasPath": "mugen/spine/obs/zhangaiwu_jinengshuijing.atlas",
+        "animation": "death2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -113,
+                            "y": -50,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 224,
+                            "y": 100,
+                            "z": 421
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/obs/zhangaiwu_jinengshuijing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/obs/zhangaiwu_jinengshuijing.skel",
+                "size": 74456,
+                "hash": "8004d1530ac5fffb"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/obs/zhangaiwu_jinengshuijing.atlas",
+                "size": 9372,
+                "hash": "23d27cc95655207d"
+            }
+        ],
+        "select": {
+            "animation": "death2",
+            "index": 4,
+            "count": 24
+        },
+        "outputHash": "4f2d28826535e27f"
+    }
+}

@@ -1,0 +1,88 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 434,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_lingjulipaoji.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_lingjulipaoji.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -120,
+                            "y": -40,
+                            "z": 156
+                        },
+                        "size": {
+                            "x": 305,
+                            "y": 80,
+                            "z": 280
+                        }
+                    }
+                },
+                {
+                    "timeMs": 34,
+                    "box": {
+                        "pos": {
+                            "x": -128,
+                            "y": -40,
+                            "z": 167
+                        },
+                        "size": {
+                            "x": 326,
+                            "y": 80,
+                            "z": 300
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_lingjulipaoji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_lingjulipaoji.skel",
+                "size": 11887,
+                "hash": "7e393e605f0b9a3e"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_lingjulipaoji.atlas",
+                "size": 2278,
+                "hash": "4f354b747da915fb"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "05f3c63785336e9c"
+    }
+}

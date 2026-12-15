@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 934,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_huoban05_ailingbaopo.skel",
+        "atlasPath": "mugen/spine/effect/tx_huoban05_ailingbaopo.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 6,
+                            "y": -200,
+                            "z": 1867
+                        },
+                        "size": {
+                            "x": 116,
+                            "y": 400,
+                            "z": 64
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 400,
+            "depthPosY": -200
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_huoban05_ailingbaopo.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban05_ailingbaopo.skel",
+                "size": 5263,
+                "hash": "6e0b5d22dfd41499"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban05_ailingbaopo.atlas",
+                "size": 1989,
+                "hash": "8905be63f9437a13"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "100d341ea0920315"
+    }
+}

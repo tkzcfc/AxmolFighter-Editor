@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 400,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_mengmiandaoke_sanlian.skel",
+        "atlasPath": "mugen/spine/effect/tx_mengmiandaoke_sanlian.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -20,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 40,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_mengmiandaoke_sanlian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_mengmiandaoke_sanlian.skel",
+                "size": 22775,
+                "hash": "edd31d2ed13ce36a"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_mengmiandaoke_sanlian.atlas",
+                "size": 7527,
+                "hash": "d695ccbbc61b583c"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 11
+        },
+        "outputHash": "a1ecceb79532063e"
+    }
+}

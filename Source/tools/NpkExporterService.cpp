@@ -1,4 +1,5 @@
 #include "tools/NpkExporterService.h"
+#include "workspace/Workspace.h"
 
 #include "platform/Image.h"
 #include "rapidjson/document.h"
@@ -23,6 +24,27 @@ namespace editor
 {
 namespace
 {
+
+// Explicit export destinations may be external. Never let a nested mount or a
+// redirected child directory turn an export into a write to a protected asset.
+bool exportAllowed(const std::filesystem::path& file, const std::filesystem::path& root)
+{
+    const auto snapshot = workspace::current();
+    if (!snapshot)
+        return true;
+    std::error_code error;
+    const auto output = std::filesystem::weakly_canonical(std::filesystem::absolute(file, error), error);
+    if (error || output.empty())
+        return false;
+    if (!root.empty())
+    {
+        const auto base = std::filesystem::weakly_canonical(std::filesystem::absolute(root, error), error);
+        const auto relative = output.lexically_relative(base);
+        if (error || relative.empty() || *relative.begin() == "..")
+            return false;
+    }
+    return snapshot->keyFor(output).empty() || snapshot->canWrite(output);
+}
 
 std::string lowerAscii(std::string value)
 {
@@ -153,6 +175,11 @@ bool writeFailedListFile(const std::filesystem::path& path,
     if (path.empty())
     {
         error = "Failed-list path is empty.";
+        return false;
+    }
+    if (!exportAllowed(path, {}))
+    {
+        error = "Failed-list destination is read-only or invalid.";
         return false;
     }
 
@@ -932,6 +959,16 @@ void NpkExporterService::run(NpkExportRequest request)
                         if (needVf && !writtenOutputs.insert(vfPath).second && warning.empty())
                             warning = "vframe path already produced; later NPK overwrites it";
 
+                        if ((needPng && !exportAllowed(pngPath, request.outputRoot)) ||
+                            (needVf && !exportAllowed(vfPath, request.outputRoot)))
+                        {
+                            imageSuccess = false;
+                            if (imageMessage.empty())
+                                imageMessage = formatFrameError(frameIndex, "read-only or invalid output destination");
+                            ++completedFrames;
+                            setFrameCounts(completedFrames, totalFrames);
+                            continue;
+                        }
                         std::error_code directoryError;
                         std::filesystem::create_directories(pngPath.parent_path(), directoryError);
                         if (directoryError)

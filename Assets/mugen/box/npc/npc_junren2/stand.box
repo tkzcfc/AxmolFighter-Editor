@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_junren2.skel",
+        "atlasPath": "mugen/spine/npc/npc_junren2.atlas",
+        "animation": "stand"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -98,
+                            "y": 0,
+                            "z": -33
+                        },
+                        "size": {
+                            "x": 195,
+                            "y": 10,
+                            "z": 1501
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_junren2.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_junren2.skel",
+                "size": 35975,
+                "hash": "88a09c7230bd305f"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_junren2.atlas",
+                "size": 1993,
+                "hash": "a00f906ff58b1bd6"
+            }
+        ],
+        "select": {
+            "animation": "stand",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "b1590db0961ae002"
+    }
+}

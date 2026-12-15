@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 600,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_buff_xinshou.skel",
+        "atlasPath": "mugen/spine/buff/tx_buff_xinshou.atlas",
+        "animation": "disappear"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_buff_xinshou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_xinshou.skel",
+                "size": 4762,
+                "hash": "c81baeb5ba9c32e6"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_xinshou.atlas",
+                "size": 2210,
+                "hash": "825b0858c3c09be3"
+            }
+        ],
+        "select": {
+            "animation": "disappear",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "238bd6d3a597d871"
+    }
+}

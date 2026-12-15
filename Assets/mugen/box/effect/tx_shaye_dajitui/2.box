@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 467,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_shaye_dajitui.skel",
+        "atlasPath": "mugen/spine/effect/tx_shaye_dajitui.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -30,
+                            "z": 774
+                        },
+                        "size": {
+                            "x": 64,
+                            "y": 60,
+                            "z": 64
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 60,
+            "depthPosY": -30
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shaye_dajitui.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shaye_dajitui.skel",
+                "size": 8378,
+                "hash": "0ca55de69c25de4a"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shaye_dajitui.atlas",
+                "size": 3069,
+                "hash": "bbe56d2cb90a54a5"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 3
+        },
+        "outputHash": "55d839c4e66c33d4"
+    }
+}

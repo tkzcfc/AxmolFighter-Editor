@@ -1,0 +1,258 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "1000",
+            "animations": [
+                {
+                    "id": "1000",
+                    "type": "spine",
+                    "source": "1000",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/1000.box"
+                }
+            ]
+        },
+        {
+            "name": "1002",
+            "animations": [
+                {
+                    "id": "1002",
+                    "type": "spine",
+                    "source": "1002",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/1002.box"
+                }
+            ]
+        },
+        {
+            "name": "1004",
+            "animations": [
+                {
+                    "id": "1004",
+                    "type": "spine",
+                    "source": "1004",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/1004.box"
+                }
+            ]
+        },
+        {
+            "name": "1006",
+            "animations": [
+                {
+                    "id": "1006",
+                    "type": "spine",
+                    "source": "1006",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/1006.box"
+                }
+            ]
+        },
+        {
+            "name": "1008",
+            "animations": [
+                {
+                    "id": "1008",
+                    "type": "spine",
+                    "source": "1008",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/1008.box"
+                }
+            ]
+        },
+        {
+            "name": "2000",
+            "animations": [
+                {
+                    "id": "2000",
+                    "type": "spine",
+                    "source": "2000",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/2000.box"
+                }
+            ]
+        },
+        {
+            "name": "2002",
+            "animations": [
+                {
+                    "id": "2002",
+                    "type": "spine",
+                    "source": "2002",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/2002.box"
+                }
+            ]
+        },
+        {
+            "name": "2004",
+            "animations": [
+                {
+                    "id": "2004",
+                    "type": "spine",
+                    "source": "2004",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/2004.box"
+                }
+            ]
+        },
+        {
+            "name": "2006",
+            "animations": [
+                {
+                    "id": "2006",
+                    "type": "spine",
+                    "source": "2006",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/2006.box"
+                }
+            ]
+        },
+        {
+            "name": "2008",
+            "animations": [
+                {
+                    "id": "2008",
+                    "type": "spine",
+                    "source": "2008",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/2008.box"
+                }
+            ]
+        },
+        {
+            "name": "2010",
+            "animations": [
+                {
+                    "id": "2010",
+                    "type": "spine",
+                    "source": "2010",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/2010.box"
+                }
+            ]
+        },
+        {
+            "name": "2012",
+            "animations": [
+                {
+                    "id": "2012",
+                    "type": "spine",
+                    "source": "2012",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/2012.box"
+                }
+            ]
+        },
+        {
+            "name": "3000",
+            "animations": [
+                {
+                    "id": "3000",
+                    "type": "spine",
+                    "source": "3000",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/3000.box"
+                }
+            ]
+        },
+        {
+            "name": "3002",
+            "animations": [
+                {
+                    "id": "3002",
+                    "type": "spine",
+                    "source": "3002",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/3002.box"
+                }
+            ]
+        },
+        {
+            "name": "3004",
+            "animations": [
+                {
+                    "id": "3004",
+                    "type": "spine",
+                    "source": "3004",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/3004.box"
+                }
+            ]
+        },
+        {
+            "name": "3006",
+            "animations": [
+                {
+                    "id": "3006",
+                    "type": "spine",
+                    "source": "3006",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/3006.box"
+                }
+            ]
+        },
+        {
+            "name": "3008",
+            "animations": [
+                {
+                    "id": "3008",
+                    "type": "spine",
+                    "source": "3008",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/3008.box"
+                }
+            ]
+        },
+        {
+            "name": "3010",
+            "animations": [
+                {
+                    "id": "3010",
+                    "type": "spine",
+                    "source": "3010",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/3010.box"
+                }
+            ]
+        },
+        {
+            "name": "skill1",
+            "animations": [
+                {
+                    "id": "skill1",
+                    "type": "spine",
+                    "source": "skill1",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/skill1.box"
+                }
+            ]
+        },
+        {
+            "name": "skill2",
+            "animations": [
+                {
+                    "id": "skill2",
+                    "type": "spine",
+                    "source": "skill2",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/skill2.box"
+                }
+            ]
+        },
+        {
+            "name": "skill3",
+            "animations": [
+                {
+                    "id": "skill3",
+                    "type": "spine",
+                    "source": "skill3",
+                    "box": "mugen/box/effect/boss_jixiejiaofu_2_tx/skill3.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/boss_jixiejiaofu_2_tx.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/boss_jixiejiaofu_2_tx.skel",
+                "select": "animationNames",
+                "count": 21,
+                "hash": "1e944b4b987fa5d3"
+            }
+        ],
+        "outputHash": "a1ae82a03cce2a9e"
+    }
+}

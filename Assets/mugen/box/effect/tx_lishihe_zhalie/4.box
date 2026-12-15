@@ -1,0 +1,77 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 600,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_zhalie.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_zhalie.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 696,
+                            "y": -20,
+                            "z": -100
+                        },
+                        "size": {
+                            "x": 712,
+                            "y": 40,
+                            "z": 446
+                        }
+                    }
+                },
+                {
+                    "timeMs": 200,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_zhalie.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_zhalie.skel",
+                "size": 87550,
+                "hash": "af487e3b5bd109b5"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_zhalie.atlas",
+                "size": 5382,
+                "hash": "49615b1febe54181"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 2,
+            "count": 4
+        },
+        "outputHash": "2b9793e7c67eaa1a"
+    }
+}

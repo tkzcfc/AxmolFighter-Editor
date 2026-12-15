@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 734,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_wuqi_liujimiezhiyan_buff.skel",
+        "atlasPath": "mugen/spine/buff/tx_wuqi_liujimiezhiyan_buff.atlas",
+        "animation": "continue"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": 0,
+                            "z": 768
+                        },
+                        "size": {
+                            "x": 33,
+                            "y": 10,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_wuqi_liujimiezhiyan_buff.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_wuqi_liujimiezhiyan_buff.skel",
+                "size": 2376,
+                "hash": "4905fc84a70d22a5"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_wuqi_liujimiezhiyan_buff.atlas",
+                "size": 2856,
+                "hash": "1d1da1344034c423"
+            }
+        ],
+        "select": {
+            "animation": "continue",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "98e1a121f22cb0ee"
+    }
+}

@@ -2,7 +2,7 @@
 
 #include "framework/documents/DocumentEditHistory.h"
 #include "framework/documents/DocumentGenMeta.h"
-#include "framework/documents/IEditorDocument.h"
+#include "documents/WorkspaceDocument.h"
 #include "motion/MotionTypes.h"
 
 #include <filesystem>
@@ -10,7 +10,7 @@
 
 namespace editor
 {
-class MotionDocument final : public IEditorDocument
+class MotionDocument final : public WorkspaceDocument
 {
 public:
     bool open(const std::filesystem::path& path) override;

@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_godweapon/ui_tx_wuzhuangshengxing.skel",
+        "atlasPath": "mugen/spine/ui/afy_godweapon/ui_tx_wuzhuangshengxing.atlas",
+        "animation": "shengxing"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_godweapon/ui_tx_wuzhuangshengxing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_godweapon/ui_tx_wuzhuangshengxing.skel",
+                "size": 3223,
+                "hash": "1a1d31bff65e7989"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_godweapon/ui_tx_wuzhuangshengxing.atlas",
+                "size": 2052,
+                "hash": "da4f76561511268a"
+            }
+        ],
+        "select": {
+            "animation": "shengxing",
+            "index": 2,
+            "count": 4
+        },
+        "outputHash": "2cdb5a657e7bc89b"
+    }
+}

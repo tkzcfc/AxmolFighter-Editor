@@ -218,6 +218,8 @@ std::string BehaviorTreeDocument::validate() const
 
 bool BehaviorTreeDocument::save()
 {
+    if (!requireWritable(m_path, m_lastError))
+        return false;
     if (m_path.empty())
     {
         m_lastError = "Behavior tree document path is empty.";
@@ -236,12 +238,14 @@ bool BehaviorTreeDocument::save()
 
 bool BehaviorTreeDocument::createDefaultFile(const fs::path& path, std::string& message)
 {
+    if (!requireWritable(path, message))
+        return false;
     std::set<int> used;
     std::error_code ec;
     const auto directory = path.has_parent_path() ? path.parent_path() : fs::path(".");
     for (fs::directory_iterator it(directory, ec), end; !ec && it != end; it.increment(ec))
     {
-        auto extension = it->path().extension().generic_string();
+        auto extension = pathText(it->path().extension());
         std::transform(extension.begin(), extension.end(), extension.begin(),
                        [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
         if (extension != ".btree")
@@ -284,19 +288,31 @@ bool BehaviorTreeDocument::createDefaultFile(const fs::path& path, std::string& 
 bool BehaviorTreeDocument::isDirty() const { return m_data != m_savedData; }
 std::string BehaviorTreeDocument::getDisplayName() const
 {
-    return m_path.empty() ? "Untitled.btree" : m_path.filename().generic_string();
+    return m_path.empty() ? "Untitled.btree" : pathText(m_path.filename());
 }
 const fs::path& BehaviorTreeDocument::path() const { return m_path; }
 std::string BehaviorTreeDocument::lastError() const { return m_lastError; }
-bool BehaviorTreeDocument::canUndo() const { return m_history.canUndo(); }
-bool BehaviorTreeDocument::undo() { return m_history.undo(m_data); }
-bool BehaviorTreeDocument::canRedo() const { return m_history.canRedo(); }
-bool BehaviorTreeDocument::redo() { return m_history.redo(m_data); }
+bool BehaviorTreeDocument::canUndo() const { return !isReadOnly() && m_history.canUndo(); }
+bool BehaviorTreeDocument::undo() { return !isReadOnly() && m_history.undo(m_data); }
+bool BehaviorTreeDocument::canRedo() const { return !isReadOnly() && m_history.canRedo(); }
+bool BehaviorTreeDocument::redo() { return !isReadOnly() && m_history.redo(m_data); }
 BehaviorTreeData& BehaviorTreeDocument::data() { return m_data; }
 const BehaviorTreeData& BehaviorTreeDocument::data() const { return m_data; }
-bool BehaviorTreeDocument::beginEditTransaction() { return m_history.beginEditTransaction(m_data); }
-void BehaviorTreeDocument::commitEditTransaction() { m_history.commitEditTransaction(m_data); }
+bool BehaviorTreeDocument::beginEditTransaction() { return !isReadOnly() && m_history.beginEditTransaction(m_data); }
+void BehaviorTreeDocument::commitEditTransaction()
+{
+    if (isReadOnly())
+        m_history.rejectEdit(m_data);
+    else
+        m_history.commitEditTransaction(m_data);
+}
 void BehaviorTreeDocument::cancelEditTransaction() { m_history.cancelEditTransaction(m_data); }
-void BehaviorTreeDocument::markDirty() { m_history.markDirty(m_data); }
+void BehaviorTreeDocument::markDirty()
+{
+    if (isReadOnly())
+        m_history.rejectEdit(m_data);
+    else
+        m_history.markDirty(m_data);
+}
 std::size_t BehaviorTreeDocument::revision() const { return m_history.revision(); }
 }  // namespace editor

@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 267,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_shouji_liulian.skel",
+        "atlasPath": "mugen/spine/effect/tx_shouji_liulian.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 31,
+            "depthPosY": -15
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shouji_liulian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shouji_liulian.skel",
+                "size": 1790,
+                "hash": "fcac29c164ea8545"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shouji_liulian.atlas",
+                "size": 200,
+                "hash": "a48fa284c11dc723"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 6
+        },
+        "outputHash": "601c24b86f6c54af"
+    }
+}

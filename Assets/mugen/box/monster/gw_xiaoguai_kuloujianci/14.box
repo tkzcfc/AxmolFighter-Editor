@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_kuloujianci.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_kuloujianci.atlas",
+        "animation": "14"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -92,
+                            "y": 0,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 180,
+                            "y": 10,
+                            "z": 433
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_kuloujianci.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_kuloujianci.skel",
+                "size": 206818,
+                "hash": "5d7a2f95955a8910"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_kuloujianci.atlas",
+                "size": 1991,
+                "hash": "191a0ed667865285"
+            }
+        ],
+        "select": {
+            "animation": "14",
+            "index": 7,
+            "count": 29
+        },
+        "outputHash": "f291be4312380f59"
+    }
+}

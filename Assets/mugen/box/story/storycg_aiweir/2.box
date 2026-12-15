@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/story/storycg_aiweir.skel",
+        "atlasPath": "mugen/spine/story/storycg_aiweir.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/story/storycg_aiweir.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/story/storycg_aiweir.skel",
+                "size": 636,
+                "hash": "8c2d92d8dae317c1"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/story/storycg_aiweir.atlas",
+                "size": 193,
+                "hash": "f5d81c461ba6713a"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 5
+        },
+        "outputHash": "d4035e8bac8daa6a"
+    }
+}

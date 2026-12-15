@@ -22,6 +22,13 @@ public:
     }
 
     bool canUndo() const { return !m_undoStack.empty(); }
+    void rejectEdit(T& data)
+    {
+        if (m_editTransactionActive)
+            cancelEditTransaction(data);
+        else if (data != m_undoCheckpoint)
+            data = m_undoCheckpoint;
+    }
     bool canRedo() const { return !m_redoStack.empty(); }
     bool undo(T& data) { return restore(data, m_undoStack, m_redoStack); }
     bool redo(T& data) { return restore(data, m_redoStack, m_undoStack); }

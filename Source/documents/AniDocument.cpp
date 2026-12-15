@@ -123,7 +123,7 @@ bool AniDocument::open(const std::filesystem::path& path)
     std::ifstream file(path, std::ios::binary);
     if (!file)
     {
-        m_lastError = "Failed to open animation file: " + path.generic_string();
+        m_lastError = "Failed to open animation file: " + pathText(path);
         return false;
     }
     std::ostringstream buffer;
@@ -139,6 +139,8 @@ bool AniDocument::open(const std::filesystem::path& path)
 
 bool AniDocument::save()
 {
+    if (!requireWritable(m_path, m_lastError))
+        return false;
     m_lastError.clear();
     if (m_path.empty())
     {
@@ -164,7 +166,7 @@ bool AniDocument::isDirty() const
 }
 std::string AniDocument::getDisplayName() const
 {
-    return m_path.empty() ? "Untitled.ani" : m_path.filename().generic_string();
+    return m_path.empty() ? "Untitled.ani" : pathText(m_path.filename());
 }
 const std::filesystem::path& AniDocument::path() const
 {
@@ -174,16 +176,18 @@ std::string AniDocument::lastError() const
 {
     return m_lastError;
 }
-bool AniDocument::canUndo() const { return m_history.canUndo(); }
+bool AniDocument::canUndo() const { return !isReadOnly() && m_history.canUndo(); }
 
-bool AniDocument::undo() { return m_history.undo(m_animation); }
+bool AniDocument::undo() { return !isReadOnly() && m_history.undo(m_animation); }
 
-bool AniDocument::canRedo() const { return m_history.canRedo(); }
+bool AniDocument::canRedo() const { return !isReadOnly() && m_history.canRedo(); }
 
-bool AniDocument::redo() { return m_history.redo(m_animation); }
+bool AniDocument::redo() { return !isReadOnly() && m_history.redo(m_animation); }
 
 bool AniDocument::createDefaultFile(const std::filesystem::path& path, std::string& message)
 {
+    if (!requireWritable(path, message))
+        return false;
     if (path.empty())
     {
         message = "Animation document path is empty.";
@@ -283,6 +287,8 @@ bool AniDocument::resolveTemplatePath(const std::string& templatePath,
 
 bool AniDocument::duplicateFrame(std::size_t frameIndex)
 {
+    if (isReadOnly())
+        return false;
     if (frameIndex >= m_animation.frames.size())
         return false;
     AnimationFrameData duplicate = m_animation.frames[frameIndex];
@@ -292,13 +298,25 @@ bool AniDocument::duplicateFrame(std::size_t frameIndex)
     return true;
 }
 
-bool AniDocument::beginEditTransaction() { return m_history.beginEditTransaction(m_animation); }
+bool AniDocument::beginEditTransaction() { return !isReadOnly() && m_history.beginEditTransaction(m_animation); }
 
-void AniDocument::commitEditTransaction() { m_history.commitEditTransaction(m_animation); }
+void AniDocument::commitEditTransaction()
+{
+    if (isReadOnly())
+        m_history.rejectEdit(m_animation);
+    else
+        m_history.commitEditTransaction(m_animation);
+}
 
 void AniDocument::cancelEditTransaction() { m_history.cancelEditTransaction(m_animation); }
 
-void AniDocument::markDirty() { m_history.markDirty(m_animation); }
+void AniDocument::markDirty()
+{
+    if (isReadOnly())
+        m_history.rejectEdit(m_animation);
+    else
+        m_history.markDirty(m_animation);
+}
 
 std::size_t AniDocument::revision() const { return m_history.revision(); }
 

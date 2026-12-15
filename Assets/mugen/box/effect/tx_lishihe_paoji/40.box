@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_paoji.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_paoji.atlas",
+        "animation": "40"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -64,
+                            "y": -20,
+                            "z": -64
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 40,
+                            "z": 128
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_paoji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_paoji.skel",
+                "size": 66136,
+                "hash": "c67d700ca2d9659b"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_paoji.atlas",
+                "size": 8561,
+                "hash": "79be394d91896c50"
+            }
+        ],
+        "select": {
+            "animation": "40",
+            "index": 20,
+            "count": 31
+        },
+        "outputHash": "ed63f6b0b6957bfb"
+    }
+}

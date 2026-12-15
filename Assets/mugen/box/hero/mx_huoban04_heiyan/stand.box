@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/hero/mx_huoban04_heiyan.skel",
+        "atlasPath": "mugen/spine/hero/mx_huoban04_heiyan.atlas",
+        "animation": "stand"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -54,
+                            "y": -40,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 105,
+                            "y": 80,
+                            "z": 344
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/hero/mx_huoban04_heiyan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/mx_huoban04_heiyan.skel",
+                "size": 544105,
+                "hash": "cacfae98f9d662f4"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/mx_huoban04_heiyan.atlas",
+                "size": 14257,
+                "hash": "fb10432bc462e475"
+            }
+        ],
+        "select": {
+            "animation": "stand",
+            "index": 72,
+            "count": 75
+        },
+        "outputHash": "d3575f06dc573970"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1734,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_xiaoguai_xulifupi.skel",
+        "atlasPath": "mugen/spine/effect/tx_xiaoguai_xulifupi.atlas",
+        "animation": "14"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -11,
+                            "y": -15,
+                            "z": 10
+                        },
+                        "size": {
+                            "x": 10,
+                            "y": 30,
+                            "z": 10
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 30,
+            "depthPosY": -15
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_xiaoguai_xulifupi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_xulifupi.skel",
+                "size": 40634,
+                "hash": "8fbab92211caacac"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_xiaoguai_xulifupi.atlas",
+                "size": 12848,
+                "hash": "db423423950f0a1a"
+            }
+        ],
+        "select": {
+            "animation": "14",
+            "index": 7,
+            "count": 9
+        },
+        "outputHash": "44778dbf87ffbddc"
+    }
+}

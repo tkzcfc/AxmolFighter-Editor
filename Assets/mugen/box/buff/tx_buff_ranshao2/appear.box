@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 200,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_buff_ranshao2.skel",
+        "atlasPath": "mugen/spine/buff/tx_buff_ranshao2.atlas",
+        "animation": "appear"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_buff_ranshao2.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_ranshao2.skel",
+                "size": 9830,
+                "hash": "57055661476e439e"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_ranshao2.atlas",
+                "size": 4167,
+                "hash": "4f37bde36351c70b"
+            }
+        ],
+        "select": {
+            "animation": "appear",
+            "index": 0,
+            "count": 3
+        },
+        "outputHash": "9836683b7bcc3d20"
+    }
+}

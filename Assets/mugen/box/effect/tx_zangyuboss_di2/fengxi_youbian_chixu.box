@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_zangyuboss_di2.skel",
+        "atlasPath": "mugen/spine/effect/tx_zangyuboss_di2.atlas",
+        "animation": "fengxi_youbian_chixu"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 1,
+                            "y": -40,
+                            "z": 1056
+                        },
+                        "size": {
+                            "x": 30,
+                            "y": 80,
+                            "z": 29
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_zangyuboss_di2.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_zangyuboss_di2.skel",
+                "size": 40170,
+                "hash": "5bb42630dce1d28b"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_zangyuboss_di2.atlas",
+                "size": 5979,
+                "hash": "dbe82a817c9c340f"
+            }
+        ],
+        "select": {
+            "animation": "fengxi_youbian_chixu",
+            "index": 20,
+            "count": 35
+        },
+        "outputHash": "40ac88b4c51ce95f"
+    }
+}

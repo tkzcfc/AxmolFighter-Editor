@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 67,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/map/ditu_boss_yeshenjiexian.skel",
+        "atlasPath": "mugen/spine/map/ditu_boss_yeshenjiexian.atlas",
+        "animation": "flydown"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -325,
+                            "y": 0,
+                            "z": 78
+                        },
+                        "size": {
+                            "x": 707,
+                            "y": 10,
+                            "z": 368
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/map/ditu_boss_yeshenjiexian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/map/ditu_boss_yeshenjiexian.skel",
+                "size": 1846302,
+                "hash": "a1aa186dd18a4b33"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/map/ditu_boss_yeshenjiexian.atlas",
+                "size": 4309,
+                "hash": "03f502fb4368644e"
+            }
+        ],
+        "select": {
+            "animation": "flydown",
+            "index": 12,
+            "count": 29
+        },
+        "outputHash": "61507b51b67a03f9"
+    }
+}

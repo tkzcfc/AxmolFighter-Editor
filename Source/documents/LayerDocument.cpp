@@ -265,7 +265,7 @@ bool LayerDocument::open(const std::filesystem::path& path)
     std::ifstream file(path, std::ios::binary);
     if (!file)
     {
-        m_lastError = "Failed to open layer file: " + path.generic_string();
+        m_lastError = "Failed to open layer file: " + pathText(path);
         return false;
     }
 
@@ -283,6 +283,8 @@ bool LayerDocument::open(const std::filesystem::path& path)
 
 bool LayerDocument::save()
 {
+    if (!requireWritable(m_path, m_lastError))
+        return false;
     m_lastError.clear();
     if (m_path.empty())
     {
@@ -311,7 +313,7 @@ bool LayerDocument::isDirty() const
 
 std::string LayerDocument::getDisplayName() const
 {
-    return m_path.empty() ? "Untitled.layer" : m_path.filename().generic_string();
+    return m_path.empty() ? "Untitled.layer" : pathText(m_path.filename());
 }
 
 const std::filesystem::path& LayerDocument::path() const
@@ -326,6 +328,8 @@ std::string LayerDocument::lastError() const
 
 bool LayerDocument::createDefaultFile(const std::filesystem::path& path, std::string& message)
 {
+    if (!requireWritable(path, message))
+        return false;
     message.clear();
     LayerDocument document;
     document.resetToDefault();
@@ -333,7 +337,7 @@ bool LayerDocument::createDefaultFile(const std::filesystem::path& path, std::st
     std::filesystem::create_directories(path.parent_path(), error);
     if (error)
     {
-        message = "Failed to create directory: " + path.parent_path().generic_string();
+        message = "Failed to create directory: " + pathText(path.parent_path());
         return false;
     }
 
@@ -403,6 +407,8 @@ const std::vector<LayerShape>& LayerDocument::shapes() const
 
 LayerShape* LayerDocument::addShape(const std::string& type)
 {
+    if (isReadOnly())
+        return nullptr;
     beginUndoTransaction();
     LayerShape shape = defaultShape(type);
     const EditorPreferencesService preferences;
@@ -421,6 +427,8 @@ LayerShape* LayerDocument::addShape(const std::string& type)
 
 bool LayerDocument::canDeleteShape(const std::string& id) const
 {
+    if (isReadOnly())
+        return false;
     return std::any_of(m_shapes.begin(), m_shapes.end(), [&](const LayerShape& shape) {
         return shape.id == id;
     });
@@ -428,6 +436,8 @@ bool LayerDocument::canDeleteShape(const std::string& id) const
 
 bool LayerDocument::deleteShape(const std::string& id)
 {
+    if (isReadOnly())
+        return false;
     auto it = std::find_if(m_shapes.begin(), m_shapes.end(), [&](const LayerShape& shape) {
         return shape.id == id;
     });

@@ -1,0 +1,88 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 67,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_huoban05_ailinrobot.skel",
+        "atlasPath": "mugen/spine/effect/tx_huoban05_ailinrobot.atlas",
+        "animation": "17006"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -502,
+                            "y": -80,
+                            "z": -214
+                        },
+                        "size": {
+                            "x": 3328,
+                            "y": 160,
+                            "z": 1284
+                        }
+                    }
+                },
+                {
+                    "timeMs": 66,
+                    "box": {
+                        "pos": {
+                            "x": -9,
+                            "y": -80,
+                            "z": 25
+                        },
+                        "size": {
+                            "x": 2835,
+                            "y": 160,
+                            "z": 1045
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 160,
+            "depthPosY": -80
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_huoban05_ailinrobot.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban05_ailinrobot.skel",
+                "size": 191738,
+                "hash": "b8310086a27edd1a"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_huoban05_ailinrobot.atlas",
+                "size": 50889,
+                "hash": "06107c05786b6cde"
+            }
+        ],
+        "select": {
+            "animation": "17006",
+            "index": 32,
+            "count": 50
+        },
+        "outputHash": "050b8439527b19f2"
+    }
+}

@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 934,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_buff_tphuifu.skel",
+        "atlasPath": "mugen/spine/buff/tx_buff_tphuifu.atlas",
+        "animation": "appear"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_buff_tphuifu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_tphuifu.skel",
+                "size": 2829,
+                "hash": "708c104d3dc3d63b"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_tphuifu.atlas",
+                "size": 3829,
+                "hash": "293e2e930732b4cb"
+            }
+        ],
+        "select": {
+            "animation": "appear",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "838f26873d47a353"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_xinshou_jumoduizhang_red.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_xinshou_jumoduizhang_red.atlas",
+        "animation": "groundhit"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -270,
+                            "y": -54,
+                            "z": -18
+                        },
+                        "size": {
+                            "x": 514,
+                            "y": 109,
+                            "z": 693
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 109,
+            "depthPosY": -54
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_xinshou_jumoduizhang_red.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_xinshou_jumoduizhang_red.skel",
+                "size": 481921,
+                "hash": "b13cc0f283a35199"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_xinshou_jumoduizhang_red.atlas",
+                "size": 3215,
+                "hash": "77adf1e387ebb7e3"
+            }
+        ],
+        "select": {
+            "animation": "groundhit",
+            "index": 26,
+            "count": 39
+        },
+        "outputHash": "ff4426147cae1021"
+    }
+}

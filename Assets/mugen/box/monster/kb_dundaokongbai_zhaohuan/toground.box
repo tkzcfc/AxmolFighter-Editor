@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/kb_dundaokongbai_zhaohuan.skel",
+        "atlasPath": "mugen/spine/monster/kb_dundaokongbai_zhaohuan.atlas",
+        "animation": "toground"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 60,
+            "depthPosY": -30
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/kb_dundaokongbai_zhaohuan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/kb_dundaokongbai_zhaohuan.skel",
+                "size": 3166,
+                "hash": "0e29ab3f3060fd6f"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/kb_dundaokongbai_zhaohuan.atlas",
+                "size": 206,
+                "hash": "ae25fac484be5d1b"
+            }
+        ],
+        "select": {
+            "animation": "toground",
+            "index": 18,
+            "count": 19
+        },
+        "outputHash": "4a176cbabde8e99e"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_zhaohuan_jiqiangdama.skel",
+        "atlasPath": "mugen/spine/monster/gw_zhaohuan_jiqiangdama.atlas",
+        "animation": "death"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -417,
+                            "y": -100,
+                            "z": -33
+                        },
+                        "size": {
+                            "x": 767,
+                            "y": 200,
+                            "z": 93
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 200,
+            "depthPosY": -100
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_zhaohuan_jiqiangdama.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_zhaohuan_jiqiangdama.skel",
+                "size": 702491,
+                "hash": "fbce31d23495fb65"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_zhaohuan_jiqiangdama.atlas",
+                "size": 7061,
+                "hash": "bb949aeca35fd4ab"
+            }
+        ],
+        "select": {
+            "animation": "death",
+            "index": 14,
+            "count": 32
+        },
+        "outputHash": "56889d79f8ccca79"
+    }
+}

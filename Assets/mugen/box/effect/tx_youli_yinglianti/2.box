@@ -1,0 +1,176 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 767,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_youli_yinglianti.skel",
+        "atlasPath": "mugen/spine/effect/tx_youli_yinglianti.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                },
+                {
+                    "timeMs": 34,
+                    "box": {
+                        "pos": {
+                            "x": -193,
+                            "y": -20,
+                            "z": 5
+                        },
+                        "size": {
+                            "x": 738,
+                            "y": 40,
+                            "z": 451
+                        }
+                    }
+                },
+                {
+                    "timeMs": 100,
+                    "box": null
+                },
+                {
+                    "timeMs": 134,
+                    "box": {
+                        "pos": {
+                            "x": -193,
+                            "y": -20,
+                            "z": 5
+                        },
+                        "size": {
+                            "x": 738,
+                            "y": 40,
+                            "z": 451
+                        }
+                    }
+                },
+                {
+                    "timeMs": 200,
+                    "box": null
+                },
+                {
+                    "timeMs": 234,
+                    "box": {
+                        "pos": {
+                            "x": -193,
+                            "y": -20,
+                            "z": 5
+                        },
+                        "size": {
+                            "x": 738,
+                            "y": 40,
+                            "z": 451
+                        }
+                    }
+                },
+                {
+                    "timeMs": 301,
+                    "box": null
+                },
+                {
+                    "timeMs": 334,
+                    "box": {
+                        "pos": {
+                            "x": -193,
+                            "y": -20,
+                            "z": 5
+                        },
+                        "size": {
+                            "x": 738,
+                            "y": 40,
+                            "z": 451
+                        }
+                    }
+                },
+                {
+                    "timeMs": 401,
+                    "box": null
+                },
+                {
+                    "timeMs": 434,
+                    "box": {
+                        "pos": {
+                            "x": -193,
+                            "y": -20,
+                            "z": 5
+                        },
+                        "size": {
+                            "x": 738,
+                            "y": 40,
+                            "z": 451
+                        }
+                    }
+                },
+                {
+                    "timeMs": 501,
+                    "box": null
+                },
+                {
+                    "timeMs": 534,
+                    "box": {
+                        "pos": {
+                            "x": -193,
+                            "y": -20,
+                            "z": 5
+                        },
+                        "size": {
+                            "x": 738,
+                            "y": 40,
+                            "z": 451
+                        }
+                    }
+                },
+                {
+                    "timeMs": 601,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_youli_yinglianti.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_yinglianti.skel",
+                "size": 6965,
+                "hash": "e299a7cd5780d627"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_youli_yinglianti.atlas",
+                "size": 1377,
+                "hash": "179f9f453f47d9b8"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 4
+        },
+        "outputHash": "ddb7492c42c131c8"
+    }
+}

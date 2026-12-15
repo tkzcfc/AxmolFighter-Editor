@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_guai_goutourenzhiyuan.skel",
+        "atlasPath": "mugen/spine/effect/tx_guai_goutourenzhiyuan.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -3,
+                            "y": -16,
+                            "z": 623
+                        },
+                        "size": {
+                            "x": 11,
+                            "y": 33,
+                            "z": 12
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 33,
+            "depthPosY": -16
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_guai_goutourenzhiyuan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_guai_goutourenzhiyuan.skel",
+                "size": 7173,
+                "hash": "6e0760d32bb0e718"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_guai_goutourenzhiyuan.atlas",
+                "size": 3533,
+                "hash": "14769a143e62c916"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 6
+        },
+        "outputHash": "437adab1143cb620"
+    }
+}

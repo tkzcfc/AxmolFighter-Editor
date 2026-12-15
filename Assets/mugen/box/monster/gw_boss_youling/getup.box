@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_youling.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_youling.atlas",
+        "animation": "getup"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -129,
+                            "y": -75,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 256,
+                            "y": 150,
+                            "z": 512
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 150,
+            "depthPosY": -75
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_youling.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_youling.skel",
+                "size": 82272,
+                "hash": "656564f6bd4dffed"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_youling.atlas",
+                "size": 1773,
+                "hash": "40461de883035537"
+            }
+        ],
+        "select": {
+            "animation": "getup",
+            "index": 10,
+            "count": 25
+        },
+        "outputHash": "15d3e9dc49abf663"
+    }
+}

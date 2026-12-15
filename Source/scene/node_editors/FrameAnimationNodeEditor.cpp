@@ -1,7 +1,6 @@
 #include "scene/node_editors/FrameAnimationNodeEditor.h"
 
-#include "2d/SpriteFrameCache.h"
-#include "base/Director.h"
+#include "core/ProjectSettings.h"
 #include "foundation/SignatureUtils.h"
 #include "documents/AniDocument.h"
 #include "editor_properties/AssetReferenceEditorProperty.h"
@@ -14,9 +13,8 @@
 #include "scene/node_editors/SceneNodeEditorUtils.h"
 #include "scene/node_editors/SpriteRenderUtils.h"
 #include "scene/runtime/FrameAnimationPreviewNode.h"
-#include "platform/FileUtils.h"
+#include "runtime/axmol/PreviewFrames.h"
 #include "renderer/Texture2D.h"
-#include "renderer/TextureCache.h"
 
 #include <algorithm>
 #include <sstream>
@@ -39,9 +37,8 @@ ax::Texture2D* firstFrameTexture(const SceneNode& node)
     if (node.frameAnimation.aniPath.empty())
         return nullptr;
 
-    ax::FileUtils* fileUtils = ax::FileUtils::getInstance();
-    const std::string resolvedAniPath = fileUtils->fullPathForFilename(node.frameAnimation.aniPath);
-    if (resolvedAniPath.empty() || !fileUtils->isFileExist(resolvedAniPath))
+    const auto resolvedAniPath = ProjectSettings::previewFile(node.frameAnimation.aniPath);
+    if (resolvedAniPath.empty())
         return nullptr;
 
     AniDocument document;
@@ -62,13 +59,7 @@ ax::Texture2D* firstFrameTexture(const SceneNode& node)
     }
     else if (frame.sourceType == AnimationFrameSourceType::SpriteFrame)
     {
-        const std::string atlasPath = fileUtils->fullPathForFilename(frame.atlasPath);
-        if (atlasPath.empty() || !fileUtils->isFileExist(atlasPath))
-            return nullptr;
-        auto* cache = ax::SpriteFrameCache::getInstance();
-        if (!cache->isSpriteFramesWithFileLoaded(atlasPath))
-            cache->addSpriteFramesWithFile(atlasPath);
-        auto* spriteFrame = cache->getSpriteFrameByName(frame.frameName);
+        auto* spriteFrame = previewAtlasFrame(frame.atlasPath, frame.frameName);
         return spriteFrame ? spriteFrame->getTexture() : nullptr;
     }
     else
@@ -76,10 +67,8 @@ ax::Texture2D* firstFrameTexture(const SceneNode& node)
         imagePath = frame.path;
     }
 
-    const std::string texturePath = fileUtils->fullPathForFilename(imagePath);
-    if (texturePath.empty() || !fileUtils->isFileExist(texturePath))
-        return nullptr;
-    return ax::Director::getInstance()->getTextureCache()->addImage(texturePath);
+    auto* spriteFrame = previewTextureFrame(imagePath);
+    return spriteFrame ? spriteFrame->getTexture() : nullptr;
 }
 }  // namespace
 

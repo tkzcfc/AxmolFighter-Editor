@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/por/tx_changjingtexiao_yaoshimen.skel",
+        "atlasPath": "mugen/spine/por/tx_changjingtexiao_yaoshimen.atlas",
+        "animation": "16"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -98,
+                            "y": 0,
+                            "z": -118
+                        },
+                        "size": {
+                            "x": 96,
+                            "y": 10,
+                            "z": 414
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/por/tx_changjingtexiao_yaoshimen.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/por/tx_changjingtexiao_yaoshimen.skel",
+                "size": 6694,
+                "hash": "225b6d2b8ae1d16f"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/por/tx_changjingtexiao_yaoshimen.atlas",
+                "size": 3400,
+                "hash": "091eae7455e4e0ed"
+            }
+        ],
+        "select": {
+            "animation": "16",
+            "index": 12,
+            "count": 19
+        },
+        "outputHash": "98175dabd34a9bbe"
+    }
+}

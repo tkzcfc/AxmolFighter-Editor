@@ -1,0 +1,148 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "running",
+            "animations": [
+                {
+                    "id": "running",
+                    "type": "spine",
+                    "source": "running",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu_city/running.box"
+                }
+            ]
+        },
+        {
+            "name": "running1",
+            "animations": [
+                {
+                    "id": "running1",
+                    "type": "spine",
+                    "source": "running1",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu_city/running1.box"
+                }
+            ]
+        },
+        {
+            "name": "running41",
+            "animations": [
+                {
+                    "id": "running41",
+                    "type": "spine",
+                    "source": "running41",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu_city/running41.box"
+                }
+            ]
+        },
+        {
+            "name": "running42",
+            "animations": [
+                {
+                    "id": "running42",
+                    "type": "spine",
+                    "source": "running42",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu_city/running42.box"
+                }
+            ]
+        },
+        {
+            "name": "stand",
+            "animations": [
+                {
+                    "id": "stand",
+                    "type": "spine",
+                    "source": "stand",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu_city/stand.box"
+                }
+            ]
+        },
+        {
+            "name": "stand41",
+            "animations": [
+                {
+                    "id": "stand41",
+                    "type": "spine",
+                    "source": "stand41",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu_city/stand41.box"
+                }
+            ]
+        },
+        {
+            "name": "stand42",
+            "animations": [
+                {
+                    "id": "stand42",
+                    "type": "spine",
+                    "source": "stand42",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu_city/stand42.box"
+                }
+            ]
+        },
+        {
+            "name": "walk",
+            "animations": [
+                {
+                    "id": "walk",
+                    "type": "spine",
+                    "source": "walk",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu_city/walk.box"
+                }
+            ]
+        },
+        {
+            "name": "walk2",
+            "animations": [
+                {
+                    "id": "walk2",
+                    "type": "spine",
+                    "source": "walk2",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu_city/walk2.box"
+                }
+            ]
+        },
+        {
+            "name": "walk41",
+            "animations": [
+                {
+                    "id": "walk41",
+                    "type": "spine",
+                    "source": "walk41",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu_city/walk41.box"
+                }
+            ]
+        },
+        {
+            "name": "walk42",
+            "animations": [
+                {
+                    "id": "walk42",
+                    "type": "spine",
+                    "source": "walk42",
+                    "box": "mugen/box/hero/rw_newzhujue_lilimu_city/walk42.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/hero/rw_newzhujue_lilimu_city.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/rw_newzhujue_lilimu_city.skel",
+                "select": "animationNames",
+                "count": 11,
+                "hash": "e8875c144997c9c1"
+            }
+        ],
+        "outputHash": "b9dca8c0e7b4c763"
+    }
+}

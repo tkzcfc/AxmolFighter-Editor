@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 500,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_hongjianqi.skel",
+        "atlasPath": "mugen/spine/effect/tx_hongjianqi.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -105,
+                            "y": -30,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 294,
+                            "y": 60,
+                            "z": 443
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 60,
+            "depthPosY": -30
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_hongjianqi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_hongjianqi.skel",
+                "size": 3688,
+                "hash": "877943f1006ea650"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_hongjianqi.atlas",
+                "size": 2839,
+                "hash": "b9b160facb7eaaf5"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "52f00686578aafb9"
+    }
+}

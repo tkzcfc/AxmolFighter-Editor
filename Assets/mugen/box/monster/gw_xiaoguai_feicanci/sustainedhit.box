@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_feicanci.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_feicanci.atlas",
+        "animation": "sustainedhit"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -65,
+                            "y": -43,
+                            "z": 96
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 86,
+                            "z": 192
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 86,
+            "depthPosY": -43
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_feicanci.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_feicanci.skel",
+                "size": 52421,
+                "hash": "212d258c5b764a80"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_feicanci.atlas",
+                "size": 1344,
+                "hash": "c6d73eed22848b46"
+            }
+        ],
+        "select": {
+            "animation": "sustainedhit",
+            "index": 19,
+            "count": 22
+        },
+        "outputHash": "0d5fb476ef7e7735"
+    }
+}

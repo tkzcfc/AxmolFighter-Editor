@@ -1,0 +1,88 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 600,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_miyesha_zhiyuanhongzha.skel",
+        "atlasPath": "mugen/spine/effect/tx_miyesha_zhiyuanhongzha.atlas",
+        "animation": "1002"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -115,
+                            "y": -15,
+                            "z": 9
+                        },
+                        "size": {
+                            "x": 196,
+                            "y": 30,
+                            "z": 80
+                        }
+                    }
+                },
+                {
+                    "timeMs": 367,
+                    "box": {
+                        "pos": {
+                            "x": -17,
+                            "y": -15,
+                            "z": 49
+                        },
+                        "size": {
+                            "x": 1,
+                            "y": 30,
+                            "z": 1
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 30,
+            "depthPosY": -15
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_miyesha_zhiyuanhongzha.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_miyesha_zhiyuanhongzha.skel",
+                "size": 16550,
+                "hash": "ad4850965db3aefc"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_miyesha_zhiyuanhongzha.atlas",
+                "size": 7945,
+                "hash": "1898e1c25a7b600a"
+            }
+        ],
+        "select": {
+            "animation": "1002",
+            "index": 7,
+            "count": 18
+        },
+        "outputHash": "91f685f9a58670db"
+    }
+}

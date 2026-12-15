@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_miyesha_sanhuasheji.skel",
+        "atlasPath": "mugen/spine/effect/tx_miyesha_sanhuasheji.atlas",
+        "animation": "18"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -94,
+                            "y": -33,
+                            "z": -35
+                        },
+                        "size": {
+                            "x": 131,
+                            "y": 67,
+                            "z": 70
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 67,
+            "depthPosY": -33
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_miyesha_sanhuasheji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_miyesha_sanhuasheji.skel",
+                "size": 2936,
+                "hash": "d0473a492559192e"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_miyesha_sanhuasheji.atlas",
+                "size": 1527,
+                "hash": "d18f4e8cf1fde93f"
+            }
+        ],
+        "select": {
+            "animation": "18",
+            "index": 9,
+            "count": 11
+        },
+        "outputHash": "ec8b50488be62b6f"
+    }
+}

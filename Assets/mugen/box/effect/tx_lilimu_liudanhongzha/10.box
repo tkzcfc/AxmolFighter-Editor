@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2267,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lilimu_liudanhongzha.skel",
+        "atlasPath": "mugen/spine/effect/tx_lilimu_liudanhongzha.atlas",
+        "animation": "10"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -40,
+                            "z": 608
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 80,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 80,
+            "depthPosY": -40
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lilimu_liudanhongzha.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_liudanhongzha.skel",
+                "size": 33926,
+                "hash": "6d530cf0ae8e18af"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_liudanhongzha.atlas",
+                "size": 7067,
+                "hash": "e10c778afdc9428b"
+            }
+        ],
+        "select": {
+            "animation": "10",
+            "index": 5,
+            "count": 11
+        },
+        "outputHash": "0d42efe89e9ffa25"
+    }
+}

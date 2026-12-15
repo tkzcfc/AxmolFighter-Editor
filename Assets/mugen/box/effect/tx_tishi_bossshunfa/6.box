@@ -1,0 +1,95 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 367,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_tishi_bossshunfa.skel",
+        "atlasPath": "mugen/spine/effect/tx_tishi_bossshunfa.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -64,
+                            "y": 0,
+                            "z": -64
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 10,
+                            "z": 128
+                        }
+                    }
+                },
+                {
+                    "timeMs": 34,
+                    "box": null
+                },
+                {
+                    "timeMs": 67,
+                    "box": {
+                        "pos": {
+                            "x": -155,
+                            "y": 0,
+                            "z": -39
+                        },
+                        "size": {
+                            "x": 640,
+                            "y": 10,
+                            "z": 384
+                        }
+                    }
+                },
+                {
+                    "timeMs": 234,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_tishi_bossshunfa.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_tishi_bossshunfa.skel",
+                "size": 29347,
+                "hash": "83db48b17bd542e6"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_tishi_bossshunfa.atlas",
+                "size": 7526,
+                "hash": "356308aca6f248b9"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 11
+        },
+        "outputHash": "72648b1f4181a2ed"
+    }
+}

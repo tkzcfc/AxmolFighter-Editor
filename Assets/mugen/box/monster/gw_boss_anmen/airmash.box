@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_anmen.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_anmen.atlas",
+        "animation": "airmash"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -257,
+                            "y": 0,
+                            "z": -64
+                        },
+                        "size": {
+                            "x": 511,
+                            "y": 10,
+                            "z": 320
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_anmen.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_anmen.skel",
+                "size": 19753,
+                "hash": "d6e3e052c022465e"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_anmen.atlas",
+                "size": 1395,
+                "hash": "a08269b982d200dc"
+            }
+        ],
+        "select": {
+            "animation": "airmash",
+            "index": 3,
+            "count": 22
+        },
+        "outputHash": "7153182748738714"
+    }
+}

@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 200,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_buff_huoyanganzhi.skel",
+        "atlasPath": "mugen/spine/buff/tx_buff_huoyanganzhi.atlas",
+        "animation": "appear"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_buff_huoyanganzhi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_huoyanganzhi.skel",
+                "size": 3749,
+                "hash": "730a9deb1d65f42e"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_buff_huoyanganzhi.atlas",
+                "size": 2893,
+                "hash": "c19f61d0847bd33e"
+            }
+        ],
+        "select": {
+            "animation": "appear",
+            "index": 0,
+            "count": 3
+        },
+        "outputHash": "2c0b0907b6d6502d"
+    }
+}

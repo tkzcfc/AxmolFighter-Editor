@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1834,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_yiliaobing_new.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_yiliaobing_new.atlas",
+        "animation": "stand"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -79,
+                            "y": -60,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 124,
+                            "y": 120,
+                            "z": 391
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_yiliaobing_new.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_yiliaobing_new.skel",
+                "size": 119153,
+                "hash": "e0034f258ff93d8d"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_yiliaobing_new.atlas",
+                "size": 3780,
+                "hash": "1f4f79c24ed2e781"
+            }
+        ],
+        "select": {
+            "animation": "stand",
+            "index": 18,
+            "count": 22
+        },
+        "outputHash": "cb6396cb1b7a3a9b"
+    }
+}

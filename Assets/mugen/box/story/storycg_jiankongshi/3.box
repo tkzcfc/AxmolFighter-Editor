@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 834,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/story/storycg_jiankongshi.skel",
+        "atlasPath": "mugen/spine/story/storycg_jiankongshi.atlas",
+        "animation": "3"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/story/storycg_jiankongshi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/story/storycg_jiankongshi.skel",
+                "size": 536,
+                "hash": "0246b64b368855bf"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/story/storycg_jiankongshi.atlas",
+                "size": 201,
+                "hash": "0269da3616cc2887"
+            }
+        ],
+        "select": {
+            "animation": "3",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "c9297d00b59fcd97"
+    }
+}

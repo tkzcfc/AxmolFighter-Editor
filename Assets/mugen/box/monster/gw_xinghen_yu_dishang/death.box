@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xinghen_yu_dishang.skel",
+        "atlasPath": "mugen/spine/monster/gw_xinghen_yu_dishang.atlas",
+        "animation": "death"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1075,
+                            "y": -94,
+                            "z": 138
+                        },
+                        "size": {
+                            "x": 2001,
+                            "y": 188,
+                            "z": 681
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 188,
+            "depthPosY": -94
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xinghen_yu_dishang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xinghen_yu_dishang.skel",
+                "size": 210837,
+                "hash": "08572600e12d8b32"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xinghen_yu_dishang.atlas",
+                "size": 1861,
+                "hash": "2926297e78e17fba"
+            }
+        ],
+        "select": {
+            "animation": "death",
+            "index": 12,
+            "count": 33
+        },
+        "outputHash": "45c253faeebb56ac"
+    }
+}

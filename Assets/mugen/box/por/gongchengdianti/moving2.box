@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/por/gongchengdianti.skel",
+        "atlasPath": "mugen/spine/por/gongchengdianti.atlas",
+        "animation": "moving2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/por/gongchengdianti.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/por/gongchengdianti.skel",
+                "size": 18266,
+                "hash": "00e028f75724239b"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/por/gongchengdianti.atlas",
+                "size": 4264,
+                "hash": "7a7a3b00e1df8dbf"
+            }
+        ],
+        "select": {
+            "animation": "moving2",
+            "index": 14,
+            "count": 21
+        },
+        "outputHash": "ba6c9c345b7f5b05"
+    }
+}

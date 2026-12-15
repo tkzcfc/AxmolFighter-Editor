@@ -1,0 +1,82 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "0",
+            "animations": [
+                {
+                    "id": "0",
+                    "type": "spine",
+                    "source": "0",
+                    "box": "mugen/box/effect/tx_ult_bossailin/0.box"
+                }
+            ]
+        },
+        {
+            "name": "2",
+            "animations": [
+                {
+                    "id": "2",
+                    "type": "spine",
+                    "source": "2",
+                    "box": "mugen/box/effect/tx_ult_bossailin/2.box"
+                }
+            ]
+        },
+        {
+            "name": "al",
+            "animations": [
+                {
+                    "id": "al",
+                    "type": "spine",
+                    "source": "al",
+                    "box": "mugen/box/effect/tx_ult_bossailin/al.box"
+                }
+            ]
+        },
+        {
+            "name": "animation",
+            "animations": [
+                {
+                    "id": "animation",
+                    "type": "spine",
+                    "source": "animation",
+                    "box": "mugen/box/effect/tx_ult_bossailin/animation.box"
+                }
+            ]
+        },
+        {
+            "name": "animation2",
+            "animations": [
+                {
+                    "id": "animation2",
+                    "type": "spine",
+                    "source": "animation2",
+                    "box": "mugen/box/effect/tx_ult_bossailin/animation2.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_ult_bossailin.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_ult_bossailin.skel",
+                "select": "animationNames",
+                "count": 5,
+                "hash": "2b12ee7f0ebe7af9"
+            }
+        ],
+        "outputHash": "f6163f93139b1f13"
+    }
+}

@@ -1,0 +1,60 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "appear",
+            "animations": [
+                {
+                    "id": "appear",
+                    "type": "spine",
+                    "source": "appear",
+                    "box": "mugen/box/effect/tx_gongyong_baoqibeijing/appear.box"
+                }
+            ]
+        },
+        {
+            "name": "continue",
+            "animations": [
+                {
+                    "id": "continue",
+                    "type": "spine",
+                    "source": "continue",
+                    "box": "mugen/box/effect/tx_gongyong_baoqibeijing/continue.box"
+                }
+            ]
+        },
+        {
+            "name": "disappear",
+            "animations": [
+                {
+                    "id": "disappear",
+                    "type": "spine",
+                    "source": "disappear",
+                    "box": "mugen/box/effect/tx_gongyong_baoqibeijing/disappear.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_gongyong_baoqibeijing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_gongyong_baoqibeijing.skel",
+                "select": "animationNames",
+                "count": 3,
+                "hash": "34d12a549b543eee"
+            }
+        ],
+        "outputHash": "e71339b43a9bd340"
+    }
+}

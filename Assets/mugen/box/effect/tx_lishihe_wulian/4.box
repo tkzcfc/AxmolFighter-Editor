@@ -1,0 +1,77 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 267,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_wulian.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_wulian.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -43,
+                            "y": -20,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 604,
+                            "y": 40,
+                            "z": 183
+                        }
+                    }
+                },
+                {
+                    "timeMs": 167,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_wulian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_wulian.skel",
+                "size": 10642,
+                "hash": "31c7bcd50ff25f2c"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_wulian.atlas",
+                "size": 5390,
+                "hash": "991028a444a98374"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 2,
+            "count": 8
+        },
+        "outputHash": "95031759e1a30731"
+    }
+}

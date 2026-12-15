@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 400,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_guai_goutourenshoulei.skel",
+        "atlasPath": "mugen/spine/effect/tx_guai_goutourenshoulei.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 1,
+                            "y": -12,
+                            "z": 40
+                        },
+                        "size": {
+                            "x": 1,
+                            "y": 25,
+                            "z": 1
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 25,
+            "depthPosY": -12
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_guai_goutourenshoulei.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_guai_goutourenshoulei.skel",
+                "size": 7363,
+                "hash": "cc1b651d4feeaaa4"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_guai_goutourenshoulei.atlas",
+                "size": 7380,
+                "hash": "bf95b3c336164d96"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 4
+        },
+        "outputHash": "559027c20abb7015"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_mingjieshizhe_men.skel",
+        "atlasPath": "mugen/spine/effect/tx_mingjieshizhe_men.atlas",
+        "animation": "24"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -3869,
+                            "y": -20,
+                            "z": -583
+                        },
+                        "size": {
+                            "x": 7731,
+                            "y": 40,
+                            "z": 1142
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_mingjieshizhe_men.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_mingjieshizhe_men.skel",
+                "size": 65674,
+                "hash": "3a654009ebf84da8"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_mingjieshizhe_men.atlas",
+                "size": 11522,
+                "hash": "2cc7e30a877454f0"
+            }
+        ],
+        "select": {
+            "animation": "24",
+            "index": 10,
+            "count": 11
+        },
+        "outputHash": "08079279a7806d37"
+    }
+}

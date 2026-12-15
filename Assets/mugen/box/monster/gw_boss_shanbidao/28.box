@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 100,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_shanbidao.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_shanbidao.atlas",
+        "animation": "28"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -96,
+                            "y": 0,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 192,
+                            "y": 10,
+                            "z": 768
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_shanbidao.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_shanbidao.skel",
+                "size": 842428,
+                "hash": "8cc7f859655e6d80"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_shanbidao.atlas",
+                "size": 4411,
+                "hash": "997962f755612392"
+            }
+        ],
+        "select": {
+            "animation": "28",
+            "index": 14,
+            "count": 69
+        },
+        "outputHash": "f6abed101de16009"
+    }
+}

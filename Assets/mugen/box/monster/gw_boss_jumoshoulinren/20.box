@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_jumoshoulinren.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_jumoshoulinren.atlas",
+        "animation": "20"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -188,
+                            "y": -66,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 319,
+                            "y": 133,
+                            "z": 406
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 133,
+            "depthPosY": -66
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_jumoshoulinren.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jumoshoulinren.skel",
+                "size": 154052,
+                "hash": "e4af92ce6b8c6884"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_jumoshoulinren.atlas",
+                "size": 2766,
+                "hash": "36c9ddf225d75743"
+            }
+        ],
+        "select": {
+            "animation": "20",
+            "index": 10,
+            "count": 31
+        },
+        "outputHash": "9ec1166479a90bd8"
+    }
+}

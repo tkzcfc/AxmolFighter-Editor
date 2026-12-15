@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 634,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_boss_hongfujumo_jianqi.skel",
+        "atlasPath": "mugen/spine/effect/tx_boss_hongfujumo_jianqi.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -82,
+                            "y": -15,
+                            "z": -75
+                        },
+                        "size": {
+                            "x": 216,
+                            "y": 31,
+                            "z": 144
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 31,
+            "depthPosY": -15
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_hongfujumo_jianqi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_hongfujumo_jianqi.skel",
+                "size": 4599,
+                "hash": "21bacabf6feda8d3"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_hongfujumo_jianqi.atlas",
+                "size": 2350,
+                "hash": "4305712535ed407b"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "a1f8f4f3248e73c4"
+    }
+}

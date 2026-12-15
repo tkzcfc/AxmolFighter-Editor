@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_maincity/fashion_menu/anmiemoyi_ling_xiongxiang.skel",
+        "atlasPath": "mugen/spine/ui/afy_maincity/fashion_menu/anmiemoyi_ling_xiongxiang.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_maincity/fashion_menu/anmiemoyi_ling_xiongxiang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/fashion_menu/anmiemoyi_ling_xiongxiang.skel",
+                "size": 152321,
+                "hash": "3fba43a09d94583d"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/fashion_menu/anmiemoyi_ling_xiongxiang.atlas",
+                "size": 4140,
+                "hash": "65e7fc5b83c177af"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 1,
+            "count": 6
+        },
+        "outputHash": "640414168f9c9393"
+    }
+}

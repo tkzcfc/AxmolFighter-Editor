@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 4000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/artifact_girl/godweapon_city_girl/banner_wuzhungji01_hou.skel",
+        "atlasPath": "mugen/spine/artifact_girl/godweapon_city_girl/banner_wuzhungji01_hou.atlas",
+        "animation": "animation"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/artifact_girl/godweapon_city_girl/banner_wuzhungji01_hou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/artifact_girl/godweapon_city_girl/banner_wuzhungji01_hou.skel",
+                "size": 1525,
+                "hash": "5c85a21840379368"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/artifact_girl/godweapon_city_girl/banner_wuzhungji01_hou.atlas",
+                "size": 539,
+                "hash": "7f669c4114c3b5e8"
+            }
+        ],
+        "select": {
+            "animation": "animation",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "1de90147af58fc9d"
+    }
+}

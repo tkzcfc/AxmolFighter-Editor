@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 3334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_ghostyeyuan.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_ghostyeyuan.atlas",
+        "animation": "stand"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -129,
+                            "y": -100,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 257,
+                            "y": 200,
+                            "z": 800
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 200,
+            "depthPosY": -100
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_ghostyeyuan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_ghostyeyuan.skel",
+                "size": 704762,
+                "hash": "f6289431ff70307f"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_ghostyeyuan.atlas",
+                "size": 6931,
+                "hash": "709ad3c63ba0d54a"
+            }
+        ],
+        "select": {
+            "animation": "stand",
+            "index": 28,
+            "count": 32
+        },
+        "outputHash": "fe6dc2a7215dbd0b"
+    }
+}

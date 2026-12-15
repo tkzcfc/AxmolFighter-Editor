@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/tx_yangui_quan.skel",
+        "atlasPath": "mugen/spine/monster/tx_yangui_quan.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -67,
+                            "y": -20,
+                            "z": 703
+                        },
+                        "size": {
+                            "x": 130,
+                            "y": 40,
+                            "z": 320
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/tx_yangui_quan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/tx_yangui_quan.skel",
+                "size": 24679,
+                "hash": "3f2a0d023c5182ed"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/tx_yangui_quan.atlas",
+                "size": 10348,
+                "hash": "5167dd5f43800597"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 2,
+            "count": 3
+        },
+        "outputHash": "3a55d0e8cb8aa8d4"
+    }
+}

@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 267,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_shouji_jianrui.skel",
+        "atlasPath": "mugen/spine/effect/tx_shouji_jianrui.atlas",
+        "animation": "22"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shouji_jianrui.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shouji_jianrui.skel",
+                "size": 4573,
+                "hash": "b7b97a7364a1d690"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shouji_jianrui.atlas",
+                "size": 200,
+                "hash": "c04eabbd0b5937b5"
+            }
+        ],
+        "select": {
+            "animation": "22",
+            "index": 11,
+            "count": 16
+        },
+        "outputHash": "416a19f80116048a"
+    }
+}

@@ -13,6 +13,13 @@ namespace editor
 {
 class EditorContext;
 
+struct AssetOrigin
+{
+    std::string mountId;
+    std::filesystem::path path;
+    bool writable;
+};
+
 class Asset
 {
 public:
@@ -25,6 +32,8 @@ public:
     virtual void drawPreview(EditorContext& context, ImVec2 availableSize) const;
     virtual void fillDragPayload(AssetDragPayload& payload) const;
     virtual bool canOpenDocument() const;
+    bool hiddenInMergedView() const;
+    bool writable() const;
 
     std::string name;
     std::string displayName;
@@ -32,6 +41,8 @@ public:
     std::filesystem::path relativePath;
     std::filesystem::path primaryFile;
     std::filesystem::path absolutePath;
+    std::vector<AssetOrigin> origins;
+    bool mergedDirectory = false;
     std::uintmax_t sizeBytes = 0;
     std::vector<std::filesystem::path> relatedFiles;
     std::vector<std::unique_ptr<Asset>> children;
@@ -39,5 +50,6 @@ public:
 
 std::string formatAssetFileSize(std::uintmax_t bytes);
 void drawAssetBaseProperties(const Asset& asset);
+void drawAssetOrigins(const Asset& asset);
 ImVec2 fitAssetPreviewSize(float sourceWidth, float sourceHeight, ImVec2 availableSize);
 }  // namespace editor

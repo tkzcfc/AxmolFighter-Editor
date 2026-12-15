@@ -3,6 +3,7 @@
 #include "asset_browser/Asset.h"
 #include "asset_browser/AssetBrowserService.h"
 #include "asset_browser/AssetFileTypeRegistry.h"
+#include "asset_browser/AssetScanContext.h"
 #include "asset_browser/AssetSelectionService.h"
 #include "core/EditorContext.h"
 #include "core/EditorPreferencesService.h"
@@ -15,9 +16,6 @@
 #include "misc/cpp/imgui_stdlib.h"
 #include "platform/PlatformConfig.h"
 
-#include <algorithm>
-#include <cctype>
-#include <cstdio>
 #include <memory>
 #include <system_error>
 #include <utility>
@@ -26,21 +24,13 @@ namespace editor
 {
 namespace
 {
-std::string lowerExtension(const std::filesystem::path& path)
-{
-    std::string extension = path.extension().generic_string();
-    std::transform(extension.begin(), extension.end(), extension.begin(),
-                   [](unsigned char value) { return static_cast<char>(std::tolower(value)); });
-    return extension;
-}
-
 std::string layerFileNameWithExtension(std::string fileName)
 {
     if (fileName.empty())
         fileName = "NewLayer.layer";
 
-    std::filesystem::path path(fileName);
-    if (lowerExtension(path) != ".layer")
+    const auto path = std::filesystem::u8path(fileName);
+    if (assetLowerExtension(path) != ".layer")
         fileName += ".layer";
     return fileName;
 }
@@ -63,6 +53,26 @@ ImFont* iconFont()
     }
     return nullptr;
 }
+
+std::string mountLabel(const workspace::Mount& mount)
+{
+    return mount.id + "   " + mount.point + (mount.writable ? "   Writable" : "   Read-only");
+}
+
+std::string assetLabel(const Asset& asset)
+{
+    std::string label = asset.displayName;
+    if (asset.origins.empty())
+        return label;
+    if (asset.mergedDirectory)
+        return label + "   [Merged]";
+    label += asset.writable() ? "   [RW]" : "   [RO]";
+    if (asset.hiddenInMergedView())
+        label += "   [Hidden]";
+    else if (!asset.isDirectory() && asset.origins.size() > 1)
+        label += "   [" + std::to_string(asset.origins.size() - 1) + " hidden]";
+    return label;
+}
 }  // namespace
 
 AssetBrowserModule::AssetBrowserModule() : PanelModule(panel_id::Assets) {}
@@ -79,10 +89,45 @@ void AssetBrowserModule::drawContent(EditorContext& context)
     drawBrowser(context, *browser);
 }
 
+void AssetBrowserModule::drawMountView(EditorContext& context, AssetBrowserService& browser)
+{
+    const auto snapshot = workspace::current();
+    const auto current = browser.mountView();
+    auto next = current;
+    const std::string label = current ? mountLabel(snapshot->mounts()[*current]) : "All mounts (merged)";
+    ImGui::SetNextItemWidth(-1.0f);
+    if (ImGui::BeginCombo("##AssetMount", label.c_str()))
+    {
+        if (ImGui::Selectable("All mounts (merged)", !current))
+            next.reset();
+        ImGui::Separator();
+        for (std::size_t i = 0; i < snapshot->mounts().size(); ++i)
+        {
+            const auto& mount = snapshot->mounts()[i];
+            ImGui::PushID(static_cast<int>(i));
+            if (ImGui::Selectable(mountLabel(mount).c_str(), current == i))
+                next = i;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", IEditorDocument::pathText(mount.directory).c_str());
+            ImGui::PopID();
+        }
+        ImGui::EndCombo();
+    }
+    if (next != current)
+    {
+        context.services().get<AssetSelectionService>()->clearSelection();
+        browser.setMountView(assetRoot(context), next);
+    }
+}
+
 void AssetBrowserModule::drawBrowser(EditorContext& context, AssetBrowserService& browser)
 {
-    const std::string currentRoot =
-        std::filesystem::path(context.settings().resourceRoot()).lexically_normal().generic_string();
+    const auto snapshot = workspace::current();
+    if (snapshot)
+        drawMountView(context, browser);
+    std::string currentRoot = snapshot ? IEditorDocument::pathText(snapshot->project()) : context.settings().resourceRoot();
+    if (const auto mount = browser.mountView())
+        currentRoot += "#" + snapshot->mounts()[*mount].id;
     if (!m_stateLoaded || m_loadedRoot != currentRoot)
     {
         m_stateLoaded = true;
@@ -101,36 +146,29 @@ void AssetBrowserModule::drawBrowser(EditorContext& context, AssetBrowserService
     if (!browser.rootExists(root))
     {
         ImGui::TextColored(ImVec4(0.95f, 0.45f, 0.35f, 1.0f), "Content root does not exist.");
-        ImGui::TextWrapped("%s", root.generic_string().c_str());
+        ImGui::TextWrapped("%s", IEditorDocument::pathText(root).c_str());
         return;
     }
 
-    ImGui::TextDisabled("%s", root.generic_string().c_str());
-    if (browser.isScanning())
+    if (m_pendingRefresh)
     {
-        ImGui::SameLine();
-        ImGui::TextDisabled("Scanning...");
+        browser.refresh(root, &m_statusMessage);
+        m_pendingRefresh = false;
     }
-    else if (!browser.statusMessage().empty())
+    const Asset& rootAsset = browser.rootAsset(root);
+    if (!snapshot)
+        ImGui::TextDisabled("%s", IEditorDocument::pathText(root).c_str());
+    if (browser.isScanning() || rootAsset.name.empty())
     {
-        ImGui::SameLine();
-        ImGui::TextDisabled("%s", browser.statusMessage().c_str());
+        ImGui::TextWrapped("%s", browser.statusMessage().c_str());
+        if (!browser.isScanning() && ImGui::Button("Refresh"))
+            m_pendingRefresh = true;
+        return;
     }
     ImGui::Separator();
 
     if (ImGui::BeginChild("AssetTree", ImVec2(0.0f, 0.0f), false, ImGuiWindowFlags_HorizontalScrollbar))
     {
-        if (m_pendingRefresh)
-        {
-            std::string message;
-            if (!browser.refresh(root, &message))
-                m_statusMessage = message;
-            else
-                m_statusMessage = message;
-            m_pendingRefresh = false;
-        }
-
-        const Asset& rootAsset = browser.rootAsset(root);
         m_visibleAssetPaths.clear();
         if (m_rootOpen)
         {
@@ -149,7 +187,7 @@ void AssetBrowserModule::drawBrowser(EditorContext& context, AssetBrowserService
         ImGui::SameLine(0.0f, 2.0f);
         drawIcon(rootAsset.icon(m_rootOpen));
         ImGui::SameLine(0.0f, ImGui::GetStyle().ItemInnerSpacing.x);
-        if (ImGui::Selectable(rootAsset.displayName.c_str(), false, ImGuiSelectableFlags_AllowDoubleClick) &&
+        if (ImGui::Selectable(assetLabel(rootAsset).c_str(), false, ImGuiSelectableFlags_AllowDoubleClick) &&
             ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left))
         {
             m_rootOpen = !m_rootOpen;
@@ -158,7 +196,7 @@ void AssetBrowserModule::drawBrowser(EditorContext& context, AssetBrowserService
         if (ImGui::IsItemHovered())
             rootAsset.drawTooltip();
 
-        drawAssetContextMenu(context, browser, root, "ContentRootContextMenu", {}, true);
+        drawAssetContextMenu(context, browser, "ContentRootContextMenu", rootAsset.relativePath, true);
         ImGui::PopID();
 
         if (m_rootOpen)
@@ -167,7 +205,7 @@ void AssetBrowserModule::drawBrowser(EditorContext& context, AssetBrowserService
             for (const std::unique_ptr<Asset>& child : rootAsset.children)
             {
                 if (child)
-                    drawAssetNode(context, browser, root, *child);
+                    drawAssetNode(context, browser, *child);
             }
             ImGui::Unindent(18.0f);
         }
@@ -175,12 +213,9 @@ void AssetBrowserModule::drawBrowser(EditorContext& context, AssetBrowserService
     ImGui::EndChild();
 }
 
-void AssetBrowserModule::drawAssetNode(EditorContext& context,
-                                       AssetBrowserService& browser,
-                                       const std::filesystem::path& root,
-                                       const Asset& asset)
+void AssetBrowserModule::drawAssetNode(EditorContext& context, AssetBrowserService& browser, const Asset& asset)
 {
-    const std::string key = asset.relativePath.generic_string();
+    const std::string key = IEditorDocument::pathText(asset.relativePath);
     ImGui::PushID(key.c_str());
 
     const bool expandable = asset.isDirectory() || !asset.children.empty();
@@ -209,7 +244,7 @@ void AssetBrowserModule::drawAssetNode(EditorContext& context,
     const auto selection = context.services().get<AssetSelectionService>();
     const bool selected  = selection && selection->isSelected(asset.relativePath);
     const bool activated =
-        ImGui::Selectable(asset.displayName.c_str(), selected, ImGuiSelectableFlags_AllowDoubleClick);
+        ImGui::Selectable(assetLabel(asset).c_str(), selected, ImGuiSelectableFlags_AllowDoubleClick);
     if (activated)
     {
         if (selection)
@@ -242,8 +277,8 @@ void AssetBrowserModule::drawAssetNode(EditorContext& context,
     const bool realFile = asset.kind != AssetKind::SpriteFrame;
     const std::filesystem::path createTargetDirectory =
         asset.isDirectory() ? asset.relativePath : asset.relativePath.parent_path();
-    drawAssetContextMenu(context, browser, root, "AssetContextMenu", createTargetDirectory, realFile, &asset);
-    if (ImGui::BeginDragDropSource())
+    drawAssetContextMenu(context, browser, "AssetContextMenu", createTargetDirectory, realFile, &asset);
+    if (!asset.hiddenInMergedView() && ImGui::BeginDragDropSource())
     {
         const bool dragSelection =
             selection && selection->isSelected(asset.relativePath) && selection->selectedAssetPaths().size() > 1;
@@ -254,7 +289,8 @@ void AssetBrowserModule::drawAssetNode(EditorContext& context,
             {
                 if (batch.count >= kMaxAssetDragBatchItems)
                     break;
-                if (const Asset* selectedAsset = browser.findAsset(selectedPath))
+                if (const Asset* selectedAsset = browser.findAsset(selectedPath);
+                    selectedAsset && !selectedAsset->hiddenInMergedView())
                     selectedAsset->fillDragPayload(batch.items[batch.count++]);
             }
             ImGui::SetDragDropPayload(kAssetDragBatchPayloadType, &batch, sizeof(batch));
@@ -268,14 +304,14 @@ void AssetBrowserModule::drawAssetNode(EditorContext& context,
             asset.fillDragPayload(payload);
             ImGui::SetDragDropPayload(kAssetDragPayloadType, &payload, sizeof(payload));
             ImGui::TextUnformatted(asset.displayName.c_str());
-            ImGui::TextDisabled("%s", asset.relativePath.generic_string().c_str());
+            ImGui::TextDisabled("%s", IEditorDocument::pathText(asset.relativePath).c_str());
         }
         ImGui::EndDragDropSource();
     }
 
     if (ImGui::IsItemHovered())
     {
-        m_statusMessage = asset.relativePath.generic_string();
+        m_statusMessage = IEditorDocument::pathText(asset.relativePath);
         asset.drawTooltip();
     }
 
@@ -285,7 +321,7 @@ void AssetBrowserModule::drawAssetNode(EditorContext& context,
         for (const std::unique_ptr<Asset>& child : asset.children)
         {
             if (child)
-                drawAssetNode(context, browser, root, *child);
+                drawAssetNode(context, browser, *child);
         }
         ImGui::Unindent(18.0f);
     }
@@ -298,7 +334,7 @@ void AssetBrowserModule::drawAssetNode(EditorContext& context,
 void AssetBrowserModule::collectVisibleAssetPaths(const Asset& asset)
 {
     m_visibleAssetPaths.push_back(asset.relativePath.lexically_normal());
-    const std::string key = asset.relativePath.generic_string();
+    const std::string key = IEditorDocument::pathText(asset.relativePath);
     if (m_openAssets.find(key) == m_openAssets.end())
         return;
     for (const std::unique_ptr<Asset>& child : asset.children)
@@ -310,7 +346,6 @@ void AssetBrowserModule::collectVisibleAssetPaths(const Asset& asset)
 
 void AssetBrowserModule::drawAssetContextMenu(EditorContext& context,
                                               AssetBrowserService& browser,
-                                              const std::filesystem::path& root,
                                               const char* popupId,
                                               const std::filesystem::path& targetDirectory,
                                               bool allowCreate,
@@ -322,29 +357,29 @@ void AssetBrowserModule::drawAssetContextMenu(EditorContext& context,
     const bool isLayerFile = asset && asset->kind == AssetKind::Layer;
     if (isLayerFile)
     {
+        ImGui::BeginDisabled(!asset->writable());
         if (ImGui::MenuItem("Duplicate..."))
             requestDuplicateLayer(context, *asset);
         if (ImGui::MenuItem("Rename..."))
             requestRenameLayer(context, *asset);
         if (ImGui::MenuItem("Delete..."))
             requestDeleteLayer(context, *asset);
+        ImGui::EndDisabled();
         ImGui::Separator();
     }
 
     if (ImGui::MenuItem("Refresh"))
     {
-        std::string message;
-        if (!browser.refresh(root, &message))
-            m_statusMessage = message;
-        else
-            m_statusMessage = message;
+        m_pendingRefresh = true;
         ImGui::CloseCurrentPopup();
     }
 
     if (allowCreate)
     {
         ImGui::Separator();
-        if (ImGui::BeginMenu("Create"))
+        AssetWritePlan plan;
+        plan.begin(targetDirectory, browser.mountView());
+        if (ImGui::BeginMenu("Create", !workspace::current() || !plan.destinations().empty()))
         {
             for (const AssetFileTypeDescriptor* type : AssetFileTypeRegistry::instance().creatableTypes())
             {
@@ -370,15 +405,38 @@ void AssetBrowserModule::requestCreateAsset(EditorContext& context,
         m_createTargetDirectory.clear();
     m_createAssetKind = type.kind;
     m_createAssetName = type.creation->defaultFileName;
+    m_writePlan.begin(m_createTargetDirectory, context.services().get<AssetBrowserService>()->mountView());
 
     modal->open(type.creation->modalId, type.creation->modalTitle, [this](EditorContext& context) {
         ImGui::Text("Directory: %s",
-                    m_createTargetDirectory.empty() ? "Content" : m_createTargetDirectory.generic_string().c_str());
+                    m_createTargetDirectory.empty() ? "Content" : IEditorDocument::pathText(m_createTargetDirectory).c_str());
         ImGui::InputText("File Name", &m_createAssetName);
+        drawDestinations();
         drawModalMessage(context);
     }, {{"Create", [this](EditorContext& context) { return createAssetFile(context); }}, {"Cancel", [](EditorContext&) {
         return true;
     }}});
+}
+
+void AssetBrowserModule::drawDestinations()
+{
+    const auto& choices = m_writePlan.destinations();
+    if (choices.empty())
+        return;
+    ImGui::Separator();
+    ImGui::TextDisabled("Save to");
+    for (const auto index : choices)
+    {
+        const auto& mount = m_writePlan.destination(index);
+        ImGui::PushID(static_cast<int>(index));
+        if (choices.size() == 1)
+            ImGui::TextUnformatted(mount.id.c_str());
+        else if (ImGui::RadioButton(mount.id.c_str(), m_writePlan.selected(index)))
+            m_writePlan.select(index);
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", IEditorDocument::pathText(mount.directory).c_str());
+        ImGui::PopID();
+    }
 }
 
 void AssetBrowserModule::requestDuplicateLayer(EditorContext& context, const Asset& asset)
@@ -388,12 +446,15 @@ void AssetBrowserModule::requestDuplicateLayer(EditorContext& context, const Ass
         return;
 
     m_duplicateSourceRelativePath = asset.relativePath.lexically_normal();
+    m_writePlan.begin(m_duplicateSourceRelativePath.parent_path(),
+                      context.services().get<AssetBrowserService>()->mountView(), asset.absolutePath);
     m_duplicateLayerName          = nextDuplicateLayerFileName(asset.absolutePath);
 
     modal->open("asset.duplicate-layer", "Duplicate Layer File",
                 [this](EditorContext& context) {
-        ImGui::Text("Source: %s", m_duplicateSourceRelativePath.generic_string().c_str());
+        ImGui::Text("Source: %s", IEditorDocument::pathText(m_duplicateSourceRelativePath).c_str());
         ImGui::InputText("New File Name", &m_duplicateLayerName);
+        drawDestinations();
         drawModalMessage(context);
     },
                 {{"Duplicate", [this](EditorContext& context) { return duplicateLayerFile(context); }},
@@ -407,10 +468,11 @@ void AssetBrowserModule::requestRenameLayer(EditorContext& context, const Asset&
         return;
 
     m_renameSourceRelativePath = asset.relativePath.lexically_normal();
-    m_renameLayerName          = asset.relativePath.filename().generic_string();
+    m_writePlan.begin(m_renameSourceRelativePath.parent_path(), std::nullopt, asset.absolutePath);
+    m_renameLayerName          = IEditorDocument::pathText(asset.relativePath.filename());
 
     modal->open("asset.rename-layer", "Rename Layer File", [this](EditorContext& context) {
-        ImGui::Text("Source: %s", m_renameSourceRelativePath.generic_string().c_str());
+        ImGui::Text("Source: %s", IEditorDocument::pathText(m_renameSourceRelativePath).c_str());
         ImGui::InputText("New File Name", &m_renameLayerName);
         drawModalMessage(context);
     }, {{"Rename", [this](EditorContext& context) { return renameLayerFile(context); }}, {"Cancel", [](EditorContext&) {
@@ -425,10 +487,11 @@ void AssetBrowserModule::requestDeleteLayer(EditorContext& context, const Asset&
         return;
 
     m_deleteSourceRelativePath = asset.relativePath.lexically_normal();
+    m_writePlan.begin(m_deleteSourceRelativePath.parent_path(), std::nullopt, asset.absolutePath);
 
     modal->open("asset.delete-layer", "Delete Layer File", [this](EditorContext& context) {
         ImGui::Text("Delete layer file?");
-        ImGui::TextWrapped("%s", m_deleteSourceRelativePath.generic_string().c_str());
+        ImGui::TextWrapped("%s", IEditorDocument::pathText(m_deleteSourceRelativePath).c_str());
 #if AX_TARGET_PLATFORM == AX_PLATFORM_WIN32
         ImGui::TextDisabled("The file will be moved to the recycle bin.");
 #else
@@ -450,8 +513,6 @@ bool AssetBrowserModule::createAssetFile(EditorContext& context)
         return false;
     }
 
-    const std::filesystem::path root      = assetRoot(context);
-    const std::filesystem::path directory = (root / m_createTargetDirectory).lexically_normal();
     std::filesystem::path fileName;
     std::string message;
     if (!registry.resolveCreateFileName(*type, m_createAssetName, fileName, message))
@@ -460,9 +521,9 @@ bool AssetBrowserModule::createAssetFile(EditorContext& context)
         return false;
     }
 
-    const std::filesystem::path path = makeUniqueAssetPath(directory, fileName.generic_string());
-
-    if (!registry.createDefaultFile(type->kind, path, message))
+    std::filesystem::path path;
+    if (!m_writePlan.prepareTarget(assetRoot(context), fileName, true, path, message) ||
+        !registry.createDefaultFile(type->kind, path, message))
     {
         setModalMessage(context, message);
         return false;
@@ -480,17 +541,15 @@ bool AssetBrowserModule::createAssetFile(EditorContext& context)
     }
 
     if (!m_createTargetDirectory.empty())
-        m_openAssets.insert(m_createTargetDirectory.generic_string());
-    m_statusMessage  = "Created " + std::filesystem::relative(path, root).generic_string();
+        m_openAssets.insert(IEditorDocument::pathText(m_createTargetDirectory));
+    m_statusMessage  = "Created " + IEditorDocument::pathText(m_createTargetDirectory / path.filename());
     m_pendingRefresh = true;
     return true;
 }
 
 bool AssetBrowserModule::duplicateLayerFile(EditorContext& context)
 {
-    const std::filesystem::path root            = assetRoot(context);
-    const std::filesystem::path source          = (root / m_duplicateSourceRelativePath).lexically_normal();
-    const std::filesystem::path targetDirectory = source.parent_path();
+    const auto& source = m_writePlan.source();
     std::filesystem::path fileName;
     std::string message;
     if (!resolveLayerFileName(m_duplicateLayerName, fileName, message))
@@ -499,15 +558,15 @@ bool AssetBrowserModule::duplicateLayerFile(EditorContext& context)
         return false;
     }
 
-    const std::filesystem::path target = (targetDirectory / fileName).lexically_normal();
-    if (std::filesystem::exists(target))
+    std::filesystem::path target;
+    if (!m_writePlan.prepareTarget(assetRoot(context), fileName, false, target, message))
     {
-        setModalMessage(context, "Target file already exists.");
+        setModalMessage(context, message);
         return false;
     }
 
     std::error_code error;
-    if (!std::filesystem::copy_file(source, target, std::filesystem::copy_options::none, error) || error)
+    if (!std::filesystem::copy_file(source, target, std::filesystem::copy_options::none, error))
     {
         setModalMessage(context, "Failed to duplicate layer file: " + error.message());
         return false;
@@ -515,16 +574,21 @@ bool AssetBrowserModule::duplicateLayerFile(EditorContext& context)
 
     const std::filesystem::path relativeDirectory = m_duplicateSourceRelativePath.parent_path();
     if (!relativeDirectory.empty())
-        m_openAssets.insert(relativeDirectory.generic_string());
-    m_statusMessage  = "Duplicated " + std::filesystem::relative(target, root).generic_string();
+        m_openAssets.insert(IEditorDocument::pathText(relativeDirectory));
+    m_statusMessage  = "Duplicated " + IEditorDocument::pathText(relativeDirectory / fileName);
     m_pendingRefresh = true;
     return true;
 }
 
 bool AssetBrowserModule::renameLayerFile(EditorContext& context)
 {
-    const std::filesystem::path root   = assetRoot(context);
-    const std::filesystem::path source = (root / m_renameSourceRelativePath).lexically_normal();
+    const auto& source = m_writePlan.source();
+    std::string message;
+    if (!m_writePlan.validateSource(message))
+    {
+        setModalMessage(context, message);
+        return false;
+    }
     if (context.documents().findByPath(source))
     {
         setModalMessage(context, "Close the layer file before renaming it.");
@@ -532,7 +596,6 @@ bool AssetBrowserModule::renameLayerFile(EditorContext& context)
     }
 
     std::filesystem::path fileName;
-    std::string message;
     if (!resolveLayerFileName(m_renameLayerName, fileName, message))
     {
         setModalMessage(context, message);
@@ -543,6 +606,12 @@ bool AssetBrowserModule::renameLayerFile(EditorContext& context)
     if (source == target)
     {
         setModalMessage(context, "New file name is the same as the current name.");
+        return false;
+    }
+    const auto snapshot = workspace::current();
+    if (snapshot && !snapshot->canWrite(target))
+    {
+        setModalMessage(context, "The new file name is unavailable in the source mount.");
         return false;
     }
     if (std::filesystem::exists(target))
@@ -561,23 +630,27 @@ bool AssetBrowserModule::renameLayerFile(EditorContext& context)
 
     const std::filesystem::path relativeDirectory = m_renameSourceRelativePath.parent_path();
     if (!relativeDirectory.empty())
-        m_openAssets.insert(relativeDirectory.generic_string());
-    m_statusMessage  = "Renamed to " + std::filesystem::relative(target, root).generic_string();
+        m_openAssets.insert(IEditorDocument::pathText(relativeDirectory));
+    m_statusMessage  = "Renamed to " + IEditorDocument::pathText(relativeDirectory / fileName);
     m_pendingRefresh = true;
     return true;
 }
 
 bool AssetBrowserModule::deleteLayerFile(EditorContext& context)
 {
-    const std::filesystem::path root   = assetRoot(context);
-    const std::filesystem::path source = (root / m_deleteSourceRelativePath).lexically_normal();
+    const auto& source = m_writePlan.source();
+    std::string message;
+    if (!m_writePlan.validateSource(message))
+    {
+        setModalMessage(context, message);
+        return false;
+    }
     if (context.documents().findByPath(source))
     {
         setModalMessage(context, "Close the layer file before deleting it.");
         return false;
     }
 
-    std::string message;
     if (!deletePathWithPlatformTrash(source, message))
     {
         setModalMessage(context, message);
@@ -586,8 +659,8 @@ bool AssetBrowserModule::deleteLayerFile(EditorContext& context)
 
     const std::filesystem::path relativeDirectory = m_deleteSourceRelativePath.parent_path();
     if (!relativeDirectory.empty())
-        m_openAssets.insert(relativeDirectory.generic_string());
-    m_statusMessage  = "Deleted " + m_deleteSourceRelativePath.generic_string();
+        m_openAssets.insert(IEditorDocument::pathText(relativeDirectory));
+    m_statusMessage  = "Deleted " + IEditorDocument::pathText(m_deleteSourceRelativePath);
     m_pendingRefresh = true;
     return true;
 }
@@ -681,26 +754,11 @@ void AssetBrowserModule::setModalMessage(EditorContext& context, std::string mes
         modal->setMessage(std::move(message));
 }
 
-std::filesystem::path AssetBrowserModule::makeUniqueAssetPath(const std::filesystem::path& directory,
-                                                              const std::string& fileName) const
-{
-    const std::filesystem::path requested(fileName);
-    const std::string stem          = requested.stem().generic_string();
-    const std::string extension     = requested.extension().generic_string();
-    std::filesystem::path candidate = directory / requested.filename();
-    int suffix                      = 1;
-    while (std::filesystem::exists(candidate))
-    {
-        candidate = directory / (stem + " " + std::to_string(suffix++) + extension);
-    }
-    return candidate.lexically_normal();
-}
-
 std::string AssetBrowserModule::nextDuplicateLayerFileName(const std::filesystem::path& sourcePath) const
 {
     const std::filesystem::path directory = sourcePath.parent_path();
-    const std::string stem                = sourcePath.stem().generic_string();
-    const std::string extension = sourcePath.extension().empty() ? ".layer" : sourcePath.extension().generic_string();
+    const std::string stem                = IEditorDocument::pathText(sourcePath.stem());
+    const std::string extension = sourcePath.extension().empty() ? ".layer" : IEditorDocument::pathText(sourcePath.extension());
 
     int suffix = 1;
     std::filesystem::path candidate;
@@ -708,7 +766,7 @@ std::string AssetBrowserModule::nextDuplicateLayerFileName(const std::filesystem
     do
     {
         candidateName = stem + "_" + std::to_string(suffix++) + extension;
-        candidate     = directory / candidateName;
+        candidate     = directory / std::filesystem::u8path(candidateName);
     } while (std::filesystem::exists(candidate));
     return candidateName;
 }
@@ -729,7 +787,7 @@ bool AssetBrowserModule::resolveLayerFileName(const std::string& requestedName,
         return false;
     }
 
-    fileName = std::filesystem::path(layerFileNameWithExtension(requestedName)).filename();
+    fileName = std::filesystem::u8path(layerFileNameWithExtension(requestedName)).filename();
     if (fileName.empty() || fileName == "." || fileName == ".." || fileName.stem().empty())
     {
         message = "File name is invalid.";
@@ -740,7 +798,7 @@ bool AssetBrowserModule::resolveLayerFileName(const std::string& requestedName,
 
 std::filesystem::path AssetBrowserModule::assetRoot(EditorContext& context) const
 {
-    return std::filesystem::path(context.settings().resourceRoot()).lexically_normal();
+    return context.settings().resolvedResourceRoot();
 }
 
 void AssetBrowserModule::saveState(EditorContext& context)

@@ -1,4 +1,5 @@
 #include "asset_browser/Asset.h"
+#include "framework/documents/IEditorDocument.h"
 
 #include "asset_browser/AssetScanContext.h"
 
@@ -37,9 +38,8 @@ void Asset::drawTooltip() const
 
 void Asset::drawPreview(EditorContext&, ImVec2) const
 {
-    ImGui::TextUnformatted(displayName.c_str());
-    ImGui::Separator();
-    drawAssetBaseProperties(*this);
+    if (sizeBytes > 0)
+        ImGui::Text("Size: %s", formatAssetFileSize(sizeBytes).c_str());
     ImGui::Spacing();
     ImGui::TextDisabled("No preview available.");
 }
@@ -47,7 +47,7 @@ void Asset::drawPreview(EditorContext&, ImVec2) const
 void Asset::fillDragPayload(AssetDragPayload& payload) const
 {
     payload.kind = kind;
-    const std::string relative = relativePath.generic_string();
+    const std::string relative = IEditorDocument::pathText(relativePath);
     const std::string extension = assetLowerExtension(primaryFile);
     std::snprintf(payload.relativePath, sizeof(payload.relativePath), "%s", relative.c_str());
     std::snprintf(payload.extension, sizeof(payload.extension), "%s", extension.c_str());
@@ -56,6 +56,20 @@ void Asset::fillDragPayload(AssetDragPayload& payload) const
 bool Asset::canOpenDocument() const
 {
     return false;
+}
+
+bool Asset::hiddenInMergedView() const
+{
+    return !isDirectory() && !origins.empty() && origins.front().path != absolutePath;
+}
+
+bool Asset::writable() const
+{
+    if (origins.empty())
+        return !absolutePath.empty();
+    return std::any_of(origins.begin(), origins.end(), [this](const AssetOrigin& origin) {
+        return origin.path == absolutePath && origin.writable;
+    });
 }
 
 std::string formatAssetFileSize(std::uintmax_t bytes)
@@ -77,11 +91,26 @@ std::string formatAssetFileSize(std::uintmax_t bytes)
 void drawAssetBaseProperties(const Asset& asset)
 {
     if (!asset.relativePath.empty())
-        ImGui::Text("Path: %s", asset.relativePath.generic_string().c_str());
+        ImGui::Text("Path: %s", IEditorDocument::pathText(asset.relativePath).c_str());
     if (!asset.primaryFile.empty() && asset.primaryFile != asset.relativePath)
-        ImGui::Text("File: %s", asset.primaryFile.generic_string().c_str());
+        ImGui::Text("File: %s", IEditorDocument::pathText(asset.primaryFile).c_str());
     if (asset.sizeBytes > 0)
         ImGui::Text("Size: %s", formatAssetFileSize(asset.sizeBytes).c_str());
+    drawAssetOrigins(asset);
+}
+
+void drawAssetOrigins(const Asset& asset)
+{
+    for (const AssetOrigin& origin : asset.origins)
+    {
+        const bool current = origin.path == asset.absolutePath;
+        const bool hidden = !asset.isDirectory() && &origin != &asset.origins.front();
+        ImGui::Text("%s%s  |  %s%s", current ? "> " : "", origin.mountId.c_str(),
+                    origin.writable ? "Writable" : "Read-only", hidden ? "  |  Hidden" : "");
+        ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+        ImGui::TextWrapped("%s", IEditorDocument::pathText(origin.path).c_str());
+        ImGui::PopStyleColor();
+    }
 }
 
 ImVec2 fitAssetPreviewSize(float sourceWidth, float sourceHeight, ImVec2 availableSize)

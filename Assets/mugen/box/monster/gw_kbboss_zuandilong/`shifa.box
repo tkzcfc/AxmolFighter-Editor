@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1000,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_kbboss_zuandilong.skel",
+        "atlasPath": "mugen/spine/monster/gw_kbboss_zuandilong.atlas",
+        "animation": "`shifa"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_kbboss_zuandilong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_kbboss_zuandilong.skel",
+                "size": 196099,
+                "hash": "0e44fae33cf6d3b5"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_kbboss_zuandilong.atlas",
+                "size": 1969,
+                "hash": "e76712000e47202e"
+            }
+        ],
+        "select": {
+            "animation": "`shifa",
+            "index": 3,
+            "count": 24
+        },
+        "outputHash": "fcecab1b00d5dbd7"
+    }
+}

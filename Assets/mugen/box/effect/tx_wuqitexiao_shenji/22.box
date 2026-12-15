@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_wuqitexiao_shenji.skel",
+        "atlasPath": "mugen/spine/effect/tx_wuqitexiao_shenji.atlas",
+        "animation": "22"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -2,
+                            "y": -25,
+                            "z": 769
+                        },
+                        "size": {
+                            "x": 47,
+                            "y": 50,
+                            "z": 49
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 50,
+            "depthPosY": -25
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqitexiao_shenji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqitexiao_shenji.skel",
+                "size": 22591,
+                "hash": "7cbfdcdb5f42c0a0"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqitexiao_shenji.atlas",
+                "size": 5225,
+                "hash": "5ef0eb294e898e35"
+            }
+        ],
+        "select": {
+            "animation": "22",
+            "index": 11,
+            "count": 13
+        },
+        "outputHash": "9db4969d3c9d28cc"
+    }
+}

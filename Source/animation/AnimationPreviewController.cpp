@@ -23,13 +23,6 @@ std::int32_t spineDurationCoveringMs(float seconds)
     return std::max<std::int32_t>(1, static_cast<std::int32_t>(std::ceil(milliseconds - 1e-4)));
 }
 
-std::filesystem::path resolvePreviewPath(const std::string& path, const ProjectSettings& settings)
-{
-    std::filesystem::path resolved(path);
-    if (!resolved.is_absolute())
-        resolved = settings.resolvedResourceRoot() / resolved;
-    return resolved.lexically_normal();
-}
 }  // namespace
 
 AnimationPreviewController::~AnimationPreviewController()
@@ -76,10 +69,15 @@ bool AnimationPreviewController::load(const BoxDocument& boxDocument, const Proj
         return false;
     }
 
-    const std::filesystem::path path = resolvePreviewPath(preview.path, settings);
-    const std::filesystem::path atlasPath = preview.kind == BoxPreviewKind::Spine
-                                                ? resolvePreviewPath(preview.atlasPath, settings)
-                                                : std::filesystem::path{};
+    const auto path = settings.previewReference(preview.path);
+    const auto atlasPath = preview.kind == BoxPreviewKind::Spine ? settings.previewReference(preview.atlasPath)
+                                                                : std::string{};
+    if (path.empty() || (preview.kind == BoxPreviewKind::Spine && atlasPath.empty()))
+    {
+        reset();
+        m_error = "Preview resource was not found: " + (path.empty() ? preview.path : preview.atlasPath);
+        return false;
+    }
 
     // 同资源仅切换 Spine 动画名：不得 reset/销毁 RenderTexture（可能仍有挂起的 begin/end 命令）
     if (preview.kind == BoxPreviewKind::Spine && m_kind == BoxPreviewKind::Spine && path == m_path &&
@@ -99,10 +97,10 @@ bool AnimationPreviewController::load(const BoxDocument& boxDocument, const Proj
     return loadSpine(path, atlasPath, preview.animation);
 }
 
-bool AnimationPreviewController::loadAni(const std::filesystem::path& path)
+bool AnimationPreviewController::loadAni(const std::string& path)
 {
     AniDocument document;
-    if (!document.open(path))
+    if (!document.open(ProjectSettings::previewFile(path)))
     {
         m_error = document.lastError();
         return false;
@@ -151,8 +149,8 @@ bool AnimationPreviewController::loadAni(const std::filesystem::path& path)
     return true;
 }
 
-bool AnimationPreviewController::loadSpine(const std::filesystem::path& jsonPath,
-                                           const std::filesystem::path& atlasPath,
+bool AnimationPreviewController::loadSpine(const std::string& jsonPath,
+                                           const std::string& atlasPath,
                                            const std::string& animationName)
 {
     m_kind = BoxPreviewKind::Spine;
@@ -174,11 +172,10 @@ bool AnimationPreviewController::loadSpine(const std::filesystem::path& jsonPath
     m_spineRoot->onEnter();
     m_spineRoot->onEnterTransitionDidFinish();
 
-    auto [spineError, spineNode] =
-        createSafeSkeletonAnimation(jsonPath.generic_string(), atlasPath.generic_string());
+    auto [spineError, spineNode] = createSafeSkeletonAnimation(jsonPath, atlasPath);
     if (!isEditorSpineNode(spineNode))
     {
-        m_error = spineError.empty() ? ("Failed to load Spine preview: " + jsonPath.generic_string()) : spineError;
+        m_error = spineError.empty() ? ("Failed to load Spine preview: " + jsonPath) : spineError;
         return false;
     }
     m_spine = spineNode;

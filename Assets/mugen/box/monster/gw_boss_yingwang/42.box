@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 500,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_yingwang.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_yingwang.atlas",
+        "animation": "42"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -65,
+                            "y": -120,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 229,
+                            "y": 240,
+                            "z": 805
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 240,
+            "depthPosY": -120
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_yingwang.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_yingwang.skel",
+                "size": 540139,
+                "hash": "84d3cf0394c33740"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_yingwang.atlas",
+                "size": 3906,
+                "hash": "f3fb945d652fad4f"
+            }
+        ],
+        "select": {
+            "animation": "42",
+            "index": 20,
+            "count": 57
+        },
+        "outputHash": "b6a2dcf3d5f99260"
+    }
+}

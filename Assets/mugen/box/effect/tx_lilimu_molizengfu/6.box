@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 634,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lilimu_molizengfu.skel",
+        "atlasPath": "mugen/spine/effect/tx_lilimu_molizengfu.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 50,
+            "depthPosY": -25
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lilimu_molizengfu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_molizengfu.skel",
+                "size": 9898,
+                "hash": "4bbaf9ecd51471a1"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_molizengfu.atlas",
+                "size": 3488,
+                "hash": "6736960b3a129a89"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 9
+        },
+        "outputHash": "a86aaec4ca655edf"
+    }
+}

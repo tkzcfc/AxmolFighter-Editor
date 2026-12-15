@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_jumoduizhang_xinshou_bai_dimianyujing.skel",
+        "atlasPath": "mugen/spine/effect/tx_jumoduizhang_xinshou_bai_dimianyujing.atlas",
+        "animation": "4000"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 31,
+            "depthPosY": -15
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_jumoduizhang_xinshou_bai_dimianyujing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_jumoduizhang_xinshou_bai_dimianyujing.skel",
+                "size": 15969,
+                "hash": "3ceb50cf9e406d30"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_jumoduizhang_xinshou_bai_dimianyujing.atlas",
+                "size": 758,
+                "hash": "a9b9ac71e8e2080e"
+            }
+        ],
+        "select": {
+            "animation": "4000",
+            "index": 26,
+            "count": 36
+        },
+        "outputHash": "0b76406365aac153"
+    }
+}

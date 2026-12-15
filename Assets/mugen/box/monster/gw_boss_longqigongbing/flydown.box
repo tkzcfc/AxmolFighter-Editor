@@ -1,0 +1,193 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 67,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_longqigongbing.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_longqigongbing.atlas",
+        "animation": "flydown"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -199,
+                            "y": -66,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 322,
+                            "y": 133,
+                            "z": 182
+                        }
+                    }
+                },
+                {
+                    "timeMs": 8,
+                    "box": {
+                        "pos": {
+                            "x": -199,
+                            "y": -66,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 322,
+                            "y": 133,
+                            "z": 182
+                        }
+                    }
+                },
+                {
+                    "timeMs": 16,
+                    "box": {
+                        "pos": {
+                            "x": -199,
+                            "y": -66,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 322,
+                            "y": 133,
+                            "z": 182
+                        }
+                    }
+                },
+                {
+                    "timeMs": 24,
+                    "box": {
+                        "pos": {
+                            "x": -199,
+                            "y": -66,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 322,
+                            "y": 133,
+                            "z": 182
+                        }
+                    }
+                },
+                {
+                    "timeMs": 32,
+                    "box": {
+                        "pos": {
+                            "x": -199,
+                            "y": -66,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 322,
+                            "y": 133,
+                            "z": 182
+                        }
+                    }
+                },
+                {
+                    "timeMs": 40,
+                    "box": {
+                        "pos": {
+                            "x": -199,
+                            "y": -66,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 322,
+                            "y": 133,
+                            "z": 182
+                        }
+                    }
+                },
+                {
+                    "timeMs": 48,
+                    "box": {
+                        "pos": {
+                            "x": -199,
+                            "y": -66,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 322,
+                            "y": 133,
+                            "z": 182
+                        }
+                    }
+                },
+                {
+                    "timeMs": 56,
+                    "box": {
+                        "pos": {
+                            "x": -199,
+                            "y": -66,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 322,
+                            "y": 133,
+                            "z": 182
+                        }
+                    }
+                },
+                {
+                    "timeMs": 64,
+                    "box": {
+                        "pos": {
+                            "x": -199,
+                            "y": -66,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 322,
+                            "y": 133,
+                            "z": 182
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 133,
+            "depthPosY": -66
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_longqigongbing.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_longqigongbing.skel",
+                "size": 187185,
+                "hash": "a8df567a9584008c"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_longqigongbing.atlas",
+                "size": 2365,
+                "hash": "beba8e8efbb10ac3"
+            }
+        ],
+        "select": {
+            "animation": "flydown",
+            "index": 11,
+            "count": 30
+        },
+        "outputHash": "2e95d8b75c2c3b87"
+    }
+}

@@ -90,7 +90,7 @@ bool MotionDocument::open(const std::filesystem::path& path)
     std::ifstream file(path, std::ios::binary);
     if (!file)
     {
-        m_lastError = "Failed to open motion file: " + path.generic_string();
+        m_lastError = "Failed to open motion file: " + pathText(path);
         return false;
     }
     std::ostringstream buffer;
@@ -106,6 +106,8 @@ bool MotionDocument::open(const std::filesystem::path& path)
 
 bool MotionDocument::save()
 {
+    if (!requireWritable(m_path, m_lastError))
+        return false;
     m_lastError.clear();
     if (!validateData(m_data, m_lastError))
         return false;
@@ -130,23 +132,25 @@ bool MotionDocument::isDirty() const { return m_data != m_savedData; }
 
 std::string MotionDocument::getDisplayName() const
 {
-    return m_path.empty() ? "Untitled.motion" : m_path.filename().generic_string();
+    return m_path.empty() ? "Untitled.motion" : pathText(m_path.filename());
 }
 
 const std::filesystem::path& MotionDocument::path() const { return m_path; }
 
 std::string MotionDocument::lastError() const { return m_lastError; }
 
-bool MotionDocument::canUndo() const { return m_history.canUndo(); }
+bool MotionDocument::canUndo() const { return !isReadOnly() && m_history.canUndo(); }
 
-bool MotionDocument::undo() { return m_history.undo(m_data); }
+bool MotionDocument::undo() { return !isReadOnly() && m_history.undo(m_data); }
 
-bool MotionDocument::canRedo() const { return m_history.canRedo(); }
+bool MotionDocument::canRedo() const { return !isReadOnly() && m_history.canRedo(); }
 
-bool MotionDocument::redo() { return m_history.redo(m_data); }
+bool MotionDocument::redo() { return !isReadOnly() && m_history.redo(m_data); }
 
 bool MotionDocument::createDefaultFile(const std::filesystem::path& path, std::string& message)
 {
+    if (!requireWritable(path, message))
+        return false;
     if (path.empty())
     {
         message = "Motion document path is empty.";
@@ -165,13 +169,25 @@ bool MotionDocument::createDefaultFile(const std::filesystem::path& path, std::s
 MotionData& MotionDocument::data() { return m_data; }
 const MotionData& MotionDocument::data() const { return m_data; }
 
-bool MotionDocument::beginEditTransaction() { return m_history.beginEditTransaction(m_data); }
+bool MotionDocument::beginEditTransaction() { return !isReadOnly() && m_history.beginEditTransaction(m_data); }
 
-void MotionDocument::commitEditTransaction() { m_history.commitEditTransaction(m_data); }
+void MotionDocument::commitEditTransaction()
+{
+    if (isReadOnly())
+        m_history.rejectEdit(m_data);
+    else
+        m_history.commitEditTransaction(m_data);
+}
 
 void MotionDocument::cancelEditTransaction() { m_history.cancelEditTransaction(m_data); }
 
-void MotionDocument::markDirty() { m_history.markDirty(m_data); }
+void MotionDocument::markDirty()
+{
+    if (isReadOnly())
+        m_history.rejectEdit(m_data);
+    else
+        m_history.markDirty(m_data);
+}
 
 std::size_t MotionDocument::revision() const { return m_history.revision(); }
 

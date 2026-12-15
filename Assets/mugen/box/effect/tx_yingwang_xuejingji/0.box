@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 100,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_yingwang_xuejingji.skel",
+        "atlasPath": "mugen/spine/effect/tx_yingwang_xuejingji.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -33,
+                            "y": -22,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 44,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 44,
+            "depthPosY": -22
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_yingwang_xuejingji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_yingwang_xuejingji.skel",
+                "size": 17065,
+                "hash": "6d9c28647af85863"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_yingwang_xuejingji.atlas",
+                "size": 5744,
+                "hash": "e7ec7ced9267ffa1"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 9
+        },
+        "outputHash": "e7deae3b52c5516f"
+    }
+}

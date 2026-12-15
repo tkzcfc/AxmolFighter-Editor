@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 767,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_lilimu_guangzhifuchou.skel",
+        "atlasPath": "mugen/spine/buff/tx_lilimu_guangzhifuchou.atlas",
+        "animation": "8"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_lilimu_guangzhifuchou.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_lilimu_guangzhifuchou.skel",
+                "size": 4550,
+                "hash": "5d9a5ff352a775e9"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_lilimu_guangzhifuchou.atlas",
+                "size": 3947,
+                "hash": "df1a26fb35dec80d"
+            }
+        ],
+        "select": {
+            "animation": "8",
+            "index": 4,
+            "count": 9
+        },
+        "outputHash": "cc44e9166022c626"
+    }
+}

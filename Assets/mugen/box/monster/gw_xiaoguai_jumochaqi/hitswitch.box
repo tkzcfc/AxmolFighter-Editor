@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 67,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_jumochaqi.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_jumochaqi.atlas",
+        "animation": "hitswitch"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -107,
+                            "y": 0,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 218,
+                            "y": 10,
+                            "z": 423
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_jumochaqi.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_jumochaqi.skel",
+                "size": 86539,
+                "hash": "90783ddd1fc7a3b8"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_jumochaqi.atlas",
+                "size": 2165,
+                "hash": "e8bda737a3718e57"
+            }
+        ],
+        "select": {
+            "animation": "hitswitch",
+            "index": 13,
+            "count": 23
+        },
+        "outputHash": "361f4a238010f334"
+    }
+}

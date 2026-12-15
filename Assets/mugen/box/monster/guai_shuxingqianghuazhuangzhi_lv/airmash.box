@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/guai_shuxingqianghuazhuangzhi_lv.skel",
+        "atlasPath": "mugen/spine/monster/guai_shuxingqianghuazhuangzhi_lv.atlas",
+        "animation": "airmash"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -113,
+                            "y": -80,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 224,
+                            "y": 160,
+                            "z": 421
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 160,
+            "depthPosY": -80
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/guai_shuxingqianghuazhuangzhi_lv.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/guai_shuxingqianghuazhuangzhi_lv.skel",
+                "size": 80007,
+                "hash": "13c8f7eefae1e582"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/guai_shuxingqianghuazhuangzhi_lv.atlas",
+                "size": 13128,
+                "hash": "54ba56fefefffd99"
+            }
+        ],
+        "select": {
+            "animation": "airmash",
+            "index": 4,
+            "count": 26
+        },
+        "outputHash": "53d80c1bf25e87b6"
+    }
+}

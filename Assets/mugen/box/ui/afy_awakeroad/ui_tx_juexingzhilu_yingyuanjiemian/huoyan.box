@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 867,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_awakeroad/ui_tx_juexingzhilu_yingyuanjiemian.skel",
+        "atlasPath": "mugen/spine/ui/afy_awakeroad/ui_tx_juexingzhilu_yingyuanjiemian.atlas",
+        "animation": "huoyan"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_awakeroad/ui_tx_juexingzhilu_yingyuanjiemian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_awakeroad/ui_tx_juexingzhilu_yingyuanjiemian.skel",
+                "size": 4455,
+                "hash": "88985ae734d48eae"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_awakeroad/ui_tx_juexingzhilu_yingyuanjiemian.atlas",
+                "size": 1826,
+                "hash": "0f5174164801c2d1"
+            }
+        ],
+        "select": {
+            "animation": "huoyan",
+            "index": 1,
+            "count": 3
+        },
+        "outputHash": "d57897bc3a65b3b4"
+    }
+}

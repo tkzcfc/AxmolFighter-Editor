@@ -1,0 +1,96 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 634,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lishihe_pugong.skel",
+        "atlasPath": "mugen/spine/effect/tx_lishihe_pugong.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                },
+                {
+                    "timeMs": 134,
+                    "box": {
+                        "pos": {
+                            "x": -34,
+                            "y": -50,
+                            "z": 29
+                        },
+                        "size": {
+                            "x": 617,
+                            "y": 100,
+                            "z": 496
+                        }
+                    }
+                },
+                {
+                    "timeMs": 167,
+                    "box": {
+                        "pos": {
+                            "x": -37,
+                            "y": -50,
+                            "z": 27
+                        },
+                        "size": {
+                            "x": 619,
+                            "y": 100,
+                            "z": 499
+                        }
+                    }
+                },
+                {
+                    "timeMs": 200,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lishihe_pugong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_pugong.skel",
+                "size": 10522,
+                "hash": "ba79d5ffdd2cd4f7"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lishihe_pugong.atlas",
+                "size": 1782,
+                "hash": "8cb72510045121df"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 6
+        },
+        "outputHash": "ad2e0aedb913d8d2"
+    }
+}

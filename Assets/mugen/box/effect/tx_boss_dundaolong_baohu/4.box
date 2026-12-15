@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 3667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_boss_dundaolong_baohu.skel",
+        "atlasPath": "mugen/spine/effect/tx_boss_dundaolong_baohu.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -63,
+                            "y": -6,
+                            "z": -50
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 13,
+                            "z": 192
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 13,
+            "depthPosY": -6
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_dundaolong_baohu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_dundaolong_baohu.skel",
+                "size": 15425,
+                "hash": "c70c5c831d651e87"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_dundaolong_baohu.atlas",
+                "size": 2907,
+                "hash": "177841f0dddec332"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 2,
+            "count": 5
+        },
+        "outputHash": "4889a75c086c3a9e"
+    }
+}

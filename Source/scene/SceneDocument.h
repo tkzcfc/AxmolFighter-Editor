@@ -41,6 +41,7 @@ class SceneDocument
 {
 public:
     virtual ~SceneDocument() = default;
+    bool canEditScene() const { return !sceneReadOnly(); }
 
     SceneNode& root();
     const SceneNode& root() const;
@@ -80,6 +81,8 @@ public:
     void markDirty();
 
 protected:
+    virtual bool sceneReadOnly() const { return false; }
+
     struct SceneSnapshot
     {
         SceneNode root;

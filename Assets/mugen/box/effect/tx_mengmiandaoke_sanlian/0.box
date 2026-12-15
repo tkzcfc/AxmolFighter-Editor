@@ -1,0 +1,583 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_mengmiandaoke_sanlian.skel",
+        "atlasPath": "mugen/spine/effect/tx_mengmiandaoke_sanlian.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 16,
+                            "y": -20,
+                            "z": 16
+                        },
+                        "size": {
+                            "x": 1,
+                            "y": 40,
+                            "z": 1
+                        }
+                    }
+                },
+                {
+                    "timeMs": 67,
+                    "box": {
+                        "pos": {
+                            "x": 15,
+                            "y": -20,
+                            "z": 16
+                        },
+                        "size": {
+                            "x": 3,
+                            "y": 40,
+                            "z": 3
+                        }
+                    }
+                },
+                {
+                    "timeMs": 68,
+                    "box": {
+                        "pos": {
+                            "x": 15,
+                            "y": -20,
+                            "z": 15
+                        },
+                        "size": {
+                            "x": 14,
+                            "y": 40,
+                            "z": 12
+                        }
+                    }
+                },
+                {
+                    "timeMs": 69,
+                    "box": {
+                        "pos": {
+                            "x": 14,
+                            "y": -20,
+                            "z": 15
+                        },
+                        "size": {
+                            "x": 24,
+                            "y": 40,
+                            "z": 21
+                        }
+                    }
+                },
+                {
+                    "timeMs": 70,
+                    "box": {
+                        "pos": {
+                            "x": 14,
+                            "y": -20,
+                            "z": 14
+                        },
+                        "size": {
+                            "x": 35,
+                            "y": 40,
+                            "z": 29
+                        }
+                    }
+                },
+                {
+                    "timeMs": 71,
+                    "box": {
+                        "pos": {
+                            "x": 13,
+                            "y": -20,
+                            "z": 14
+                        },
+                        "size": {
+                            "x": 45,
+                            "y": 40,
+                            "z": 38
+                        }
+                    }
+                },
+                {
+                    "timeMs": 72,
+                    "box": {
+                        "pos": {
+                            "x": 13,
+                            "y": -20,
+                            "z": 13
+                        },
+                        "size": {
+                            "x": 55,
+                            "y": 40,
+                            "z": 47
+                        }
+                    }
+                },
+                {
+                    "timeMs": 73,
+                    "box": {
+                        "pos": {
+                            "x": 12,
+                            "y": -20,
+                            "z": 13
+                        },
+                        "size": {
+                            "x": 66,
+                            "y": 40,
+                            "z": 56
+                        }
+                    }
+                },
+                {
+                    "timeMs": 74,
+                    "box": {
+                        "pos": {
+                            "x": 12,
+                            "y": -20,
+                            "z": 12
+                        },
+                        "size": {
+                            "x": 76,
+                            "y": 40,
+                            "z": 65
+                        }
+                    }
+                },
+                {
+                    "timeMs": 75,
+                    "box": {
+                        "pos": {
+                            "x": 12,
+                            "y": -20,
+                            "z": 12
+                        },
+                        "size": {
+                            "x": 87,
+                            "y": 40,
+                            "z": 74
+                        }
+                    }
+                },
+                {
+                    "timeMs": 76,
+                    "box": {
+                        "pos": {
+                            "x": 11,
+                            "y": -20,
+                            "z": 12
+                        },
+                        "size": {
+                            "x": 97,
+                            "y": 40,
+                            "z": 82
+                        }
+                    }
+                },
+                {
+                    "timeMs": 77,
+                    "box": {
+                        "pos": {
+                            "x": 11,
+                            "y": -20,
+                            "z": 11
+                        },
+                        "size": {
+                            "x": 107,
+                            "y": 40,
+                            "z": 91
+                        }
+                    }
+                },
+                {
+                    "timeMs": 78,
+                    "box": {
+                        "pos": {
+                            "x": 10,
+                            "y": -20,
+                            "z": 11
+                        },
+                        "size": {
+                            "x": 118,
+                            "y": 40,
+                            "z": 100
+                        }
+                    }
+                },
+                {
+                    "timeMs": 79,
+                    "box": {
+                        "pos": {
+                            "x": 10,
+                            "y": -20,
+                            "z": 10
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 40,
+                            "z": 109
+                        }
+                    }
+                },
+                {
+                    "timeMs": 80,
+                    "box": {
+                        "pos": {
+                            "x": 9,
+                            "y": -20,
+                            "z": 10
+                        },
+                        "size": {
+                            "x": 139,
+                            "y": 40,
+                            "z": 118
+                        }
+                    }
+                },
+                {
+                    "timeMs": 81,
+                    "box": {
+                        "pos": {
+                            "x": 9,
+                            "y": -20,
+                            "z": 9
+                        },
+                        "size": {
+                            "x": 149,
+                            "y": 40,
+                            "z": 127
+                        }
+                    }
+                },
+                {
+                    "timeMs": 82,
+                    "box": {
+                        "pos": {
+                            "x": 8,
+                            "y": -20,
+                            "z": 9
+                        },
+                        "size": {
+                            "x": 159,
+                            "y": 40,
+                            "z": 136
+                        }
+                    }
+                },
+                {
+                    "timeMs": 83,
+                    "box": {
+                        "pos": {
+                            "x": 8,
+                            "y": -20,
+                            "z": 8
+                        },
+                        "size": {
+                            "x": 170,
+                            "y": 40,
+                            "z": 144
+                        }
+                    }
+                },
+                {
+                    "timeMs": 84,
+                    "box": {
+                        "pos": {
+                            "x": 7,
+                            "y": -20,
+                            "z": 8
+                        },
+                        "size": {
+                            "x": 180,
+                            "y": 40,
+                            "z": 153
+                        }
+                    }
+                },
+                {
+                    "timeMs": 85,
+                    "box": {
+                        "pos": {
+                            "x": 7,
+                            "y": -20,
+                            "z": 7
+                        },
+                        "size": {
+                            "x": 191,
+                            "y": 40,
+                            "z": 162
+                        }
+                    }
+                },
+                {
+                    "timeMs": 86,
+                    "box": {
+                        "pos": {
+                            "x": 6,
+                            "y": -20,
+                            "z": 7
+                        },
+                        "size": {
+                            "x": 201,
+                            "y": 40,
+                            "z": 171
+                        }
+                    }
+                },
+                {
+                    "timeMs": 87,
+                    "box": {
+                        "pos": {
+                            "x": 6,
+                            "y": -20,
+                            "z": 6
+                        },
+                        "size": {
+                            "x": 211,
+                            "y": 40,
+                            "z": 180
+                        }
+                    }
+                },
+                {
+                    "timeMs": 88,
+                    "box": {
+                        "pos": {
+                            "x": 5,
+                            "y": -20,
+                            "z": 6
+                        },
+                        "size": {
+                            "x": 222,
+                            "y": 40,
+                            "z": 189
+                        }
+                    }
+                },
+                {
+                    "timeMs": 89,
+                    "box": {
+                        "pos": {
+                            "x": 5,
+                            "y": -20,
+                            "z": 5
+                        },
+                        "size": {
+                            "x": 232,
+                            "y": 40,
+                            "z": 197
+                        }
+                    }
+                },
+                {
+                    "timeMs": 90,
+                    "box": {
+                        "pos": {
+                            "x": 4,
+                            "y": -20,
+                            "z": 5
+                        },
+                        "size": {
+                            "x": 243,
+                            "y": 40,
+                            "z": 206
+                        }
+                    }
+                },
+                {
+                    "timeMs": 91,
+                    "box": {
+                        "pos": {
+                            "x": 4,
+                            "y": -20,
+                            "z": 4
+                        },
+                        "size": {
+                            "x": 253,
+                            "y": 40,
+                            "z": 215
+                        }
+                    }
+                },
+                {
+                    "timeMs": 92,
+                    "box": {
+                        "pos": {
+                            "x": 3,
+                            "y": -20,
+                            "z": 4
+                        },
+                        "size": {
+                            "x": 263,
+                            "y": 40,
+                            "z": 224
+                        }
+                    }
+                },
+                {
+                    "timeMs": 93,
+                    "box": {
+                        "pos": {
+                            "x": 3,
+                            "y": -20,
+                            "z": 3
+                        },
+                        "size": {
+                            "x": 274,
+                            "y": 40,
+                            "z": 233
+                        }
+                    }
+                },
+                {
+                    "timeMs": 94,
+                    "box": {
+                        "pos": {
+                            "x": 2,
+                            "y": -20,
+                            "z": 3
+                        },
+                        "size": {
+                            "x": 284,
+                            "y": 40,
+                            "z": 242
+                        }
+                    }
+                },
+                {
+                    "timeMs": 95,
+                    "box": {
+                        "pos": {
+                            "x": 2,
+                            "y": -20,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 295,
+                            "y": 40,
+                            "z": 250
+                        }
+                    }
+                },
+                {
+                    "timeMs": 96,
+                    "box": {
+                        "pos": {
+                            "x": 1,
+                            "y": -20,
+                            "z": 2
+                        },
+                        "size": {
+                            "x": 305,
+                            "y": 40,
+                            "z": 259
+                        }
+                    }
+                },
+                {
+                    "timeMs": 97,
+                    "box": {
+                        "pos": {
+                            "x": 1,
+                            "y": -20,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 315,
+                            "y": 40,
+                            "z": 268
+                        }
+                    }
+                },
+                {
+                    "timeMs": 98,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -20,
+                            "z": 1
+                        },
+                        "size": {
+                            "x": 326,
+                            "y": 40,
+                            "z": 277
+                        }
+                    }
+                },
+                {
+                    "timeMs": 99,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -20,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 336,
+                            "y": 40,
+                            "z": 286
+                        }
+                    }
+                },
+                {
+                    "timeMs": 100,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -20,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 347,
+                            "y": 40,
+                            "z": 295
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 40,
+            "depthPosY": -20
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_mengmiandaoke_sanlian.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_mengmiandaoke_sanlian.skel",
+                "size": 22775,
+                "hash": "edd31d2ed13ce36a"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_mengmiandaoke_sanlian.atlas",
+                "size": 7527,
+                "hash": "d695ccbbc61b583c"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 11
+        },
+        "outputHash": "0292ccc11378b283"
+    }
+}

@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1300,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/buff/tx_lilimu_xukongzhaoze.skel",
+        "atlasPath": "mugen/spine/buff/tx_lilimu_xukongzhaoze.atlas",
+        "animation": "kaishi"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/buff/tx_lilimu_xukongzhaoze.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_lilimu_xukongzhaoze.skel",
+                "size": 30037,
+                "hash": "662cb70ef0624383"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/buff/tx_lilimu_xukongzhaoze.atlas",
+                "size": 3622,
+                "hash": "530a4a7e6594240a"
+            }
+        ],
+        "select": {
+            "animation": "kaishi",
+            "index": 5,
+            "count": 7
+        },
+        "outputHash": "29638cb27f6268a5"
+    }
+}

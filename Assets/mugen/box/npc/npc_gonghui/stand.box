@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 2667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_gonghui.skel",
+        "atlasPath": "mugen/spine/npc/npc_gonghui.atlas",
+        "animation": "stand"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -162,
+                            "y": 0,
+                            "z": -1
+                        },
+                        "size": {
+                            "x": 321,
+                            "y": 10,
+                            "z": 1217
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_gonghui.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_gonghui.skel",
+                "size": 41334,
+                "hash": "a1d4eccf3ab993f6"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_gonghui.atlas",
+                "size": 2825,
+                "hash": "ad5ddb43f2f032cc"
+            }
+        ],
+        "select": {
+            "animation": "stand",
+            "index": 1,
+            "count": 2
+        },
+        "outputHash": "77ae8cfc6e7b43e2"
+    }
+}

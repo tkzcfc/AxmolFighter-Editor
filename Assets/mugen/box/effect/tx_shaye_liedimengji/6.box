@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_shaye_liedimengji.skel",
+        "atlasPath": "mugen/spine/effect/tx_shaye_liedimengji.atlas",
+        "animation": "6"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -35,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 70,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 70,
+            "depthPosY": -35
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_shaye_liedimengji.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shaye_liedimengji.skel",
+                "size": 12106,
+                "hash": "75ea78490d485511"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_shaye_liedimengji.atlas",
+                "size": 5160,
+                "hash": "2ed889b7a21cb88b"
+            }
+        ],
+        "select": {
+            "animation": "6",
+            "index": 3,
+            "count": 4
+        },
+        "outputHash": "894fc9c31ce2c035"
+    }
+}

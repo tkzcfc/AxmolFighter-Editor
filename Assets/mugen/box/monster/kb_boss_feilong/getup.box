@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/kb_boss_feilong.skel",
+        "atlasPath": "mugen/spine/monster/kb_boss_feilong.atlas",
+        "animation": "getup"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 133,
+            "depthPosY": -66
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/kb_boss_feilong.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/kb_boss_feilong.skel",
+                "size": 112742,
+                "hash": "87b7a986e8459525"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/kb_boss_feilong.atlas",
+                "size": 4728,
+                "hash": "4ccf591dd3f198f5"
+            }
+        ],
+        "select": {
+            "animation": "getup",
+            "index": 6,
+            "count": 21
+        },
+        "outputHash": "f0937ef51744bdf7"
+    }
+}

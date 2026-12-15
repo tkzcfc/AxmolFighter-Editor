@@ -504,6 +504,7 @@ void BoxTimelineEditor::drawKeyContextMenu(Frame& frame, const TrackRow& row)
         {
             if (ImGui::MenuItem("Copy"))
                 frame.session.setKeyClipboard(row.track.keys[m_contextKey]);
+            ImGui::BeginDisabled(frame.document.isReadOnly());
             if (ImGui::MenuItem("Paste at Playhead", nullptr, false,
                                 frame.session.hasKeyClipboard() && row.area.duration > 0))
                 frame.actions.pasteKey(row.index);
@@ -511,6 +512,7 @@ void BoxTimelineEditor::drawKeyContextMenu(Frame& frame, const TrackRow& row)
                 frame.actions.clearKey(row.index, m_contextKey);
             if (ImGui::MenuItem("Delete"))
                 frame.actions.deleteKey(row.index, m_contextKey);
+            ImGui::EndDisabled();
         }
         ImGui::EndPopup();
     }

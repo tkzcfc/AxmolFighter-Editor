@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 34,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_wanglingjunguan.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_wanglingjunguan.atlas",
+        "animation": "sustainedhit"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -290,
+                            "y": -60,
+                            "z": 75
+                        },
+                        "size": {
+                            "x": 564,
+                            "y": 120,
+                            "z": 579
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_wanglingjunguan.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_wanglingjunguan.skel",
+                "size": 123454,
+                "hash": "16e538d09dd061dd"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_wanglingjunguan.atlas",
+                "size": 2294,
+                "hash": "6e01cc87e0b81854"
+            }
+        ],
+        "select": {
+            "animation": "sustainedhit",
+            "index": 31,
+            "count": 34
+        },
+        "outputHash": "391309fc27db0be8"
+    }
+}

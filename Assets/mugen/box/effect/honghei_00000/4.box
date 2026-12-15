@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 334,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/honghei_00000.skel",
+        "atlasPath": "mugen/spine/effect/honghei_00000.atlas",
+        "animation": "4"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/honghei_00000.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/honghei_00000.skel",
+                "size": 9823,
+                "hash": "95d3b8b9308aa2e9"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/honghei_00000.atlas",
+                "size": 4842,
+                "hash": "4b4ed6d442482d1e"
+            }
+        ],
+        "select": {
+            "animation": "4",
+            "index": 2,
+            "count": 5
+        },
+        "outputHash": "49d78a30f2f3734b"
+    }
+}

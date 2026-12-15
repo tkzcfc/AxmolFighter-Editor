@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 434,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_wuqijineng_fengshen.skel",
+        "atlasPath": "mugen/spine/effect/tx_wuqijineng_fengshen.atlas",
+        "animation": "2"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 0,
+                            "y": -25,
+                            "z": 960
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 50,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 50,
+            "depthPosY": -25
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_wuqijineng_fengshen.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqijineng_fengshen.skel",
+                "size": 13808,
+                "hash": "edd994a3c8f0ea04"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_wuqijineng_fengshen.atlas",
+                "size": 6322,
+                "hash": "784ee98c4aecd8e0"
+            }
+        ],
+        "select": {
+            "animation": "2",
+            "index": 1,
+            "count": 5
+        },
+        "outputHash": "ef184af9d1ec0d3e"
+    }
+}

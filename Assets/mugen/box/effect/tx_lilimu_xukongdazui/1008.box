@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 234,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_lilimu_xukongdazui.skel",
+        "atlasPath": "mugen/spine/effect/tx_lilimu_xukongdazui.atlas",
+        "animation": "1008"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -1,
+                            "y": -13,
+                            "z": 672
+                        },
+                        "size": {
+                            "x": 32,
+                            "y": 27,
+                            "z": 32
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 27,
+            "depthPosY": -13
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_lilimu_xukongdazui.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_xukongdazui.skel",
+                "size": 9845,
+                "hash": "bf82956cd270e6fc"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_lilimu_xukongdazui.atlas",
+                "size": 1608,
+                "hash": "2f562e2f9b3817a4"
+            }
+        ],
+        "select": {
+            "animation": "1008",
+            "index": 4,
+            "count": 10
+        },
+        "outputHash": "74e7171e930d9dbc"
+    }
+}

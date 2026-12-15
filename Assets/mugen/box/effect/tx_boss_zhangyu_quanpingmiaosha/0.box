@@ -1,0 +1,313 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1167,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_boss_zhangyu_quanpingmiaosha.skel",
+        "atlasPath": "mugen/spine/effect/tx_boss_zhangyu_quanpingmiaosha.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -2760,
+                            "y": -1000,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 5604,
+                            "y": 2000,
+                            "z": 564
+                        }
+                    }
+                },
+                {
+                    "timeMs": 185,
+                    "box": {
+                        "pos": {
+                            "x": -2710,
+                            "y": -1000,
+                            "z": 18
+                        },
+                        "size": {
+                            "x": 5502,
+                            "y": 2000,
+                            "z": 554
+                        }
+                    }
+                },
+                {
+                    "timeMs": 186,
+                    "box": {
+                        "pos": {
+                            "x": -2529,
+                            "y": -1000,
+                            "z": 80
+                        },
+                        "size": {
+                            "x": 5135,
+                            "y": 2000,
+                            "z": 517
+                        }
+                    }
+                },
+                {
+                    "timeMs": 187,
+                    "box": {
+                        "pos": {
+                            "x": -2348,
+                            "y": -1000,
+                            "z": 143
+                        },
+                        "size": {
+                            "x": 4768,
+                            "y": 2000,
+                            "z": 480
+                        }
+                    }
+                },
+                {
+                    "timeMs": 188,
+                    "box": {
+                        "pos": {
+                            "x": -2168,
+                            "y": -1000,
+                            "z": 205
+                        },
+                        "size": {
+                            "x": 4401,
+                            "y": 2000,
+                            "z": 443
+                        }
+                    }
+                },
+                {
+                    "timeMs": 189,
+                    "box": {
+                        "pos": {
+                            "x": -1987,
+                            "y": -1000,
+                            "z": 268
+                        },
+                        "size": {
+                            "x": 4035,
+                            "y": 2000,
+                            "z": 406
+                        }
+                    }
+                },
+                {
+                    "timeMs": 190,
+                    "box": {
+                        "pos": {
+                            "x": -1806,
+                            "y": -1000,
+                            "z": 330
+                        },
+                        "size": {
+                            "x": 3668,
+                            "y": 2000,
+                            "z": 369
+                        }
+                    }
+                },
+                {
+                    "timeMs": 191,
+                    "box": {
+                        "pos": {
+                            "x": -1625,
+                            "y": -1000,
+                            "z": 393
+                        },
+                        "size": {
+                            "x": 3301,
+                            "y": 2000,
+                            "z": 332
+                        }
+                    }
+                },
+                {
+                    "timeMs": 192,
+                    "box": {
+                        "pos": {
+                            "x": -1445,
+                            "y": -1000,
+                            "z": 455
+                        },
+                        "size": {
+                            "x": 2934,
+                            "y": 2000,
+                            "z": 295
+                        }
+                    }
+                },
+                {
+                    "timeMs": 193,
+                    "box": {
+                        "pos": {
+                            "x": -1264,
+                            "y": -1000,
+                            "z": 517
+                        },
+                        "size": {
+                            "x": 2567,
+                            "y": 2000,
+                            "z": 258
+                        }
+                    }
+                },
+                {
+                    "timeMs": 194,
+                    "box": {
+                        "pos": {
+                            "x": -1083,
+                            "y": -1000,
+                            "z": 580
+                        },
+                        "size": {
+                            "x": 2201,
+                            "y": 2000,
+                            "z": 221
+                        }
+                    }
+                },
+                {
+                    "timeMs": 195,
+                    "box": {
+                        "pos": {
+                            "x": -903,
+                            "y": -1000,
+                            "z": 642
+                        },
+                        "size": {
+                            "x": 1834,
+                            "y": 2000,
+                            "z": 185
+                        }
+                    }
+                },
+                {
+                    "timeMs": 196,
+                    "box": {
+                        "pos": {
+                            "x": -722,
+                            "y": -1000,
+                            "z": 705
+                        },
+                        "size": {
+                            "x": 1467,
+                            "y": 2000,
+                            "z": 148
+                        }
+                    }
+                },
+                {
+                    "timeMs": 197,
+                    "box": {
+                        "pos": {
+                            "x": -541,
+                            "y": -1000,
+                            "z": 767
+                        },
+                        "size": {
+                            "x": 1100,
+                            "y": 2000,
+                            "z": 111
+                        }
+                    }
+                },
+                {
+                    "timeMs": 198,
+                    "box": {
+                        "pos": {
+                            "x": -360,
+                            "y": -1000,
+                            "z": 830
+                        },
+                        "size": {
+                            "x": 733,
+                            "y": 2000,
+                            "z": 74
+                        }
+                    }
+                },
+                {
+                    "timeMs": 199,
+                    "box": {
+                        "pos": {
+                            "x": -180,
+                            "y": -1000,
+                            "z": 892
+                        },
+                        "size": {
+                            "x": 367,
+                            "y": 2000,
+                            "z": 37
+                        }
+                    }
+                },
+                {
+                    "timeMs": 200,
+                    "box": {
+                        "pos": {
+                            "x": 1,
+                            "y": -1000,
+                            "z": 954
+                        },
+                        "size": {
+                            "x": 1,
+                            "y": 2000,
+                            "z": 1
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 2000,
+            "depthPosY": -1000
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_zhangyu_quanpingmiaosha.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_zhangyu_quanpingmiaosha.skel",
+                "size": 13636,
+                "hash": "b3ca110324480dc3"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_zhangyu_quanpingmiaosha.atlas",
+                "size": 8114,
+                "hash": "1e7661a6ae3e5b58"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 4
+        },
+        "outputHash": "5e1635e9348b876d"
+    }
+}

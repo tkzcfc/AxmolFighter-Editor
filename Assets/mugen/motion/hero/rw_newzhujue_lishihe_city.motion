@@ -1,0 +1,126 @@
+{
+    "type": "motion",
+    "version": 1,
+    "motions": [
+        {
+            "name": "running",
+            "animations": [
+                {
+                    "id": "running",
+                    "type": "spine",
+                    "source": "running",
+                    "box": "mugen/box/hero/rw_newzhujue_lishihe_city/running.box"
+                }
+            ]
+        },
+        {
+            "name": "running11",
+            "animations": [
+                {
+                    "id": "running11",
+                    "type": "spine",
+                    "source": "running11",
+                    "box": "mugen/box/hero/rw_newzhujue_lishihe_city/running11.box"
+                }
+            ]
+        },
+        {
+            "name": "running12",
+            "animations": [
+                {
+                    "id": "running12",
+                    "type": "spine",
+                    "source": "running12",
+                    "box": "mugen/box/hero/rw_newzhujue_lishihe_city/running12.box"
+                }
+            ]
+        },
+        {
+            "name": "stand",
+            "animations": [
+                {
+                    "id": "stand",
+                    "type": "spine",
+                    "source": "stand",
+                    "box": "mugen/box/hero/rw_newzhujue_lishihe_city/stand.box"
+                }
+            ]
+        },
+        {
+            "name": "stand11",
+            "animations": [
+                {
+                    "id": "stand11",
+                    "type": "spine",
+                    "source": "stand11",
+                    "box": "mugen/box/hero/rw_newzhujue_lishihe_city/stand11.box"
+                }
+            ]
+        },
+        {
+            "name": "stand12",
+            "animations": [
+                {
+                    "id": "stand12",
+                    "type": "spine",
+                    "source": "stand12",
+                    "box": "mugen/box/hero/rw_newzhujue_lishihe_city/stand12.box"
+                }
+            ]
+        },
+        {
+            "name": "walk",
+            "animations": [
+                {
+                    "id": "walk",
+                    "type": "spine",
+                    "source": "walk",
+                    "box": "mugen/box/hero/rw_newzhujue_lishihe_city/walk.box"
+                }
+            ]
+        },
+        {
+            "name": "walk11",
+            "animations": [
+                {
+                    "id": "walk11",
+                    "type": "spine",
+                    "source": "walk11",
+                    "box": "mugen/box/hero/rw_newzhujue_lishihe_city/walk11.box"
+                }
+            ]
+        },
+        {
+            "name": "walk12",
+            "animations": [
+                {
+                    "id": "walk12",
+                    "type": "spine",
+                    "source": "walk12",
+                    "box": "mugen/box/hero/rw_newzhujue_lishihe_city/walk12.box"
+                }
+            ]
+        }
+    ],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box.motion",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "params": {},
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/hero/rw_newzhujue_lishihe_city.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/hero/rw_newzhujue_lishihe_city.skel",
+                "select": "animationNames",
+                "count": 9,
+                "hash": "b8a43299c406b0e4"
+            }
+        ],
+        "outputHash": "4f6c89d23a0fb5ec"
+    }
+}

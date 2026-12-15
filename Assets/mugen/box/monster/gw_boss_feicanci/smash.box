@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_feicanci.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_feicanci.atlas",
+        "animation": "smash"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -65,
+                            "y": -46,
+                            "z": 96
+                        },
+                        "size": {
+                            "x": 128,
+                            "y": 92,
+                            "z": 192
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 92,
+            "depthPosY": -46
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_feicanci.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_feicanci.skel",
+                "size": 59787,
+                "hash": "9ce123ff288856f1"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_feicanci.atlas",
+                "size": 1340,
+                "hash": "92de15b1145d7a88"
+            }
+        ],
+        "select": {
+            "animation": "smash",
+            "index": 17,
+            "count": 23
+        },
+        "outputHash": "0d1f047f8cf40c1b"
+    }
+}

@@ -1,0 +1,61 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1667,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/ui/afy_maincity/tx_ui_tishi_new.skel",
+        "atlasPath": "mugen/spine/ui/afy_maincity/tx_ui_tishi_new.atlas",
+        "animation": "tishi_new"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/ui/afy_maincity/tx_ui_tishi_new.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/tx_ui_tishi_new.skel",
+                "size": 294,
+                "hash": "a6b361e04f1bcf30"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/ui/afy_maincity/tx_ui_tishi_new.atlas",
+                "size": 193,
+                "hash": "b06d4f5762c1d499"
+            }
+        ],
+        "select": {
+            "animation": "tishi_new",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "137ed5daab58e1a0"
+    }
+}

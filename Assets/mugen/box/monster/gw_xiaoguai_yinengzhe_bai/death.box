@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_xiaoguai_yinengzhe_bai.skel",
+        "atlasPath": "mugen/spine/monster/gw_xiaoguai_yinengzhe_bai.atlas",
+        "animation": "death"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -49,
+                            "y": -60,
+                            "z": 0
+                        },
+                        "size": {
+                            "x": 81,
+                            "y": 120,
+                            "z": 336
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 120,
+            "depthPosY": -60
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_xiaoguai_yinengzhe_bai.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_yinengzhe_bai.skel",
+                "size": 125535,
+                "hash": "c2f08231a1169718"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_xiaoguai_yinengzhe_bai.atlas",
+                "size": 2885,
+                "hash": "f785f5254703844a"
+            }
+        ],
+        "select": {
+            "animation": "death",
+            "index": 5,
+            "count": 23
+        },
+        "outputHash": "518dace33b939d62"
+    }
+}

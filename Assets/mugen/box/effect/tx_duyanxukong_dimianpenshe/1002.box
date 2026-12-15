@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 467,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_duyanxukong_dimianpenshe.skel",
+        "atlasPath": "mugen/spine/effect/tx_duyanxukong_dimianpenshe.atlas",
+        "animation": "1002"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": 2,
+                            "y": -10,
+                            "z": 1535
+                        },
+                        "size": {
+                            "x": 62,
+                            "y": 20,
+                            "z": 64
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 20,
+            "depthPosY": -10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_duyanxukong_dimianpenshe.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_duyanxukong_dimianpenshe.skel",
+                "size": 11022,
+                "hash": "140c3a8044d64f55"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_duyanxukong_dimianpenshe.atlas",
+                "size": 7736,
+                "hash": "0403d2fec6dfc546"
+            }
+        ],
+        "select": {
+            "animation": "1002",
+            "index": 5,
+            "count": 8
+        },
+        "outputHash": "cafa618d02366516"
+    }
+}

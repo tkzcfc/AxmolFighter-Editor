@@ -1,0 +1,73 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/monster/gw_boss_yangui.skel",
+        "atlasPath": "mugen/spine/monster/gw_boss_yangui.atlas",
+        "animation": "sustainedhit"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -393,
+                            "y": -100,
+                            "z": 3
+                        },
+                        "size": {
+                            "x": 685,
+                            "y": 200,
+                            "z": 957
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 200,
+            "depthPosY": -100
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/monster/gw_boss_yangui.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_yangui.skel",
+                "size": 430232,
+                "hash": "fcc65e823a1bfd37"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/monster/gw_boss_yangui.atlas",
+                "size": 4746,
+                "hash": "e3c4f9bcb0d1ee78"
+            }
+        ],
+        "select": {
+            "animation": "sustainedhit",
+            "index": 27,
+            "count": 32
+        },
+        "outputHash": "28977449bb2480a9"
+    }
+}

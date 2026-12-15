@@ -1,0 +1,72 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 1534,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/npc/npc_heibang4.skel",
+        "atlasPath": "mugen/spine/npc/npc_heibang4.atlas",
+        "animation": "action"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": {
+                        "pos": {
+                            "x": -122,
+                            "y": 0,
+                            "z": -7
+                        },
+                        "size": {
+                            "x": 232,
+                            "y": 10,
+                            "z": 811
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 10
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/npc/npc_heibang4.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_heibang4.skel",
+                "size": 33441,
+                "hash": "212ac84c20ee30b8"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/npc/npc_heibang4.atlas",
+                "size": 2411,
+                "hash": "c7964c16d66f2f44"
+            }
+        ],
+        "select": {
+            "animation": "action",
+            "index": 0,
+            "count": 2
+        },
+        "outputHash": "eadc2961d79f9d4e"
+    }
+}

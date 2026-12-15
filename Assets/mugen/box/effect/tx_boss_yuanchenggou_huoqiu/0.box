@@ -1,0 +1,62 @@
+{
+    "type": "combat",
+    "version": 1,
+    "duration": 734,
+    "preview": {
+        "kind": "spine",
+        "path": "mugen/spine/effect/tx_boss_yuanchenggou_huoqiu.skel",
+        "atlasPath": "mugen/spine/effect/tx_boss_yuanchenggou_huoqiu.atlas",
+        "animation": "0"
+    },
+    "tracks": [
+        {
+            "name": "hitbox0",
+            "kind": "hitbox",
+            "keys": [
+                {
+                    "timeMs": 0,
+                    "box": null
+                }
+            ]
+        }
+    ],
+    "events": [],
+    "_gen_meta_": {
+        "schema": 1,
+        "generator": "config_converter.spine-box",
+        "generatorVersion": 3,
+        "runtime": "spine-c-3.4",
+        "hash": "xxh64",
+        "params": {
+            "scale": 1.0,
+            "slot": "box2d",
+            "sampleFps": 1000,
+            "depthY": 100,
+            "depthPosY": -50
+        },
+        "unit": {
+            "root": "content",
+            "path": "mugen/spine/effect/tx_boss_yuanchenggou_huoqiu.skel"
+        },
+        "inputs": [
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_yuanchenggou_huoqiu.skel",
+                "size": 1718,
+                "hash": "15315a9cbbb1b735"
+            },
+            {
+                "root": "content",
+                "path": "mugen/spine/effect/tx_boss_yuanchenggou_huoqiu.atlas",
+                "size": 656,
+                "hash": "37874e1334f48345"
+            }
+        ],
+        "select": {
+            "animation": "0",
+            "index": 0,
+            "count": 1
+        },
+        "outputHash": "33121dd99793e0c4"
+    }
+}
