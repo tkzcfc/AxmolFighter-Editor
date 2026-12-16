@@ -1,0 +1,2669 @@
+{
+    "_gen_meta_": {
+        "generator": "config_converter.map-convert",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "inputs": [
+            {
+                "hash": "dffd26dbd36f1202",
+                "path": "src/imports/map/act_02_03_06.lua",
+                "root": "heiyue",
+                "size": 53146
+            },
+            {
+                "count": 3,
+                "hash": "2baebfead81e5039",
+                "path": "src/imports/table/map_data.lua",
+                "root": "heiyue",
+                "select": "map_key=act_02_03_06"
+            },
+            {
+                "count": 0,
+                "hash": "ccab0b28617f1f56",
+                "path": "src/imports/table/map_room.lua,src/imports/table/map_room2.lua",
+                "root": "heiyue",
+                "select": "map_data_id in map_data(map_key=act_02_03_06).id; fields id,map_data_id"
+            },
+            {
+                "count": 3,
+                "hash": "29881a905ee4f56c",
+                "path": "src/imports/spines.lua",
+                "root": "heiyue",
+                "select": "uuids referenced by scene"
+            }
+        ],
+        "outputHash": "0251c19ad3b1fd02",
+        "params": {
+            "layerVersion": 2
+        },
+        "runtime": "Lua 5.4",
+        "schema": 1,
+        "unit": {
+            "path": "mugen/map/act_02_03_06.layer",
+            "root": "content"
+        }
+    },
+    "plugins": {
+        "shape": {
+            "nextShapeSerial": 2,
+            "selectedShapeId": "",
+            "shapes": [
+                {
+                    "color": {
+                        "a": 0.3,
+                        "b": 0.35,
+                        "g": 0.85,
+                        "r": 0.2
+                    },
+                    "id": "shape_1",
+                    "locked": false,
+                    "name": "range",
+                    "opacity": 160,
+                    "points": [],
+                    "position": {
+                        "x": 897.5,
+                        "y": 124
+                    },
+                    "properties": [
+                        {
+                            "key": "kind",
+                            "type": "String",
+                            "value": "moveRange"
+                        },
+                        {
+                            "key": "index",
+                            "type": "Int",
+                            "value": 1
+                        }
+                    ],
+                    "radius": 50,
+                    "rotation": 0,
+                    "segments": 32,
+                    "size": {
+                        "height": 206,
+                        "width": 1747
+                    },
+                    "strokeColor": {
+                        "a": 1,
+                        "b": 0.25,
+                        "g": 0.65,
+                        "r": 0.1
+                    },
+                    "type": "Rectangle",
+                    "visible": true
+                }
+            ]
+        }
+    },
+    "root": {
+        "anchor": {
+            "x": 0,
+            "y": 0
+        },
+        "children": [
+            {
+                "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_1",
+                "locked": false,
+                "name": "meta",
+                "note": "",
+                "object": {
+                    "note": "map meta (soundId / parallax)",
+                    "noteColor": {
+                        "a": 1,
+                        "b": 0.98,
+                        "g": 0.59,
+                        "r": 0.26
+                    },
+                    "noteFontSize": 24,
+                    "noteOutlineColor": {
+                        "a": 1,
+                        "b": 0.08,
+                        "g": 0.06,
+                        "r": 0.05
+                    },
+                    "noteOutlineEnabled": true,
+                    "noteOutlineSize": 2,
+                    "previewAtlasPath": "",
+                    "previewFrameName": "",
+                    "previewImagePath": "",
+                    "previewSourceType": "Texture",
+                    "properties": [
+                        {
+                            "key": "kind",
+                            "type": "String",
+                            "value": "meta"
+                        },
+                        {
+                            "key": "soundId",
+                            "type": "Int",
+                            "value": 1006
+                        },
+                        {
+                            "key": "distantOffsetX",
+                            "type": "Float",
+                            "value": 0.5
+                        },
+                        {
+                            "key": "distantOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "middleOffsetX",
+                            "type": "Float",
+                            "value": 0.3
+                        },
+                        {
+                            "key": "middleOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "nearbyOffsetX",
+                            "type": "Float",
+                            "value": 0.1
+                        },
+                        {
+                            "key": "nearbyOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "caseOffsetX",
+                            "type": "Float",
+                            "value": -0.03
+                        },
+                        {
+                            "key": "caseOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "lightOffsetX",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "lightOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        }
+                    ]
+                },
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 1,
+                    "width": 1
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Object",
+                "visible": false
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_3",
+                        "locked": false,
+                        "name": "sky",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 470,
+                            "y": 303
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1.27
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "distant_tiankong_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_4",
+                        "locked": false,
+                        "name": "sky",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1463,
+                            "y": 303
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1.27
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "distant_tiankong_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_5",
+                        "locked": false,
+                        "name": "bd",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 450,
+                            "y": 362
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "distant_lou_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_6",
+                        "locked": false,
+                        "name": "bd",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1041,
+                            "y": 362
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "distant_lou_03",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_7",
+                        "locked": false,
+                        "name": "bd",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1275,
+                            "y": 362
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "distant_lou_02",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_8",
+                        "locked": false,
+                        "name": "bd",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 280,
+                            "y": 362
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "distant_lou_03",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_9",
+                        "locked": false,
+                        "name": "bd",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1485,
+                            "y": 362
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "distant_lou_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_10",
+                        "locked": false,
+                        "name": "bd",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1718,
+                            "y": 362
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "distant_lou_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_2",
+                "locked": false,
+                "name": "distant",
+                "note": "远景",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1800
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_12",
+                        "locked": false,
+                        "name": "bd",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 875,
+                            "y": 409
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "middle_lou_02",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_13",
+                        "locked": false,
+                        "name": "bd",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 875,
+                            "y": 325
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "middle_lou_02",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_11",
+                "locked": false,
+                "name": "middle",
+                "note": "中景",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1800
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_15",
+                        "locked": false,
+                        "name": "bd",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1117,
+                            "y": 52
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 0.75,
+                            "y": 0.75
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_shu_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_16",
+                        "locked": false,
+                        "name": "bd",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1400,
+                            "y": 52
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 0.75,
+                            "y": 0.75
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_shu_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_17",
+                        "locked": false,
+                        "name": "bd",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1690,
+                            "y": 52
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 0.75,
+                            "y": 0.75
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_shu_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_18",
+                        "locked": false,
+                        "name": "shop",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 473,
+                            "y": 298
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "middle_dianpu_04",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_19",
+                        "locked": false,
+                        "name": "ditu_tx_fire",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 323,
+                            "y": 348
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "xiahuo6",
+                            "atlasPath": "mugen/spine/map/ditu_tx_fire.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_fire.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_20",
+                        "locked": false,
+                        "name": "ditu_tx_fire",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1259,
+                            "y": 348
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "xiahuo6",
+                            "atlasPath": "mugen/spine/map/ditu_tx_fire.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_fire.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_14",
+                "locked": false,
+                "name": "nearby",
+                "note": "近景",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1800
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_22",
+                        "locked": false,
+                        "name": "floor",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 410,
+                            "y": 0
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1.1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "around_dimian_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_23",
+                        "locked": false,
+                        "name": "floor",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1224,
+                            "y": 0
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1.1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "around_dimian_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_24",
+                        "locked": false,
+                        "name": "floor",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 2039,
+                            "y": 0
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1.1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "around_dimian_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_25",
+                        "locked": false,
+                        "name": "roadside",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 423,
+                            "y": 235.3
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "around_dimian_02",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_26",
+                        "locked": false,
+                        "name": "roadside",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1254,
+                            "y": 235.3
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "around_dimian_02",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_27",
+                        "locked": false,
+                        "name": "roadside",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 2086,
+                            "y": 235.3
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "around_dimian_02",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_28",
+                        "locked": false,
+                        "name": "broken",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1384,
+                            "y": 105
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "around_dimian_04",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_29",
+                        "locked": false,
+                        "name": "broken",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 400,
+                            "y": 86
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "around_dimian_05",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_30",
+                        "locked": false,
+                        "name": "water",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 742.3,
+                            "y": 176.1
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "around_dimian_07",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_31",
+                        "locked": false,
+                        "name": "lvhuadai",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 384,
+                            "y": 290.3
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_lvhuadai_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_32",
+                        "locked": false,
+                        "name": "lvhuadai",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1212,
+                            "y": 290
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_lvhuadai_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_33",
+                        "locked": false,
+                        "name": "lvhuadai",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 2029,
+                            "y": 290
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_lvhuadai_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_34",
+                        "locked": false,
+                        "name": "lg",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": -48,
+                            "y": 240
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_hulan_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_35",
+                        "locked": false,
+                        "name": "shu",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1736,
+                            "y": 213
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_shu_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_36",
+                        "locked": false,
+                        "name": "xfs",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1217,
+                            "y": 258
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_xiaofangshuan_01",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_37",
+                        "locked": false,
+                        "name": "shu_dao",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 590,
+                            "y": 164
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": -1.1,
+                            "y": 0.9
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_shu_02",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_38",
+                        "locked": false,
+                        "name": "actor_pos",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1635,
+                            "y": 130
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "",
+                            "atlasPath": "mugen/spine/map/ditu_tx_color.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_color.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_39",
+                        "locked": false,
+                        "name": "lg",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1286,
+                            "y": 252
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_hulan_02",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_40",
+                        "locked": false,
+                        "name": "ditu_tx_fire",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1727,
+                            "y": 266
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "dimianhuo0",
+                            "atlasPath": "mugen/spine/map/ditu_tx_fire.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_fire.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_41",
+                        "locked": false,
+                        "name": "ditu_tx_fire",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 394,
+                            "y": 526
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "shuhuo2",
+                            "atlasPath": "mugen/spine/map/ditu_tx_fire.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_fire.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_42",
+                        "locked": false,
+                        "name": "ditu_tx_fire",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 477,
+                            "y": 246
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "dimianhuo6",
+                            "atlasPath": "mugen/spine/map/ditu_tx_fire.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_fire.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_21",
+                "locked": false,
+                "name": "ground",
+                "note": "地面",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1800
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_43",
+                "locked": false,
+                "name": "region",
+                "note": "逻辑区",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1800
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_44",
+                "locked": false,
+                "name": "trigger",
+                "note": "触发器",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1800
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_45",
+                "locked": false,
+                "name": "entity",
+                "note": "实体",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1800
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_47",
+                        "locked": false,
+                        "name": "jingjing",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 842,
+                            "y": -8
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "case_jinjing_03",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_48",
+                        "locked": false,
+                        "name": "jinjing",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 181,
+                            "y": -18
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1.1,
+                            "y": 1.1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "around_jinjing_07",
+                            "atlasPath": "mugen/spine/map/ditu_shangyejie_buxingjie.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_shangyejie_buxingjie.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_49",
+                        "locked": false,
+                        "name": "ditu_tx_fire",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 231,
+                            "y": -4
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "xiahuo4",
+                            "atlasPath": "mugen/spine/map/ditu_tx_fire.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_fire.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_50",
+                        "locked": false,
+                        "name": "ditu_tx_fire",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1605,
+                            "y": -4
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "xiahuo4",
+                            "atlasPath": "mugen/spine/map/ditu_tx_fire.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_fire.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_46",
+                "locked": false,
+                "name": "case",
+                "note": "前景遮罩",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1800
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_51",
+                "locked": false,
+                "name": "light",
+                "note": "灯光特效",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1800
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            }
+        ],
+        "color": {
+            "a": 1,
+            "b": 1,
+            "g": 1,
+            "r": 1
+        },
+        "drawFill": false,
+        "id": "root",
+        "locked": false,
+        "name": "Root",
+        "note": "",
+        "opacity": 255,
+        "position": {
+            "x": 0,
+            "y": 0
+        },
+        "positionZ": 0,
+        "rotation": 0,
+        "scale": {
+            "x": 1,
+            "y": 1
+        },
+        "size": {
+            "height": 645,
+            "width": 1800
+        },
+        "skew": {
+            "x": 0,
+            "y": 0
+        },
+        "type": "Node",
+        "visible": true
+    },
+    "type": "layer",
+    "version": 2
+}

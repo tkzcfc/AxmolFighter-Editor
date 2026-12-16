@@ -1,0 +1,1767 @@
+{
+    "_gen_meta_": {
+        "generator": "config_converter.map-convert",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "inputs": [
+            {
+                "hash": "907989a6ac300ebf",
+                "path": "src/imports/map/act_04_12_01.lua",
+                "root": "heiyue",
+                "size": 34885
+            },
+            {
+                "count": 7,
+                "hash": "cf5ff270c9ccd798",
+                "path": "src/imports/table/map_data.lua",
+                "root": "heiyue",
+                "select": "map_key=act_04_12_01"
+            },
+            {
+                "count": 0,
+                "hash": "ccab0b28617f1f56",
+                "path": "src/imports/table/map_room.lua,src/imports/table/map_room2.lua",
+                "root": "heiyue",
+                "select": "map_data_id in map_data(map_key=act_04_12_01).id; fields id,map_data_id"
+            },
+            {
+                "count": 2,
+                "hash": "01d220e6cd296d5a",
+                "path": "src/imports/spines.lua",
+                "root": "heiyue",
+                "select": "uuids referenced by scene"
+            }
+        ],
+        "outputHash": "f7d41f0cb4455e08",
+        "params": {
+            "layerVersion": 2
+        },
+        "runtime": "Lua 5.4",
+        "schema": 1,
+        "unit": {
+            "path": "mugen/map/act_04_12_01.layer",
+            "root": "content"
+        }
+    },
+    "plugins": {
+        "shape": {
+            "nextShapeSerial": 2,
+            "selectedShapeId": "",
+            "shapes": [
+                {
+                    "color": {
+                        "a": 0.3,
+                        "b": 0.35,
+                        "g": 0.85,
+                        "r": 0.2
+                    },
+                    "id": "shape_1",
+                    "locked": false,
+                    "name": "range",
+                    "opacity": 160,
+                    "points": [],
+                    "position": {
+                        "x": 838,
+                        "y": 121
+                    },
+                    "properties": [
+                        {
+                            "key": "kind",
+                            "type": "String",
+                            "value": "moveRange"
+                        },
+                        {
+                            "key": "index",
+                            "type": "Int",
+                            "value": 1
+                        }
+                    ],
+                    "radius": 50,
+                    "rotation": 0,
+                    "segments": 32,
+                    "size": {
+                        "height": 222,
+                        "width": 1534
+                    },
+                    "strokeColor": {
+                        "a": 1,
+                        "b": 0.25,
+                        "g": 0.65,
+                        "r": 0.1
+                    },
+                    "type": "Rectangle",
+                    "visible": true
+                }
+            ]
+        }
+    },
+    "root": {
+        "anchor": {
+            "x": 0,
+            "y": 0
+        },
+        "children": [
+            {
+                "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_1",
+                "locked": false,
+                "name": "meta",
+                "note": "",
+                "object": {
+                    "note": "map meta (soundId / parallax)",
+                    "noteColor": {
+                        "a": 1,
+                        "b": 0.98,
+                        "g": 0.59,
+                        "r": 0.26
+                    },
+                    "noteFontSize": 24,
+                    "noteOutlineColor": {
+                        "a": 1,
+                        "b": 0.08,
+                        "g": 0.06,
+                        "r": 0.05
+                    },
+                    "noteOutlineEnabled": true,
+                    "noteOutlineSize": 2,
+                    "previewAtlasPath": "",
+                    "previewFrameName": "",
+                    "previewImagePath": "",
+                    "previewSourceType": "Texture",
+                    "properties": [
+                        {
+                            "key": "kind",
+                            "type": "String",
+                            "value": "meta"
+                        },
+                        {
+                            "key": "soundId",
+                            "type": "Int",
+                            "value": 1021
+                        },
+                        {
+                            "key": "distantOffsetX",
+                            "type": "Float",
+                            "value": 0.5
+                        },
+                        {
+                            "key": "distantOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "middleOffsetX",
+                            "type": "Float",
+                            "value": 0.3
+                        },
+                        {
+                            "key": "middleOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "nearbyOffsetX",
+                            "type": "Float",
+                            "value": 0.1
+                        },
+                        {
+                            "key": "nearbyOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "caseOffsetX",
+                            "type": "Float",
+                            "value": -0.03
+                        },
+                        {
+                            "key": "caseOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "lightOffsetX",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "lightOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        }
+                    ]
+                },
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 1,
+                    "width": 1
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Object",
+                "visible": false
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_2",
+                "locked": false,
+                "name": "distant",
+                "note": "远景",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1632
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_3",
+                "locked": false,
+                "name": "middle",
+                "note": "中景",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1632
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_5",
+                        "locked": false,
+                        "name": "sn",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1406,
+                            "y": 431
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": -0.8,
+                            "y": 0.8
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Y-bei jing",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_6",
+                        "locked": false,
+                        "name": "sn",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 742,
+                            "y": 431
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": -0.8,
+                            "y": 0.8
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Y-bei jing",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_4",
+                "locked": false,
+                "name": "nearby",
+                "note": "近景",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1632
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_8",
+                        "locked": false,
+                        "name": "dm",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 800,
+                            "y": 323
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "5-di mian",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_9",
+                        "locked": false,
+                        "name": "tc",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1536,
+                            "y": 251
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-hong se tui che",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_10",
+                        "locked": false,
+                        "name": "tc",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1039,
+                            "y": 255
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-hong se tui che",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_11",
+                        "locked": false,
+                        "name": "tc",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1195,
+                            "y": 251
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-hong se tui che",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_12",
+                        "locked": false,
+                        "name": "tc",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 98,
+                            "y": 270
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-xiang zi01",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_13",
+                        "locked": false,
+                        "name": "tc",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 188,
+                            "y": 268
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z- mie huo qi",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_14",
+                        "locked": false,
+                        "name": "tc",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 772,
+                            "y": 259
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-xiang zi03",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_15",
+                        "locked": false,
+                        "name": "tc",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 709,
+                            "y": 262
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-xiang zi03",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_16",
+                        "locked": false,
+                        "name": "tc",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 793,
+                            "y": 252
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-xiang zi02",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_17",
+                        "locked": false,
+                        "name": "tc",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 282,
+                            "y": 268
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-xiang zi01",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_18",
+                        "locked": false,
+                        "name": "actor_pos",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1494,
+                            "y": 129
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "",
+                            "atlasPath": "mugen/spine/map/ditu_tx_color.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_color.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_7",
+                "locked": false,
+                "name": "ground",
+                "note": "地面",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1632
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_19",
+                "locked": false,
+                "name": "region",
+                "note": "逻辑区",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1632
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_20",
+                "locked": false,
+                "name": "trigger",
+                "note": "触发器",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1632
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_21",
+                "locked": false,
+                "name": "entity",
+                "note": "实体",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1632
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_23",
+                        "locked": false,
+                        "name": "jz",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 887,
+                            "y": 629
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": -1,
+                            "y": 0.7
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Q-tie jiazi",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_24",
+                        "locked": false,
+                        "name": "db",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 53,
+                            "y": 650
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Q-diao bi",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_25",
+                        "locked": false,
+                        "name": "jz",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 950,
+                            "y": 599
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": -1.2,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Q-tie jiazi",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_26",
+                        "locked": false,
+                        "name": "jz",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1412,
+                            "y": 59
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Q-huo jia03",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_27",
+                        "locked": false,
+                        "name": "jz",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 994,
+                            "y": 59
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Q-huo jia03",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_28",
+                        "locked": false,
+                        "name": "jz",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 114,
+                            "y": -5
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1.5,
+                            "y": 1.5
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-you qi tong",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_29",
+                        "locked": false,
+                        "name": "jz",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 225,
+                            "y": -5
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1.5,
+                            "y": 1.5
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-you qi tong",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_30",
+                        "locked": false,
+                        "name": "jz",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 309,
+                            "y": -5
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1.5,
+                            "y": 1.5
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-you qi tong",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_31",
+                        "locked": false,
+                        "name": "jz",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 524,
+                            "y": -5
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1.5,
+                            "y": 1.5
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-you qi tong",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_32",
+                        "locked": false,
+                        "name": "jz",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 440,
+                            "y": -5
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1.5,
+                            "y": 1.5
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "Z-you qi tong",
+                            "atlasPath": "mugen/spine/map/ditu_cangku_shinei.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_cangku_shinei.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_22",
+                "locked": false,
+                "name": "case",
+                "note": "前景遮罩",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1632
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_33",
+                "locked": false,
+                "name": "light",
+                "note": "灯光特效",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1632
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            }
+        ],
+        "color": {
+            "a": 1,
+            "b": 1,
+            "g": 1,
+            "r": 1
+        },
+        "drawFill": false,
+        "id": "root",
+        "locked": false,
+        "name": "Root",
+        "note": "",
+        "opacity": 255,
+        "position": {
+            "x": 0,
+            "y": 0
+        },
+        "positionZ": 0,
+        "rotation": 0,
+        "scale": {
+            "x": 1,
+            "y": 1
+        },
+        "size": {
+            "height": 645,
+            "width": 1632
+        },
+        "skew": {
+            "x": 0,
+            "y": 0
+        },
+        "type": "Node",
+        "visible": true
+    },
+    "type": "layer",
+    "version": 2
+}

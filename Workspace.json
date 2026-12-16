@@ -2,6 +2,7 @@
     "mounts": [
         { "id": "box", "directory": "Assets/mugen/box", "point": "/mugen/box", "writable": true },
         { "id": "motion", "directory": "Assets/mugen/motion", "point": "/mugen/motion", "writable": true },
+        { "id": "map", "directory": "Assets/mugen/map", "point": "/mugen/map", "writable": true },
         { "id": "ai_trees", "directory": "Assets/mugen/ai_trees", "point": "/mugen/ai_trees", "writable": true },
         { "id": "content", "directory": "../AxmolFighter-Client/Content", "point": "/", "writable": false }
     ]

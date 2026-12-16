@@ -4,11 +4,11 @@
 
 ## 资源工作空间
 
-默认从 [Workspace.json](Workspace.json) 加载挂载列表，目录相对配置文件解析。客户端 `Content` 在 `/` 下只读，`Assets/mugen/` 下的 `box`、`motion` 和 `ai_trees` 分别挂在 `/mugen/` 下的同名目录，允许编辑。编辑器自己的字体和界面资源仍由原生搜索路径加载。
+默认从 [Workspace.json](Workspace.json) 加载挂载列表，目录相对配置文件解析。客户端 `Content` 在 `/` 下只读，`Assets/mugen/` 下的 `box`、`motion`、`map` 和 `ai_trees` 分别挂在 `/mugen/` 下的同名目录，允许编辑。地图 `.layer` 的唯一源文件位于 `Assets/mugen/map`；发布游戏数据时会校验并同步到客户端 `Content/mugen/map`，运行时仍从 VFS `/mugen/map` 加载发布副本。编辑器自己的字体和界面资源仍由原生搜索路径加载。
 
 在设置的 Workspace 中增删、排序挂载点并设置读写权限，排在前面的同名资源优先。点击 Apply 时若有未保存的文档，可选择保存、放弃或取消。应用后刷新工作空间，无需重启。个人挂载列表写入 `Workspace.local.json`，不提交到 Git。资产浏览器可切换合并视图和单独挂载点，检查同名文件来源。只读文件需先调整挂载权限才能编辑。已有资产写回原位置，新建资产有多个可写位置时选择目标。
 
-`Source/workspace` 和 `Source/3rd/vfs` 同时编入编辑器和配置转换器。生成及打包参见 [转换器说明](../AxmolFighter-Tools/config_converter/README.md#avatarbin-打包)。
+`Source/workspace` 和 `Source/3rd/vfs` 同时编入编辑器和配置转换器。生成及发布参见 [转换器说明](../AxmolFighter-Tools/config_converter/README.md#游戏数据发布)。
 
 ## 怪物行为树
 

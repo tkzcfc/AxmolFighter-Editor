@@ -1,0 +1,2270 @@
+{
+    "_gen_meta_": {
+        "generator": "config_converter.map-convert",
+        "generatorVersion": 1,
+        "hash": "xxh64",
+        "inputs": [
+            {
+                "hash": "e81f509aed32a044",
+                "path": "src/imports/map/act_01_04_04.lua",
+                "root": "heiyue",
+                "size": 45953
+            },
+            {
+                "count": 2,
+                "hash": "c6c7e7a7152cb2b9",
+                "path": "src/imports/table/map_data.lua",
+                "root": "heiyue",
+                "select": "map_key=act_01_04_04"
+            },
+            {
+                "count": 11,
+                "hash": "b09c4305153f13f8",
+                "path": "src/imports/table/map_room.lua,src/imports/table/map_room2.lua",
+                "root": "heiyue",
+                "select": "map_data_id in map_data(map_key=act_01_04_04).id; fields id,map_data_id"
+            },
+            {
+                "count": 5,
+                "hash": "43e9ec3bf3a1cb55",
+                "path": "src/imports/spines.lua",
+                "root": "heiyue",
+                "select": "uuids referenced by scene"
+            }
+        ],
+        "outputHash": "91cea0e4bbe4b614",
+        "params": {
+            "layerVersion": 2
+        },
+        "runtime": "Lua 5.4",
+        "schema": 1,
+        "unit": {
+            "path": "mugen/map/act_01_04_04.layer",
+            "root": "content"
+        }
+    },
+    "plugins": {
+        "shape": {
+            "nextShapeSerial": 2,
+            "selectedShapeId": "",
+            "shapes": [
+                {
+                    "color": {
+                        "a": 0.3,
+                        "b": 0.35,
+                        "g": 0.85,
+                        "r": 0.2
+                    },
+                    "id": "shape_1",
+                    "locked": false,
+                    "name": "range",
+                    "opacity": 160,
+                    "points": [],
+                    "position": {
+                        "x": 947.5,
+                        "y": 135
+                    },
+                    "properties": [
+                        {
+                            "key": "kind",
+                            "type": "String",
+                            "value": "moveRange"
+                        },
+                        {
+                            "key": "index",
+                            "type": "Int",
+                            "value": 1
+                        }
+                    ],
+                    "radius": 50,
+                    "rotation": 0,
+                    "segments": 32,
+                    "size": {
+                        "height": 226,
+                        "width": 1845
+                    },
+                    "strokeColor": {
+                        "a": 1,
+                        "b": 0.25,
+                        "g": 0.65,
+                        "r": 0.1
+                    },
+                    "type": "Rectangle",
+                    "visible": true
+                }
+            ]
+        }
+    },
+    "root": {
+        "anchor": {
+            "x": 0,
+            "y": 0
+        },
+        "children": [
+            {
+                "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_1",
+                "locked": false,
+                "name": "meta",
+                "note": "",
+                "object": {
+                    "note": "map meta (soundId / parallax)",
+                    "noteColor": {
+                        "a": 1,
+                        "b": 0.98,
+                        "g": 0.59,
+                        "r": 0.26
+                    },
+                    "noteFontSize": 24,
+                    "noteOutlineColor": {
+                        "a": 1,
+                        "b": 0.08,
+                        "g": 0.06,
+                        "r": 0.05
+                    },
+                    "noteOutlineEnabled": true,
+                    "noteOutlineSize": 2,
+                    "previewAtlasPath": "",
+                    "previewFrameName": "",
+                    "previewImagePath": "",
+                    "previewSourceType": "Texture",
+                    "properties": [
+                        {
+                            "key": "kind",
+                            "type": "String",
+                            "value": "meta"
+                        },
+                        {
+                            "key": "soundId",
+                            "type": "Int",
+                            "value": 1020
+                        },
+                        {
+                            "key": "distantOffsetX",
+                            "type": "Float",
+                            "value": 0.5
+                        },
+                        {
+                            "key": "distantOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "middleOffsetX",
+                            "type": "Float",
+                            "value": 0.3
+                        },
+                        {
+                            "key": "middleOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "nearbyOffsetX",
+                            "type": "Float",
+                            "value": 0.1
+                        },
+                        {
+                            "key": "nearbyOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "caseOffsetX",
+                            "type": "Float",
+                            "value": -0.03
+                        },
+                        {
+                            "key": "caseOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "lightOffsetX",
+                            "type": "Float",
+                            "value": 0
+                        },
+                        {
+                            "key": "lightOffsetY",
+                            "type": "Float",
+                            "value": 0
+                        }
+                    ]
+                },
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 1,
+                    "width": 1
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Object",
+                "visible": false
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_3",
+                        "locked": false,
+                        "name": "ditu_tx_wuyun",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": -646,
+                            "y": 508
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "wuyun",
+                            "atlasPath": "mugen/spine/map/ditu_tx_wuyun.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_wuyun.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_4",
+                        "locked": false,
+                        "name": "ditu_tx_wuyun",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 129,
+                            "y": 540
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "shandian",
+                            "atlasPath": "mugen/spine/map/ditu_tx_wuyun.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_wuyun.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_2",
+                "locked": false,
+                "name": "distant",
+                "note": "远景",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1910
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_6",
+                        "locked": false,
+                        "name": "lq",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1377,
+                            "y": 339
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": -1.06,
+                            "y": 1.06
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "middle_louqun1",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_7",
+                        "locked": false,
+                        "name": "lq",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1396,
+                            "y": 401
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1.12
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "middle_fog",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_8",
+                        "locked": false,
+                        "name": "lq",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 691,
+                            "y": 343
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1.12
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "middle_fog",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_5",
+                "locked": false,
+                "name": "middle",
+                "note": "中景",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1910
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_10",
+                        "locked": false,
+                        "name": "ditu_tx_fire",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1488,
+                            "y": 339
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "houhuo2",
+                            "atlasPath": "mugen/spine/map/ditu_tx_fire.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_fire.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_11",
+                        "locked": false,
+                        "name": "lou",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 319,
+                            "y": 431
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1.18,
+                            "y": 1.16
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_lou5",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_12",
+                        "locked": false,
+                        "name": "trees",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1681,
+                            "y": 335
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "middle_shu_1",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_13",
+                        "locked": false,
+                        "name": "trees",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 655,
+                            "y": 358
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "middle_shu_1",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_14",
+                        "locked": false,
+                        "name": "lou",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1581,
+                            "y": 325
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "nearby_rock1",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_9",
+                "locked": false,
+                "name": "nearby",
+                "note": "近景",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1910
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_16",
+                        "locked": false,
+                        "name": "floor",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 450,
+                            "y": 106
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_ground",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_17",
+                        "locked": false,
+                        "name": "floor",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1380,
+                            "y": 106
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1.17,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_ground",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_18",
+                        "locked": false,
+                        "name": "ditu_feixu_shiwai",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 953,
+                            "y": 111
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_liefeng",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_19",
+                        "locked": false,
+                        "name": "lg",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 217,
+                            "y": 302
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_langan_1",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_20",
+                        "locked": false,
+                        "name": "lg",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 788,
+                            "y": 302
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_langan_1",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_21",
+                        "locked": false,
+                        "name": "ditu_feixu_shiwai",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 309,
+                            "y": 235
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_groundrock_2",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_22",
+                        "locked": false,
+                        "name": "lg",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1726,
+                            "y": 302
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_langan_1",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_23",
+                        "locked": false,
+                        "name": "rock",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 491,
+                            "y": 306
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_langan_rock_2",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_24",
+                        "locked": false,
+                        "name": "rock",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1052,
+                            "y": 306
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_langan_rock_1",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_25",
+                        "locked": false,
+                        "name": "qiwu",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 96.8,
+                            "y": 268.4
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_rock3",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_26",
+                        "locked": false,
+                        "name": "car",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1802,
+                            "y": 324
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_car1",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_27",
+                        "locked": false,
+                        "name": "ludeng",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1464,
+                            "y": 462
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_ludeng2",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_28",
+                        "locked": false,
+                        "name": "tx_rain",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 624,
+                            "y": 120
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 2.06,
+                            "y": 2.06
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_rain_ani2",
+                            "atlasPath": "mugen/spine/map/tx_rain.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/tx_rain.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_29",
+                        "locked": false,
+                        "name": "tx_rain",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1387,
+                            "y": 120
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 2.06,
+                            "y": 2.06
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_rain_ani2",
+                            "atlasPath": "mugen/spine/map/tx_rain.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/tx_rain.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_30",
+                        "locked": false,
+                        "name": "tx_rain",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 806,
+                            "y": 241
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 3.13,
+                            "y": 1.4
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_rain_ani",
+                            "atlasPath": "mugen/spine/map/tx_rain.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/tx_rain.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_31",
+                        "locked": false,
+                        "name": "tx_rain",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1055.5,
+                            "y": 256.2
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1.98,
+                            "y": 0.89
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "ground_rain_ani",
+                            "atlasPath": "mugen/spine/map/tx_rain.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/tx_rain.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_32",
+                        "locked": false,
+                        "name": "ditu_tx_color",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 934,
+                            "y": 311
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "rain",
+                            "atlasPath": "mugen/spine/map/ditu_tx_color.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_tx_color.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_15",
+                "locked": false,
+                "name": "ground",
+                "note": "地面",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1910
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_33",
+                "locked": false,
+                "name": "region",
+                "note": "逻辑区",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1910
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_34",
+                "locked": false,
+                "name": "trigger",
+                "note": "触发器",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1910
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_35",
+                "locked": false,
+                "name": "entity",
+                "note": "实体",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1910
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_37",
+                        "locked": false,
+                        "name": "grass",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 68,
+                            "y": 41
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "case_kucao",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_38",
+                        "locked": false,
+                        "name": "wood",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 342,
+                            "y": -30
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": -2.39,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "case_langan",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_39",
+                        "locked": false,
+                        "name": "wood",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1063,
+                            "y": -30
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": -2.39,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "case_langan",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_40",
+                        "locked": false,
+                        "name": "wood",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1796,
+                            "y": -30
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": -2.39,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "case_langan",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": false,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    },
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_41",
+                        "locked": false,
+                        "name": "grass",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 1741,
+                            "y": 41
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "case_kucao",
+                            "atlasPath": "mugen/spine/map/ditu_feixu_shiwai.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/ditu_feixu_shiwai.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_36",
+                "locked": false,
+                "name": "case",
+                "note": "前景遮罩",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1910
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            },
+            {
+                "anchor": {
+                    "x": 0,
+                    "y": 0
+                },
+                "children": [
+                    {
+                        "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                        },
+                        "children": [],
+                        "color": {
+                            "a": 1,
+                            "b": 1,
+                            "g": 1,
+                            "r": 1
+                        },
+                        "id": "node_43",
+                        "locked": false,
+                        "name": "tx_rain",
+                        "note": "",
+                        "opacity": 255,
+                        "position": {
+                            "x": 770,
+                            "y": 401
+                        },
+                        "positionZ": 0,
+                        "rotation": 0,
+                        "scale": {
+                            "x": 1.58,
+                            "y": 1
+                        },
+                        "size": {
+                            "height": 100,
+                            "width": 100
+                        },
+                        "skew": {
+                            "x": 0,
+                            "y": 0
+                        },
+                        "spine": {
+                            "animationName": "front_rain_ani",
+                            "atlasPath": "mugen/spine/map/tx_rain.atlas",
+                            "autoSize": true,
+                            "debugBones": false,
+                            "debugMeshes": false,
+                            "debugSlots": false,
+                            "jsonPath": "mugen/spine/map/tx_rain.skel",
+                            "loop": true,
+                            "skinName": "",
+                            "timeScale": 1
+                        },
+                        "type": "Spine",
+                        "visible": true
+                    }
+                ],
+                "color": {
+                    "a": 1,
+                    "b": 1,
+                    "g": 1,
+                    "r": 1
+                },
+                "drawFill": false,
+                "id": "node_42",
+                "locked": false,
+                "name": "light",
+                "note": "灯光特效",
+                "opacity": 255,
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "positionZ": 0,
+                "rotation": 0,
+                "scale": {
+                    "x": 1,
+                    "y": 1
+                },
+                "size": {
+                    "height": 645,
+                    "width": 1910
+                },
+                "skew": {
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "Node",
+                "visible": true
+            }
+        ],
+        "color": {
+            "a": 1,
+            "b": 1,
+            "g": 1,
+            "r": 1
+        },
+        "drawFill": false,
+        "id": "root",
+        "locked": false,
+        "name": "Root",
+        "note": "",
+        "opacity": 255,
+        "position": {
+            "x": 0,
+            "y": 0
+        },
+        "positionZ": 0,
+        "rotation": 0,
+        "scale": {
+            "x": 1,
+            "y": 1
+        },
+        "size": {
+            "height": 645,
+            "width": 1910
+        },
+        "skew": {
+            "x": 0,
+            "y": 0
+        },
+        "type": "Node",
+        "visible": true
+    },
+    "type": "layer",
+    "version": 2
+}
