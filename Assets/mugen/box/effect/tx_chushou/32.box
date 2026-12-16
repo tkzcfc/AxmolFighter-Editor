@@ -15012,21 +15012,6 @@
                             "z": 455
                         }
                     }
-                },
-                {
-                    "timeMs": 999,
-                    "box": {
-                        "pos": {
-                            "x": -186,
-                            "y": -151,
-                            "z": -29
-                        },
-                        "size": {
-                            "x": 487,
-                            "y": 302,
-                            "z": 455
-                        }
-                    }
                 }
             ]
         }
@@ -15035,7 +15020,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -15043,7 +15028,93 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 302,
-            "depthPosY": -151
+            "depthPosY": -151,
+            "animationDepths": [
+                {
+                    "animation": "10",
+                    "depthY": 302,
+                    "depthPosY": -151,
+                    "sourceId": 500780,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "12",
+                    "depthY": 302,
+                    "depthPosY": -151,
+                    "sourceId": 500790,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "14",
+                    "depthY": 302,
+                    "depthPosY": -151,
+                    "sourceId": 500800,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16",
+                    "depthY": 302,
+                    "depthPosY": -151,
+                    "sourceId": 500810,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "18",
+                    "depthY": 604,
+                    "depthPosY": -302,
+                    "sourceId": 500820,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "2",
+                    "depthY": 302,
+                    "depthPosY": -151,
+                    "sourceId": 500760,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "22",
+                    "depthY": 302,
+                    "depthPosY": -151,
+                    "sourceId": 500860,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "26",
+                    "depthY": 302,
+                    "depthPosY": -151,
+                    "sourceId": 500890,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "28",
+                    "depthY": 604,
+                    "depthPosY": -302,
+                    "sourceId": 500821,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "30",
+                    "depthY": 302,
+                    "depthPosY": -151,
+                    "sourceId": 500870,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "32",
+                    "depthY": 302,
+                    "depthPosY": -151,
+                    "sourceId": 500880,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "8",
+                    "depthY": 302,
+                    "depthPosY": -151,
+                    "sourceId": 500770,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",
@@ -15068,6 +15139,6 @@
             "index": 11,
             "count": 12
         },
-        "outputHash": "be596e85d23226af"
+        "outputHash": "508a7c92bf89526a"
     }
 }

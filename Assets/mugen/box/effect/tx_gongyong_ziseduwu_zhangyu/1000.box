@@ -18,12 +18,12 @@
                     "box": {
                         "pos": {
                             "x": -2681,
-                            "y": -80,
+                            "y": -1000,
                             "z": -1206
                         },
                         "size": {
                             "x": 5382,
-                            "y": 160,
+                            "y": 2000,
                             "z": 2673
                         }
                     }
@@ -35,7 +35,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -43,7 +43,37 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 160,
-            "depthPosY": -80
+            "depthPosY": -80,
+            "animationDepths": [
+                {
+                    "animation": "0",
+                    "depthY": 120,
+                    "depthPosY": -60,
+                    "sourceId": 300007,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "1000",
+                    "depthY": 2000,
+                    "depthPosY": -1000,
+                    "sourceId": 700082,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "2",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 120900,
+                    "distinctDepths": 3
+                },
+                {
+                    "animation": "4",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 700080,
+                    "distinctDepths": 2
+                }
+            ]
         },
         "unit": {
             "root": "content",
@@ -68,6 +98,6 @@
             "index": 3,
             "count": 4
         },
-        "outputHash": "2c9dca8eebd4f508"
+        "outputHash": "7f65fd7ddc117139"
     }
 }

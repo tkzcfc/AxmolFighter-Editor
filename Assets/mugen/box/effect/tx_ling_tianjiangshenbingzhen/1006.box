@@ -1070,7 +1070,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -1078,7 +1078,422 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 47,
-            "depthPosY": -23
+            "depthPosY": -23,
+            "animationDepths": [
+                {
+                    "animation": "0",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970710,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "10",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970760,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "100",
+                    "depthY": 118,
+                    "depthPosY": -59,
+                    "sourceId": 971210,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "1000",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971610,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "1002",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971620,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "1004",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971630,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "1006",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971770,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "1008",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971780,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "102",
+                    "depthY": 118,
+                    "depthPosY": -59,
+                    "sourceId": 971220,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "104",
+                    "depthY": 118,
+                    "depthPosY": -59,
+                    "sourceId": 971230,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "106",
+                    "depthY": 118,
+                    "depthPosY": -59,
+                    "sourceId": 971240,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "12",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970770,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "14",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970780,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970790,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "18",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970800,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "2",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970720,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "20",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970810,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "22",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970820,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "24",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970830,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "26",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970840,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "28",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970850,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "30",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970860,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "32",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970870,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "34",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970880,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "36",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970890,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "38",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970900,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "4",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970730,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "40",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970910,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "42",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970920,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "44",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970930,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "46",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970940,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "48",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970950,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "50",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970960,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "52",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970970,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "54",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970980,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "56",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970990,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "58",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971000,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "6",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970740,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "60",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971010,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "62",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971020,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "64",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971030,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "66",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971040,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "68",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971050,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "70",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971060,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "72",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971070,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "74",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971080,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "76",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971090,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "78",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971100,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "8",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 970750,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "80",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971110,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "82",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971120,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "84",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971130,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "86",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971140,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "88",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971150,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "90",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971160,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "92",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971170,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "94",
+                    "depthY": 47,
+                    "depthPosY": -23,
+                    "sourceId": 971180,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "96",
+                    "depthY": 118,
+                    "depthPosY": -59,
+                    "sourceId": 971190,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "98",
+                    "depthY": 118,
+                    "depthPosY": -59,
+                    "sourceId": 971200,
+                    "distinctDepths": 2
+                }
+            ]
         },
         "unit": {
             "root": "content",

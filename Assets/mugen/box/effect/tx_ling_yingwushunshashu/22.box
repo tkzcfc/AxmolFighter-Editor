@@ -18,12 +18,12 @@
                     "box": {
                         "pos": {
                             "x": 31,
-                            "y": -60,
+                            "y": -20,
                             "z": 34
                         },
                         "size": {
                             "x": 31,
-                            "y": 120,
+                            "y": 40,
                             "z": 29
                         }
                     }
@@ -35,7 +35,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -43,7 +43,100 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 120,
-            "depthPosY": -60
+            "depthPosY": -60,
+            "animationDepths": [
+                {
+                    "animation": "0",
+                    "depthY": 120,
+                    "depthPosY": -60,
+                    "sourceId": 960610,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "10",
+                    "depthY": 120,
+                    "depthPosY": -60,
+                    "sourceId": 802216,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "14",
+                    "depthY": 120,
+                    "depthPosY": -60,
+                    "sourceId": 802217,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16",
+                    "depthY": 120,
+                    "depthPosY": -60,
+                    "sourceId": 960650,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "18",
+                    "depthY": 120,
+                    "depthPosY": -60,
+                    "sourceId": 802215,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "2",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 3001000,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "20",
+                    "depthY": 120,
+                    "depthPosY": -60,
+                    "sourceId": 960641,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "22",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 3001001,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "24",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 3001050,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "26",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 3001051,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "28",
+                    "depthY": 120,
+                    "depthPosY": -60,
+                    "sourceId": 802214,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "4",
+                    "depthY": 120,
+                    "depthPosY": -60,
+                    "sourceId": 960630,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "6",
+                    "depthY": 120,
+                    "depthPosY": -60,
+                    "sourceId": 802213,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",
@@ -68,6 +161,6 @@
             "index": 10,
             "count": 14
         },
-        "outputHash": "2986d562c0c7600b"
+        "outputHash": "1fc1223012e63497"
     }
 }

@@ -1044,7 +1044,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -1052,7 +1052,44 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 40,
-            "depthPosY": -20
+            "depthPosY": -20,
+            "animationDepths": [
+                {
+                    "animation": "0",
+                    "depthY": 30,
+                    "depthPosY": -15,
+                    "sourceId": 100300,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "10",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 500430,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "14",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 500290,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "2",
+                    "depthY": 30,
+                    "depthPosY": -15,
+                    "sourceId": 100310,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "4",
+                    "depthY": 30,
+                    "depthPosY": -15,
+                    "sourceId": 100320,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",

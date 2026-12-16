@@ -18,12 +18,12 @@
                     "box": {
                         "pos": {
                             "x": -669,
-                            "y": -80,
+                            "y": -160,
                             "z": -461
                         },
                         "size": {
                             "x": 2398,
-                            "y": 160,
+                            "y": 320,
                             "z": 714
                         }
                     }
@@ -35,7 +35,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -43,7 +43,93 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 160,
-            "depthPosY": -80
+            "depthPosY": -80,
+            "animationDepths": [
+                {
+                    "animation": "10000",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020007,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16002",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020304,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16004",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020305,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16008",
+                    "depthY": 240,
+                    "depthPosY": -120,
+                    "sourceId": 4020309,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16010",
+                    "depthY": 320,
+                    "depthPosY": -160,
+                    "sourceId": 4020312,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16012",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020313,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16014",
+                    "depthY": 320,
+                    "depthPosY": -160,
+                    "sourceId": 4020363,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16016",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020364,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16018",
+                    "depthY": 320,
+                    "depthPosY": -160,
+                    "sourceId": 4020365,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16020",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020366,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "17000",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020402,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "18002",
+                    "depthY": 400,
+                    "depthPosY": -200,
+                    "sourceId": 4020502,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",
@@ -68,6 +154,6 @@
             "index": 8,
             "count": 16
         },
-        "outputHash": "4267de5ffad90179"
+        "outputHash": "c88855880c9ba68e"
     }
 }

@@ -3002,21 +3002,6 @@
                     "timeMs": 199,
                     "box": {
                         "pos": {
-                            "x": -5,
-                            "y": -20,
-                            "z": 857
-                        },
-                        "size": {
-                            "x": 38,
-                            "y": 40,
-                            "z": 37
-                        }
-                    }
-                },
-                {
-                    "timeMs": 199,
-                    "box": {
-                        "pos": {
                             "x": 0,
                             "y": -20,
                             "z": 885
@@ -3035,7 +3020,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -3043,7 +3028,37 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 40,
-            "depthPosY": -20
+            "depthPosY": -20,
+            "animationDepths": [
+                {
+                    "animation": "0",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 930071,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 930072,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "2",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 931070,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "4",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 930073,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",
@@ -3068,6 +3083,6 @@
             "index": 6,
             "count": 9
         },
-        "outputHash": "17fda2da48770833"
+        "outputHash": "143a897d5a14f299"
     }
 }

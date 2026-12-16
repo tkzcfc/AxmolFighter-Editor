@@ -1009,21 +1009,6 @@
                 },
                 {
                     "timeMs": 333,
-                    "box": {
-                        "pos": {
-                            "x": -3,
-                            "y": -20,
-                            "z": -1
-                        },
-                        "size": {
-                            "x": 6,
-                            "y": 40,
-                            "z": 6
-                        }
-                    }
-                },
-                {
-                    "timeMs": 333,
                     "box": null
                 }
             ]
@@ -1033,7 +1018,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -1041,7 +1026,30 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 40,
-            "depthPosY": -20
+            "depthPosY": -20,
+            "animationDepths": [
+                {
+                    "animation": "0",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 272,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "2",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 273,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "4",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 274,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",
@@ -1066,6 +1074,6 @@
             "index": 0,
             "count": 3
         },
-        "outputHash": "241a95e2eb635e48"
+        "outputHash": "5686deee75b03819"
     }
 }

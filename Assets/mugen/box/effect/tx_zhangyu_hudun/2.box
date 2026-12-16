@@ -4512,21 +4512,6 @@
                             "z": 128
                         }
                     }
-                },
-                {
-                    "timeMs": 299,
-                    "box": {
-                        "pos": {
-                            "x": -63,
-                            "y": -12,
-                            "z": -65
-                        },
-                        "size": {
-                            "x": 128,
-                            "y": 25,
-                            "z": 128
-                        }
-                    }
                 }
             ]
         }
@@ -4535,7 +4520,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -4543,7 +4528,37 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 25,
-            "depthPosY": -12
+            "depthPosY": -12,
+            "animationDepths": [
+                {
+                    "animation": "2",
+                    "depthY": 25,
+                    "depthPosY": -12,
+                    "sourceId": 116500,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "4",
+                    "depthY": 25,
+                    "depthPosY": -12,
+                    "sourceId": 116510,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "6",
+                    "depthY": 25,
+                    "depthPosY": -12,
+                    "sourceId": 116520,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "8",
+                    "depthY": 25,
+                    "depthPosY": -12,
+                    "sourceId": 116530,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",
@@ -4568,6 +4583,6 @@
             "index": 1,
             "count": 15
         },
-        "outputHash": "245ad52df3bfcec3"
+        "outputHash": "53dae949f7b4d2a3"
     }
 }

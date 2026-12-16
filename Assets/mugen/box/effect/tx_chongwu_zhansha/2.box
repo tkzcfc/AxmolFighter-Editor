@@ -1504,21 +1504,6 @@
                         "pos": {
                             "x": 139,
                             "y": -20,
-                            "z": -139
-                        },
-                        "size": {
-                            "x": 113,
-                            "y": 40,
-                            "z": 219
-                        }
-                    }
-                },
-                {
-                    "timeMs": 99,
-                    "box": {
-                        "pos": {
-                            "x": 139,
-                            "y": -20,
                             "z": -141
                         },
                         "size": {
@@ -1535,7 +1520,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -1543,7 +1528,37 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 40,
-            "depthPosY": -20
+            "depthPosY": -20,
+            "animationDepths": [
+                {
+                    "animation": "0",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 200470,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "2",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 200471,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "4",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 200472,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "6",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 200473,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",
@@ -1568,6 +1583,6 @@
             "index": 1,
             "count": 8
         },
-        "outputHash": "670a9b12a7fe42e2"
+        "outputHash": "c72c0e5fde40de71"
     }
 }

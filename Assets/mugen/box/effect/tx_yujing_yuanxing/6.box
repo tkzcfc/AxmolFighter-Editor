@@ -24,7 +24,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -32,7 +32,58 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 133,
-            "depthPosY": -66
+            "depthPosY": -66,
+            "animationDepths": [
+                {
+                    "animation": "0",
+                    "depthY": 267,
+                    "depthPosY": -133,
+                    "sourceId": 500830,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "10",
+                    "depthY": 133,
+                    "depthPosY": -66,
+                    "sourceId": 111295,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "12",
+                    "depthY": 267,
+                    "depthPosY": -133,
+                    "sourceId": 500910,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16",
+                    "depthY": 133,
+                    "depthPosY": -66,
+                    "sourceId": 510020,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "20",
+                    "depthY": 267,
+                    "depthPosY": -133,
+                    "sourceId": 700081,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "4",
+                    "depthY": 133,
+                    "depthPosY": -66,
+                    "sourceId": 501400,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "8",
+                    "depthY": 133,
+                    "depthPosY": -66,
+                    "sourceId": 111290,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",

@@ -1048,7 +1048,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -1056,7 +1056,58 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 43,
-            "depthPosY": -21
+            "depthPosY": -21,
+            "animationDepths": [
+                {
+                    "animation": "0",
+                    "depthY": 43,
+                    "depthPosY": -21,
+                    "sourceId": 920000,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "10",
+                    "depthY": 43,
+                    "depthPosY": -21,
+                    "sourceId": 920050,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "12",
+                    "depthY": 43,
+                    "depthPosY": -21,
+                    "sourceId": 920060,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "2",
+                    "depthY": 43,
+                    "depthPosY": -21,
+                    "sourceId": 920010,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "4",
+                    "depthY": 43,
+                    "depthPosY": -21,
+                    "sourceId": 920020,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "6",
+                    "depthY": 43,
+                    "depthPosY": -21,
+                    "sourceId": 920030,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "8",
+                    "depthY": 43,
+                    "depthPosY": -21,
+                    "sourceId": 920040,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",

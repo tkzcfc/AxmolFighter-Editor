@@ -43,7 +43,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -51,7 +51,79 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 67,
-            "depthPosY": -33
+            "depthPosY": -33,
+            "animationDepths": [
+                {
+                    "animation": "0",
+                    "depthY": 67,
+                    "depthPosY": -33,
+                    "sourceId": 2113010,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "10",
+                    "depthY": 67,
+                    "depthPosY": -33,
+                    "sourceId": 2113211,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "12",
+                    "depthY": 67,
+                    "depthPosY": -33,
+                    "sourceId": 2113213,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "14",
+                    "depthY": 67,
+                    "depthPosY": -33,
+                    "sourceId": 2113215,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "2",
+                    "depthY": 67,
+                    "depthPosY": -33,
+                    "sourceId": 2113012,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "22",
+                    "depthY": 67,
+                    "depthPosY": -33,
+                    "sourceId": 510071,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "30",
+                    "depthY": 67,
+                    "depthPosY": -33,
+                    "sourceId": 2113030,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "4",
+                    "depthY": 67,
+                    "depthPosY": -33,
+                    "sourceId": 2113011,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "42",
+                    "depthY": 67,
+                    "depthPosY": -33,
+                    "sourceId": 510070,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "8",
+                    "depthY": 67,
+                    "depthPosY": -33,
+                    "sourceId": 2113015,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",

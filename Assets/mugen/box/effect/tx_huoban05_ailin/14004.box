@@ -18,12 +18,12 @@
                     "box": {
                         "pos": {
                             "x": 3,
-                            "y": -80,
+                            "y": -200,
                             "z": 2943
                         },
                         "size": {
                             "x": 197,
-                            "y": 160,
+                            "y": 400,
                             "z": 101
                         }
                     }
@@ -33,12 +33,12 @@
                     "box": {
                         "pos": {
                             "x": -286,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1230,
-                            "y": 160,
+                            "y": 400,
                             "z": 672
                         }
                     }
@@ -48,12 +48,12 @@
                     "box": {
                         "pos": {
                             "x": -305,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1248,
-                            "y": 160,
+                            "y": 400,
                             "z": 673
                         }
                     }
@@ -63,12 +63,12 @@
                     "box": {
                         "pos": {
                             "x": -324,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1266,
-                            "y": 160,
+                            "y": 400,
                             "z": 673
                         }
                     }
@@ -78,12 +78,12 @@
                     "box": {
                         "pos": {
                             "x": -343,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1285,
-                            "y": 160,
+                            "y": 400,
                             "z": 674
                         }
                     }
@@ -93,12 +93,12 @@
                     "box": {
                         "pos": {
                             "x": -362,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1303,
-                            "y": 160,
+                            "y": 400,
                             "z": 675
                         }
                     }
@@ -108,12 +108,12 @@
                     "box": {
                         "pos": {
                             "x": -381,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1321,
-                            "y": 160,
+                            "y": 400,
                             "z": 676
                         }
                     }
@@ -123,12 +123,12 @@
                     "box": {
                         "pos": {
                             "x": -400,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1339,
-                            "y": 160,
+                            "y": 400,
                             "z": 676
                         }
                     }
@@ -138,12 +138,12 @@
                     "box": {
                         "pos": {
                             "x": -419,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1358,
-                            "y": 160,
+                            "y": 400,
                             "z": 677
                         }
                     }
@@ -153,12 +153,12 @@
                     "box": {
                         "pos": {
                             "x": -438,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1376,
-                            "y": 160,
+                            "y": 400,
                             "z": 678
                         }
                     }
@@ -168,12 +168,12 @@
                     "box": {
                         "pos": {
                             "x": -457,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1394,
-                            "y": 160,
+                            "y": 400,
                             "z": 679
                         }
                     }
@@ -183,12 +183,12 @@
                     "box": {
                         "pos": {
                             "x": -476,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1412,
-                            "y": 160,
+                            "y": 400,
                             "z": 679
                         }
                     }
@@ -198,12 +198,12 @@
                     "box": {
                         "pos": {
                             "x": -495,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1431,
-                            "y": 160,
+                            "y": 400,
                             "z": 680
                         }
                     }
@@ -213,12 +213,12 @@
                     "box": {
                         "pos": {
                             "x": -514,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1449,
-                            "y": 160,
+                            "y": 400,
                             "z": 681
                         }
                     }
@@ -228,12 +228,12 @@
                     "box": {
                         "pos": {
                             "x": -533,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1467,
-                            "y": 160,
+                            "y": 400,
                             "z": 681
                         }
                     }
@@ -243,12 +243,12 @@
                     "box": {
                         "pos": {
                             "x": -552,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1486,
-                            "y": 160,
+                            "y": 400,
                             "z": 682
                         }
                     }
@@ -258,12 +258,12 @@
                     "box": {
                         "pos": {
                             "x": -571,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1504,
-                            "y": 160,
+                            "y": 400,
                             "z": 683
                         }
                     }
@@ -273,12 +273,12 @@
                     "box": {
                         "pos": {
                             "x": -590,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1522,
-                            "y": 160,
+                            "y": 400,
                             "z": 684
                         }
                     }
@@ -288,12 +288,12 @@
                     "box": {
                         "pos": {
                             "x": -609,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1540,
-                            "y": 160,
+                            "y": 400,
                             "z": 684
                         }
                     }
@@ -303,12 +303,12 @@
                     "box": {
                         "pos": {
                             "x": -628,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1559,
-                            "y": 160,
+                            "y": 400,
                             "z": 685
                         }
                     }
@@ -318,12 +318,12 @@
                     "box": {
                         "pos": {
                             "x": -647,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1577,
-                            "y": 160,
+                            "y": 400,
                             "z": 686
                         }
                     }
@@ -333,12 +333,12 @@
                     "box": {
                         "pos": {
                             "x": -666,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1595,
-                            "y": 160,
+                            "y": 400,
                             "z": 687
                         }
                     }
@@ -348,12 +348,12 @@
                     "box": {
                         "pos": {
                             "x": -685,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1613,
-                            "y": 160,
+                            "y": 400,
                             "z": 687
                         }
                     }
@@ -363,12 +363,12 @@
                     "box": {
                         "pos": {
                             "x": -704,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1632,
-                            "y": 160,
+                            "y": 400,
                             "z": 688
                         }
                     }
@@ -378,12 +378,12 @@
                     "box": {
                         "pos": {
                             "x": -723,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1650,
-                            "y": 160,
+                            "y": 400,
                             "z": 689
                         }
                     }
@@ -393,12 +393,12 @@
                     "box": {
                         "pos": {
                             "x": -742,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1668,
-                            "y": 160,
+                            "y": 400,
                             "z": 690
                         }
                     }
@@ -408,12 +408,12 @@
                     "box": {
                         "pos": {
                             "x": -761,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1687,
-                            "y": 160,
+                            "y": 400,
                             "z": 690
                         }
                     }
@@ -423,12 +423,12 @@
                     "box": {
                         "pos": {
                             "x": -780,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1705,
-                            "y": 160,
+                            "y": 400,
                             "z": 691
                         }
                     }
@@ -438,12 +438,12 @@
                     "box": {
                         "pos": {
                             "x": -799,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1723,
-                            "y": 160,
+                            "y": 400,
                             "z": 692
                         }
                     }
@@ -453,12 +453,12 @@
                     "box": {
                         "pos": {
                             "x": -818,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1741,
-                            "y": 160,
+                            "y": 400,
                             "z": 693
                         }
                     }
@@ -468,12 +468,12 @@
                     "box": {
                         "pos": {
                             "x": -837,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1760,
-                            "y": 160,
+                            "y": 400,
                             "z": 693
                         }
                     }
@@ -483,12 +483,12 @@
                     "box": {
                         "pos": {
                             "x": -856,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1778,
-                            "y": 160,
+                            "y": 400,
                             "z": 694
                         }
                     }
@@ -498,12 +498,12 @@
                     "box": {
                         "pos": {
                             "x": -875,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1796,
-                            "y": 160,
+                            "y": 400,
                             "z": 695
                         }
                     }
@@ -513,12 +513,12 @@
                     "box": {
                         "pos": {
                             "x": -894,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1814,
-                            "y": 160,
+                            "y": 400,
                             "z": 696
                         }
                     }
@@ -528,12 +528,12 @@
                     "box": {
                         "pos": {
                             "x": -907,
-                            "y": -80,
+                            "y": -200,
                             "z": 85
                         },
                         "size": {
                             "x": 1827,
-                            "y": 160,
+                            "y": 400,
                             "z": 696
                         }
                     }
@@ -543,12 +543,12 @@
                     "box": {
                         "pos": {
                             "x": -808,
-                            "y": -80,
+                            "y": -200,
                             "z": -123
                         },
                         "size": {
                             "x": 2518,
-                            "y": 160,
+                            "y": 400,
                             "z": 896
                         }
                     }
@@ -558,12 +558,12 @@
                     "box": {
                         "pos": {
                             "x": -808,
-                            "y": -80,
+                            "y": -200,
                             "z": -123
                         },
                         "size": {
                             "x": 2480,
-                            "y": 160,
+                            "y": 400,
                             "z": 896
                         }
                     }
@@ -573,12 +573,12 @@
                     "box": {
                         "pos": {
                             "x": 9,
-                            "y": -80,
+                            "y": -200,
                             "z": 3343
                         },
                         "size": {
                             "x": 107,
-                            "y": 160,
+                            "y": 400,
                             "z": 121
                         }
                     }
@@ -590,7 +590,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -598,7 +598,233 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 160,
-            "depthPosY": -80
+            "depthPosY": -80,
+            "animationDepths": [
+                {
+                    "animation": "10000",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020001,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "10002",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020002,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "10004",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020003,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "10006",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020004,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "10008",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020005,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "10010",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020006,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "11000",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020011,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "11002",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020012,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "12000",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020021,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "12002",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020022,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "13000",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020701,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "14000",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020101,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "14002",
+                    "depthY": 560,
+                    "depthPosY": -280,
+                    "sourceId": 4020112,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "14004",
+                    "depthY": 400,
+                    "depthPosY": -200,
+                    "sourceId": 4020102,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "15000",
+                    "depthY": 240,
+                    "depthPosY": -120,
+                    "sourceId": 4020211,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "15002",
+                    "depthY": 240,
+                    "depthPosY": -120,
+                    "sourceId": 4020105,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "15004",
+                    "depthY": 240,
+                    "depthPosY": -120,
+                    "sourceId": 4020203,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "15006",
+                    "depthY": 240,
+                    "depthPosY": -120,
+                    "sourceId": 4020201,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16000",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020302,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16002",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020303,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16004",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020306,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16006",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020307,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16008",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020308,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16010",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020310,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16012",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020311,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "17000",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020401,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "17002",
+                    "depthY": 160,
+                    "depthPosY": -80,
+                    "sourceId": 4020403,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "18002",
+                    "depthY": 480,
+                    "depthPosY": -240,
+                    "sourceId": 4020501,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "18006",
+                    "depthY": 400,
+                    "depthPosY": -200,
+                    "sourceId": 4020604,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "19002",
+                    "depthY": 400,
+                    "depthPosY": -200,
+                    "sourceId": 4020601,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "19004",
+                    "depthY": 400,
+                    "depthPosY": -200,
+                    "sourceId": 4020602,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "19006",
+                    "depthY": 480,
+                    "depthPosY": -240,
+                    "sourceId": 4020603,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",
@@ -623,6 +849,6 @@
             "index": 15,
             "count": 48
         },
-        "outputHash": "9da3b540dfabcf50"
+        "outputHash": "f0359ff5f02fea6d"
     }
 }

@@ -1502,21 +1502,6 @@
                     "timeMs": 99,
                     "box": {
                         "pos": {
-                            "x": -3056,
-                            "y": -30,
-                            "z": -201
-                        },
-                        "size": {
-                            "x": 5989,
-                            "y": 60,
-                            "z": 442
-                        }
-                    }
-                },
-                {
-                    "timeMs": 99,
-                    "box": {
-                        "pos": {
                             "x": -3079,
                             "y": -30,
                             "z": -201
@@ -1535,7 +1520,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -1543,7 +1528,8 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 60,
-            "depthPosY": -30
+            "depthPosY": -30,
+            "animationDepths": []
         },
         "unit": {
             "root": "content",
@@ -1568,6 +1554,6 @@
             "index": 6,
             "count": 19
         },
-        "outputHash": "bfcc89573270bd86"
+        "outputHash": "2655fb628e742ed2"
     }
 }

@@ -18,12 +18,12 @@
                     "box": {
                         "pos": {
                             "x": -337,
-                            "y": -40,
+                            "y": -20,
                             "z": -96
                         },
                         "size": {
                             "x": 672,
-                            "y": 80,
+                            "y": 40,
                             "z": 288
                         }
                     }
@@ -35,7 +35,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -43,7 +43,135 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 80,
-            "depthPosY": -40
+            "depthPosY": -40,
+            "animationDepths": [
+                {
+                    "animation": "0",
+                    "depthY": 80,
+                    "depthPosY": -40,
+                    "sourceId": 116540,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "10",
+                    "depthY": 80,
+                    "depthPosY": -40,
+                    "sourceId": 2029,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "12",
+                    "depthY": 80,
+                    "depthPosY": -40,
+                    "sourceId": 2030,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "14",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 3026,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "16",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 3027,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "18",
+                    "depthY": 400,
+                    "depthPosY": -200,
+                    "sourceId": 103350,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "2",
+                    "depthY": 80,
+                    "depthPosY": -40,
+                    "sourceId": 2026,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "20",
+                    "depthY": 80,
+                    "depthPosY": -40,
+                    "sourceId": 14361,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "22",
+                    "depthY": 80,
+                    "depthPosY": -40,
+                    "sourceId": 14362,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "24",
+                    "depthY": 80,
+                    "depthPosY": -40,
+                    "sourceId": 14363,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "26",
+                    "depthY": 100,
+                    "depthPosY": -50,
+                    "sourceId": 891370,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "28",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 120810,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "30",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 120811,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "32",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 120812,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "34",
+                    "depthY": 40,
+                    "depthPosY": -20,
+                    "sourceId": 120800,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "4",
+                    "depthY": 80,
+                    "depthPosY": -40,
+                    "sourceId": 2027,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "6",
+                    "depthY": 80,
+                    "depthPosY": -40,
+                    "sourceId": 2031,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "8",
+                    "depthY": 80,
+                    "depthPosY": -40,
+                    "sourceId": 2028,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",
@@ -68,6 +196,6 @@
             "index": 16,
             "count": 20
         },
-        "outputHash": "d5138d4201633385"
+        "outputHash": "0993befff2e2df1c"
     }
 }

@@ -512,21 +512,6 @@
                     "timeMs": 533,
                     "box": {
                         "pos": {
-                            "x": -189,
-                            "y": -25,
-                            "z": 18
-                        },
-                        "size": {
-                            "x": 386,
-                            "y": 50,
-                            "z": 383
-                        }
-                    }
-                },
-                {
-                    "timeMs": 533,
-                    "box": {
-                        "pos": {
                             "x": -191,
                             "y": -25,
                             "z": 16
@@ -545,7 +530,7 @@
     "_gen_meta_": {
         "schema": 1,
         "generator": "config_converter.spine-box",
-        "generatorVersion": 3,
+        "generatorVersion": 4,
         "runtime": "spine-c-3.4",
         "hash": "xxh64",
         "params": {
@@ -553,7 +538,30 @@
             "slot": "box2d",
             "sampleFps": 1000,
             "depthY": 50,
-            "depthPosY": -25
+            "depthPosY": -25,
+            "animationDepths": [
+                {
+                    "animation": "0",
+                    "depthY": 50,
+                    "depthPosY": -25,
+                    "sourceId": 50010302,
+                    "distinctDepths": 1
+                },
+                {
+                    "animation": "4",
+                    "depthY": 225,
+                    "depthPosY": -112,
+                    "sourceId": 511072,
+                    "distinctDepths": 2
+                },
+                {
+                    "animation": "6",
+                    "depthY": 50,
+                    "depthPosY": -25,
+                    "sourceId": 510941,
+                    "distinctDepths": 1
+                }
+            ]
         },
         "unit": {
             "root": "content",
@@ -578,6 +586,6 @@
             "index": 3,
             "count": 4
         },
-        "outputHash": "9e9c87d5dbc308b8"
+        "outputHash": "420250c2f6e903c8"
     }
 }
