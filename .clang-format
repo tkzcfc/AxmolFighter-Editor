@@ -5,7 +5,7 @@
 BasedOnStyle: Chromium
 
 # Parse as C++20 (nested templates such as std::vector<std::vector<int>> need no spaces).
-Standard: Cpp20
+Standard: c++20
 
 # Indent 4 spaces at a time.
 IndentWidth: 4

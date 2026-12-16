@@ -30,6 +30,7 @@ public:
 
     void selectTrack(int trackIndex);
     void selectKey(int trackIndex, int keyIndex);
+    void selectKeyAtTime(int timeMs);
     void selectEvent(int eventIndex);
 
 private:

@@ -204,4 +204,17 @@ void BoxEditActions::selectEvent(int eventIndex)
     m_session.selectedTrack = -1;
     m_session.selectedKey = -1;
 }
+
+void BoxEditActions::selectKeyAtTime(int timeMs)
+{
+    if (!hasTrack(m_session.selectedTrack))
+        return;
+    const auto& track = m_document.data().tracks[m_session.selectedTrack];
+    if (track.keys.empty())
+        return;
+    // Use the same active-key rule as playback, including empty keys.
+    const BoxKey* key = resolveBoxKeyAt(track, timeMs);
+    const int index   = key ? static_cast<int>(key - track.keys.data()) : 0;
+    selectKey(m_session.selectedTrack, index);
+}
 }  // namespace editor

@@ -11,6 +11,7 @@
 #include "misc/cpp/imgui_stdlib.h"
 
 #include <algorithm>
+#include <cfloat>
 #include <cstddef>
 #include <cstdint>
 #include <string>
@@ -216,42 +217,92 @@ void drawKeyActions(InspectorFrame frame, int& shiftKeysMs)
 {
     auto& [document, session, actions] = frame;
     ImGui::Text("Keys: %zu", document.data().tracks[session.selectedTrack].keys.size());
-    ImGui::SameLine();
     if (ImGui::Button("Add Key at Playhead") && document.data().duration > 0)
         actions.addKey();
     ImGui::SameLine();
-    ImGui::SetNextItemWidth(90.0f);
-    ImGui::InputInt("##ShiftKeysMs", &shiftKeysMs);
+    if (ImGui::Button("Paste Key at Playhead"))
+        actions.pasteKey(session.selectedTrack);
+
+    ImGui::SetNextItemWidth(120.0f);
+    ImGui::InputInt("Shift (ms)", &shiftKeysMs);
     ImGui::SameLine();
     if (ImGui::Button("Shift Keys") && !document.data().tracks[session.selectedTrack].keys.empty())
     {
         actions.shiftKeys(shiftKeysMs);
         shiftKeysMs = 0;
     }
-
-    if (ImGui::Button("Paste Key at Playhead"))
-        actions.pasteKey(session.selectedTrack);
 }
 
-void drawKeys(InspectorFrame frame)
+void drawKeyNavigation(InspectorFrame frame)
 {
     auto& [document, session, actions] = frame;
-    const auto& keys = document.data().tracks[session.selectedTrack].keys;
-    for (int index = 0; index < static_cast<int>(keys.size()); ++index)
+    const int keyCount                 = static_cast<int>(document.data().tracks[session.selectedTrack].keys.size());
+    ImGui::BeginDisabled(session.selectedKey <= 0);
+    if (ImGui::Button("Previous Key"))
+        actions.selectKey(session.selectedTrack, session.selectedKey - 1);
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    ImGui::BeginDisabled(session.selectedKey < 0 || session.selectedKey + 1 >= keyCount);
+    if (ImGui::Button("Next Key"))
+        actions.selectKey(session.selectedTrack, session.selectedKey + 1);
+    ImGui::EndDisabled();
+
+    ImGui::SetNextItemWidth(140.0f);
+    ImGui::BeginDisabled(keyCount == 0);
+    int timeMs = session.playheadMs();
+    if (ImGui::InputInt("Locate (ms)", &timeMs, 0, 0, ImGuiInputTextFlags_EnterReturnsTrue))
+        actions.selectKeyAtTime(timeMs);
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip(
+            "Enter a time and press Enter to select the key active at that time.\n"
+            "Before the first key, select the first key.");
+    ImGui::EndDisabled();
+}
+
+bool drawKeys(InspectorFrame frame, bool revealSelection)
+{
+    auto& [document, session, actions] = frame;
+    const auto& keys                   = document.data().tracks[session.selectedTrack].keys;
+    if (keys.empty())
     {
-        ImGui::PushID(index);
-        const BoxKey& key = keys[index];
-        const std::string label = std::string(key.box ? "◆ " : "◇ ") + std::to_string(key.timeMs) + " ms";
-        if (ImGui::Selectable(label.c_str(), session.selectedKey == index))
-            actions.selectKey(session.selectedTrack, index);
-        ImGui::PopID();
+        ImGui::TextDisabled("No keys on this track.");
+        return true;
     }
+
+    const float rowHeight = ImGui::GetTextLineHeightWithSpacing();
+    const float height    = rowHeight * static_cast<float>(std::min<std::size_t>(keys.size(), 8)) +
+                         ImGui::GetStyle().WindowPadding.y * 2.0f;
+    const bool visible = ImGui::BeginChild("KeyList", ImVec2(0.0f, height), true);
+    if (visible)
+    {
+        ImGuiListClipper clipper;
+        clipper.Begin(static_cast<int>(keys.size()), rowHeight);
+        if (revealSelection && session.selectedKey >= 0 && session.selectedKey < static_cast<int>(keys.size()))
+            clipper.IncludeItemByIndex(session.selectedKey);
+        while (clipper.Step())
+        {
+            for (int index = clipper.DisplayStart; index < clipper.DisplayEnd; ++index)
+            {
+                ImGui::PushID(index);
+                const BoxKey& key       = keys[index];
+                const std::string label = std::to_string(index + 1) + "   " + std::to_string(key.timeMs) + " ms   " +
+                                          (key.box ? "Box" : "Empty");
+                if (ImGui::Selectable(label.c_str(), session.selectedKey == index))
+                    actions.selectKey(session.selectedTrack, index);
+                if (revealSelection && session.selectedKey == index)
+                    ImGui::SetScrollHereY(0.5f);
+                ImGui::PopID();
+            }
+        }
+    }
+    ImGui::EndChild();
+    return visible;
 }
 
 bool drawKeyTime(InspectorFrame frame)
 {
     auto& [document, session, actions] = frame;
-    BoxKey key = document.data().tracks[session.selectedTrack].keys[session.selectedKey];
+    BoxKey key                         = document.data().tracks[session.selectedTrack].keys[session.selectedKey];
     ImGui::SeparatorText("Selected Key");
     int timeMs = key.timeMs;
     if (ImGui::InputInt("Time (ms)", &timeMs))
@@ -268,8 +319,8 @@ bool drawKeyTime(InspectorFrame frame)
 bool drawKeyBoxActions(InspectorFrame frame)
 {
     auto& [document, session, actions] = frame;
-    const int track = session.selectedTrack;
-    const int key = session.selectedKey;
+    const int track                    = session.selectedTrack;
+    const int key                      = session.selectedKey;
     if (!document.data().tracks[track].keys[key].box)
     {
         if (ImGui::Button("Create Default Box"))
@@ -363,31 +414,59 @@ void BoxInspector::finishPropertyEdit(BoxDocument& document, bool changed)
 void BoxInspector::drawBoxProperties(BoxDocument& document, int trackIndex, int keyIndex)
 {
     const auto box = [&]() -> CombatBox& { return *document.data().tracks[trackIndex].keys[keyIndex].box; };
-    const Vec3i pos = box().pos;
-    int values[3] = {pos.x, pos.y, pos.z};
-    const bool positionChanged = ImGui::DragInt3("Position", values);
-    if (beginPropertyEdit(document, "Position"))
+    const char* positionLabels[] = {"X  Left / Right", "Y  Depth (Front/Back)", "Z  Down / Up"};
+    const char* sizeLabels[]     = {"Width (X)", "Depth (Y)", "Height (Z)"};
+    const char* positionKeys[]   = {"PositionX", "PositionY", "PositionZ"};
+    const char* sizeKeys[]       = {"SizeX", "SizeY", "SizeZ"};
+    const char* directions[]     = {"Negative: left. Positive: right.", "Negative: front. Positive: back.",
+                                    "Negative: down. Positive: up."};
+    for (int section = 0; section < 2; ++section)
     {
-        if (positionChanged)
-            box().pos = {values[0], values[1], values[2]};
-        finishPropertyEdit(document, positionChanged);
-    }
-
-    const Vec3i size = box().size;
-    int sizes[3] = {size.x, size.y, size.z};
-    const bool sizeChanged = ImGui::DragInt3("Size", sizes);
-    if (beginPropertyEdit(document, "Size"))
-    {
-        if (sizeChanged)
-            box().size = {std::max(1, sizes[0]), std::max(1, sizes[1]), std::max(1, sizes[2])};
-        finishPropertyEdit(document, sizeChanged);
+        const bool isSize = section == 1;
+        const char* title = isSize ? "Size" : "Position";
+        ImGui::SeparatorText(title);
+        if (!ImGui::BeginTable(title, 2, ImGuiTableFlags_SizingStretchProp))
+            continue;
+        ImGui::TableSetupColumn("Axis", ImGuiTableColumnFlags_WidthFixed,
+                                ImGui::CalcTextSize("Y  Depth (Front/Back)").x);
+        ImGui::TableSetupColumn("Value", ImGuiTableColumnFlags_WidthStretch);
+        for (int axis = 0; axis < 3; ++axis)
+        {
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextUnformatted(isSize ? sizeLabels[axis] : positionLabels[axis]);
+            ImGui::TableNextColumn();
+            ImGui::PushID(isSize ? sizeKeys[axis] : positionKeys[axis]);
+            const Vec3i current = isSize ? box().size : box().pos;
+            int values[3]       = {current.x, current.y, current.z};
+            ImGui::SetNextItemWidth(-FLT_MIN);
+            const bool changed = ImGui::DragInt("##Value", &values[axis]);
+            if (beginPropertyEdit(document, isSize ? sizeKeys[axis] : positionKeys[axis]))
+            {
+                if (changed)
+                {
+                    if (isSize)
+                        box().size = {std::max(1, values[0]), std::max(1, values[1]), std::max(1, values[2])};
+                    else
+                        box().pos = {values[0], values[1], values[2]};
+                }
+                finishPropertyEdit(document, changed);
+            }
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s",
+                                  isSize ? "Minimum size: 1. Drag or Ctrl+click to enter a value." : directions[axis]);
+            ImGui::PopID();
+        }
+        ImGui::EndTable();
     }
 }
 
 void BoxInspector::draw(EditorContext& context, BoxDocument& document)
 {
-    if (m_activePropertyEditDocumentId && (m_activePropertyEditDocumentId != document.documentId() ||
-        m_transactionGeneration != document.transactionGeneration() || canRouteGestureCancel()))
+    if (m_activePropertyEditDocumentId &&
+        (m_activePropertyEditDocumentId != document.documentId() ||
+         m_transactionGeneration != document.transactionGeneration() || canRouteGestureCancel()))
     {
         cancelActiveEdit(context.documents());
         return;
@@ -407,8 +486,7 @@ void BoxInspector::draw(EditorContext& context, BoxDocument& document)
     {
         drawTrackFields(document, session->selectedTrack);
         drawTrackActions(frame);
-        drawKeyActions(frame, session->shiftKeysMs);
-        drawKeys(frame);
+        drawKeyNavigation(frame);
         const auto keyCount = document.data().tracks[session->selectedTrack].keys.size();
         if (session->selectedKey >= 0 && session->selectedKey < static_cast<int>(keyCount))
         {
@@ -422,6 +500,22 @@ void BoxInspector::draw(EditorContext& context, BoxDocument& document)
                 propertiesDrawn = true;
                 drawBoxProperties(document, session->selectedTrack, session->selectedKey);
             }
+        }
+        else
+            ImGui::TextDisabled("Select a key to edit its box.");
+
+        ImGui::SeparatorText("Keyframes");
+        drawKeyActions(frame, session->shiftKeysMs);
+        const bool revealSelection = m_lastKeyListDocumentId != document.documentId() ||
+                                     m_lastKeyListLoadGeneration != document.loadGeneration() ||
+                                     m_lastKeyListTrack != session->selectedTrack ||
+                                     m_lastKeyListSelection != session->selectedKey;
+        if (drawKeys(frame, revealSelection))
+        {
+            m_lastKeyListDocumentId     = document.documentId();
+            m_lastKeyListLoadGeneration = document.loadGeneration();
+            m_lastKeyListTrack          = session->selectedTrack;
+            m_lastKeyListSelection      = session->selectedKey;
         }
     }
     if (!propertiesDrawn && m_activePropertyEditDocumentId)

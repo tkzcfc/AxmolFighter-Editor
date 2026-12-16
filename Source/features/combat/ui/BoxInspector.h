@@ -2,6 +2,7 @@
 
 #include "framework/documents/IEditorDocument.h"
 
+#include <cstddef>
 #include <string>
 
 namespace editor
@@ -24,5 +25,9 @@ private:
     std::string m_activePropertyEdit;
     DocumentId m_activePropertyEditDocumentId;
     std::size_t m_transactionGeneration = 0;
+    DocumentId m_lastKeyListDocumentId;
+    std::size_t m_lastKeyListLoadGeneration = 0;
+    int m_lastKeyListTrack                  = -1;
+    int m_lastKeyListSelection              = -1;
 };
 }  // namespace editor
