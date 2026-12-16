@@ -4,8 +4,6 @@
 #include "core/EditorContext.h"
 #include "imgui.h"
 
-#include <cstdio>
-
 namespace editor
 {
 void LoadingOverlayModule::onAttach(EditorContext&) {}
@@ -36,23 +34,15 @@ void LoadingOverlayModule::onImGuiRender(EditorContext& context)
 
     ImGui::Begin("##GlobalLoadingOverlay", nullptr, overlayFlags);
 
-    const std::size_t completed = browser->scanCompleted();
-    const std::size_t total = browser->scanTotal();
-    const float fraction = total == 0 ? 0.0f : static_cast<float>(completed) / static_cast<float>(total);
-    char overlay[64];
-    if (total == 0)
-        overlay[0] = '\0';
-    else
-        std::snprintf(overlay, sizeof(overlay), "%zu / %zu", completed, total);
-
-    constexpr float cardWidth = 320.0f;
-    constexpr float cardHeight = 64.0f;
+    // The directory count is unknown until traversal finishes.
+    const float cardWidth = ImGui::GetFontSize() * 19.0f;
+    const float cardHeight = ImGui::GetTextLineHeightWithSpacing() * 2 + ImGui::GetStyle().WindowPadding.y * 2;
     const ImVec2 windowSize = ImGui::GetWindowSize();
     ImGui::SetCursorPos(ImVec2((windowSize.x - cardWidth) * 0.5f, (windowSize.y - cardHeight) * 0.5f));
     if (ImGui::BeginChild("##LoadingCard", ImVec2(cardWidth, cardHeight), true))
     {
-        ImGui::TextUnformatted("Loading");
-        ImGui::ProgressBar(fraction, ImVec2(-1.0f, 0.0f), overlay[0] == '\0' ? nullptr : overlay);
+        ImGui::TextUnformatted("Scanning assets...");
+        ImGui::Text("Folders scanned: %zu", browser->scanCompleted());
     }
     ImGui::EndChild();
 

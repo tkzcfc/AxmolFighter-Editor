@@ -171,8 +171,8 @@ TEST_CASE("Render monster, undo layout and close a sibling tab" * doctest::test_
     DocumentEditorRegistry registry;
     registerBuiltinDocumentEditors(registry);
     auto& documents = context.documents();
-    const auto workspace = fs::absolute(__FILE__).parent_path().parent_path().parent_path();
-    const auto source = workspace / "AxmolFighter-Config" / "ai_trees" / "monster.btree";
+    const auto assets = fs::absolute(__FILE__).parent_path().parent_path() / "Assets" / "mugen";
+    const auto source = assets / "ai_trees" / "monster.btree";
     auto monster = std::make_unique<BehaviorTreeDocument>();
     REQUIRE_MESSAGE(monster->open(source), monster->lastError());
     auto& first = *monster;
@@ -230,9 +230,9 @@ TEST_CASE("BehaviorTree document sessions isolate sibling state and finish inact
     BehaviorTreeDocumentEditor editor;
     auto& documents = context.documents();
 
-    const auto workspace = fs::absolute(__FILE__).parent_path().parent_path().parent_path();
+    const auto assets = fs::absolute(__FILE__).parent_path().parent_path() / "Assets" / "mugen";
     auto first = std::make_unique<BehaviorTreeDocument>();
-    REQUIRE_MESSAGE(first->open(workspace / "AxmolFighter-Config" / "ai_trees" / "monster.btree"), first->lastError());
+    REQUIRE_MESSAGE(first->open(assets / "ai_trees" / "monster.btree"), first->lastError());
     auto* firstDocument = static_cast<BehaviorTreeDocument*>(documents.openOrActivate(std::move(first)));
     REQUIRE(firstDocument != nullptr);
     const DocumentId firstId = firstDocument->documentId();
@@ -312,7 +312,7 @@ TEST_CASE("BehaviorTree document sessions isolate sibling state and finish inact
     CHECK(firstDocument->data() == original);
 
     firstView->linkFrom = firstNode;
-    const auto source = workspace / "AxmolFighter-Config" / "ai_trees" / "monster.btree";
+    const auto source = assets / "ai_trees" / "monster.btree";
     REQUIRE_MESSAGE(firstDocument->open(source), firstDocument->lastError());
     auto* reloadedView = BehaviorTreeDocumentEditorTestAccess::viewFor(editor, *firstDocument);
     REQUIRE(reloadedView != nullptr);
@@ -333,9 +333,9 @@ TEST_CASE("Closing a registered inactive BehaviorTree finalizes its edit and rel
     EditorContext context;
     BehaviorTreeDocumentEditor editor;
     auto& documents = context.documents();
-    const auto workspace = fs::absolute(__FILE__).parent_path().parent_path().parent_path();
+    const auto assets = fs::absolute(__FILE__).parent_path().parent_path() / "Assets" / "mugen";
     auto first = std::make_unique<BehaviorTreeDocument>();
-    REQUIRE_MESSAGE(first->open(workspace / "AxmolFighter-Config" / "ai_trees" / "monster.btree"), first->lastError());
+    REQUIRE_MESSAGE(first->open(assets / "ai_trees" / "monster.btree"), first->lastError());
     auto* closingDocument = static_cast<BehaviorTreeDocument*>(documents.openOrActivate(std::move(first)));
     REQUIRE(closingDocument != nullptr);
     const DocumentId closingId = closingDocument->documentId();

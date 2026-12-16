@@ -30,7 +30,6 @@ public:
     bool isScanning() const;
     const std::string& statusMessage() const;
     std::size_t scanCompleted() const;
-    std::size_t scanTotal() const;
     std::filesystem::path normalizeRelativeDirectory(const std::filesystem::path& relativeDirectory) const;
 
 private:

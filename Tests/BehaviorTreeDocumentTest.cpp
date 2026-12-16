@@ -65,8 +65,8 @@ TEST_SUITE("BehaviorTreeDocument")
             return; // Also safe when doctest runs with --no-skip.
 
         const auto path = fs::canonical(supplied);
-        const auto workspace = fs::absolute(__FILE__).parent_path().parent_path().parent_path();
-        const auto original = workspace / "AxmolFighter-Config" / "ai_trees" / "monster.btree";
+        const auto assets = fs::absolute(__FILE__).parent_path().parent_path() / "Assets" / "mugen";
+        const auto original = assets / "ai_trees" / "monster.btree";
         REQUIRE(fs::is_regular_file(original));
         REQUIRE_FALSE(fs::equivalent(path, original));
 

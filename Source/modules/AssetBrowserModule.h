@@ -44,6 +44,7 @@ private:
     bool renameLayerFile(EditorContext& context);
     bool deleteLayerFile(EditorContext& context);
     void openAsset(EditorContext& context, const Asset& asset);
+    bool drawAssetSelectable(const Asset& asset, bool selected) const;
     void drawIcon(const char* icon) const;
     bool drawDisclosureTriangle(bool open) const;
     void drawModalMessage(EditorContext& context) const;

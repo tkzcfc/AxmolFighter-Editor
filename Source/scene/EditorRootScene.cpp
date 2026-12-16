@@ -21,12 +21,10 @@ void maximizeEditorWindow()
 #endif
 }
 
-void useEditorTextFontByDefault()
+ImFont* editorTextFont()
 {
     ImGuiIO& io = ImGui::GetIO();
     ImFontAtlas* atlas = io.Fonts;
-    if (!atlas)
-        return;
 
     for (ImFont* font : atlas->Fonts)
     {
@@ -36,11 +34,9 @@ void useEditorTextFontByDefault()
         const bool hasTextGlyphs = font->IsGlyphInFont('A') && font->IsGlyphInFont('a');
         const bool hasFontAwesomeGlyphs = font->IsGlyphInFont(0xf07b) || font->IsGlyphInFont(0xf06e);
         if (hasTextGlyphs && !hasFontAwesomeGlyphs)
-        {
-            io.FontDefault = font;
-            return;
-        }
+            return font;
     }
+    return nullptr;
 }
 }  // namespace
 
@@ -80,8 +76,16 @@ void EditorRootScene::update(float deltaTime)
 
 void EditorRootScene::drawImGui()
 {
-    useEditorTextFontByDefault();
+    // The presenter invokes us after NewFrame has already selected the current font.
+    ImFont* textFont = editorTextFont();
+    if (textFont)
+    {
+        ImGui::GetIO().FontDefault = textFont;
+        ImGui::PushFont(textFont, 0.0f);
+    }
     m_runtime.renderImGui();
+    if (textFont)
+        ImGui::PopFont();
 }
 
 void EditorRootScene::configureImGui()
@@ -104,7 +108,10 @@ void EditorRootScene::configureImGui()
     if (!resolvedFontPath.empty())
         presenter->addFont(resolvedFontPath, editorFontSize);
     presenter->addFont(ax::FileUtils::getInstance()->fullPathForFilename("fonts/fa-solid-900.ttf"));
-    presenter->enableDPIScale();
+    const float mainScale = presenter->enableDPIScale();
+    auto& style = ImGui::GetStyle();
+    style.ScaleAllSizes(mainScale);
+    style.FontSizeBase = editorFontSize * mainScale;
 
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;

@@ -15,7 +15,9 @@
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
 #include "platform/PlatformConfig.h"
+#include "ui/EditorIcons.h"
 
+#include <algorithm>
 #include <memory>
 #include <system_error>
 #include <utility>
@@ -66,7 +68,6 @@ std::string assetLabel(const Asset& asset)
         return label;
     if (asset.mergedDirectory)
         return label + "   [Merged]";
-    label += asset.writable() ? "   [RW]" : "   [RO]";
     if (asset.hiddenInMergedView())
         label += "   [Hidden]";
     else if (!asset.isDirectory() && asset.origins.size() > 1)
@@ -187,8 +188,7 @@ void AssetBrowserModule::drawBrowser(EditorContext& context, AssetBrowserService
         ImGui::SameLine(0.0f, 2.0f);
         drawIcon(rootAsset.icon(m_rootOpen));
         ImGui::SameLine(0.0f, ImGui::GetStyle().ItemInnerSpacing.x);
-        if (ImGui::Selectable(assetLabel(rootAsset).c_str(), false, ImGuiSelectableFlags_AllowDoubleClick) &&
-            ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left))
+        if (drawAssetSelectable(rootAsset, false) && ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left))
         {
             m_rootOpen = !m_rootOpen;
             saveState(context);
@@ -243,8 +243,7 @@ void AssetBrowserModule::drawAssetNode(EditorContext& context, AssetBrowserServi
 
     const auto selection = context.services().get<AssetSelectionService>();
     const bool selected  = selection && selection->isSelected(asset.relativePath);
-    const bool activated =
-        ImGui::Selectable(assetLabel(asset).c_str(), selected, ImGuiSelectableFlags_AllowDoubleClick);
+    const bool activated = drawAssetSelectable(asset, selected);
     if (activated)
     {
         if (selection)
@@ -695,6 +694,30 @@ void AssetBrowserModule::openAsset(EditorContext& context, const Asset& asset)
     bool activatedExisting = false;
     context.documents().openOrActivate(std::move(document), &activatedExisting);
     m_statusMessage = activatedExisting ? "Activated existing document." : "Opened " + asset.displayName;
+}
+
+bool AssetBrowserModule::drawAssetSelectable(const Asset& asset, bool selected) const
+{
+    const std::string label = assetLabel(asset) + "###Asset";
+    if (asset.origins.empty() || asset.mergedDirectory)
+        return ImGui::Selectable(label.c_str(), selected, ImGuiSelectableFlags_AllowDoubleClick);
+
+    const float fontSize   = ImGui::GetFontSize();
+    const float iconOffset = ImGui::CalcTextSize(label.c_str(), nullptr, true).x + ImGui::GetStyle().ItemInnerSpacing.x;
+    const float iconX      = ImGui::GetCursorScreenPos().x + iconOffset;
+    const ImVec2 size(std::max(ImGui::GetContentRegionAvail().x, iconOffset + fontSize), 0.0f);
+    const bool activated = ImGui::Selectable(label.c_str(), selected, ImGuiSelectableFlags_AllowDoubleClick, size);
+    if (ImGui::IsItemVisible())
+    {
+        const bool writable = asset.writable();
+        const float iconY   = (ImGui::GetItemRectMin().y + ImGui::GetItemRectMax().y - fontSize) * 0.5f;
+        const ImU32 color   = writable ? ImGui::GetColorU32(ImVec4(0.42f, 0.78f, 0.53f, 1.0f))
+                                       : ImGui::GetColorU32(ImGuiCol_TextDisabled);
+        // Keep the selectable as the last item for tooltips, context menus and drag sources.
+        ImGui::GetWindowDrawList()->AddText(editorIconFont(), fontSize, ImVec2(iconX, iconY), color,
+                                            writable ? kEditorIconPencil : kEditorIconLock);
+    }
+    return activated;
 }
 
 void AssetBrowserModule::drawIcon(const char* icon) const

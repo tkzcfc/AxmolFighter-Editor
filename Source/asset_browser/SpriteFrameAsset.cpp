@@ -26,7 +26,7 @@ void SpriteFrameAsset::drawTooltip() const
     ImGui::BeginTooltip();
     ImGui::TextUnformatted(displayName.c_str());
     ImGui::Separator();
-    drawAssetOrigins(*this);
+    drawAssetTooltipOrigins(*this);
     ImGui::Text("Atlas: %s", IEditorDocument::pathText(atlasPath).c_str());
     ImGui::Text("Frame: %s", frameName.c_str());
     if (width > 0 && height > 0)

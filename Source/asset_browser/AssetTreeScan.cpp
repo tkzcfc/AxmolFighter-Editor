@@ -24,7 +24,6 @@ AssetTreeScan::AssetTreeScan(std::shared_ptr<const workspace::Workspace> snapsho
 
 std::unique_ptr<FolderAsset> AssetTreeScan::scan(const fs::path& root) const
 {
-    m_progress.total.store(1, std::memory_order_relaxed);
     m_progress.completed.store(0, std::memory_order_relaxed);
     if (m_mount)
     {
@@ -111,7 +110,6 @@ std::unique_ptr<FolderAsset> AssetTreeScan::scanDirectory(const fs::path& logica
         }
     }
 
-    m_progress.total.fetch_add(directories.size(), std::memory_order_relaxed);
     for (const auto& [child, path] : directories)
         folder->children.push_back(scanDirectory(child, path));
 

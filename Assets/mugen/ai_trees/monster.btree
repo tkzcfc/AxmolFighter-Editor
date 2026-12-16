@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": 1,
+  "name": "怪物通用行为树",
+  "rootId": 100,
+  "nodes": [
+    {"id": 100, "kind": "Selector", "children": [110, 120, 130, 140, 150, 160, 170, 180]},
+
+    {"id": 110, "kind": "Sequence", "children": [111, 112, 113, 114], "editor": {"comment": "受激警戒：受击、持有仇恨或被嘲讽时，先进入警戒再尝试唤醒技能。"}},
+    {"id": 111, "kind": "Alerted", "negate": true},
+    {"id": 112, "kind": "Provoked"},
+    {"id": 113, "kind": "EnterAlert"},
+    {"id": 114, "kind": "CastWakeSkill"},
+
+    {"id": 120, "kind": "Sequence", "children": [121, 122, 123, 124], "editor": {"comment": "索敌警戒：发现目标时进入警戒，尝试唤醒技能。"}},
+    {"id": 121, "kind": "Alerted", "negate": true},
+    {"id": 122, "kind": "TargetInSight"},
+    {"id": 123, "kind": "EnterAlert"},
+    {"id": 124, "kind": "CastWakeSkill"},
+
+    {"id": 130, "kind": "Sequence", "children": [131, 132, 133], "editor": {"comment": "巡逻结束：仍未警戒时尝试待机技能。"}},
+    {"id": 131, "kind": "Alerted", "negate": true},
+    {"id": 132, "kind": "LastActionIs", "value": "Patrol"},
+    {"id": 133, "kind": "CastIdleSkill"},
+
+    {"id": 140, "kind": "Sequence", "children": [141, 142], "editor": {"comment": "未警戒时巡逻。"}},
+    {"id": 141, "kind": "Alerted", "negate": true},
+    {"id": 142, "kind": "Patrol"},
+
+    {"id": 150, "kind": "Sequence", "children": [151, 152, 153, 154], "editor": {"comment": "警戒施法：锁定目标且技能就绪时，按优先级尝试普通技能。"}},
+    {"id": 151, "kind": "Alerted"},
+    {"id": 152, "kind": "HasTarget"},
+    {"id": 153, "kind": "SkillReady"},
+    {"id": 154, "kind": "CastBestSkill"},
+
+    {"id": 160, "kind": "Sequence", "children": [161, 162, 163, 164], "editor": {"comment": "追击：锁定的目标在追击范围外时，向目标靠近。"}},
+    {"id": 161, "kind": "Alerted"},
+    {"id": 162, "kind": "HasTarget"},
+    {"id": 163, "kind": "TargetOutsideChase"},
+    {"id": 164, "kind": "Chase"},
+
+    {"id": 170, "kind": "Sequence", "children": [171, 172, 173], "editor": {"comment": "游走：警戒中有目标时，在警戒范围内游走。"}},
+    {"id": 171, "kind": "Alerted"},
+    {"id": 172, "kind": "HasTarget"},
+    {"id": 173, "kind": "Wander"},
+
+    {"id": 180, "kind": "Sequence", "children": [181, 182], "editor": {"comment": "兜底：前面的分支都未执行成功或持续运行时待机。"}},
+    {"id": 181, "kind": "Always"},
+    {"id": 182, "kind": "Idle"}
+  ]
+}

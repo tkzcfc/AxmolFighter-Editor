@@ -4,7 +4,7 @@
 
 ## 资源工作空间
 
-默认从 [Workspace.json](Workspace.json) 加载挂载列表，目录相对配置文件解析。客户端 `Content` 在 `/` 下只读，`Assets/mugen/box` 和 `Assets/mugen/motion` 分别挂在 `/mugen/box` 与 `/mugen/motion`，允许编辑。编辑器自己的字体和界面资源仍由原生搜索路径加载。
+默认从 [Workspace.json](Workspace.json) 加载挂载列表，目录相对配置文件解析。客户端 `Content` 在 `/` 下只读，`Assets/mugen/` 下的 `box`、`motion` 和 `ai_trees` 分别挂在 `/mugen/` 下的同名目录，允许编辑。编辑器自己的字体和界面资源仍由原生搜索路径加载。
 
 在设置的 Workspace 中增删、排序挂载点并设置读写权限，排在前面的同名资源优先。点击 Apply 时若有未保存的文档，可选择保存、放弃或取消。应用后刷新工作空间，无需重启。个人挂载列表写入 `Workspace.local.json`，不提交到 Git。资产浏览器可切换合并视图和单独挂载点，检查同名文件来源。只读文件需先调整挂载权限才能编辑。已有资产写回原位置，新建资产有多个可写位置时选择目标。
 
@@ -12,9 +12,9 @@
 
 ## 怪物行为树
 
-1. 在 `File` → `Editor Settings` → `Workspace` 中点击 `Add Mount`，填入唯一 ID，选择 `AxmolFighter-Config` 的绝对目录，挂载到 `/`，勾选 `Writable` 并点击 `Apply`。
-2. 打开 `ai_trees/monster.btree`，或在 `ai_trees/` 下直接新建 Behavior Tree。编辑器只按 `.btree` 扩展名识别行为树，匹配时不区分大小写。新建文件使用小写 `.btree`，内容仍为 JSON v1。`.json` 文件按文本打开。打包只读取 `ai_trees/` 直属的 `.btree` 文件。
-3. 在 `table/ai.lua` 用 `treeId` 选择树，重新打包 `config.bin`。分支限制和 `SubTree` 示例见 [AI 配置指南](../AxmolFighter-Config/AI.md#编辑怪物行为树)。
+1. 默认工作区已将 `Assets/mugen/ai_trees` 挂载到 `/mugen/ai_trees`。如使用本地覆盖，在 `Editor Settings` → `Workspace` 确认该挂载存在且可写。
+2. 打开 `/mugen/ai_trees/monster.btree`，或在 `/mugen/ai_trees/` 下直接新建 Behavior Tree。编辑器只按 `.btree` 扩展名识别行为树，匹配时不区分大小写。新建文件使用小写 `.btree`，内容仍为 JSON v1。`.json` 文件按文本打开。打包只读取 `/mugen/ai_trees/` 直属的 `.btree` 文件。
+3. 在 `AxmolFighter-Config/table/ai.lua` 用 `treeId` 选择树，重新打包 `config.bin`。分支限制和 `SubTree` 示例见 [AI 配置指南](../AxmolFighter-Config/AI.md#编辑怪物行为树)。
 
 拖动节点可调整位置，从父节点右侧圆点拖到子节点可更换父节点。中键平移，滚轮缩放，按 `F` 定位选中节点。画布上的位置只影响显示。要改优先级，请选中父节点，在属性面板的「执行顺序」中用上下箭头调整顺序。
 

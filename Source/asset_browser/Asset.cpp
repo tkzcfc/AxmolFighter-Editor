@@ -96,7 +96,15 @@ void drawAssetBaseProperties(const Asset& asset)
         ImGui::Text("File: %s", IEditorDocument::pathText(asset.primaryFile).c_str());
     if (asset.sizeBytes > 0)
         ImGui::Text("Size: %s", formatAssetFileSize(asset.sizeBytes).c_str());
+    drawAssetTooltipOrigins(asset);
+}
+
+void drawAssetTooltipOrigins(const Asset& asset)
+{
+    // Auto-sized tooltips have no usable content width during their first layout pass.
+    ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetFontSize() * 32.0f);
     drawAssetOrigins(asset);
+    ImGui::PopTextWrapPos();
 }
 
 void drawAssetOrigins(const Asset& asset)

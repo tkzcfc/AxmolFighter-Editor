@@ -50,6 +50,7 @@ public:
 
 std::string formatAssetFileSize(std::uintmax_t bytes);
 void drawAssetBaseProperties(const Asset& asset);
+void drawAssetTooltipOrigins(const Asset& asset);
 void drawAssetOrigins(const Asset& asset);
 ImVec2 fitAssetPreviewSize(float sourceWidth, float sourceHeight, ImVec2 availableSize);
 }  // namespace editor

@@ -15,7 +15,6 @@ namespace editor
 struct AssetScanProgress
 {
     std::atomic<std::size_t> completed{0};
-    std::atomic<std::size_t> total{0};
 };
 
 class AssetTreeScan
