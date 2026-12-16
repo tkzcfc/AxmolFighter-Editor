@@ -6,7 +6,7 @@
 #include "rapidjson/encodings.h"
 #include "rapidjson/memorystream.h"
 
-#include <atomic>
+#include <mutex>
 #include <string_view>
 #include <unordered_set>
 #include <utility>
@@ -16,7 +16,8 @@ namespace workspace
 namespace fs = std::filesystem;
 namespace
 {
-std::atomic<std::shared_ptr<const Workspace>> active;
+std::mutex activeMutex;
+std::shared_ptr<const Workspace> active;
 
 bool validText(std::string_view text)
 {
@@ -256,10 +257,15 @@ bool Workspace::canWrite(const fs::path& physical) const
 
 std::shared_ptr<const Workspace> current()
 {
-    return active.load();
+    std::lock_guard lock(activeMutex);
+    return active;
 }
 void publish(std::shared_ptr<const Workspace> value)
 {
-    active.store(std::move(value));
+    // Release the previous snapshot after unlocking; readers retain their own ownership.
+    {
+        std::lock_guard lock(activeMutex);
+        active.swap(value);
+    }
 }
 }  // namespace workspace
