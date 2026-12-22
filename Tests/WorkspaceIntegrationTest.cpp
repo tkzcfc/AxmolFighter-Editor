@@ -40,6 +40,8 @@ TEST_CASE("Workspace browser keeps UTF-8 identities and writes only to the selec
     workspace::publish(mounts);
     editor::AssetScanProgress progress;
     auto merged = editor::AssetTreeScan(mounts, std::nullopt, progress).scan(root / "client");
+    CHECK(progress.total.load() == progress.completed.load());
+    CHECK(progress.total.load() > 0);
     REQUIRE(merged->children.size() == 1);
     REQUIRE(merged->children.front()->children.size() == 1);
     const auto& visible = *merged->children.front()->children.front();
@@ -48,6 +50,8 @@ TEST_CASE("Workspace browser keeps UTF-8 identities and writes only to the selec
     CHECK_FALSE(visible.writable());
     CHECK(visible.origins.size() == 2);
     auto individual = editor::AssetTreeScan(mounts, 1, progress).scan(root / "client");
+    CHECK(progress.total.load() == progress.completed.load());
+    CHECK(progress.total.load() > 0);
     REQUIRE(individual->children.size() == 1);
     const auto& hidden = *individual->children.front();
     CHECK(hidden.hiddenInMergedView());

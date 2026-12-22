@@ -7,6 +7,6 @@ namespace editor
 class FileAssetScanner final : public IAssetScanner
 {
 public:
-    void scan(const AssetScanContext& context, std::vector<std::unique_ptr<Asset>>& output) const override;
+    void scan(AssetScanContext& context, std::vector<std::unique_ptr<Asset>>& output) const override;
 };
 }  // namespace editor

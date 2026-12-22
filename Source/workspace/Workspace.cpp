@@ -187,6 +187,64 @@ std::vector<Source> Workspace::sources(const std::string& key) const
     return result;
 }
 
+DirectoryListing Workspace::listDirectory(const std::string& key) const
+{
+    DirectoryListing result;
+    if (!validKey(key))
+        return result;
+
+    for (size_t i = 0; i < m_mounts.size(); ++i)
+    {
+        const auto& mount = m_mounts[i];
+        std::string_view relative;
+        if (vfs::Path::isUnder(mount.point, key, relative) && !relative.empty())
+        {
+            // A mount point directly below the key is a child whose source is the mount root itself.
+            if (relative.find('/') == relative.npos && inspect(mount.directory, mount.directory) == Entry::Existing)
+                result.children[std::string(relative)].push_back(
+                    {{i, mount.directory, mount.writable}, EntryKind::Directory});
+            continue;
+        }
+
+        auto directory = candidate(mount, key);
+        if (directory.empty() || inspect(mount.directory, directory) != Entry::Existing)
+            continue;
+        result.sources.push_back({i, directory, mount.writable});
+
+        // The parent passed inspect, so a child exists for sources() exactly when its own last
+        // component would: a real directory or regular file with a portable name.
+        std::error_code ec;
+        if (!fs::is_directory(fs::symlink_status(directory, ec)) || ec)
+            continue;
+        for (fs::directory_iterator iterator(directory, ec), end; !ec && iterator != end; iterator.increment(ec))
+        {
+            const auto& entry = *iterator;
+            std::error_code statusError;
+            const auto status = entry.symlink_status(statusError);
+            if (statusError)
+                continue;
+            EntryKind kind;
+            if (fs::is_directory(status))
+                kind = EntryKind::Directory;
+            else if (fs::is_regular_file(status))
+                kind = EntryKind::File;
+            else
+                continue;
+#ifdef _WIN32
+            // Directory junctions can be reported as ordinary directories.
+            if (fs::canonical(entry.path(), statusError) != entry.path() || statusError)
+                continue;
+#endif
+            const auto utf8 = entry.path().filename().generic_u8string();
+            std::string name(reinterpret_cast<const char*>(utf8.data()), utf8.size());
+            if (!validKey(vfs::Path::join(key, name)))
+                continue;
+            result.children[std::move(name)].push_back({{i, entry.path(), mount.writable}, kind});
+        }
+    }
+    return result;
+}
+
 std::vector<Source> Workspace::targets(const std::string& key) const
 {
     std::vector<Source> result;

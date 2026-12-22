@@ -4,13 +4,14 @@
 
 namespace editor
 {
-void FileAssetScanner::scan(const AssetScanContext& context, std::vector<std::unique_ptr<Asset>>& output) const
+void FileAssetScanner::scan(AssetScanContext& context, std::vector<std::unique_ptr<Asset>>& output) const
 {
-    for (const std::filesystem::path& file : context.files())
+    for (std::size_t index = 0; index < context.fileCount(); ++index)
     {
-        if (context.isConsumed(file) || assetLowerExtension(file) == ".vf")
+        const std::filesystem::path& file = context.file(index);
+        if (context.isConsumed(index) || context.lowerExtension(index) == ".vf")
             continue;
-        output.push_back(context.createFileAsset(file));
+        output.push_back(context.createFileAsset(index));
     }
 }
 }  // namespace editor

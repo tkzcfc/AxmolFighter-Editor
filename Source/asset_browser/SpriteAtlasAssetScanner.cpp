@@ -125,12 +125,13 @@ bool parseSpriteAtlas(const std::filesystem::path& plistPath,
 }
 }  // namespace
 
-void SpriteAtlasAssetScanner::scan(const AssetScanContext& context, std::vector<std::unique_ptr<Asset>>& output) const
+void SpriteAtlasAssetScanner::scan(AssetScanContext& context, std::vector<std::unique_ptr<Asset>>& output) const
 {
     std::error_code error;
-    for (const std::filesystem::path& file : context.files())
+    for (std::size_t index = 0; index < context.fileCount(); ++index)
     {
-        if (assetLowerExtension(file) != ".plist" || context.isConsumed(file))
+        const std::filesystem::path& file = context.file(index);
+        if (context.lowerExtension(index) != ".plist" || context.isConsumed(index))
             continue;
 
         std::string textureFileName;
@@ -138,9 +139,9 @@ void SpriteAtlasAssetScanner::scan(const AssetScanContext& context, std::vector<
         if (!parseSpriteAtlas(file, textureFileName, frames))
             continue;
 
-        const std::filesystem::path texturePath =
+        const auto texture =
             context.findSibling(IEditorDocument::pathText(std::filesystem::u8path(textureFileName).filename()));
-        if (texturePath.empty())
+        if (!texture)
             continue;
 
         auto atlas = std::make_unique<SpriteAtlasAsset>();
@@ -153,7 +154,7 @@ void SpriteAtlasAssetScanner::scan(const AssetScanContext& context, std::vector<
         atlas->sizeBytes = std::filesystem::file_size(file, error);
         if (error)
             atlas->sizeBytes = 0;
-        atlas->relatedFiles.push_back(context.relativePath(texturePath));
+        atlas->relatedFiles.push_back(context.relativePath(context.file(*texture)));
 
         for (const ParsedSpriteFrame& parsedFrame : frames)
         {
@@ -171,10 +172,10 @@ void SpriteAtlasAssetScanner::scan(const AssetScanContext& context, std::vector<
             frame->sourceHeight = parsedFrame.sourceHeight;
             atlas->children.push_back(std::move(frame));
         }
-        std::sort(atlas->children.begin(), atlas->children.end(), sortAssets);
+        sortAssets(atlas->children);
 
-        context.consume(file);
-        context.consume(texturePath);
+        context.consume(index);
+        context.consume(*texture);
         output.push_back(std::move(atlas));
     }
 }

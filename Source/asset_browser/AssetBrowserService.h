@@ -29,6 +29,7 @@ public:
     const Asset* findAsset(const std::filesystem::path& relativePath) const;
     bool isScanning() const;
     const std::string& statusMessage() const;
+    std::size_t scanTotal() const;
     std::size_t scanCompleted() const;
     std::filesystem::path normalizeRelativeDirectory(const std::filesystem::path& relativeDirectory) const;
 

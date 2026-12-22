@@ -38,11 +38,12 @@ std::vector<std::string> parseBitmapFontPages(const std::filesystem::path& fntPa
 }
 }  // namespace
 
-void BitmapFontAssetScanner::scan(const AssetScanContext& context, std::vector<std::unique_ptr<Asset>>& output) const
+void BitmapFontAssetScanner::scan(AssetScanContext& context, std::vector<std::unique_ptr<Asset>>& output) const
 {
-    for (const std::filesystem::path& file : context.files())
+    for (std::size_t index = 0; index < context.fileCount(); ++index)
     {
-        if (assetLowerExtension(file) != ".fnt" || context.isConsumed(file))
+        const std::filesystem::path& file = context.file(index);
+        if (context.lowerExtension(index) != ".fnt" || context.isConsumed(index))
             continue;
 
         const std::vector<std::string> pages = parseBitmapFontPages(file);
@@ -59,19 +60,19 @@ void BitmapFontAssetScanner::scan(const AssetScanContext& context, std::vector<s
         bool hasExistingPage = false;
         for (const std::string& page : pages)
         {
-            const std::filesystem::path pagePath =
+            const auto pageFile =
                 context.findSibling(IEditorDocument::pathText(std::filesystem::u8path(page).filename()));
-            if (pagePath.empty())
+            if (!pageFile)
                 continue;
 
             hasExistingPage = true;
-            font->relatedFiles.push_back(context.relativePath(pagePath));
-            context.consume(pagePath);
+            font->relatedFiles.push_back(context.relativePath(context.file(*pageFile)));
+            context.consume(*pageFile);
         }
 
         if (hasExistingPage || !pages.empty())
         {
-            context.consume(file);
+            context.consume(index);
             output.push_back(std::move(font));
         }
     }

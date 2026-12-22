@@ -13,7 +13,7 @@ class IAssetScanner
 {
 public:
     virtual ~IAssetScanner() = default;
-    virtual void scan(const AssetScanContext& context, std::vector<std::unique_ptr<Asset>>& output) const = 0;
+    virtual void scan(AssetScanContext& context, std::vector<std::unique_ptr<Asset>>& output) const = 0;
 };
 
 std::vector<std::unique_ptr<IAssetScanner>> createDefaultAssetScanners();

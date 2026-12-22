@@ -138,6 +138,11 @@ std::size_t AssetBrowserService::scanCompleted() const
     return m_generation->progress ? m_generation->progress->completed.load(std::memory_order_relaxed) : 0;
 }
 
+std::size_t AssetBrowserService::scanTotal() const
+{
+    return m_generation->progress ? m_generation->progress->total.load(std::memory_order_relaxed) : 0;
+}
+
 const Asset* AssetBrowserService::findAssetRecursive(const Asset& asset,
                                                      const std::filesystem::path& relativePath) const
 {

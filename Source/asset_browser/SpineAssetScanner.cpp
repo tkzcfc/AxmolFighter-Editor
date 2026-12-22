@@ -8,19 +8,20 @@
 
 namespace editor
 {
-void SpineAssetScanner::scan(const AssetScanContext& context, std::vector<std::unique_ptr<Asset>>& output) const
+void SpineAssetScanner::scan(AssetScanContext& context, std::vector<std::unique_ptr<Asset>>& output) const
 {
-    for (const std::filesystem::path& file : context.files())
+    for (std::size_t index = 0; index < context.fileCount(); ++index)
     {
-        const std::string extension = assetLowerExtension(file);
-        if ((extension != ".json" && extension != ".skel") || context.isConsumed(file))
+        const std::filesystem::path& file = context.file(index);
+        const std::string& extension = context.lowerExtension(index);
+        if ((extension != ".json" && extension != ".skel") || context.isConsumed(index))
             continue;
 
-        const std::filesystem::path atlasPath = context.findSibling(IEditorDocument::pathText(file.stem()) + ".atlas");
-        if (atlasPath.empty())
+        const auto atlas = context.findSibling(IEditorDocument::pathText(file.stem()) + ".atlas");
+        if (!atlas)
             continue;
-
-        const std::filesystem::path texturePath = context.findSibling(IEditorDocument::pathText(file.stem()) + ".png");
+        const std::filesystem::path& atlasPath = context.file(*atlas);
+        const auto texture = context.findSibling(IEditorDocument::pathText(file.stem()) + ".png");
 
         std::error_code error;
         auto spine          = std::make_unique<SpineAsset>();
@@ -34,12 +35,12 @@ void SpineAssetScanner::scan(const AssetScanContext& context, std::vector<std::u
         if (error)
             spine->sizeBytes = 0;
         spine->relatedFiles.push_back(context.relativePath(atlasPath));
-        context.consume(file);
-        context.consume(atlasPath);
-        if (!texturePath.empty())
+        context.consume(index);
+        context.consume(*atlas);
+        if (texture)
         {
-            spine->relatedFiles.push_back(context.relativePath(texturePath));
-            context.consume(texturePath);
+            spine->relatedFiles.push_back(context.relativePath(context.file(*texture)));
+            context.consume(*texture);
         }
         output.push_back(std::move(spine));
     }

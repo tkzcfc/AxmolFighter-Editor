@@ -25,6 +25,12 @@ if(MSVC)
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   set_source_files_properties(${EDITOR_WORKSPACE_SOURCES} PROPERTIES COMPILE_OPTIONS "-fchar8_t")
 endif()
+# WorkspaceFileUtils subclasses the Apple native FileUtils from plain C++. Hiding the
+# non-virtual Objective-C setBundle declaration keeps NSBundle out of this file.
+if(APPLE)
+  set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/Source/runtime/axmol/WorkspaceFileUtils.cpp"
+                              PROPERTIES COMPILE_DEFINITIONS "AX_FILEUTILS_APPLE_ENABLE_OBJC=0")
+endif()
 editor_collect_sources(EDITOR_REMAINING
   Source/animation
   Source/app
